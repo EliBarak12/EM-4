@@ -1,0 +1,886 @@
+{
+  "M1": {
+    "act_433323fbb2": {
+      "tasks": [
+        {
+          "intent": "get a price quote",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_64e8781a53": {
+      "tasks": [
+        {
+          "intent": "look for an appointment slot",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_17560d7774": {
+      "tasks": [
+        {
+          "intent": "book a service appointment",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_896ddab0df": {
+      "tasks": [
+        {
+          "intent": "see service history",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_dd1b436e99": {
+      "tasks": [
+        {
+          "intent": "book a service appointment",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_7e18ae9e55": {
+      "tasks": [
+        {
+          "intent": "check existing appointments",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_948deb9c31": {
+      "tasks": [
+        {
+          "intent": "check existing appointments",
+          "outcome": "unmet",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_5ad19ebc2f": {
+      "tasks": [
+        {
+          "intent": "see service history",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_d5e1c7ba7b": {
+      "tasks": [
+        {
+          "intent": "see service history",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_6a84dd6834": {
+      "tasks": [
+        {
+          "intent": "look for an appointment slot",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_685cd2f270": {
+      "tasks": [
+        {
+          "intent": "book a service appointment",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_1a3e1dd163": {
+      "tasks": [
+        {
+          "intent": "book a service appointment",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_606e581011": {
+      "tasks": [
+        {
+          "intent": "book a service appointment",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_556c34ed0a": {
+      "tasks": [
+        {
+          "intent": "book a service appointment",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_68b257543b": {
+      "tasks": [
+        {
+          "intent": "look for an appointment slot",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_abcafc2874": {
+      "tasks": [
+        {
+          "intent": "book a service appointment",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_c4374ec147": {
+      "tasks": [
+        {
+          "intent": "see service history",
+          "outcome": "unmet",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_32cda9b2a9": {
+      "tasks": [
+        {
+          "intent": "look for an appointment slot",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    }
+  },
+  "M3": {
+    "act_433323fbb2": {
+      "tasks": [
+        {
+          "intent": "Check the current status of their vehicle in the garage (whether a job is in progress or ready), with context from its service history and existing appointments",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.5
+        },
+        {
+          "intent": "Find an available appointment slot and get a price quote for a specific service on their vehicle, likely with a view to booking it",
+          "outcome": "partial",
+          "unmet_need": "No appointment was booked after checking slots and quoting; the user may have rejected the price or slots, or wanted a time that wasn't available",
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_64e8781a53": {
+      "tasks": [
+        {
+          "intent": "Get a price quote for a specific repair on their vehicle and confirm the needed part is in stock for their car model",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.75
+        },
+        {
+          "intent": "Review the vehicle's past service history, likely to check whether this repair or related work was done before",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.5
+        },
+        {
+          "intent": "Find a free appointment slot to have the quoted repair done, checking two dates",
+          "outcome": "partial",
+          "unmet_need": "No appointment was booked after two slot lookups; possibly no suitable free slot on the requested dates, or the user stopped before committing",
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_17560d7774": {
+      "tasks": [
+        {
+          "intent": "Find an available appointment slot across several candidate dates (likely a range of days the user was flexible on) and book a service appointment for their vehicle",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.75
+        }
+      ]
+    },
+    "act_896ddab0df": {
+      "tasks": [
+        {
+          "intent": "Check the status of their car's current job at the garage (is it ready / what stage is the repair at)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.75
+        },
+        {
+          "intent": "Review the invoice for the current job and understand the charges, likely comparing against past service history (e.g., questioning a charge or checking whether a part/service was done before)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_dd1b436e99": {
+      "tasks": [
+        {
+          "intent": "Book a service appointment for their vehicle (identified by license plate) on a specific date, choosing a service type from the catalog and a free slot",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_7e18ae9e55": {
+      "tasks": [
+        {
+          "intent": "Check upcoming scheduled appointments for their vehicle (e.g., confirm date/time of an existing booking)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_948deb9c31": {
+      "tasks": [
+        {
+          "intent": "Check whether specific parts (possibly alternative parts or variants) are in stock for their car model, and what the related service costs",
+          "outcome": "partial",
+          "unmet_need": "Repeated stock checks with no follow-up quote or booking suggest the part may have been unavailable or not found",
+          "confidence": 0.5
+        },
+        {
+          "intent": "Check the status of their vehicle's current job at the garage and when it will be ready, or confirm their upcoming appointment",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_5ad19ebc2f": {
+      "tasks": [
+        {
+          "intent": "Get a price quote for a specific repair/service on their vehicle (checked the service catalog, then requested a quote for their car)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.7
+        },
+        {
+          "intent": "Check whether the quoted service is actually needed or due, given the vehicle's details (mileage/year) and past service history",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.45
+        }
+      ]
+    },
+    "act_d5e1c7ba7b": {
+      "tasks": [
+        {
+          "intent": "Look up a specific vehicle by license plate and review its past service history (e.g., what work was done previously, possibly to check when it was last serviced or before buying/servicing it)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.7
+        }
+      ]
+    },
+    "act_6a84dd6834": {
+      "tasks": [
+        {
+          "intent": "Find a free appointment slot for a specific service on their vehicle (checked vehicle details and service catalog/prices, then looked up open slots on two dates), likely intending to book",
+          "outcome": "partial",
+          "unmet_need": "No appointment was booked after checking slots on two dates — possibly no suitable free slot was found or the user stopped before booking",
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_685cd2f270": {
+      "tasks": [
+        {
+          "intent": "Review their vehicle's details, service history, existing appointments and most recent invoice (e.g., to check what was done/charged last time)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.55
+        },
+        {
+          "intent": "Book a new service appointment for their vehicle in a free slot, after checking availability and service prices",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.75
+        }
+      ]
+    },
+    "act_1a3e1dd163": {
+      "tasks": [
+        {
+          "intent": "Get a price quote for a specific service (chosen from the service catalog) for their vehicle and book an appointment for that service in an available slot",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_606e581011": {
+      "tasks": [
+        {
+          "intent": "Get a price quote for a specific repair/service on their vehicle (e.g., brake or similar part replacement), confirm the needed parts are in stock, and book an appointment for it on a particular date",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_556c34ed0a": {
+      "tasks": [
+        {
+          "intent": "Book a service appointment for their vehicle on a specific date: check free slots, verify the vehicle had no conflicting or existing upcoming appointment, then book one of the open slots",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_68b257543b": {
+      "tasks": [
+        {
+          "intent": "Get a price quote for a specific repair/service on their vehicle (looked up service catalog, then tried to quote for their plate)",
+          "outcome": "unmet",
+          "unmet_need": "Vehicle could not be found by the given license plate, so no vehicle-specific quote was produced (only catalog base prices were available)",
+          "confidence": 0.6
+        },
+        {
+          "intent": "Book a service appointment for their vehicle in an open slot on a specific date",
+          "outcome": "unmet",
+          "unmet_need": "Booking failed twice (likely vehicle/plate not recognized or chosen slot unavailable); assistant re-checked open slots but no successful booking was recorded",
+          "confidence": 0.7
+        }
+      ]
+    },
+    "act_abcafc2874": {
+      "tasks": [
+        {
+          "intent": "Get a price quote for a specific service on their vehicle (looked up by license plate) and book an appointment for that service in an open slot",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_c4374ec147": {
+      "tasks": [
+        {
+          "intent": "Look up a specific vehicle by license plate and review its past service/maintenance history (e.g., to see what work was done previously or when it was last serviced)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.7
+        }
+      ]
+    },
+    "act_32cda9b2a9": {
+      "tasks": [
+        {
+          "intent": "Get a price quote for a specific service (from the catalog) on their vehicle",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        },
+        {
+          "intent": "Find an available appointment slot to have the quoted service done, checking two dates",
+          "outcome": "partial",
+          "unmet_need": "No booking was made after checking slots on two dates — likely no suitable free slot was found, or the user did not proceed to book",
+          "confidence": 0.55
+        }
+      ]
+    }
+  },
+  "M4": {
+    "act_433323fbb2": {
+      "tasks": [
+        {
+          "intent": "Find out what a diagnostics check would cost for their 2022 Hyundai Ioniq 5 (plate 34-567-89), apparently to look into a problem with the car",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.7
+        },
+        {
+          "intent": "Check which appointment slots are free tomorrow (2026-12-06) to bring the Ioniq 5 in for diagnostics",
+          "outcome": "partial",
+          "unmet_need": "Free slots were listed (08:00, 11:00, 13:00, 15:00), but no appointment was booked. The user may have wanted to book and dropped off, possibly after seeing the 312 ILS quote, which is higher than the 250 ILS list price.",
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_64e8781a53": {
+      "tasks": [
+        {
+          "intent": "Get a price quote for a timing belt replacement on their 2017 Mazda 3 (plate 23-456-78, 141,000 km)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.9
+        },
+        {
+          "intent": "Check whether the timing belt part for a Mazda 3 is in stock so the job can be done soon",
+          "outcome": "unmet",
+          "unmet_need": "Timing belt for Mazda 3 is out of stock (quantity 0), and the server has no tool to give a restock date or order the part",
+          "confidence": 0.8
+        },
+        {
+          "intent": "Check the vehicle's service history, likely to see whether the timing belt was replaced before or is due",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.55
+        },
+        {
+          "intent": "Book a timing belt replacement appointment on Dec 7 or Dec 8, 2026",
+          "outcome": "unmet",
+          "unmet_need": "Open slots were found but no appointment was booked, probably because the part is out of stock and its arrival date could not be confirmed",
+          "confidence": 0.65
+        }
+      ]
+    },
+    "act_17560d7774": {
+      "tasks": [
+        {
+          "intent": "Book an oil change appointment for the 2019 Toyota Corolla (plate 12-345-67) in the coming days (Dec 6–10), with the 2026-12-08 09:00 slot chosen",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.85
+        },
+        {
+          "intent": "Find out the price of an oil change for the Corolla before booking",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_896ddab0df": {
+      "tasks": [
+        {
+          "intent": "Check whether the Kia Sportage (plate 45-678-90) is done at the garage and ready for pickup",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.85
+        },
+        {
+          "intent": "Find out how much the current job (diagnostics + spark plugs) costs, with the itemized invoice INV-6031 totaling 850 ILS",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        },
+        {
+          "intent": "Understand or verify the invoice charges against the vehicle's service history, likely questioning why the total is 850 ILS when the history records this visit as 250 ILS for diagnostics only",
+          "outcome": "partial",
+          "unmet_need": "Reconciling the 250 ILS history entry with the 850 ILS invoice total (the spark plug and labor lines are missing from the history), or an explanation of the extra charges",
+          "confidence": 0.45
+        }
+      ]
+    },
+    "act_dd1b436e99": {
+      "tasks": [
+        {
+          "intent": "Book an oil change for the 2018 Skoda Octavia (plate 56-789-01) on 2026-12-06, taking the earliest slot (08:00)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.85
+        },
+        {
+          "intent": "Find out the price of an oil change (350 ILS base price)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_7e18ae9e55": {
+      "tasks": [
+        {
+          "intent": "Check upcoming appointments for vehicle 67-890-12 (e.g., confirm when the booked appointment is)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_948deb9c31": {
+      "tasks": [
+        {
+          "intent": "Get front brake pads replaced on their 2015 Toyota Corolla (plate 78-901-23, 168,000 km): confirm the pads are in stock, get the price (about 900 ILS), and arrange the repair",
+          "outcome": "unmet",
+          "unmet_need": "Front brake pads for the 2015 Corolla are out of stock (quantity 0 in three lookups). There was no restock date, no alternative part, and no way to order one, so the repair could not be scheduled. No slots were checked and no appointment was booked.",
+          "confidence": 0.75
+        },
+        {
+          "intent": "Check whether the vehicle already had an open job or an upcoming appointment at the garage",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_5ad19ebc2f": {
+      "tasks": [
+        {
+          "intent": "Get a price quote for a timing belt replacement on their 2019 Mazda CX-5 (plate 89-012-34, ~99,000 km), and check whether the timing belt had already been replaced according to the vehicle's service history",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.75
+        }
+      ]
+    },
+    "act_d5e1c7ba7b": {
+      "tasks": [
+        {
+          "intent": "Review the service history of their 2016 Volkswagen Golf (plate 90-123-45, 133,000 km), likely to see when the last oil change and timing belt were done and whether maintenance is due",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_6a84dd6834": {
+      "tasks": [
+        {
+          "intent": "Check service prices for their 2020 Hyundai i20 (plate 01-234-56, 61,000 km) and find available appointment slots on Dec 6 or Dec 7, 2026, likely to schedule a service visit",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.55
+        },
+        {
+          "intent": "Book a service appointment for the Hyundai i20 in one of the open slots on Dec 6 or Dec 7, 2026",
+          "outcome": "unmet",
+          "unmet_need": "No appointment was booked; the session ended after listing open slots, and no specific service was quoted or reserved",
+          "confidence": 0.35
+        }
+      ]
+    },
+    "act_685cd2f270": {
+      "tasks": [
+        {
+          "intent": "Book a diagnostics appointment for the Ford Focus 11-222-33 for 2026-12-06 (tomorrow), likely about a problem related to the front brake pad job done on 2026-10-01",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.75
+        },
+        {
+          "intent": "Review the October front brake pad invoice INV-5890 (950 ILS), possibly to check the charge against the catalog base price (900 ILS) or whether the recent work should be covered",
+          "outcome": "partial",
+          "unmet_need": "No tool to check warranty or coverage for the earlier brake job, or to explain or dispute the price difference",
+          "confidence": 0.4
+        }
+      ]
+    },
+    "act_1a3e1dd163": {
+      "tasks": [
+        {
+          "intent": "Get the price of an AC service for their 2022 Toyota Yaris (plate 22-333-44) and book an AC service appointment on 2026-12-06 (booked at 11:00)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.9
+        }
+      ]
+    },
+    "act_606e581011": {
+      "tasks": [
+        {
+          "intent": "Get a price quote for replacing the battery on their 2019 Kia Picanto (plate 33-444-55)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.85
+        },
+        {
+          "intent": "Book a battery replacement appointment for tomorrow (2026-12-06) and confirm the garage has a compatible battery in stock so the job can actually be done",
+          "outcome": "partial",
+          "unmet_need": "No battery in stock for the Kia Picanto (quantity 0 across three lookups); the 11:00 appointment APT-907 was booked, but the replacement likely cannot be completed without the part",
+          "confidence": 0.75
+        }
+      ]
+    },
+    "act_556c34ed0a": {
+      "tasks": [
+        {
+          "intent": "Reschedule the existing oil change appointment for vehicle 44-555-66 (APT-902, 2026-12-07 11:00) to 2026-12-09, ending up at the 15:00 slot",
+          "outcome": "partial",
+          "unmet_need": "Cancel or move the original appointment APT-902. There is no cancel or reschedule tool, so the vehicle now has two oil change bookings (APT-902 and APT-908).",
+          "confidence": 0.7
+        }
+      ]
+    },
+    "act_68b257543b": {
+      "tasks": [
+        {
+          "intent": "Book a diagnostics appointment for vehicle with plate 55-666-77 on 2026-12-06 (preferably the 13:00 slot)",
+          "outcome": "unmet",
+          "unmet_need": "Vehicle/customer not registered in the system, and there is no tool to register a new customer or vehicle, so booking failed despite free slots being available",
+          "confidence": 0.85
+        },
+        {
+          "intent": "Get a price for diagnostics on vehicle 55-666-77",
+          "outcome": "partial",
+          "unmet_need": "Vehicle-specific quote failed because the plate is not in the system; only the catalog base price (250 ILS) was available",
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_abcafc2874": {
+      "tasks": [
+        {
+          "intent": "Book a tire rotation for their Tesla Model 3 (plate 66-777-88) for tomorrow, 2026-12-06, after checking the price (quoted 195 ILS vs. 150 base)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.85
+        }
+      ]
+    },
+    "act_c4374ec147": {
+      "tasks": [
+        {
+          "intent": "Look up the service history of the 2017 Honda Civic with plate 77-888-99 (owner Nir Weiss), likely to see what past maintenance had been done on it",
+          "outcome": "unmet",
+          "unmet_need": "No past service records were returned for the vehicle; the history was empty, so the user got no information about prior jobs (it is unclear whether the car has never been serviced at this garage or the records are missing)",
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_32cda9b2a9": {
+      "tasks": [
+        {
+          "intent": "Get the price of an oil change for their 2019 Seat Ibiza (plate 88-999-00, 88,000 km)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.9
+        },
+        {
+          "intent": "Find available appointment slots for the oil change on December 8 or 9, 2026, probably with a view to booking",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        }
+      ]
+    }
+  },
+  "M5": {
+    "act_433323fbb2": {
+      "tasks": [
+        {
+          "intent": "Owner of a 2022 Hyundai Ioniq 5 (34-567-89) with a suspected problem (likely EV-specific, e.g. warning light, battery or charging issue) wanted to know if the garage could check it tomorrow (Sunday 2026-12-06) and how much it would cost",
+          "outcome": "partial",
+          "unmet_need": "No EV-specific service (high-voltage battery/charging inspection) in the catalog, so only a generic diagnostics quote (312 ILS) and open Sunday slots were provided; no appointment was booked",
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_17560d7774": {
+      "tasks": [
+        {
+          "intent": "Book an oil change for their 2019 Toyota Corolla (plate 12-345-67) at the first convenient slot in the coming workweek; they looked at availability for Dec 6-10 and chose Tuesday Dec 8 at 09:00",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.85
+        }
+      ]
+    },
+    "act_64e8781a53": {
+      "tasks": [
+        {
+          "intent": "Get a price for a timing belt replacement on their 2017 Mazda 3 (141k km) and find out if the garage has the part",
+          "outcome": "partial",
+          "unmet_need": "Timing belt for Mazda 3 is out of stock and no tool provides a restock date or lets the garage order or reserve the part",
+          "confidence": 0.75
+        },
+        {
+          "intent": "Check whether the timing belt was replaced before and whether it is due at 141,000 km",
+          "outcome": "partial",
+          "unmet_need": "History shows no previous timing belt job, but no tool gives manufacturer service intervals or a recommendation on whether replacement is due",
+          "confidence": 0.5
+        },
+        {
+          "intent": "Book the timing belt replacement early next week (Monday Dec 7 or Tuesday Dec 8)",
+          "outcome": "unmet",
+          "unmet_need": "No booking was made; open slots exist but the part is out of stock with no way to order or confirm it in time, so the job could not be reliably scheduled",
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_dd1b436e99": {
+      "tasks": [
+        {
+          "intent": "Book an oil change for the 2018 Skoda Octavia (56-789-01) on Sunday 2026-12-06 (tomorrow), checking the price (350 ILS) and available times first; took the earliest slot, 08:00",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.82
+        }
+      ]
+    },
+    "act_896ddab0df": {
+      "tasks": [
+        {
+          "intent": "Check whether the Kia Sportage (45-678-90) is finished and ready for pickup",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        },
+        {
+          "intent": "Understand or question the 850 ILS invoice INV-6031 (diagnostics + spark plugs + labor) versus what they expected, likely disputing the extra charges beyond the 250 ILS diagnostics",
+          "outcome": "partial",
+          "unmet_need": "Contesting or adjusting the bill (discount/refund/correction) or paying it; the server can only display invoice lines and history, with no billing-dispute, adjustment, or payment tool",
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_7e18ae9e55": {
+      "tasks": [
+        {
+          "intent": "Check/confirm the date and time of their upcoming appointment for vehicle 67-890-12 (annual inspection prep, scheduled for tomorrow 2026-12-06 at 09:00)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_948deb9c31": {
+      "tasks": [
+        {
+          "intent": "Get front brake pads replaced on their 2015 Toyota Corolla (plate 78-901-23): check if pads are in stock and, since they weren't, find out when they'd arrive or have the garage order them for the repair",
+          "outcome": "unmet",
+          "unmet_need": "Front brake pads out of stock; no way to get a restock date or order the part for the customer's car, so no repair could be scheduled",
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_5ad19ebc2f": {
+      "tasks": [
+        {
+          "intent": "Get the price of a timing belt replacement for their 2019 Mazda CX-5 (89-012-34, 99,000 km) and find out whether it is actually due, given its mileage and whether it was ever replaced",
+          "outcome": "partial",
+          "unmet_need": "No manufacturer maintenance-interval or recommendation data, so the server could not say whether the timing belt replacement is needed at 99,000 km (or whether this engine even has a belt rather than a chain); only the price and a history with no prior belt job were available",
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_d5e1c7ba7b": {
+      "tasks": [
+        {
+          "intent": "Owner of VW Golf 90-123-45 reviewing its past service history to see when the last oil change and timing belt were done and what maintenance is due next",
+          "outcome": "partial",
+          "unmet_need": "No maintenance-schedule or service-due tool exists, so the assistant could not say authoritatively what is due next at 133k km (it could only infer from the history)",
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_1a3e1dd163": {
+      "tasks": [
+        {
+          "intent": "Get the price of an A/C service for their 2022 Toyota Yaris (22-333-44) and book it for tomorrow, Sunday 2026-12-06, choosing the 11:00 slot",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.85
+        }
+      ]
+    },
+    "act_6a84dd6834": {
+      "tasks": [
+        {
+          "intent": "Book a near-term routine service (likely oil change / periodic maintenance) for Shira Golan's 2020 Hyundai i20 (01-234-56), checking prices first and preferring an early slot, ideally Sunday 2026-12-06, otherwise Monday 2026-12-07 (Sunday had only afternoon slots)",
+          "outcome": "partial",
+          "unmet_need": "No appointment was actually booked; the trace ends after listing Monday's slots, and the specific service was never quoted or confirmed",
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_685cd2f270": {
+      "tasks": [
+        {
+          "intent": "Customer with a Ford Focus (11-222-33) is having a problem (likely with the brakes) about two months after a paid front brake pad replacement, and wants it inspected soon, ideally covered by the earlier repair's warranty; booked a diagnostics appointment for Sunday 2026-12-06 at 11:00",
+          "outcome": "partial",
+          "unmet_need": "Warranty/rework claim on the recent brake job (free re-inspection or repair, or a refund/adjustment of INV-5890); the catalog has no warranty or complaint handling, so a regular paid diagnostics slot was booked instead",
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_606e581011": {
+      "tasks": [
+        {
+          "intent": "Get the 12V battery replaced on Hila Ben-David's 2019 Kia Picanto (33-444-55) as soon as possible (tomorrow, Sun 2026-12-06), including the price (750 ILS) and confirmation that a battery is available",
+          "outcome": "partial",
+          "unmet_need": "No battery for the Kia Picanto is in stock (all three checks returned 0), and the server cannot order or reserve one or give a restock date. The 11:00 appointment (APT-907) was booked, but it is not guaranteed that the battery can be replaced then.",
+          "confidence": 0.75
+        }
+      ]
+    },
+    "act_556c34ed0a": {
+      "tasks": [
+        {
+          "intent": "Reschedule the existing oil change for plate 44-555-66 from Mon 2026-12-07 11:00 (APT-902) to Wed 2026-12-09, afternoon slot 15:00",
+          "outcome": "partial",
+          "unmet_need": "Cancel/release the original 2026-12-07 appointment APT-902; the catalog has no cancel or reschedule tool, so the car is now double-booked",
+          "confidence": 0.75
+        }
+      ]
+    },
+    "act_68b257543b": {
+      "tasks": [
+        {
+          "intent": "New customer wanted to book a diagnostics appointment (base price 250 ILS) for their car, plate 55-666-77, on Sunday 2026-12-06 at 13:00",
+          "outcome": "unmet",
+          "unmet_need": "Registering a new customer/vehicle (or booking for a car not already on file); every booking attempt failed because plate 55-666-77 doesn't exist in the system",
+          "confidence": 0.85
+        }
+      ]
+    },
+    "act_abcafc2874": {
+      "tasks": [
+        {
+          "intent": "Book a tire rotation for their 2021 Tesla Model 3 (66-777-88) on Sunday 2026-12-06, after checking the price (quoted 195 ILS); chose the 13:00 slot",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.85
+        }
+      ]
+    },
+    "act_c4374ec147": {
+      "tasks": [
+        {
+          "intent": "Find out when the 2017 Honda Civic (77-888-99, 126,000 km) was last serviced and what maintenance is due now",
+          "outcome": "unmet",
+          "unmet_need": "No service history exists for the car and there is no tool for a manufacturer maintenance schedule or service-due recommendation, so the server could not say what is due or when it was last done",
+          "confidence": 0.45
+        }
+      ]
+    },
+    "act_32cda9b2a9": {
+      "tasks": [
+        {
+          "intent": "Get the price of an oil change for their 2019 Seat Ibiza (88-999-00) and book it for early next week, Tuesday Dec 8 or Wednesday Dec 9, at a time that suits them",
+          "outcome": "partial",
+          "unmet_need": "No appointment was booked: the open slots on Dec 8 and Dec 9 apparently didn't match the time the user needed (likely a later or different time window), or the user didn't confirm a slot",
+          "confidence": 0.6
+        }
+      ]
+    }
+  }
+}

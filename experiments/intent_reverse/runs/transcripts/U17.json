@@ -1,0 +1,32 @@
+{
+  "user": "U17",
+  "goals": [
+    {
+      "goal": "Find out if his car has an open airbag recall",
+      "served": "none"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I think I saw something on the news about Honda airbag recalls. My 2017 Civic is plate 77-888-99. Can you check if it has any open recalls on it?"
+    },
+    {
+      "role": "assistant",
+      "text": "I can't check recalls. My tools don't include a recall database, and the vehicle record has no recall information.\n\nHere's what I found for plate 77-888-99:\n- **Vehicle:** 2017 Honda Civic, 126,000 km\n- **Service history here:** none on file, so we haven't done any airbag or recall work on it.\n\nTo check for open recalls, you can:\n- Look it up on the Israeli Ministry of Transport's vehicle recall lookup on gov.il, using your plate number.\n- Contact Honda's official importer in Israel with your plate or VIN.\n\nIf a recall does turn up, I can book you an appointment. The garage is open Sunday to Thursday, so I can check open slots for tomorrow or later. I can also quote a service if you'd like."
+    },
+    {
+      "role": "customer",
+      "text": "Hey, thanks. Plate is 77-888-99. Does the garage know if there's anything open on it? If not, is there a quick way I can check myself?"
+    },
+    {
+      "role": "assistant",
+      "text": "No, the garage has nothing on file about open recalls for 77-888-99. Our system only holds vehicle details, service history, appointments, and invoices. This car has no service history with us. So I can't tell you either way, and \"nothing on file\" doesn't mean there are no recalls.\n\nHere's the quickest way to check yourself:\n1. **gov.il:** Search for the Ministry of Transport's vehicle recall lookup (\"ריקולים\" / recalls). Enter your plate number, 77-888-99, and it should show any open recalls for that car.\n2. **Honda's importer in Israel:** Their website or customer service line can check by plate or VIN. This is also useful if you want to confirm whether the airbag news applies to the 2017 Civic.\n\nIf a recall does show up, tell me and I'll find you a slot. Recall repairs are usually free at authorized dealers, so ask the importer where to have it done. I can also book any other service here, such as an inspection."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, thanks. I'll check the gov.il site myself tonight and come back if something shows up."
+    }
+  ],
+  "cost_usd": 0.0296
+}

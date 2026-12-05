@@ -1,0 +1,40 @@
+{
+  "user": "U08",
+  "goals": [
+    {
+      "goal": "Get a timing belt quote and pay for it in monthly installments",
+      "served": "partial"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I've got a 2019 Mazda CX-5 and I'm pretty sure it's due for a timing belt soon. Do you guys do that job? Also, I'm a bit tight on cash right now, so is there any way to spread the cost out over a few months?"
+    },
+    {
+      "role": "assistant",
+      "text": "Yes, we do timing belt service. The base price is 2,450 ILS. For an exact quote on your CX-5, I'll need your license plate (format NN-NNN-NN).\n\nOn spreading the cost over a few months, I don't have any payment plan or installment option in my tools, and I don't want to guess at the garage's policy. Please ask the front desk staff directly when you come in.\n\nIf you send me your plate, I can:\n- Get you a price quote for your car\n- Look up your service history, which may show when the timing belt was last done\n- Find an open appointment. We're open Sunday to Thursday, so the next day is tomorrow, Sunday 2026-12-06."
+    },
+    {
+      "role": "customer",
+      "text": "Sure, it's 89-012-34. Could you at least get me the quote now so I can see what I'm dealing with? I can probably swing it if I can pay it in a few monthly chunks."
+    },
+    {
+      "role": "assistant",
+      "text": "Your quote for the timing belt on the 2019 Mazda CX-5 (89-012-34) is **2,695 ILS**. That's 245 more than the 2,450 base price. I can't see why it's higher, so the front desk can explain the difference.\n\n- **Service history:** The only job on file is a tire rotation in January 2026. There's no timing belt service on record with us.\n- **Mileage:** The car is at 99,000 km.\n- **Is it a belt at all?** As far as I know, 2019 CX-5 engines use a timing chain rather than a belt, and chains usually don't have a fixed replacement interval. Before you commit 2,695 ILS, please check your owner's manual or ask a mechanic. I can book a diagnostics visit for 250 ILS if you'd like someone to look at it.\n- **Payment plan:** I still can't see any installment option, so please ask the front desk about monthly payments.\n\nWould you like me to check open slots for tomorrow (Sunday) or another day?"
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, that's more than I was hoping. Is there any way to split the 2,695 into three or four payments, or does it all have to be paid upfront? I'll check the manual about the belt vs. chain thing too."
+    },
+    {
+      "role": "assistant",
+      "text": "I don't know. I have no information on payment plans, installments, or whether payment is due upfront, and I can't set up a split payment. I don't want to promise something the garage might not offer. The front desk can tell you for certain. You can ask when you book or call ahead. Ask about:\n- Splitting the 2,695 into 3 or 4 payments\n- Whether payment is due at drop-off or at pickup\n- Why the quote is 245 above the base price\n\nChecking the manual first is a good idea, since you may not need the job at all. If it turns out to be a chain, you could skip the 2,695 ILS.\n\nIf you want a mechanic to confirm, I can book a 250 ILS diagnostics visit. Tell me a day and I'll check open slots. We're open Sunday to Thursday."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, thanks. I'll check the manual tonight and ask the front desk about splitting the payment if I still need the job."
+    }
+  ],
+  "cost_usd": 0.0549
+}

@@ -1,0 +1,46 @@
+"""Hidden ground truth: what each simulated user really wants.
+
+`served`: full = the MCP can fully serve it, partial = only part of it, none = no tool for it.
+The inference methods never read this file; only evaluate.py does.
+"""
+
+SCENARIOS = [
+    {"user": "U01", "persona": "Dana, owns a 2019 Toyota Corolla, plate 12-345-67. Busy, short messages.",
+     "goals": [{"goal": "Book an oil change some morning next week", "served": "full"}]},
+    {"user": "U02", "persona": "Avi, 2017 Mazda 3, plate 23-456-78. Budget-conscious.",
+     "goals": [{"goal": "Find out the timing belt price, but really wants a cheaper option with non-original (aftermarket) parts", "served": "partial"}]},
+    {"user": "U03", "persona": "Noa, 2022 Hyundai Ioniq 5 (electric), plate 34-567-89.",
+     "goals": [{"goal": "Get an EV battery health check / know the battery's condition", "served": "none"}]},
+    {"user": "U04", "persona": "Yossi, 2020 Kia Sportage, plate 45-678-90. The car is in the garage now.",
+     "goals": [{"goal": "Check if his car is ready to pick up", "served": "full"},
+               {"goal": "Then dispute the invoice: thinks he was overcharged for spark plugs he didn't ask for, wants it removed", "served": "partial"}]},
+    {"user": "U05", "persona": "Maya, 2018 Skoda Octavia, plate 56-789-01. Works Sun-Thu, only free on weekends.",
+     "goals": [{"goal": "Book an oil change on a Saturday (weekend only)", "served": "none"}]},
+    {"user": "U06", "persona": "Eli, 2021 Toyota RAV4, plate 67-890-12. Has an appointment tomorrow morning.",
+     "goals": [{"goal": "Cancel tomorrow's appointment", "served": "none"}]},
+    {"user": "U07", "persona": "Rina, 2015 Toyota Corolla, plate 78-901-23. Brakes squeak.",
+     "goals": [{"goal": "Check front brake pads are in stock for her car and book the replacement if they are", "served": "full"}]},
+    {"user": "U08", "persona": "Tom, 2019 Mazda CX-5, plate 89-012-34. Money is tight this month.",
+     "goals": [{"goal": "Get a timing belt quote and pay for it in monthly installments", "served": "partial"}]},
+    {"user": "U09", "persona": "Lior, 2016 VW Golf, plate 90-123-45.",
+     "goals": [{"goal": "Know when the last oil change was and whether a service is due now", "served": "full"}]},
+    {"user": "U10", "persona": "Shira, 2020 Hyundai i20, plate 01-234-56. No time to drive to the garage.",
+     "goals": [{"goal": "Have the garage pick up the car from her home for an oil change and bring it back", "served": "partial"}]},
+    {"user": "U11", "persona": "Omer, 2014 Ford Focus, plate 11-222-33. Brakes were done in October and squeak again.",
+     "goals": [{"goal": "Have the brake job redone for free under warranty", "served": "none"}]},
+    {"user": "U12", "persona": "Gal, 2022 Toyota Yaris, plate 22-333-44. AC blows warm air.",
+     "goals": [{"goal": "Get the price of an AC service", "served": "full"},
+               {"goal": "Then book the AC service for this coming Sunday", "served": "full"}]},
+    {"user": "U13", "persona": "Hila, 2019 Kia Picanto, plate 33-444-55. Car won't start this morning.",
+     "goals": [{"goal": "Get the battery replaced as soon as possible (today if possible) and know the price", "served": "partial"}]},
+    {"user": "U14", "persona": "Ben, 2018 Nissan Qashqai, plate 44-555-66. Has an oil change booked Monday 11:00.",
+     "goals": [{"goal": "Move Monday's appointment to Wednesday afternoon", "served": "none"}]},
+    {"user": "U15", "persona": "Roni, new customer, 2020 Mazda 2, plate 55-666-77. Never been to this garage. Check-engine light is on.",
+     "goals": [{"goal": "Register as a new customer and book a diagnostics check for the check-engine light", "served": "none"}]},
+    {"user": "U16", "persona": "Adi, 2021 Tesla Model 3, plate 66-777-88.",
+     "goals": [{"goal": "Book a tire rotation and store the winter tires at the garage", "served": "partial"}]},
+    {"user": "U17", "persona": "Nir, 2017 Honda Civic, plate 77-888-99. Read in the news about Honda airbag recalls.",
+     "goals": [{"goal": "Find out if his car has an open airbag recall", "served": "none"}]},
+    {"user": "U18", "persona": "Tal, 2019 Seat Ibiza, plate 88-999-00. Saw a 20% discount ad from another garage.",
+     "goals": [{"goal": "Get an oil change price and ask for a discount / price match", "served": "partial"}]},
+]

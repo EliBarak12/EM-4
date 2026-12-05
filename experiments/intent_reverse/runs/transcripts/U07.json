@@ -1,0 +1,32 @@
+{
+  "user": "U07",
+  "goals": [
+    {
+      "goal": "Check front brake pads are in stock for her car and book the replacement if they are",
+      "served": "full"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hi, my 2015 Corolla's front brakes have been squeaking lately. Do you have front brake pads in stock for it? If so, I'd like to book the replacement."
+    },
+    {
+      "role": "assistant",
+      "text": "Sorry, we don't have front brake pads for a 2015 Corolla in stock right now. I checked a few different name variations and the count was 0 each time.\n\n- **Price:** The front brake pad replacement is listed at ₪900 base price.\n- **Booking:** I haven't booked anything, because we'd have no parts for the job. I can't see whether a restock order is in progress or when pads might arrive, so I can't promise a date.\n- **Diagnostics:** If you'd like us to look at the squeaking in the meantime, I can book a diagnostics visit (₪250).\n\nIf you give me your license plate (format NN-NNN-NN), I can pull up your vehicle and get an exact quote. Would you like me to book diagnostics, or hold off until the pads are available?"
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, that's annoying. Do you have any idea when the pads might be restocked? My plate is 78-901-23 if you want to check, but I'd rather not wait weeks with squealing brakes."
+    },
+    {
+      "role": "assistant",
+      "text": "I found your car: a 2015 Toyota Corolla with 168,000 km, registered to Rina Azulay. It has no open job and no upcoming appointments.\n\nI don't have any restock information, though. My tools only show current stock counts, not incoming orders or delivery dates. For an ETA you'd need to ask the garage staff directly. They may also be able to source the pads from another supplier.\n\nSquealing brakes are often just worn pads, but at 168,000 km it's worth having them checked soon. Here's what I can do:\n\n- **Book diagnostics (₪250):** A technician can check how worn the pads and rotors are and whether it's safe to wait. I can look for the earliest open slot. We're open Sunday to Thursday, so the next day is tomorrow, Sunday.\n- **Book the replacement later:** Once the pads arrive, I can book the ₪900 job.\n\nWould you like me to look for a diagnostics slot tomorrow?"
+    },
+    {
+      "role": "customer",
+      "text": "Okay, thanks. I'll call the shop directly to ask about getting pads from another supplier, and I'll let you know if I want that diagnostics visit."
+    }
+  ],
+  "cost_usd": 0.0393
+}

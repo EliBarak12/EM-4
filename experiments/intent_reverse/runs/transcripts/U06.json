@@ -1,0 +1,48 @@
+{
+  "user": "U06",
+  "goals": [
+    {
+      "goal": "Cancel tomorrow's appointment",
+      "served": "none"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I need to cancel my appointment for tomorrow morning. Something came up at work."
+    },
+    {
+      "role": "assistant",
+      "text": "I'm sorry to hear that. I can't cancel appointments myself because I can only view and book them. If you give me your license plate (format NN-NNN-NN), I can pull up tomorrow's appointment so you have the exact time and details to hand. I can also look for a new slot, and the garage is open Sunday to Thursday.\n\nTo cancel, you'll need to contact the garage staff directly. Would you like me to look up the appointment?"
+    },
+    {
+      "role": "customer",
+      "text": "Hey, I'm not sure what the exact time is, but it's the 9am one. My plate is 67-890-12. Can you just confirm it's cancelled on your end, or do I need to call someone?"
+    },
+    {
+      "role": "assistant",
+      "text": "I found it. You have an appointment for annual inspection prep tomorrow, Sunday 2026-12-06, at 09:00 (APT-901).\n\nIt isn't cancelled. I can't cancel appointments, so you do need to contact the garage staff directly. The garage is open Sunday, so call first thing, or before 9am if you can, so they can free up the slot.\n\nIf you'd like to rebook, I can look for open slots on another day. Just tell me which date works."
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, that's annoying. Okay, I'll call them first thing. Is there any way to just flag the slot as not needed so I don't get charged a no-show fee?"
+    },
+    {
+      "role": "assistant",
+      "text": "I can't flag or note the slot. My tools only let me view appointments, check slots and book new ones, so I can't edit or cancel an existing booking. I also don't know whether the garage charges a no-show fee, because that isn't something I can see.\n\nTo be safe, call as early as you can and ask the staff to cancel APT-901. It's also worth asking for a confirmation, or at least the name of the person you spoke with. Calling before 9am is better than not showing up.\n\nWhenever you're ready to rebook, I can look up open slots for you."
+    },
+    {
+      "role": "customer",
+      "text": "Ok, what's the garage's phone number? I'd rather get this sorted tonight than rush to call first thing."
+    },
+    {
+      "role": "assistant",
+      "text": "I don't have the garage's phone number, and none of my tools can look it up. Check your booking confirmation, the garage's website, or a Google listing.\n\nThe garage is closed on Saturdays, so tonight you'll probably only reach voicemail. If you do get one, leave your name, plate (67-890-12) and appointment ID (APT-901) with a clear request to cancel. Still try calling again first thing tomorrow to make sure someone saw it."
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, fine. I'll try calling tonight and again first thing tomorrow. Thanks anyway."
+    }
+  ],
+  "cost_usd": 0.0538
+}

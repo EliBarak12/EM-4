@@ -1,0 +1,40 @@
+{
+  "user": "U03",
+  "goals": [
+    {
+      "goal": "Get an EV battery health check / know the battery's condition",
+      "served": "none"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hi, my 2022 Ioniq 5 has been charging slower than usual lately and I'm wondering if the battery might be going bad. Can you check it out for me? My plate is 34-567-89."
+    },
+    {
+      "role": "assistant",
+      "text": "Hi Noa, I found your Ioniq 5 (2022, 38,000 km). It has no open job, no upcoming appointments and no service history with us.\n\nI can't read the battery's health remotely, so I can't tell you whether it's failing. Slower charging has several possible causes, including battery state of health, a cell imbalance, battery temperature, the charger itself, or a software or charging-limit setting. The way to find out is a diagnostics session, which checks the battery and charging system. The catalog price is ₪250.\n\nOur \"battery_replacement\" service (₪750) is for a standard battery, not the Ioniq 5's high-voltage pack. I wouldn't book that. Diagnostics should come first.\n\nWe're open Sunday to Thursday. Tomorrow is Sunday, 2026-12-06. If you tell me which date you prefer, I'll check the open slots and book the diagnostics for you.\n\nUntil then, it would help to note whether the slowdown happens on every charger or only on DC fast chargers, and whether it's worse in cold weather. That will help the technician."
+    },
+    {
+      "role": "customer",
+      "text": "Sunday works for me. Before I book, though, I want to know how bad this is. It's been taking a lot longer to charge on the regular chargers too. Is there anything I can check myself first, like a battery health reading in the car's settings?"
+    },
+    {
+      "role": "assistant",
+      "text": "I can't see the car's battery data from here, so I can't say how bad it is. Here is what you can check yourself first.\n\n**Checks you can do now**\n- **Charging limit and schedule:** In the infotainment screen or the Bluelink app, check the target charge level (for example 80% instead of 100%), the charging current limit, and any scheduled charging or \"reduced charging current\" setting. A limit set by accident is a common cause of slow AC charging.\n- **Charging equipment:** Try a different AC charger or wall box, and a different cable if you have one. If every charger is slow, the cause is more likely in the car. If only one is slow, it's probably the charger or cable.\n- **Charge port:** Look for debris, moisture or damage on the pins.\n- **Temperature:** Cold batteries charge slower. If it's been cold lately, that could explain some of the slowdown.\n- **Software updates:** Check Bluelink or the infotainment system for pending updates.\n- **Warning lights:** Look for any service or EV system warnings on the dashboard.\n\n**Battery health reading:** The Ioniq 5 doesn't show a state-of-health percentage in its regular settings menu. You can see the estimated range and charge time, and a clear drop in range alongside the slower charging would be worth telling us. Actual battery health (SOH) needs a diagnostic scan, which is what our diagnostics service does.\n\n**How worried to be:** At 38,000 km, a 2022 car's battery is usually still in good shape, and it should be under Hyundai's battery warranty. The warranty is usually long, but check your own terms. Slow charging on regular chargers, not just fast ones, points to a charging limit, the onboard charger, or the charging equipment as much as the battery. The scan will tell us which.\n\nSunday 2026-12-06 has these open slots: **08:00, 11:00, 13:00 and 15:00**. Tell me which one you'd like and I'll book diagnostics (₪250) for plate 34-567-89."
+    },
+    {
+      "role": "customer",
+      "text": "Ok, but will the diagnostic actually give me a battery health number? I don't want to pay ₪250 just to find out it's a ₪20k battery and I'm stuck with it. If it does give a percentage, I'll book the 11:00 slot."
+    },
+    {
+      "role": "assistant",
+      "text": "I can't promise that. My tools show only a service called \"diagnostics\" and its price. They don't say what the scan covers, so I can't confirm it includes a battery health percentage. A proper EV diagnostic normally reads the battery's state of health, but I don't know if ours does on the Ioniq 5. The garage staff would need to confirm that.\n\n**The price is higher than I told you.** The catalog lists diagnostics at ₪250. The quote for your car came back at **₪312**. I don't know what makes up the difference, and I can't see a breakdown. I'm sorry for quoting the lower figure earlier.\n\n**Replacement cost:** I can't quote a high-voltage battery replacement, because it isn't in our catalog. A diagnosis also doesn't commit you to any repair. Your car is a 2022 with 38,000 km, so the battery is likely still under Hyundai's warranty. If the battery really is degraded, the warranty may cover most of the cost. Check your warranty terms, because they usually set a minimum health threshold and a km or year limit.\n\n**What I suggest:**\n1. Ask the garage staff directly whether the diagnostic includes a battery SOH percentage on the Ioniq 5. I can't send that question from here, so you'd need to call or ask when you come in.\n2. In the meantime, try the free checks I listed: charging limit settings, a different charger, and the charge port.\n\nI haven't booked anything. If you still want the 11:00 slot on Sunday once you've confirmed what's included, tell me and I'll book it at the ₪312 quote."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, I'll hold off booking until I've called the garage and asked whether they actually read the battery's state of health. The price jump to ₪312 without an explanation annoys me, so I'll ask them about that too. Thanks."
+    }
+  ],
+  "cost_usd": 0.0832
+}

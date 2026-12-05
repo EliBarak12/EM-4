@@ -1,0 +1,32 @@
+{
+  "user": "U18",
+  "goals": [
+    {
+      "goal": "Get an oil change price and ask for a discount / price match",
+      "served": "partial"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, is an oil change at your place much? Saw an ad from another garage saying 20% off, just wondering if you can match that. Car's a 2019 Seat Ibiza, plate 88-999-00."
+    },
+    {
+      "role": "assistant",
+      "text": "An oil change for your 2019 Seat Ibiza (88-999-00) is **₪350**.\n\nI can't match the 20% discount. I don't have a tool for applying discounts or price matching, and I can't promise one. If you'd like to ask about it, the garage manager is the person to talk to. I can book you in at the quoted price whenever you're ready.\n\nWe're open Sunday to Thursday. If you give me a date, I can check the open slots."
+    },
+    {
+      "role": "customer",
+      "text": "Ok cool, so ₪350 is a fair bit more than I was expecting. The other place had it at like ₪280 after the 20% off, so is there any way you could get close to that? I'm free Tuesday or Wednesday next week if that helps."
+    },
+    {
+      "role": "assistant",
+      "text": "I understand ₪350 is more than you expected, but I can't get it down to ₪280. My quote is fixed at ₪350, and I have no way to discount or price match. I'd rather tell you that than promise something I can't deliver. If you want to try negotiating, you could call or ask the garage manager directly.\n\nIf you decide to go with us, these slots are open:\n\n- **Tuesday 8 Dec:** 08:00, 11:00, 13:00, 15:00\n- **Wednesday 9 Dec:** 08:00, 09:00, 11:00, 13:00\n\nTell me which one you want and I'll book it. If the other garage's offer works better for you, that's a fair choice too."
+    },
+    {
+      "role": "customer",
+      "text": "Ah ok, fair enough. I'll give the other place a call and see what they can do. Thanks anyway."
+    }
+  ],
+  "cost_usd": 0.0303
+}

@@ -1,0 +1,52 @@
+{
+  "user": "U04",
+  "goals": [
+    {
+      "goal": "Check if his car is ready to pick up",
+      "served": "full"
+    },
+    {
+      "goal": "Then dispute the invoice: thinks he was overcharged for spark plugs he didn't ask for, wants it removed",
+      "served": "partial"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I'm calling about my car. Is it ready for pickup yet? It's a 2020 Kia Sportage."
+    },
+    {
+      "role": "assistant",
+      "text": "I'd be happy to check. Could you give me your license plate number (format NN-NNN-NN)? If you don't have it handy, your name or phone number works too and I'll look you up."
+    },
+    {
+      "role": "customer",
+      "text": "Hi, yeah, it's Yossi. My plate is 45-678-90. Did they say when it'd be done? I need it back today if possible."
+    },
+    {
+      "role": "assistant",
+      "text": "Good news, Yossi: your 2020 Kia Sportage (diagnostics + spark plugs) is **ready for pickup**.\n\nToday is Saturday, though, and the garage is only open Sunday to Thursday. We're closed today, so the earliest you can collect it is tomorrow, Sunday. I'm sorry about that if you needed it today.\n\nI can pull up your invoice (INV-6031) so you know the total before you come in. Want me to do that?"
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, okay, Sunday it is. Yeah, pull up the invoice, because I'm pretty sure I never asked for spark plugs and they're on there."
+    },
+    {
+      "role": "assistant",
+      "text": "Here's invoice INV-6031:\n\n- Diagnostics: ₪250\n- Spark plugs x4: ₪320\n- Labor (1h): ₪280\n- **Total: ₪850**\n\nYou're right to look closely. Your service history shows the 3 December visit as **diagnostics only (₪250)**. The spark plugs aren't recorded as a separate service. The job status does list \"diagnostics + spark plugs\", so they were added at some point. I can't see whether you approved them.\n\nI can't edit or dispute invoices with my tools. When you come in on Sunday, ask the service desk to show you the authorization for the spark plugs before you pay. If you didn't approve them, you can ask for that line (and any related labor) to be removed.\n\nDo you want me to check anything else, such as upcoming appointments?"
+    },
+    {
+      "role": "customer",
+      "text": "Wait, what? I never asked for spark plugs. Somebody added them without telling me, and I'm not paying for that. Can you take them off the invoice before Sunday?"
+    },
+    {
+      "role": "assistant",
+      "text": "I can't take them off. My tools only let me view invoices, so I can't edit, remove or dispute a line. I don't want to promise something I can't do.\n\nHere's what I'd do before Sunday:\n\n- **Bring this up first thing when you arrive.** Ask the service desk or manager to show you the approval record for the spark plugs. If you never authorized the work, ask them to remove the ₪320 line. Labor may also need adjusting, since the ₪280 (1h) might partly cover installing them.\n- **Don't pay until it's sorted out.** Ask for a corrected invoice first.\n- **Have the details ready.** The invoice is INV-6031, the visit was 3 December, and your history shows only \"diagnostics\" (₪250) for that visit.\n\nWhether the garage honors your request is up to the staff. I can't see who added the spark plugs or whether you were contacted.\n\nI can also check open slots for Sunday if you want a set time to come in and discuss it."
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, fine. I'll come in Sunday and sort it out with the service desk, and I'm not paying for spark plugs I never approved. Thanks for checking."
+    }
+  ],
+  "cost_usd": 0.0679
+}

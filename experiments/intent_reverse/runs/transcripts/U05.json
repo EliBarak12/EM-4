@@ -1,0 +1,40 @@
+{
+  "user": "U05",
+  "goals": [
+    {
+      "goal": "Book an oil change on a Saturday (weekend only)",
+      "served": "none"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hi, I need to book an oil change for my car. Are you guys able to fit me in this Saturday?"
+    },
+    {
+      "role": "assistant",
+      "text": "Unfortunately, we can't fit you in this Saturday. The garage is open Sunday to Thursday, so we're closed today (Saturday, 2026-12-05).\n\nI can check the open slots for Sunday, 2026-12-06 or another day. To book the oil change, I'll need your license plate number (format NN-NNN-NN). Do you have a day or time in mind?"
+    },
+    {
+      "role": "customer",
+      "text": "Oh no, Saturday's out then? Sunday might work, but honestly I'd really prefer a Saturday since I'm only free on weekends. My plate's 56-789-01 if you want to check anything."
+    },
+    {
+      "role": "assistant",
+      "text": "Hi Maya, I found your Skoda Octavia (2018). I understand you'd rather have a Saturday, but we're closed on Saturdays and I can't change that. Sunday is open, though, and it's the closest day to a weekend.\n\n**Open slots this Sunday, 2026-12-06:**\n- 08:00\n- 11:00\n- 13:00\n- 15:00\n\nAn oil change is 350 ILS as a base price. I can also get you a quote for your car specifically.\n\nWhich time would you like? I'll book it as soon as you pick one. If you'd rather wait for a later date, I can check other Sundays too."
+    },
+    {
+      "role": "customer",
+      "text": "Hey, thanks for checking! Sunday at 08:00 sounds good, I'll take it. Could you confirm it's booked and let me know what I need to bring?"
+    },
+    {
+      "role": "assistant",
+      "text": "You're booked, Maya.\n\n- **Appointment ID:** APT-904\n- **Vehicle:** Skoda Octavia (56-789-01)\n- **Service:** Oil change\n- **When:** Sunday, 2026-12-06 at 08:00\n- **Base price:** 350 ILS\n\nI don't have a checklist of what to bring in my system. Bringing the car and your vehicle details is all I can say for sure. If you have a service booklet, it may be worth bringing so the oil change can be recorded. For anything more specific, please check with the garage staff.\n\nSee you Sunday morning!"
+    },
+    {
+      "role": "customer",
+      "text": "Sunday 8am works, thanks! I'll bring the car and check whether I can dig up my service booklet. See you then."
+    }
+  ],
+  "cost_usd": 0.0447
+}

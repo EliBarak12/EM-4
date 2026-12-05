@@ -1,0 +1,5 @@
+runs/work/
+runs/mcp_*.json
+logs/*.out
+logs/smoke.jsonl
+__pycache__/

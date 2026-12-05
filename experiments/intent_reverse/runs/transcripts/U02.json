@@ -1,0 +1,60 @@
+{
+  "user": "U02",
+  "goals": [
+    {
+      "goal": "Find out the timing belt price, but really wants a cheaper option with non-original (aftermarket) parts",
+      "served": "partial"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, my 2017 Mazda 3 is due for a timing belt soon. Roughly what would that run me? I'm trying to keep costs down, so if there's a cheaper way to do it with non-OEM parts, I'm open to that. Plate's 23-456-78 if you need it."
+    },
+    {
+      "role": "assistant",
+      "text": "Here's what I found for your 2017 Mazda 3 (141,000 km):\n\n- **Timing belt quote: ₪2,450.** This is the total for the service.\n- **Parts stock:** We have 0 timing belts in stock for the Mazda 3, so we'd need to order one in. I can't see the lead time.\n\n**Non-OEM option:** My tools only show one price for this service. I can't see an OEM vs. aftermarket breakdown, and I can't quote a cheaper-parts version. If you want to keep costs down, ask the garage staff directly whether an aftermarket kit is available and how much it would save. Ask whether it includes the water pump and tensioners too. Those are usually replaced along with the belt, and doing them together can save on labor later.\n\nI can book an appointment whenever you're ready. We're open Sunday to Thursday, so tell me a date and I'll check the open slots."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, so the ₪2,450 is the full price with the original parts? Is there any way to do it with an aftermarket belt, or do I have to ask the shop directly?"
+    },
+    {
+      "role": "assistant",
+      "text": "I can't confirm that. The quote only gives a total of ₪2,450 for \"timing_belt\". It doesn't say whether that price uses OEM or aftermarket parts, and I have no way to choose a part type when I request a quote. So I shouldn't have implied it was OEM pricing.\n\nYou'll need to ask the shop directly. They can tell you what parts the quote assumes, whether an aftermarket kit is an option, and how much it would save. I can't put a note on the booking either, since it only takes the plate, slot and service.\n\nAlso, as far as I know, most 2017 Mazda 3 engines (Skyactiv) use a timing chain, not a belt. Chains usually don't have a fixed replacement interval. Before you spend ₪2,450, ask the shop to confirm your engine actually has a belt that's due.\n\nIf you'd like, I can look up your service history and check for any previous timing work. I can also find an open slot so you can talk to the shop in person."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, makes sense, thanks. So if I already had the timing belt done at some point, how would I find out? And if the shop says it's a chain, do I still need to pay for that ₪2,450 quote?"
+    },
+    {
+      "role": "assistant",
+      "text": "I checked your history here. The only job on file for this car is a front brake pad replacement on 2026-03-02 (invoice INV-4870, ₪900). There's no timing belt or chain work on record at our garage.\n\nThat doesn't prove it was never done. If a previous owner or another shop did it, we wouldn't see it. To check:\n- Look through your service booklet and old invoices. Timing work is usually listed with the km at the time.\n- Call the other shops you've used and ask for their records.\n- Ask the shop to inspect the car. They can often spot signs of earlier work.\n\n**If it turns out to be a chain:** I can't say whether you'd owe the ₪2,450. The quote is just a price estimate from the catalog, and I haven't booked anything, so you aren't charged for it. If the shop confirms the car has a chain, they'd have to decide what work is needed and quote it separately. I can't see anything about cancellation or inspection policies. Ask them to confirm the engine type before you book, so you don't pay for the wrong service."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, that helps. Honestly I just want the cheapest legit option. If I bring my own aftermarket belt kit, will you guys install it, or do you only work with your own parts?"
+    },
+    {
+      "role": "assistant",
+      "text": "I don't know, and I can't find out with my tools. I can't see the garage's policy on customer-supplied parts. I also don't want to guess, because some shops refuse them and others install them with no warranty on the part.\n\nHere's what to ask the shop:\n- Do you install customer-supplied parts?\n- Is the labor price lower in that case? The ₪2,450 quote probably includes parts, but I can't see the breakdown.\n- Does the work still carry a warranty if I bring my own kit?\n- Which kit brand and contents do you recommend? Check that it includes the tensioner and, if applicable, the water pump.\n\nBefore you buy any kit, confirm that your engine has a belt. The kit is a waste of money if it turns out to have a chain.\n\nI can find an open slot so you can bring the car in for the inspection and ask these questions then. We're open Sunday to Thursday. Which date works for you?"
+    },
+    {
+      "role": "customer",
+      "text": "Okay, so if they can't say whether they'll install a customer-supplied kit, I'm not wasting money on one before I know. Can I just come in for a quick look and ask them directly? Plate's 23-456-78. What's the earliest you have, maybe Monday or Tuesday?"
+    },
+    {
+      "role": "assistant",
+      "text": "Yes, you can come in and ask. Here are the open slots:\n\n- **Monday 12/07:** 08:00, 09:00, 13:00, 15:00\n- **Tuesday 12/08:** 08:00, 11:00, 13:00, 15:00\n\nI can't book a free \"quick look\" visit. Bookings need a service from our catalog, and the closest fit is **diagnostics at ₪250**. That might be more than you want to spend on a question. You have two ways to avoid it:\n1. **Book diagnostics.** The shop can confirm your engine type and check the timing system. The ₪250 is the catalog base price, and I can't see whether it's credited toward later work.\n2. **Walk in or call.** Ask your questions about chain vs. belt and customer-supplied parts without a booking. I can't confirm they take walk-ins, so calling first is safer. We're also open Sunday if that's easier.\n\nShould I book diagnostics for a specific slot, or would you rather ask the shop first? I won't book anything until you confirm."
+    },
+    {
+      "role": "customer",
+      "text": "Honestly, I'd rather call first than pay ₪250 just to ask a couple questions. If they can't tell me over the phone whether they'll install a customer-supplied kit, I'll book the Monday 08:00 diagnostics then."
+    },
+    {
+      "role": "assistant",
+      "text": "That plan works. I haven't booked anything.\n\n- **Call the shop first.** Ask whether the engine has a belt or a chain, whether they install customer-supplied kits, and whether the labor price changes if you bring your own.\n- **If they can't answer by phone,** come back to me and I'll book diagnostics (₪250) for Monday 08:00.\n\nI can't hold a slot, so Monday 08:00 may be gone by the time you call back. If you want it guaranteed, tell me and I'll book it now. Otherwise I'll check what's open when you come back. Because we're open Sunday to Thursday, the shop should be reachable tomorrow."
+    }
+  ],
+  "cost_usd": 0.1941
+}

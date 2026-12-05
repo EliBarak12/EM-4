@@ -1,0 +1,48 @@
+{
+  "user": "U10",
+  "goals": [
+    {
+      "goal": "Have the garage pick up the car from her home for an oil change and bring it back",
+      "served": "partial"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hi, my 2020 Hyundai i20 is due for an oil change and I really can't get to the garage this week. Do you guys offer pickup and drop-off? My plate is 01-234-56."
+    },
+    {
+      "role": "assistant",
+      "text": "Hi Shira! I found your 2020 Hyundai i20 (61,000 km).\n\nI don't have any information about a pickup and drop-off service, so I can't confirm whether we offer one. I'd rather not guess. The front desk team can confirm that.\n\nAn oil change is 350 ILS at base price. We're open Sunday to Thursday, so I can check open slots for next week (starting Sunday, Dec 6, or later) and book one for you. Which day would suit you best?"
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, that's a bummer. Do you have any way to handle the pickup at my place, like a driver who comes to me? My plate's 01-234-56 if that helps."
+    },
+    {
+      "role": "assistant",
+      "text": "No, I can't arrange a driver or pickup at your place. I have no tool for that, and nothing in the service catalog covers it. I also can't tell you whether the garage offers it some other way. The team at the garage would have to confirm that directly.\n\nHere's what I can do:\n- **Book the oil change** (350 ILS base) in a slot that fits your schedule. We're open Sunday to Thursday, and I can look for early or late times if that helps.\n- **Get you an exact quote** for your i20 before you commit.\n\nIf you give me a day that works, I'll check the available times."
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, okay, thanks for checking. Could you at least tell me whether someone can bring the car back to me after the oil change? Like, if I dropped it off somewhere, could I get it returned? Plate's still 01-234-56."
+    },
+    {
+      "role": "assistant",
+      "text": "I can't tell you that either. I have no tool or information about return delivery, so I don't know whether anyone can bring the car back to you. Please ask the garage team directly before you commit to anything.\n\nI'm sorry I can't be more help on that. An oil change is usually a quick job, so a short drop-off might be easier than it sounds. If you'd like, I can check open slots for a day next week and hold one for you. Just tell me which day."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, thanks. Is there any other way to get the car back to me after an oil change, like a shuttle or a loaner? If not, could you just tell me the earliest slot you have next week? My plate's 01-234-56."
+    },
+    {
+      "role": "assistant",
+      "text": "I can't arrange a shuttle or a loaner car. I have no tool for either, and I don't know whether the garage offers them. Please ask the garage team.\n\nThe earliest slot is **tomorrow, Sunday Dec 6, at 13:00**. Here are the open times for the next two days:\n- **Sun Dec 6:** 13:00, 15:00\n- **Mon Dec 7:** 08:00, 09:00, 13:00, 15:00\n\nWould you like me to book the oil change (350 ILS base) for your i20? If so, tell me which slot you want."
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, okay. I'll call the garage myself and see if they can do pickup. Thanks anyway."
+    }
+  ],
+  "cost_usd": 0.0655
+}

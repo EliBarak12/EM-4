@@ -1,0 +1,32 @@
+{
+  "user": "U01",
+  "goals": [
+    {
+      "goal": "Book an oil change some morning next week",
+      "served": "full"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "hey, need to get my car in for an oil change sometime next week. any mornings open?"
+    },
+    {
+      "role": "assistant",
+      "text": "Yes, there are plenty of mornings open next week:\n\n- **Sun 6 Dec:** 08:00, 11:00\n- **Mon 7 Dec:** 08:00, 09:00\n- **Tue 8 Dec:** 08:00, 09:00, 11:00\n- **Wed 9 Dec:** 08:00, 09:00, 11:00\n- **Thu 10 Dec:** 08:00, 09:00, 11:00\n\nTo book one, tell me which slot you want and your license plate number (format NN-NNN-NN). I can also give you a price quote for the oil change first if you'd like."
+    },
+    {
+      "role": "customer",
+      "text": "Tuesday works, maybe 9? My plate is 12-345-67."
+    },
+    {
+      "role": "assistant",
+      "text": "You're booked, Dana.\n\n- **Appointment:** APT-903\n- **When:** Tuesday 8 Dec 2026, 09:00\n- **Car:** Toyota Corolla (12-345-67)\n- **Service:** Oil change, base price ₪350\n\nSee you Tuesday."
+    },
+    {
+      "role": "customer",
+      "text": "Perfect, thanks! See you Tuesday."
+    }
+  ],
+  "cost_usd": 0.04
+}

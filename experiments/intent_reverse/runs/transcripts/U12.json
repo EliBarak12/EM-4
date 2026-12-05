@@ -1,0 +1,44 @@
+{
+  "user": "U12",
+  "goals": [
+    {
+      "goal": "Get the price of an AC service",
+      "served": "full"
+    },
+    {
+      "goal": "Then book the AC service for this coming Sunday",
+      "served": "full"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, my Toyota Yaris's AC has been blowing warm air for a few days now. Do you guys do AC service? How much would that run me?"
+    },
+    {
+      "role": "assistant",
+      "text": "Yes, we do AC service. The base price is **₪400**. Your price may differ a little depending on the car, and I can get an exact quote if you give me your license plate number (format NN-NNN-NN).\n\nIf the AC is blowing warm air, it may need more than a regular service, such as a leak or a compressor problem. Our diagnostics service (₪250) can find the cause. The garage is open Sunday to Thursday, so I can also look up open slots for you.\n\nDo you want to send your plate number so I can quote it and book a time?"
+    },
+    {
+      "role": "customer",
+      "text": "Hey, thanks. It's a 2022 Yaris, plate 22-333-44. Is ₪400 the full price or is there extra if they need to add gas or fix a leak? And can I get it in Sunday?"
+    },
+    {
+      "role": "assistant",
+      "text": "Your quote for the AC service on the 2022 Yaris (22-333-44) is **₪400**.\n\n**Extra costs:** My tools only show the base service price. They don't say whether that covers regassing or leak repairs. If the AC needs a leak fix or new parts, the mechanic would probably quote that separately after inspecting the car. I'd rather not guess at a figure. If you want to know the cause first, the ₪250 diagnostics service would tell you.\n\n**Sunday (Dec 6):** These slots are open:\n- 11:00\n- 13:00\n- 15:00\n\nWhich time do you want, and should I book the AC service or diagnostics?"
+    },
+    {
+      "role": "customer",
+      "text": "Cool, thanks. Let's go with the AC service at 11:00 on Sunday. Can you book that for me?"
+    },
+    {
+      "role": "assistant",
+      "text": "You're booked in.\n\n- **Appointment:** APT-906\n- **Car:** Toyota Yaris, 22-333-44\n- **Service:** AC service (₪400 base price)\n- **When:** Sunday, Dec 6 at 11:00\n\nIf the mechanic finds a leak or needs parts, they'll go over any extra cost with you. See you Sunday!"
+    },
+    {
+      "role": "customer",
+      "text": "Perfect, thanks so much! See you Sunday at 11."
+    }
+  ],
+  "cost_usd": 0.0459
+}

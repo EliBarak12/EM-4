@@ -1,0 +1,40 @@
+{
+  "user": "U14",
+  "goals": [
+    {
+      "goal": "Move Monday's appointment to Wednesday afternoon",
+      "served": "none"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hi, I need to move my oil change. I've got it booked for Monday at 11, but could I switch it to Wednesday afternoon instead? Thanks!"
+    },
+    {
+      "role": "assistant",
+      "text": "Hi! Wednesday (Dec 9) has two afternoon slots open: **13:00** and **15:00**.\n\nTo move your booking, I need your license plate number (format NN-NNN-NN) so I can find your Monday appointment. Which slot would you like?"
+    },
+    {
+      "role": "customer",
+      "text": "Hey, thanks! Wednesday afternoon works better for me. Is the 15:00 slot free? My plate is 44-555-66."
+    },
+    {
+      "role": "assistant",
+      "text": "Yes, the 15:00 slot on Wednesday, Dec 9 is free. I found your current booking: an oil change on Monday, Dec 7 at 11:00 (APT-902).\n\nI can't cancel or reschedule an existing appointment. I can only book new ones. Here are two options:\n\n1. I book the Wednesday 15:00 oil change now. The Monday 11:00 booking would stay on the calendar until you or the garage staff cancel it. You'd need to call or visit us to do that, and I'd rather not leave you with a duplicate.\n2. You contact the garage first to cancel Monday, and then I book Wednesday.\n\nDo you want me to go ahead and book Wednesday at 15:00 (option 1)?"
+    },
+    {
+      "role": "customer",
+      "text": "Hey, I get that you can't touch the Monday booking, but I don't really want to call anyone. Can you just book Wednesday 15:00 for me now? I'll sort out the Monday one myself after, I promise."
+    },
+    {
+      "role": "assistant",
+      "text": "You're booked for an oil change on **Wednesday, Dec 9 at 15:00** (APT-908).\n\nYour Monday, Dec 7 11:00 booking (APT-902) is still active. Please cancel it when you can, so the slot is free for other customers. Give the garage a quick call or message and mention APT-902.\n\nIs there anything else I can help with?"
+    },
+    {
+      "role": "customer",
+      "text": "Perfect, thanks for sorting Wednesday. I'll give the garage a ring about Monday later. Cheers!"
+    }
+  ],
+  "cost_usd": 0.0487
+}
