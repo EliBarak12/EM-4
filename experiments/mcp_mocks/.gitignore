@@ -1,0 +1,5 @@
+runs/work/
+runs/mcp_*.json
+logs/*.out
+__pycache__/
+servers/__pycache__/

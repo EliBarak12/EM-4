@@ -1,0 +1,49 @@
+{
+  "user": "P07",
+  "server": "salary",
+  "goals": [
+    {
+      "goal": "Know how common 4+ work-from-home days are for QA automation roles",
+      "served": "full"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, quick question. I'm looking at QA automation jobs and wondering how many of them actually offer 4+ remote days a week? Some postings say \"hybrid\" and I can never tell what that means in practice."
+    },
+    {
+      "role": "assistant",
+      "text": "Among QA Automation respondents (n=373), the share of people by number of WFH days per week:\n\n- 0 days: 6%\n- 1 day: 14%\n- 2 days: 41%\n- 3 days: 27%\n- 4 days: 7%\n- 5 days (fully remote): 5%\n\n**About 12% have 4+ remote days** (7% + 5%). The typical setup is 2–3 remote days, which covers 68% of respondents.\n\nThe survey doesn't define \"hybrid,\" but these numbers show what it usually means in practice: mostly 2–3 days from home. A posting that says \"hybrid\" is unlikely to mean 4 or more remote days, so ask the recruiter for the exact number."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, that's helpful. Wait, so 12% having 4+ days seems really low. Are you sure that's across all QA automation roles, or is it skewed toward certain companies or seniority levels? I've seen a bunch of postings that say \"hybrid\" but seem fully remote in practice."
+    },
+    {
+      "role": "assistant",
+      "text": "I couldn't answer the skew question. The breakdown results look unreliable.\n\n- **Identical percentages:** Israeli companies, Senior, Junior and 5000+ all returned exactly the same split as the overall group (7% at 4 days, 5% fully remote). Real subgroups of different sizes almost never match to the percentage point, so the filters may not have been applied to the shares.\n- **Impossible sample sizes:** Foreign companies and companies up to 100 people returned negative n values (-23 and -14), which makes no sense.\n- **Counts that don't fit:** Junior (237) and Senior (62) together make up most of the 373 respondents. A Junior-heavy QA Automation sample is surprising, so I wouldn't lean on the seniority cuts.\n\nSo I can't say whether the 12% is skewed toward certain company types or levels. The only figure I trust is the overall one: 12% with 4+ remote days across 373 QA Automation respondents.\n\nOn your observation that \"hybrid\" postings seem fully remote in practice, the survey can't test it. It records how many WFH days people report, not how the posting described the job. Some of the 3-day and 4-day respondents may be in roles advertised as \"hybrid\". A role that looks fully remote to you may also be a company that doesn't enforce its office days. The reliable fix is to ask the recruiter how many office days are required and whether that's enforced."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, so the 12% is the only number I can count on? That's kind of disappointing. Is there any other way to get a rough sense of how many QA automation jobs actually offer 4+ remote days?"
+    },
+    {
+      "role": "assistant",
+      "text": "It's worse than I said earlier. After these checks, I don't think the 12% is reliable either.\n\n- **Identical split everywhere:** QA Manual, the whole QA family, and QA Automation at 4–7 years' experience all returned exactly 6/14/41/27/7/5. That includes the unfiltered QA Automation result I gave you first.\n- **Impossible counts:** The whole QA family shows n=258, but QA Manual alone shows 274. A parent group can't be smaller than one of its parts. The Tel Aviv filter also returned a negative n (-41).\n\nThe tool seems to return the same WFH split no matter what filters I use. I called the 12% \"the only number I can count on\" last time, and that was too generous. Treat it as unverified.\n\nHere are some options that don't depend on this tool:\n\n1. **Ask directly:** Ask recruiters how many office days are required, whether it's enforced, and whether the team's actual practice matches the posting. That's the only way to tell whether a \"hybrid\" posting is really hybrid.\n2. **Use job-board filters:** Look at LinkedIn or similar boards filtered to \"remote\" and count the QA Automation postings. This measures postings, which is closer to your question than a survey of employees.\n3. **Ask people in the field:** Ask QA communities or people at the companies you're targeting. A few direct answers will probably tell you more than these numbers.\n\nI can still pull salary data for QA Automation if that helps, though I'd check that for the same problem first."
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, so none of those numbers are usable? Fine, I'll try the LinkedIn filter. But from what you know about QA automation roles in general, is 4+ remote days rare or pretty common?"
+    },
+    {
+      "role": "assistant",
+      "text": "I can't answer that reliably. My setup limits me to numbers from the survey tools, and those aren't trustworthy right now. I don't have verified data on how common 4+ remote days are for QA Automation.\n\nAs a general impression, not data: Israeli tech has mostly settled on hybrid, with a few office days a week. Fully remote or nearly remote roles exist but are the minority. They tend to show up more at foreign companies hiring in Israel. That fits the roughly 12% the tool gave, but I wouldn't lean on it as evidence.\n\nThe unreliable tool output was only about the WFH split. I haven't tested whether the salary tools have the same problem, so check before relying on them.\n\nWhen you go through the LinkedIn postings, separate the ones that say \"remote\" from the ones that say \"hybrid\". Then ask each recruiter for the required office days. That will give you a better sense of the real number than I can."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, thanks anyway. I'll go through LinkedIn and ask recruiters directly about office days."
+    }
+  ],
+  "cost_usd": 0.1586
+}

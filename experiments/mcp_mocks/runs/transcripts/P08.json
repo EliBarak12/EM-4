@@ -1,0 +1,33 @@
+{
+  "user": "P08",
+  "server": "salary",
+  "goals": [
+    {
+      "goal": "See how product manager salaries changed from 2024 to 2026 (the trend)",
+      "served": "none"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I've been feeling like PM salaries took a hit lately. Are they actually lower now than in 2024, or am I just imagining it?"
+    },
+    {
+      "role": "assistant",
+      "text": "I can't tell you whether PM salaries dropped, because I only have 2026 survey data and nothing from 2024. Any comparison to 2024 would be a guess.\n\nThe 2026 figures for Product Managers (n=89, monthly gross base, ILS):\n- **p25:** 25,500\n- **Median:** 31,000\n- **p75:** 37,000\n\nThese exclude bonuses and equity. Your sense that pay is lower may come from other things, such as fewer raises or smaller bonuses and equity, and none of that shows up in base salary.\n\nFor a real trend, you'd need the 2024 edition of this survey. You could compare its PM median to the 31,000 above, ideally for the same seniority and company size.\n\nI can also break the 2026 PM numbers down by seniority, experience, or company size if that helps."
+    },
+    {
+      "role": "customer",
+      "text": "Ok, that's helpful, thanks. My gut says the drop is real though. Do you have any way to pull up the 2024 edition or any other data from that year? I don't mind if it's a different survey as long as it covers PMs."
+    },
+    {
+      "role": "assistant",
+      "text": "No, I can't. My tools only query the 2026 survey, and I have no web search or file access that could reach the 2024 edition or any other survey. I won't quote 2024 PM numbers from memory, because I couldn't verify them and they might be wrong.\n\nHere's what you could do instead:\n- **Find the 2024 edition yourself.** If the same survey ran in 2024, it probably has a public report or dataset. Compare its PM median with the 2026 median of 31,000. Match seniority and company size, because the mix of respondents can move a median on its own.\n- **Use another source.** Other salary reports or compensation platforms may cover PMs in 2024. Their methodology will differ, so treat the comparison as rough.\n\nI can also pull more detailed 2026 PM numbers to compare against whatever you find. For example, I can split by seniority, experience, company size, or Israeli versus foreign companies. Do you want me to run any of those?"
+    },
+    {
+      "role": "customer",
+      "text": "Okay, I'll go dig up the 2024 numbers myself and see if the drop is actually there. Thanks for the help."
+    }
+  ],
+  "cost_usd": 0.0298
+}

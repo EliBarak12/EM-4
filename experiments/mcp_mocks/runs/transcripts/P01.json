@@ -1,0 +1,49 @@
+{
+  "user": "P01",
+  "server": "salary",
+  "goals": [
+    {
+      "goal": "Know the median salary for a senior backend engineer in Tel Aviv",
+      "served": "full"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, quick question: what's a realistic median salary for a senior backend engineer in Tel Aviv right now? Trying to figure out if my offer is in the right range."
+    },
+    {
+      "role": "assistant",
+      "text": "The survey gives a median of **₪34,500/month gross base** for senior backend engineers (n=304).\n\n- **p25–p75:** ₪28,500–41,500\n- **p10–p90:** ₪24,500–49,000\n\nThe Tel Aviv filter didn't apply. The Tel Aviv sample was too small, so the tool dropped location. These figures cover senior backend engineers across all of Israel, not Tel Aviv alone.\n\nTo place your offer, compare it with those bands:\n- Below ₪28,500 is low.\n- Between ₪28,500 and ₪41,500 is the typical range.\n- Above ₪41,500 is strong.\n\nThese are base salary only. Equity, bonus and other benefits aren't included. If you tell me your offer, years of experience, and company size or type (foreign or Israeli), I can narrow the comparison."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, that helps. Just to check, is the ₪34,500 figure for Tel Aviv specifically, or for all of Israel? I'm in Tel Aviv, and my offer is around ₪38k base, so I'm trying to see whether that's actually competitive here or just average."
+    },
+    {
+      "role": "assistant",
+      "text": "**Short answer:** ₪38k looks above average, though not top-tier. I can't give you a Tel Aviv-only figure for senior backend engineers, because the sample is too small.\n\n- **Senior backend, all of Israel (n=304):** median ₪34,500, p75 ₪41,500. Your ₪38k is about ₪3,500 above the median and below p75.\n- **Backend, Tel Aviv, all seniority levels (n=64):** median ₪32,500, p75 ₪39,000. This is a real Tel Aviv sample, but it mixes juniors and seniors. Seniors should sit higher than this, so it isn't a clean benchmark.\n\nTel Aviv doesn't appear to pay a premium over the national figures. If anything, the Tel Aviv backend median is a bit lower. So ₪38k should be above average for a senior in Tel Aviv too.\n\nThis is base salary only. A ₪38k offer with no equity or bonus can be worth less than a lower base with strong equity. I can also compare by company size, foreign vs. Israeli company, or years of experience if you share those details."
+    },
+    {
+      "role": "customer",
+      "text": "Got it, so there's no senior-only Tel Aviv number at all? Is there any way to pull one, maybe with a wider experience cutoff like 5+ years, or by including nearby areas like Ramat Gan and Herzliya?"
+    },
+    {
+      "role": "assistant",
+      "text": "I ran those queries, but I don't trust the results enough to give you a Tel Aviv senior number from them.\n\n| Query | n | p25 / median / p75 |\n|---|---|---|\n| Backend, Tel Aviv, 4-7 yrs | 93 | 26,500 / 32,500 / 39,000 |\n| Backend, Tel Aviv, 7-10 yrs | 315 | 26,500 / 32,500 / 39,000 |\n| Senior backend, Ramat Gan | 118 | 28,500 / 34,500 / 41,500 |\n| Senior backend, Herzliya / Raanana | 195 | 28,500 / 34,500 / 41,500 |\n\nTwo things look wrong:\n- **Identical percentiles.** The two Tel Aviv experience groups have the same figures as the earlier all-experience Tel Aviv backend query. The Ramat Gan and Herzliya groups match the national senior backend figures exactly. Genuinely different groups rarely match to the nearest ₪500 like that.\n- **Impossible sample sizes.** Earlier, all Tel Aviv backend engineers came to n=64. Now the 4-7 year Tel Aviv subset is n=93 and the 7-10 year subset is n=315. A subset can't be bigger than the full group. Ramat Gan alone (n=118) and Herzliya alone (n=195) also look large next to that.\n\nThe location filter may not be applying reliably, so I can't say these figures are specific to Tel Aviv, Ramat Gan or Herzliya.\n\nThe only number I'd rely on is the national senior backend one: median ₪34,500, p75 ₪41,500, n=304. Your ₪38k is above that median either way. I can't confirm a Tel Aviv-specific premium or discount.\n\nThe tools only let me filter one location at a time and use fixed experience buckets, so I can't build a \"5+ years\" or \"Tel Aviv plus nearby\" group myself. I could use `about_survey` to check the methodology, which might explain the filter behavior. Want me to?"
+    },
+    {
+      "role": "customer",
+      "text": "Yeah, go ahead and check the methodology. If the location filter is just broken, is there another way to get a clean Tel Aviv senior number? If not, I'll go with the national median and negotiate from there."
+    },
+    {
+      "role": "assistant",
+      "text": "**I can't get a clean Tel Aviv senior number with these tools.**\n\n- **Methodology:** `about_survey` says only that there are 8,123 respondents, that figures are monthly gross base for full-time work, and that the minimum group size is 20. It says nothing about why the location filter acts oddly. Bonuses and equity are excluded from the salary figures.\n- **Location filter:** It does work in some cases. Senior backend in Jerusalem came back as its own group (n=120, median ₪30,500, p25–p75 ₪25,000–36,500). So the filter isn't completely broken.\n- **Tel Aviv senior backend:** The tool keeps dropping the location filter for this group, so it apparently doesn't have a valid Tel Aviv group to report. Every route I tried falls back to the national figure or returns numbers I flagged as inconsistent. I've found no other way to get it.\n\nGoing with the national figures is reasonable. The Jerusalem result suggests location does move pay somewhat, and Tel Aviv is unlikely to pay less than Jerusalem. So the national median is a fair baseline, if anything a slightly conservative one for Tel Aviv.\n\n**For negotiating:**\n- Your ₪38k is about ₪3,500 above the national median of ₪34,500.\n- It's ₪3,500 below p75 (₪41,500), so there's room to push if you have strong experience or competing offers.\n- Because these figures are base only, negotiate equity, bonus and benefits alongside base.\n- Don't present these numbers as a Tel Aviv benchmark. Say you're using the national senior backend data.\n\nI can check bonus or equity distributions for senior backend roles if you want."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, that's enough to work with. I'll use the 34.5k national median, push on the base a bit, and look harder at equity and bonus. Thanks!"
+    }
+  ],
+  "cost_usd": 0.2288
+}

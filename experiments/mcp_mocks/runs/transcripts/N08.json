@@ -1,0 +1,33 @@
+{
+  "user": "N08",
+  "server": "notion",
+  "goals": [
+    {
+      "goal": "Schedule a 30-minute meeting with Dan next Tuesday afternoon",
+      "served": "full"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I need to sync up with Dan about billing stuff. Can you find a 30-minute slot for us next Tuesday afternoon?"
+    },
+    {
+      "role": "assistant",
+      "text": "Dan Levi is the right Dan. Dana Kaplan also matched my search, so I ruled her out.\n\nNext Tuesday (Dec 8) you already have a \"Billing review\" with Dan from 14:00 to 15:00. Nothing else is on your calendar that day, so these 30-minute afternoon slots are open for you:\n- 13:00–13:30\n- 15:00–15:30 (right after the review)\n- 15:30–16:00\n\nI can only see your calendar, not Dan's, so I can't confirm he's free in any of them. The 14:00 review might already cover what you need to discuss. If it doesn't, I'd suggest 15:00–15:30, since he's already blocked around then.\n\nTell me which slot you want and I'll send the invite to Dan."
+    },
+    {
+      "role": "customer",
+      "text": "Oh nice, 15:00–15:30 works for me. Can you send Dan the invite for that? Make it about the billing stuff, and let him know I'd like to go over the invoice questions from last month."
+    },
+    {
+      "role": "assistant",
+      "text": "I've sent Dan the invite for Tuesday, Dec 8, 15:00–15:30. It's titled \"Billing sync: last month's invoice questions\", so he can see the topic from the title.\n\nThe calendar tool has no description field, so I couldn't add a note saying you want to go over last month's invoice questions. If you want him to have more detail, you could message him directly."
+    },
+    {
+      "role": "customer",
+      "text": "Perfect, thanks. That slot works and the title covers it."
+    }
+  ],
+  "cost_usd": 0.0338
+}

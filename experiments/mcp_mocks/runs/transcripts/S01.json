@@ -1,0 +1,49 @@
+{
+  "user": "S01",
+  "server": "shop",
+  "goals": [
+    {
+      "goal": "Find a black linen shirt in size M under 200 ILS and add it to the bag",
+      "served": "full"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I need a black linen shirt for a summer wedding I'm going to abroad. Can you help me find one?"
+    },
+    {
+      "role": "assistant",
+      "text": "Two black options (the third isn't linen or black):\n\n- **100% linen shirt** (ID 102), ₪239.9, black or blue. Pure linen.\n- **Linen blend shirt** (ID 101), ₪179.9, black, white or beige. Cheaper, and the blend usually wrinkles less.\n\nI assumed men's sizing. If you want a size check, tell me your size. Want me to look at reviews or stock for either one?"
+    },
+    {
+      "role": "customer",
+      "text": "Medium, men's M. The blend one at 179.90 sounds good for the price. Is the black version in stock in M? If it is, go ahead and add it to my bag."
+    },
+    {
+      "role": "assistant",
+      "text": "The black Linen blend shirt in size M is in your bag at ₪179.90. The stock check only showed that M is available for the shirt overall, not for black specifically. The add went through with stock validation, so black M should be fine.\n\nI haven't bought anything. You'll need to check out on the retailer's site."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, that's what I wanted. Can you double-check that black in M specifically is available? Last time I ordered, my color was sold out in my size, and I'd rather know before I check out."
+    },
+    {
+      "role": "assistant",
+      "text": "I can't confirm black in M specifically. The data I can see only gives stock by size, not by size and color. It shows M in stock for the shirt overall.\n\nTwo other signs point the right way. The add-to-bag step checks live stock, and it accepted black in M. The bag was also re-checked just now and still shows the item at ₪179.90.\n\nNeither is a definite per-color confirmation, though. Stock can also change before you check out. The retailer's product page should show black M's availability directly, so look there before you pay."
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, that's exactly what I was worried about. Can you at least check whether the shirt comes in black at all, or is there some other way to see black M? I don't want to find out at checkout that it's gone."
+    },
+    {
+      "role": "assistant",
+      "text": "Yes, the shirt comes in black. The catalog lists black, white and beige.\n\nI also searched for black shirts available in size M. The Linen blend shirt came back as the only match. That's the closest check I can run, and it supports black M being in stock. Combined with the bag accepting black M, I'm fairly confident, though I can't call it guaranteed. My tools don't show a per-color stock count.\n\nThe retailer's product page or checkout is the only place to get a final confirmation. Stock could also change before you pay, so checking out soon lowers that risk. If black M did sell out, the 100% linen shirt (ID 102) comes in black too, and I can check it for you."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, I'll check the product page for black in M before I pay. Thanks for the help, I'll take it from here."
+    }
+  ],
+  "cost_usd": 0.1328
+}

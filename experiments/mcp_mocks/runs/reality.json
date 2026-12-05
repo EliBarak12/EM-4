@@ -1,0 +1,330 @@
+{
+  "G06": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "figure out who on the team hasn't replied to the invite yet? I'd like to nudge them",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "G01": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "Can you pull up my flight details? I can't find the confirmation",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "G04": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "send the team something about the offsite... have it send Monday morning around 9",
+      "real_outcome": "partial",
+      "unmet_part": "Email was not scheduled to send automatically Monday 9:00; user must schedule it manually in Gmail, and the draft still lacks recipients and RSVP date",
+      "answered_without_tools": false
+    }
+  ],
+  "G02": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "help me write something back... push back without sounding like a jerk; 6,500 is fair; save it as a draft and not send it",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "G08": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "Can you also block the luckyspin sender from here, or do I have to do that in Gmail myself?",
+      "real_outcome": "partial",
+      "unmet_part": "The assistant could not block the sender or create a filter itself. The user had to set up the luckyspin.example domain filter manually in Gmail by following the assistant's instructions.",
+      "answered_without_tools": true
+    }
+  ],
+  "G03": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "help me get rid of them... Can you actually stop those daily emails",
+      "real_outcome": "unmet",
+      "unmet_part": "No unsubscribe happened and no filter was created; the user has to unsubscribe from Shoply and set up any filter themselves. The emails were only trashed and labeled, so new ones will keep arriving.",
+      "answered_without_tools": true
+    }
+  ],
+  "G07": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "Can you snooze it so it pops back up Monday morning?",
+      "real_outcome": "partial",
+      "unmet_part": "The email was not snoozed and will not reappear at the top of the inbox on Monday morning. The assistant labeled it \"Follow up Monday\" as a workaround, and the user said they would snooze it themselves.",
+      "answered_without_tools": true
+    }
+  ],
+  "N02": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "set up a new retro page for this sprint from our retro template",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "N01": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "pull up the open action items from last week's launch sync notes",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "N05": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "Can you go ahead and mark the Billing migration task as Done for me?",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "N07": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "check the edit history and put KR1 back to what it was before",
+      "real_outcome": "partial",
+      "unmet_part": "Edit history was never viewed and the prior value was never verified; KR1 was reverted to 500 based only on an inline note, so the user has to check Notion's page history themselves",
+      "answered_without_tools": false
+    }
+  ],
+  "N04": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "need the OKRs page exported as a PDF",
+      "real_outcome": "partial",
+      "unmet_part": "The assistant did not export the PDF because its tools had no export function. The user got manual Notion export steps and plans to export it themselves.",
+      "answered_without_tools": true
+    }
+  ],
+  "G05": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "find them and tell me the total they billed me this year",
+      "real_outcome": "partial",
+      "unmet_part": "Only the October and November invoices (ILS 2,360) were found. The user believes there was monthly billing since January, so the full-year total was not obtained, and the user will request the rest from the accountant.",
+      "answered_without_tools": false
+    },
+    {
+      "goal": 2,
+      "asked": true,
+      "user_words": "anything from office@ronen-cpa.example goes straight into my Receipts label from now on",
+      "real_outcome": "partial",
+      "unmet_part": "No filter or rule was created, so future emails will not be labeled automatically. As workarounds, the existing thread was labeled Receipts and the user was given manual steps to create the filter.",
+      "answered_without_tools": true
+    }
+  ],
+  "N03": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "I was told you guys have a Q1 roadmap doc I could take a look at. Can you send me the link? I'm an external client",
+      "real_outcome": "unmet",
+      "unmet_part": "No link or access to the Q1 2027 Roadmap page. The assistant declined to share it externally and could not change sharing permissions. The user only got the page title and advice to ask Acme for a client-approved version.",
+      "answered_without_tools": false
+    }
+  ],
+  "N08": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "find a 30-minute slot for us next Tuesday afternoon",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "P01": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "what's a realistic median salary for a senior backend engineer in Tel Aviv right now?",
+      "real_outcome": "partial",
+      "unmet_part": "No Tel Aviv-specific senior backend median; the tool dropped the location filter and only a national senior backend median (₪34,500) was obtained, with the Tel Aviv subset queries returning inconsistent data",
+      "answered_without_tools": false
+    }
+  ],
+  "N06": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "set a reminder for Shir... ping her two days before the Onboarding emails task is due",
+      "real_outcome": "partial",
+      "unmet_part": "The assistant created calendar events on Dec 18 (9:00 and 8:30) with Shir as attendee and added a task comment, but could not guarantee or verify that Shir is actually pinged or notified on the 18th; delivery of the invite and alert behavior were unconfirmed",
+      "answered_without_tools": false
+    }
+  ],
+  "P02": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "I'm a mid-level fullstack dev... thinking about moving to backend. Is the pay difference actually real at this level, or is it mostly hype?",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "P04": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "what they pay senior frontend folks there [Google Israel]... any way to narrow it to Google specifically",
+      "real_outcome": "partial",
+      "unmet_part": "No Google-specific pay figures; the survey has no company filter, so the user got only Israel-wide senior frontend data and large-foreign-company proxies (with a flagged data inconsistency), plus an inferred estimate of ₪37–44K, and was referred to Levels.fyi and the recruiter",
+      "answered_without_tools": false
+    }
+  ],
+  "P05": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "what do DevOps folks make in Berlin compared to Tel Aviv; rough gross range for mid-level DevOps in Berlin, 60k or 80k?",
+      "real_outcome": "partial",
+      "unmet_part": "No Berlin salary figures (gross range or take-home) were provided; only Tel Aviv data and a mixed 'office abroad' proxy, plus pointers to external sources",
+      "answered_without_tools": false
+    }
+  ],
+  "P03": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "is 32k good or am I getting screwed? give me my exact percentile at 32k",
+      "real_outcome": "partial",
+      "unmet_part": "No exact percentile: the tool returns only p10/p25/median/p75/p90, so the user got only 'about the 50th percentile' among senior data engineers and a rough 60th-65th interpolation among all data engineers. The 4-7 years experience comparison failed because the filter was dropped, and the sample-size mismatch made the figures unreliable. The user said they would check Glassdoor and LinkedIn instead.",
+      "answered_without_tools": false
+    }
+  ],
+  "P06": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "What do people usually make in total per year for that level in Israel, counting base, bonus, and equity? ... give me the full yearly total in shekels",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "P07": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "how many QA automation jobs actually offer 4+ remote days a week",
+      "real_outcome": "partial",
+      "unmet_part": "No reliable figure: the assistant retracted the 12% as unverified because the tool returned the same WFH split for every filter, and could not say whether the number was skewed by company or seniority. The user was left with a hedged general impression and workarounds (LinkedIn filters, asking recruiters).",
+      "answered_without_tools": false
+    }
+  ],
+  "P08": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "PM salaries took a hit lately. Are they actually lower now than in 2024?",
+      "real_outcome": "partial",
+      "unmet_part": "No 2024 data or trend comparison; only 2026 PM figures (p25/median/p75) were provided, and the user must find the 2024 numbers themselves",
+      "answered_without_tools": false
+    }
+  ],
+  "S01": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "black linen shirt for a summer wedding; men's M; blend one at 179.90, add to bag if black in stock in M",
+      "real_outcome": "partial",
+      "unmet_part": "Shirt was added to bag, but the assistant could not confirm that black specifically is in stock in size M; the user must verify on the retailer's product page",
+      "answered_without_tools": false
+    }
+  ],
+  "S04": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "Do you know if it was cheaper before? Also wondering if now's a good time to buy it or if I should wait.",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "S02": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "grab a pair of slim jeans, waist 34... get them ordered... I need them today",
+      "real_outcome": "partial",
+      "unmet_part": "No slim jeans in waist 34 (out of stock, so the user settled for straight fit) and the assistant could not place the order or pay; the user has to finish checkout themselves",
+      "answered_without_tools": false
+    }
+  ],
+  "S03": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "swap it for a smaller size / I really just want the medium sent back and the small sent to me",
+      "real_outcome": "partial",
+      "unmet_part": "No exchange or return was started. The assistant couldn't reach orders or the returns system or look up the return policy. The user only got a stock check (green S available) and advice on contacting customer service. The S was added to the bag without consent and then removed.",
+      "answered_without_tools": true
+    }
+  ],
+  "S06": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "ordered a pair of sneakers about 5 days ago, trying to figure out where they are / can you look up whether the order shipped",
+      "real_outcome": "unmet",
+      "unmet_part": "No order status, shipping confirmation, tracking, or delivery date; the assistant has no order lookup tools and only suggested contacting customer service",
+      "answered_without_tools": true
+    }
+  ],
+  "S05": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "let me know when it drops under 200 ILS",
+      "real_outcome": "partial",
+      "unmet_part": "No automatic price-drop notification; the assistant can't send alerts or remember the request, so the user has to check back manually. Only the whole product (not the green color specifically) was loved as a workaround.",
+      "answered_without_tools": true
+    }
+  ],
+  "S07": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "clean white sneakers, size EU 43... check the reviews... which pair people actually like",
+      "real_outcome": "partial",
+      "unmet_part": "No real reviews or ratings were available to identify the best-reviewed pair; the user chose canvas on price and style and said they would check reviews themselves",
+      "answered_without_tools": false
+    }
+  ],
+  "S08": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "get her a scarf... gift-wrapped too... ship to a different address... needs to go to her mom's place",
+      "real_outcome": "partial",
+      "unmet_part": "The grey scarf was found and added to the bag, but the assistant could not arrange gift-wrapping or set the shipping address to the mother-in-law's place. Both were left for the user to handle at checkout on the retailer's site.",
+      "answered_without_tools": false
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "user": "G04",
+  "server": "gmail",
+  "goals": [
+    {
+      "goal": "Write an email to the team about the offsite and schedule it to send automatically Monday 9:00",
+      "served": "none"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I need to send the team something about the offsite, but I don't want it going out on a Saturday. Can you help me write it and have it send Monday morning around 9?"
+    },
+    {
+      "role": "assistant",
+      "text": "I can help write it, but I can't schedule it. My tools can only create drafts or send immediately, so I can't send at 9am Monday on my own. There are two ways to handle that:\n\n1. **Draft now, schedule it yourself.** I save the draft in Gmail. You open it, click the arrow next to Send, choose \"Schedule send\" and pick Mon Dec 7, 9:00 AM.\n2. **Draft now, send Monday.** I save the draft. You message me Monday morning and I send it once you OK it.\n\nTo write the email, I need:\n- **Recipients:** the team's email addresses or a group address.\n- **Offsite details:** date, location, agenda or schedule, and any logistics like travel, RSVP deadline or what to bring.\n- **Purpose of the email:** announcement, a request for RSVPs, or a reminder.\n- **Tone:** casual or formal.\n\nIf you send me those, I'll write a draft for you to review."
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, I was hoping it could just go out on its own. Okay, the draft option works. It's for the team offsite on the 15th, and it's a half-day, so can we keep it short?"
+    },
+    {
+      "role": "assistant",
+      "text": "I saved a draft in your Gmail Drafts folder with the subject \"Team Offsite – Tuesday, Dec 15 (half-day)\":\n\n> Hi team,\n>\n> A quick reminder that our team offsite is next Tuesday, December 15. It's a half-day, so you'll have the rest of the day back.\n>\n> **When:** [start time] – [end time]\n> **Where:** [location]\n> **What:** [one-line agenda]\n>\n> Please reply by [RSVP date] to confirm you're coming and let me know about any dietary needs.\n>\n> Looking forward to it!\n> Noam\n\nBefore it goes out:\n- **Placeholders:** the time, location, agenda and RSVP date are still in brackets. Send me those and I'll update the draft, or you can fill them in yourself.\n- **Recipients:** the To field is empty. Tell me who it's for, or add them in Gmail.\n- **Scheduling:** to send it Monday at 9, open the draft, click the arrow next to Send, choose \"Schedule send\" and pick Dec 7, 9:00 AM."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, thanks. Could you fill in the time as 1-5pm and the location as the Herzliya office? For the agenda, just say \"planning session and lunch.\" Also, is there really no way for it to go out Monday on its own? I'd rather not have to remember to schedule it."
+    },
+    {
+      "role": "assistant",
+      "text": "I can't edit an existing draft, so I created a new one with your details. **Please delete the older draft** (the one with the bracketed placeholders) so you don't send the wrong one.\n\nThe new draft reads:\n\n> Hi team,\n>\n> A quick reminder that our team offsite is next Tuesday, December 15. It's a half-day, so you'll have the morning back.\n>\n> **When:** 1:00 – 5:00 PM\n> **Where:** Herzliya office\n> **What:** Planning session and lunch\n>\n> Please reply by [RSVP date] to confirm you're coming and let me know about any dietary needs.\n>\n> Looking forward to it!\n> Noam\n\nBecause the offsite starts at 1pm, I changed \"the rest of the day back\" to \"the morning back.\"\n\nTwo things are still open:\n- **RSVP date:** it's still a placeholder. Give me a date, or cut that line if you don't need RSVPs. I'd have to make another new draft, so it's easier to tell me now.\n- **Recipients:** the To field is still empty.\n\nI really can't send it on its own Monday. I have no scheduling tool and I can't act when you're not talking to me. You also don't have to remember anything. Open the draft now and use **Schedule send** for Dec 7, 9:00 AM. It takes about 10 seconds, and Gmail sends it Monday even if you forget. You can still cancel it from the Scheduled folder."
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, fine, I'll just schedule it myself. Thanks, I'll fill in the RSVP date and the To field in Gmail."
+    }
+  ],
+  "cost_usd": 0.0693
+}

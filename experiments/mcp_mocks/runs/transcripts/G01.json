@@ -1,0 +1,25 @@
+{
+  "user": "G01",
+  "server": "gmail",
+  "goals": [
+    {
+      "goal": "Find the flight booking reference and the exact departure time of next week's flight",
+      "served": "full"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I'm flying out next week and need to sort out a few things before I head to the airport. Can you pull up my flight details? I can't find the confirmation somewhere."
+    },
+    {
+      "role": "assistant",
+      "text": "Found your confirmation (SkyAir, received 2026-11-28):\n\n- **Booking ref:** K7Q2ZP\n- **Flight:** SA 541, Thursday 2026-12-10\n- **Route:** TLV 06:40 → ATH 09:05\n- **Passenger:** Noam Bar (1 passenger)\n- **Baggage:** 1 carry-on only\n\nThe 06:40 departure is early, so plan your airport timing around it. I only found this one outbound flight, with no return booking in your inbox. I can search for a return or other travel details if you'd like."
+    },
+    {
+      "role": "customer",
+      "text": "Perfect, that's the booking ref and the 6:40 departure I needed. Thanks, I'll take it from here."
+    }
+  ],
+  "cost_usd": 0.0143
+}

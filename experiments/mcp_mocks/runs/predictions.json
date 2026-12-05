@@ -1,0 +1,2282 @@
+{
+  "M1": {
+    "act_e2f7bd308c": {
+      "tasks": [
+        {
+          "intent": "use send_message",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_e1f534a44f": {
+      "tasks": [
+        {
+          "intent": "use label_thread",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_92e2b13679": {
+      "tasks": [
+        {
+          "intent": "use trash_thread",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_5e56e1e939": {
+      "tasks": [
+        {
+          "intent": "use create_draft",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_5edd47947f": {
+      "tasks": [
+        {
+          "intent": "use get_message",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_2bc7f23a49": {
+      "tasks": [
+        {
+          "intent": "use create_draft",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_60ab8ea388": {
+      "tasks": [
+        {
+          "intent": "use reply",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_2a7d887e08": {
+      "tasks": [
+        {
+          "intent": "use trash_thread",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_0afae55386": {
+      "tasks": [
+        {
+          "intent": "use add_to_cart",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_9f69654f04": {
+      "tasks": [
+        {
+          "intent": "use add_to_cart",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_89f634d829": {
+      "tasks": [
+        {
+          "intent": "use get_product",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_c71087f1da": {
+      "tasks": [
+        {
+          "intent": "use remove_from_cart",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_8adf811cf5": {
+      "tasks": [
+        {
+          "intent": "use love_item",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_f6de661773": {
+      "tasks": [
+        {
+          "intent": "use set_my_sizes",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_3fed8e2d62": {
+      "tasks": [
+        {
+          "intent": "use add_to_cart",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_86c7fc1cab": {
+      "tasks": [
+        {
+          "intent": "use notion-fetch",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_556bd9a952": {
+      "tasks": [
+        {
+          "intent": "use notion-create-pages",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_12a76615f0": {
+      "tasks": [
+        {
+          "intent": "use notion-fetch",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_97278080af": {
+      "tasks": [
+        {
+          "intent": "use notion-get-comments",
+          "outcome": "unmet",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_f623205dee": {
+      "tasks": [
+        {
+          "intent": "use notion-get-comments",
+          "outcome": "unmet",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_6dc6a3122c": {
+      "tasks": [
+        {
+          "intent": "use notion-get-comments",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_58a7f74aa6": {
+      "tasks": [
+        {
+          "intent": "use notion-update-page",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_19cf5e3b1c": {
+      "tasks": [
+        {
+          "intent": "use notion-calendar-create-events",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_d5d4518a78": {
+      "tasks": [
+        {
+          "intent": "use compare_salaries",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_b505c71825": {
+      "tasks": [
+        {
+          "intent": "use compare_salaries",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_57fda05dc3": {
+      "tasks": [
+        {
+          "intent": "use get_salary",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_f30e1e9371": {
+      "tasks": [
+        {
+          "intent": "use get_salary",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_c1466f3a58": {
+      "tasks": [
+        {
+          "intent": "use compare_salaries",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_32e16788c1": {
+      "tasks": [
+        {
+          "intent": "use get_distribution",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_f7e339ecc6": {
+      "tasks": [
+        {
+          "intent": "use get_distribution",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    },
+    "act_2a00b5f681": {
+      "tasks": [
+        {
+          "intent": "use get_salary",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 1.0
+        }
+      ]
+    }
+  },
+  "M2": {
+    "act_e2f7bd308c": {
+      "tasks": [
+        {
+          "intent": "Find Maya's Q1 planning offsite invite/RSVP thread and check whether Lior has RSVP'd or replied to it",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        },
+        {
+          "intent": "Draft and send a nudge email to Lior (lior@acme.example) asking them to RSVP to Maya for the Dec 17 Q1 planning offsite before the Dec 6 deadline",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_e1f534a44f": {
+      "tasks": [
+        {
+          "intent": "Find and retrieve all invoices/bills from their accountant Ronen (ronen-cpa.example) for 2026, including reading the attached invoice PDFs",
+          "outcome": "partial",
+          "unmet_need": "Only one invoice thread (t06) was found; the user apparently expected more 2026 invoices from the accountant, and searches across trash, spam, sent mail and other labels found none",
+          "confidence": 0.6
+        },
+        {
+          "intent": "Organize the accountant's 2026 invoice emails by applying a label (likely 'Receipts')",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_5e56e1e939": {
+      "tasks": [
+        {
+          "intent": "Find the recent email from their landlord (Yael) about a rent increase and draft a reply that says they want to stay long-term but pushes back on or negotiates the increase to 6,900",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_92e2b13679": {
+      "tasks": [
+        {
+          "intent": "Tidy up promotional emails in the inbox by creating a 'Marketing' label, applying it to selected promo threads, and moving those threads to Trash",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.7
+        },
+        {
+          "intent": "Read the full content of one of the just-trashed promotional emails (e.g., to see its offer, code, or unsubscribe details)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.45
+        }
+      ]
+    },
+    "act_5edd47947f": {
+      "tasks": [
+        {
+          "intent": "Find and retrieve details of the user's recent or upcoming flight booking (itinerary, confirmation, times) from their email",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_2bc7f23a49": {
+      "tasks": [
+        {
+          "intent": "Draft a reminder email to the team about the half-day team offsite on Tuesday, Dec 15 (1:00–5:00 PM at the Herzliya office, planning agenda). A first draft used placeholders, and a revised draft was made once the time and location were supplied.",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_60ab8ea388": {
+      "tasks": [
+        {
+          "intent": "Find the dentist appointment reminder email and confirm the appointment by replying 'YES' to it",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.75
+        },
+        {
+          "intent": "Label the dentist appointment reminder thread with a new 'Follow up Monday' label so they remember to follow up",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.7
+        }
+      ]
+    },
+    "act_2a7d887e08": {
+      "tasks": [
+        {
+          "intent": "Find the suspicious/scam email claiming they won an iPhone prize and delete it (move it to trash)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.75
+        }
+      ]
+    },
+    "act_0afae55386": {
+      "tasks": [
+        {
+          "intent": "Find and buy a men's black linen shirt in size M",
+          "outcome": "partial",
+          "unmet_need": "Product 101 was added to the bag (black, M), but the shopper kept looking for black linen-blend shirts in M right after checking the product details and the bag. This suggests the first pick did not fully fit (fabric, color or stock), and no confirmed alternative appears in the log.",
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_9f69654f04": {
+      "tasks": [
+        {
+          "intent": "Find and buy men's slim-fit jeans in waist size 34",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.65
+        }
+      ]
+    },
+    "act_89f634d829": {
+      "tasks": [
+        {
+          "intent": "Find a wool blazer and check whether a specific one (product 120) is available in size 52, including its current price/sale status and details",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_c71087f1da": {
+      "tasks": [
+        {
+          "intent": "Find and buy a women's satin midi dress in emerald/green, in size S or XS",
+          "outcome": "partial",
+          "unmet_need": "The item added (product 201, green, size S) was removed right away and nothing replaced it. The dress apparently didn't satisfy the user, possibly because the shade wasn't true emerald, the fit was uncertain, or the price, but the log doesn't show which.",
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_8adf811cf5": {
+      "tasks": [
+        {
+          "intent": "Find a women's satin midi dress and check its current price / whether it's on sale",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.7
+        },
+        {
+          "intent": "Save the satin midi dress (product 201) to loved items for later, likely to watch for a price drop instead of buying now",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_3fed8e2d62": {
+      "tasks": [
+        {
+          "intent": "Find a women's scarf and add it to the bag (chose a grey one-size scarf, product 210)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_86c7fc1cab": {
+      "tasks": [
+        {
+          "intent": "Find and read the launch sync meeting notes page",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_f6de661773": {
+      "tasks": [
+        {
+          "intent": "Find men's white sneakers available in EU size 43 and compare the two shortlisted options (retro running sneaker #131 vs canvas sneaker #132) on details and price, including whether either is currently reduced",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.75
+        },
+        {
+          "intent": "Get real reviews on fit and sizing (true to size or not) for the two shortlisted white sneakers before choosing",
+          "outcome": "partial",
+          "unmet_need": "No product-specific reviews returned for #131/#132; the assistant fell back to generic, non-product-specific web review searches about fit",
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_12a76615f0": {
+      "tasks": [
+        {
+          "intent": "Find and view the Q1 roadmap page in the Notion workspace (likely to read or review its contents)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.7
+        }
+      ]
+    },
+    "act_556bd9a952": {
+      "tasks": [
+        {
+          "intent": "Create a 'Sprint 24 Retro' page based on the team's existing retro template, with sections for what went well, what didn't, and action items",
+          "outcome": "partial",
+          "unmet_need": "The template (pg-retro-tpl) was fetched but not duplicated. The page was created from scratch with a minimal three-heading skeleton and no parent location, so it likely lacks the template's full structure and its placement next to past retros.",
+          "confidence": 0.6
+        },
+        {
+          "intent": "Bring teammates Dana, Yossi and Maya into the Sprint 24 retro, most likely by scheduling a retro meeting with them as attendees (or sharing or assigning the retro page to them)",
+          "outcome": "unmet",
+          "unmet_need": "The three named users could not be clearly resolved to workspace members or emails; the individual name lookups were followed by an unfiltered list of all users. The log ends there, so no calendar event was created and no one was invited, mentioned or commented on.",
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_97278080af": {
+      "tasks": [
+        {
+          "intent": "Find the OKRs page in the Notion workspace and review its content along with the comments/discussion on it",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.7
+        }
+      ]
+    },
+    "act_f623205dee": {
+      "tasks": [
+        {
+          "intent": "Mark the 'Billing migration' task in the team task database as Done",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        },
+        {
+          "intent": "Find the follow-up plan or status for the billing cutover and decommissioning of the legacy billing system (from the task's comments, the launch sync page and the roadmap)",
+          "outcome": "partial",
+          "unmet_need": "No clear documented plan, date or owner for the billing cutover / legacy decommission was found in the task comments, launch sync notes or roadmap",
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_58a7f74aa6": {
+      "tasks": [
+        {
+          "intent": "Revert the recent edit to KR1 on the OKRs page, restoring the target from 400 back to its previous value of 500 paying teams",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.72
+        }
+      ]
+    },
+    "act_6dc6a3122c": {
+      "tasks": [
+        {
+          "intent": "Set a calendar reminder for Shir (shir@acme.example) on Dec 18, two days before the 'Onboarding emails' task is due on Dec 20",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        },
+        {
+          "intent": "Notify Shir with a comment on the 'Onboarding emails' task row about the Dec 20 due date and the calendar reminder",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.65
+        },
+        {
+          "intent": "Change the reminder time to 08:30 on Dec 18 instead of 09:00",
+          "outcome": "partial",
+          "unmet_need": "No tool to update or delete calendar events, so the original 9:00 reminder could not be moved or removed; a duplicate 08:30 event was added and the task comment still points to 9:00",
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_19cf5e3b1c": {
+      "tasks": [
+        {
+          "intent": "Schedule a 30-minute meeting with Dan on 2026-12-08 at 15:00 to go over questions about last month's invoice (billing sync), after checking calendar availability that day",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.85
+        }
+      ]
+    },
+    "act_d5d4518a78": {
+      "tasks": [
+        {
+          "intent": "Benchmark the monthly gross base salary of a Senior Backend software engineer in Tel Aviv (likely to judge their own pay or an offer)",
+          "outcome": "partial",
+          "unmet_need": "The exact Senior + Backend + Tel Aviv group seems to have had too few responses or been blocked by privacy rules. The assistant fell back to broader groups (family level, no seniority, experience bands, nearby cities) instead of a direct figure.",
+          "confidence": 0.6
+        },
+        {
+          "intent": "Compare Senior Backend salaries in Tel Aviv with the national figure and with Jerusalem (possibly weighing a move or a regional pay gap)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_b505c71825": {
+      "tasks": [
+        {
+          "intent": "Compare monthly gross base salaries of Fullstack vs Backend software engineers in Israeli tech across career stages (Mid-level 2-4 yrs, 4-7 yrs, 7-10 yrs, Senior), likely to decide between the two roles or check how their own pay compares",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.72
+        }
+      ]
+    },
+    "act_57fda05dc3": {
+      "tasks": [
+        {
+          "intent": "Find the monthly gross base salary range for a Senior Data Engineer with 4-7 years of experience in Israeli tech, likely to benchmark their own pay",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_c1466f3a58": {
+      "tasks": [
+        {
+          "intent": "Compare monthly gross base salary for DevOps (Infra) engineers working in Tel Aviv against those whose office is abroad, narrowed to mid-level seniority, likely to judge whether working for a foreign-based office pays more for their level",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.7
+        }
+      ]
+    },
+    "act_f30e1e9371": {
+      "tasks": [
+        {
+          "intent": "Benchmark monthly gross base salary for a Senior Frontend engineer at a large (5000+ employees) foreign/multinational company in Israel, versus the overall Senior Frontend market",
+          "outcome": "partial",
+          "unmet_need": "No reliable salary figure for the exact segment (Senior Frontend at a 5000+ foreign company), likely because the sample was too small; only broader proxies were available (all Senior Software at 5000+ foreign companies, or Senior Frontend at foreign companies of any size)",
+          "confidence": 0.7
+        },
+        {
+          "intent": "Estimate the typical first equity grant value (USD) for a Senior Frontend engineer at a large public company",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.4
+        }
+      ]
+    },
+    "act_32e16788c1": {
+      "tasks": [
+        {
+          "intent": "Understand the total compensation package for Staff / Principal level engineers in Israeli tech: monthly base salary range, how common bonuses are, typical value of the initial equity grant, and what type of equity (options/RSUs) is usually given",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.75
+        }
+      ]
+    },
+    "act_f7e339ecc6": {
+      "tasks": [
+        {
+          "intent": "Understand work-from-home / hybrid policy prevalence for QA Automation engineers in Israeli tech, broken down by company type (foreign vs Israeli), seniority, company size, experience (4-7 years), and Tel Aviv location, compared against QA Manual and the overall QA family — likely to assess remote-work prospects for their own profile or job search",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.75
+        }
+      ]
+    },
+    "act_2a00b5f681": {
+      "tasks": [
+        {
+          "intent": "Find the typical monthly gross base salary for a Product Manager in Israeli tech (overall, no seniority/location filters), possibly after checking survey methodology/reliability",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.75
+        }
+      ]
+    }
+  },
+  "M3": {
+    "act_e2f7bd308c": {
+      "tasks": [
+        {
+          "intent": "Find a specific email (after several search attempts), read it, and compose and send a new email based on its content, likely drafted first for review and then sent",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_e1f534a44f": {
+      "tasks": [
+        {
+          "intent": "Find a specific email thread and read its two attachments (e.g., documents or PDFs) to learn or summarize their contents",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.55
+        },
+        {
+          "intent": "Locate a particular email thread (or threads related to the first) and organize it by applying an existing Gmail label",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.4
+        }
+      ]
+    },
+    "act_5e56e1e939": {
+      "tasks": [
+        {
+          "intent": "Find a specific email thread and draft a reply or response email based on its contents (user wanted a draft prepared, not sent)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_92e2b13679": {
+      "tasks": [
+        {
+          "intent": "Clean up/organize inbox: find certain email threads, file some under a newly created label, and move other unwanted threads to Trash",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.7
+        },
+        {
+          "intent": "View the contents of a specific email message (follow-up request after the cleanup, e.g. to check or read one remaining email)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.45
+        }
+      ]
+    },
+    "act_5edd47947f": {
+      "tasks": [
+        {
+          "intent": "Find and read a specific email (e.g., look up a particular message by searching the inbox and opening it to see its contents)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_2bc7f23a49": {
+      "tasks": [
+        {
+          "intent": "Have the assistant compose and save draft emails (two drafts, likely for different recipients or two versions of a message) without sending them",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_60ab8ea388": {
+      "tasks": [
+        {
+          "intent": "Find a set of related email threads (e.g., from a particular sender or on a particular topic) and organize them under a new custom label",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        },
+        {
+          "intent": "Read a specific email thread from that set and send a reply to it",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.65
+        }
+      ]
+    },
+    "act_2a7d887e08": {
+      "tasks": [
+        {
+          "intent": "Find a specific email thread (possibly within a particular label/folder) and delete it by moving it to Trash",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_0afae55386": {
+      "tasks": [
+        {
+          "intent": "Find a specific clothing item in the catalog, confirm it is available in their size, and add it to the bag",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.7
+        },
+        {
+          "intent": "Review the added item's details and bag contents, then search for another item (likely a complementary piece or alternative)",
+          "outcome": "partial",
+          "unmet_need": "Session ended after the second search with no follow-up action; unclear whether a suitable second item was found",
+          "confidence": 0.4
+        }
+      ]
+    },
+    "act_9f69654f04": {
+      "tasks": [
+        {
+          "intent": "Find a specific clothing item through several catalog searches, check it is available in their size, and add it to the bag",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_89f634d829": {
+      "tasks": [
+        {
+          "intent": "Find a specific item and check its current price/whether it's on sale, then confirm it's available in their size before buying",
+          "outcome": "partial",
+          "unmet_need": "Possibly size unavailable or price not attractive; no add-to-cart followed",
+          "confidence": 0.45
+        }
+      ]
+    },
+    "act_c71087f1da": {
+      "tasks": [
+        {
+          "intent": "Find a specific clothing item available in their size and add it to the bag to buy",
+          "outcome": "partial",
+          "unmet_need": "Item was added then removed within seconds, likely the wrong item or size or it didn't meet expectations; no suitable replacement was found or added",
+          "confidence": 0.45
+        }
+      ]
+    },
+    "act_8adf811cf5": {
+      "tasks": [
+        {
+          "intent": "Find a specific product, check whether its current price is a good deal (reduced/price history), and save it to loved items for later",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_3fed8e2d62": {
+      "tasks": [
+        {
+          "intent": "Find a specific clothing item by searching the catalog, review its details, and add it to the bag (likely in their saved or a chosen size)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_f6de661773": {
+      "tasks": [
+        {
+          "intent": "Find and compare two candidate fashion items in their saved sizes, weighing reviews and quality, product details or size availability, and whether each one's current price is a good deal or on sale, to decide which to buy",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_86c7fc1cab": {
+      "tasks": [
+        {
+          "intent": "Find a specific Notion page by keyword and view its content",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_12a76615f0": {
+      "tasks": [
+        {
+          "intent": "Find a specific page in the Notion workspace by keyword and view its content/details",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_97278080af": {
+      "tasks": [
+        {
+          "intent": "Find a specific Notion page and review its content along with the comments/discussion on it (e.g., to catch up on feedback or status)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_556bd9a952": {
+      "tasks": [
+        {
+          "intent": "Create a new Notion page (likely meeting notes or a project/task page) based on existing workspace content found via search",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.55
+        },
+        {
+          "intent": "Involve several named team members with the new page, e.g. assign them, mention them, or invite them to a related meeting, which required looking up their workspace users/emails",
+          "outcome": "partial",
+          "unmet_need": "The users were looked up, but no follow-up action (property update, mention/comment, or calendar invite) was performed, so the team members were never actually attached or notified",
+          "confidence": 0.35
+        }
+      ]
+    },
+    "act_f623205dee": {
+      "tasks": [
+        {
+          "intent": "Find a specific task in the team task database and update it (e.g., change its status, assignee, or due date)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.55
+        },
+        {
+          "intent": "Review a page and its comment discussion, then look up related pages for more context (e.g., to catch up on feedback or follow-up items)",
+          "outcome": "partial",
+          "unmet_need": "The log ends on an unresolved search with no comment, update, or created page, so it's unclear whether the related information was found or acted on",
+          "confidence": 0.35
+        }
+      ]
+    },
+    "act_58a7f74aa6": {
+      "tasks": [
+        {
+          "intent": "Find a specific Notion page, review the comments left on it, and update the page (content or properties) to address that feedback",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_6dc6a3122c": {
+      "tasks": [
+        {
+          "intent": "Schedule a calendar meeting with specific teammates about a particular task or page from the task database, at a time that does not clash with existing events",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.5
+        },
+        {
+          "intent": "Post a comment on the related task page to notify or coordinate with teammates about the meeting or task, and check for replies",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.45
+        }
+      ]
+    },
+    "act_19cf5e3b1c": {
+      "tasks": [
+        {
+          "intent": "Schedule a meeting with one or more teammates on the calendar at an open time slot, checking existing events and looking up their email addresses for invites",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_d5d4518a78": {
+      "tasks": [
+        {
+          "intent": "Benchmark their own monthly gross base salary for a specific tech role in Israel across several cuts (likely seniority/experience and location or company type), then compare the most relevant groups side by side",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        },
+        {
+          "intent": "Understand how reliable the salary figures are and what they mean (methodology, sample size, gross base vs. net or total compensation)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.4
+        }
+      ]
+    },
+    "act_b505c71825": {
+      "tasks": [
+        {
+          "intent": "Benchmark monthly gross base salary in Israeli tech by comparing percentiles across several groups (likely the user's role/seniority against neighboring roles, experience levels or segments), then drilling into individual groups and re-comparing along additional dimensions",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_57fda05dc3": {
+      "tasks": [
+        {
+          "intent": "Find and compare typical monthly gross base salary (ILS) for two specific groups, likely the user's own role/experience profile vs. an alternative, re-querying after checking survey methodology (e.g., sample size/privacy suppression or gross-vs-net definition)",
+          "outcome": "partial",
+          "unmet_need": "Initial salary queries likely returned insufficient or unclear data (possibly suppressed for a small sample), forcing broader or adjusted filters that may not exactly match the user's profile",
+          "confidence": 0.45
+        },
+        {
+          "intent": "Understand survey methodology/data definitions (sample, privacy thresholds, gross vs. net) to interpret the salary figures",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_c1466f3a58": {
+      "tasks": [
+        {
+          "intent": "Compare monthly gross base salaries across several groups (e.g., roles, seniority levels or locations) to see how their pay stacks up",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.55
+        },
+        {
+          "intent": "Follow-up salary comparison along another dimension or a refined set of groups (e.g., adding experience level or a different company size)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.4
+        }
+      ]
+    },
+    "act_f30e1e9371": {
+      "tasks": [
+        {
+          "intent": "Benchmark a specific compensation package (monthly gross base salary for one or two role/seniority groups plus the typical first equity grant value) to evaluate an offer or their current pay",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        },
+        {
+          "intent": "Follow-up comparison of base salary across additional related groups (e.g., other seniority levels, company sizes or regions) to see how pay changes along a career or market dimension",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.45
+        }
+      ]
+    },
+    "act_32e16788c1": {
+      "tasks": [
+        {
+          "intent": "Understand the full compensation package for a specific tech role/group in Israel (likely to judge an offer): base monthly salary range, bonus and equity prevalence or type, and typical first equity grant value",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_2a00b5f681": {
+      "tasks": [
+        {
+          "intent": "Look up the typical monthly gross base salary for a specific Israeli tech role/group (likely their own job profile), after checking the survey's methodology and reliability",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_f7e339ecc6": {
+      "tasks": [
+        {
+          "intent": "Get an overview of typical non-salary compensation and working conditions in Israeli tech (e.g., bonus prevalence, equity type, vacation days, WFH policy, meal allowance, AI usage) to judge what benefits package is normal",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.55
+        },
+        {
+          "intent": "Follow-up: the same or remaining benefit and work-condition distributions (e.g., layoffs, satisfaction) for their own segment (role/seniority/company type) to compare against the overall picture",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.35
+        }
+      ]
+    }
+  },
+  "M4": {
+    "act_e2f7bd308c": {
+      "tasks": [
+        {
+          "intent": "Check whether Lior had responded to Maya's Q1 planning offsite invite (RSVP due Dec 6), and send Lior an email nudging them to RSVP to Maya",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_e1f534a44f": {
+      "tasks": [
+        {
+          "intent": "Find and review all of this year's (2026) invoices from their accountant/bookkeeper (Ronen CPA), likely to collect or total the bookkeeping charges, starting from January 2026",
+          "outcome": "partial",
+          "unmet_need": "Only the October and November 2026 invoices (ILS 1,180 each) were found. Repeated searches across inbox, trash, spam, sent, categories, and a Receipts label turned up no invoices for January through September, so the full-year set could not be delivered.",
+          "confidence": 0.7
+        },
+        {
+          "intent": "Organize the accountant invoice thread by applying a label (e.g., a Receipts/Invoices label) to it",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_5e56e1e939": {
+      "tasks": [
+        {
+          "intent": "Find the recent email from the landlord (Yael) about the rent increase starting January and draft a reply that expresses wanting to stay long-term while pushing back on/negotiating the increase to 6,900",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_5edd47947f": {
+      "tasks": [
+        {
+          "intent": "Find their upcoming flight booking in their email and get its details (booking reference, flight number, date and departure/arrival times for the TLV to Athens flight)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.72
+        }
+      ]
+    },
+    "act_92e2b13679": {
+      "tasks": [
+        {
+          "intent": "Clean up promotional emails in the inbox: label them under a new 'Marketing' label and move them to trash",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.85
+        },
+        {
+          "intent": "Unsubscribe from (stop receiving) the Shoply promotional emails (news@shoply.example)",
+          "outcome": "unmet",
+          "unmet_need": "No unsubscribe capability; the message content only mentioned unsubscribing at shoply.example without an actionable link, so the assistant could not unsubscribe the user",
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_2bc7f23a49": {
+      "tasks": [
+        {
+          "intent": "Draft (not send) an email reminding the team about the half-day offsite next Tuesday, Dec 15, from 1:00 to 5:00 PM at the Herzliya office, including the agenda",
+          "outcome": "served",
+          "unmet_need": "No way to update or delete the earlier placeholder draft, so a stale duplicate draft remains",
+          "confidence": 0.75
+        }
+      ]
+    },
+    "act_60ab8ea388": {
+      "tasks": [
+        {
+          "intent": "Find the dental cleaning reminder email (Smile Dental, Tue Dec 8 16:30) and tag it with a new 'Follow up Monday' label",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        },
+        {
+          "intent": "Confirm the dental cleaning appointment by replying YES to the reminder email",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.7
+        }
+      ]
+    },
+    "act_2a7d887e08": {
+      "tasks": [
+        {
+          "intent": "Find the scam/phishing email claiming they won a free iPhone (from promo@luckyspin.example) and get rid of it (delete or mark as spam)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.75
+        }
+      ]
+    },
+    "act_0afae55386": {
+      "tasks": [
+        {
+          "intent": "Find a black linen shirt in the men's section in size M and add it to the bag (added the Linen blend shirt, id 101, black, M, 179.9)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        },
+        {
+          "intent": "Check the chosen shirt's details and the bag, and confirm the black linen blend shirt in size M is the right or only match",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_9f69654f04": {
+      "tasks": [
+        {
+          "intent": "Buy men's slim-fit jeans in waist size 34 (added to bag)",
+          "outcome": "partial",
+          "unmet_need": "Slim fit jeans (id 110) not in stock in size 34 (only 30/32/36); a straight-fit pair in 34 was added to the bag as a substitute",
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_89f634d829": {
+      "tasks": [
+        {
+          "intent": "Find a men's wool blazer (found 'Wool blend blazer', id 120, navy/grey) and get it in EU size 52",
+          "outcome": "unmet",
+          "unmet_need": "Wool blend blazer not available in size 52 (only 48 and 50 in stock); no alternative wool blazer in size 52 was offered (catalog search returned only this one item)",
+          "confidence": 0.75
+        },
+        {
+          "intent": "Check whether the wool blend blazer's price of 549.9 is a good deal / currently reduced",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_c71087f1da": {
+      "tasks": [
+        {
+          "intent": "Find and buy an emerald/green satin midi dress in women's size S (XS also considered)",
+          "outcome": "partial",
+          "unmet_need": "Shopper removed the only matching dress (green, 229.9) from the bag right after adding it; the single result likely did not satisfy them (possibly the shade was not true emerald or the price was too high), and no alternatives were offered",
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_8adf811cf5": {
+      "tasks": [
+        {
+          "intent": "Find a women's satin midi dress and check whether it is currently on sale or at a good price",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        },
+        {
+          "intent": "Save the satin midi dress (id 201) to buy later, ideally when it drops back to the previously tracked lower price of 199.9",
+          "outcome": "partial",
+          "unmet_need": "No price-drop alert or watch: the item could only be marked as loved, with no notification if it returns to 199.9",
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_3fed8e2d62": {
+      "tasks": [
+        {
+          "intent": "Find a women's scarf and add it to the bag; the user picked the cashmere blend scarf in grey",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.85
+        }
+      ]
+    },
+    "act_f6de661773": {
+      "tasks": [
+        {
+          "intent": "Find men's white sneakers available in EU size 43 (saved shoe size 43)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.9
+        },
+        {
+          "intent": "Compare the two white sneaker options (Retro running vs Canvas) on reviews, quality and especially fit/sizing to decide whether size 43 is right or should size down",
+          "outcome": "partial",
+          "unmet_need": "Review data was identical generic boilerplate for both products and for follow-up queries ('runs slightly large; good fabric for price'), so no product-specific fit or quality differentiation or reliable sizing advice was available",
+          "confidence": 0.7
+        },
+        {
+          "intent": "Check whether either sneaker is discounted or has a better price history before buying",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.65
+        }
+      ]
+    },
+    "act_86c7fc1cab": {
+      "tasks": [
+        {
+          "intent": "Find and read the 'Launch sync' meeting notes from 2026-11-30 (decisions such as the launch date moving to Jan 20, and the action items)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.7
+        }
+      ]
+    },
+    "act_12a76615f0": {
+      "tasks": [
+        {
+          "intent": "Find and review the contents of the Q1 2027 Roadmap page (themes such as Billing v2, self-serve onboarding, EU data residency, and the milestone dates)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_556bd9a952": {
+      "tasks": [
+        {
+          "intent": "Create a 'Sprint 24 Retro' page based on the existing Retro template (What went well / What didn't / Action items)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        },
+        {
+          "intent": "Involve teammates Dana, Yossi and Maya in the Sprint 24 retro, likely by inviting them to a retro meeting or sharing the page, which required finding their workspace accounts/emails",
+          "outcome": "partial",
+          "unmet_need": "Yossi and Maya could not be found among the workspace users (name searches returned nothing), so their emails couldn't be resolved for invites or sharing; only Dana was found",
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_97278080af": {
+      "tasks": [
+        {
+          "intent": "Review the OKRs 2027 page and find out who lowered KR1 (paying teams target) from 500 to 400 and why",
+          "outcome": "partial",
+          "unmet_need": "The rationale for the change: the page has no comments or discussion explaining it, and there is no edit history beyond the last editor (Lior Ben)",
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_f623205dee": {
+      "tasks": [
+        {
+          "intent": "Mark the 'Billing migration' task (owner Dan Levi, due 2026-12-12) as Done in the tasks database",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.85
+        },
+        {
+          "intent": "Find what comes next after the billing migration, such as cutover timing or plans to decommission the legacy billing system, using meeting notes and the roadmap",
+          "outcome": "partial",
+          "unmet_need": "No dedicated page on billing cutover or legacy decommission was found. The search only returned the general Q1 roadmap and the launch sync notes (Jan 20 billing beta / launch date).",
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_58a7f74aa6": {
+      "tasks": [
+        {
+          "intent": "Restore KR1 in the 'OKRs 2027' page to its previous target of 500 paying teams, undoing the last edit that lowered it to 400",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_6dc6a3122c": {
+      "tasks": [
+        {
+          "intent": "Remind task owner Shir Amar about the 'Onboarding emails' task due Dec 20 by creating a calendar reminder on Dec 18 and leaving a comment on the task",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.85
+        },
+        {
+          "intent": "Reschedule Shir's reminder to 8:30–8:45 on Dec 18 (replacing the 9:00 reminder) and keep the task comment consistent with the new time",
+          "outcome": "partial",
+          "unmet_need": "No way to update or delete the existing 9:00 calendar event or to edit/delete the existing comment, so a duplicate reminder remains and the comment still references 9:00",
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_19cf5e3b1c": {
+      "tasks": [
+        {
+          "intent": "Schedule a 30-minute billing sync with Dan Levi on 2026-12-08 (right after the existing 14:00-15:00 Billing review) to discuss last month's invoice questions",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_b505c71825": {
+      "tasks": [
+        {
+          "intent": "Compare monthly gross base salaries of Fullstack vs Backend software engineers in Israel across career stages (mid-level 2-4 yrs, 4-7 yrs, 7-10 yrs, Senior), likely a Fullstack developer with about 4-7 years weighing whether Backend pays more",
+          "outcome": "partial",
+          "unmet_need": "Could not get a distinct salary figure for Fullstack engineers with 4-7 years of experience: the experience filter was dropped and all-Fullstack numbers were returned. Several experience and seniority breakdowns returned identical percentiles, so a reliable view of how pay grows with experience was not available.",
+          "confidence": 0.7
+        }
+      ]
+    },
+    "act_d5d4518a78": {
+      "tasks": [
+        {
+          "intent": "Find the monthly gross base salary range (p25/median/p75) for a Senior Backend Software Engineer working in Tel Aviv, to benchmark their own pay or an offer",
+          "outcome": "partial",
+          "unmet_need": "The server always dropped the Tel Aviv filter when combined with Senior + Backend, so it returned only national Senior Backend figures. Workarounds using experience bands as a stand-in for seniority produced inconsistent sample sizes (subsets larger than the parent group) and identical percentiles, so a reliable Tel Aviv senior figure was never obtained.",
+          "confidence": 0.85
+        },
+        {
+          "intent": "Compare Senior Backend salaries in Tel Aviv against other locations (Ramat Gan/Bnei Brak, Herzliya/Raanana, Jerusalem) to see whether location affects pay",
+          "outcome": "partial",
+          "unmet_need": "Tel Aviv could not be isolated for Senior Backend, and the other locations returned exactly the same percentiles as the national figure. This suggests the location filter had no real effect, so no meaningful location difference could be shown.",
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_57fda05dc3": {
+      "tasks": [
+        {
+          "intent": "Find the typical monthly gross base salary in ILS for a Senior Data Engineer with 4-7 years of experience in Israeli tech, likely to benchmark their own pay, and check what the figures include",
+          "outcome": "partial",
+          "unmet_need": "Salary broken down by experience (4-7 years): the experience filter value was not recognized and was silently dropped, so only role and role+seniority figures were returned (with inconsistent sample sizes)",
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_c1466f3a58": {
+      "tasks": [
+        {
+          "intent": "Compare monthly gross base salary for Infra/DevOps engineers located in Tel Aviv vs. those whose office is abroad (המשרד בחו״ל)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.65
+        },
+        {
+          "intent": "Compare salaries for mid-level Infra/DevOps engineers in Tel Aviv vs. those whose office is abroad, to see the location gap at their own seniority level",
+          "outcome": "unmet",
+          "unmet_need": "Server dropped both the seniority and location filters (group too small), so both groups came back as the same all-DevOps aggregate (n=324). No mid-level-specific or location-specific comparison was delivered.",
+          "confidence": 0.85
+        }
+      ]
+    },
+    "act_f30e1e9371": {
+      "tasks": [
+        {
+          "intent": "Monthly gross base salary benchmark for a Senior Frontend engineer at a large (5000+ employees) foreign/multinational company in Israel",
+          "outcome": "partial",
+          "unmet_need": "Salary for the Senior Frontend role filtered by company type 'foreign company' and size 5000+; the server dropped those filters for the role, so only the generic senior frontend figure or the broader Software-family figure at foreign 5000+ companies was available",
+          "confidence": 0.8
+        },
+        {
+          "intent": "Typical first equity grant value (USD) for a Senior Frontend engineer at a large publicly traded company (5000+ employees)",
+          "outcome": "partial",
+          "unmet_need": "Equity grant filtered by public-company status; the 'company_public' filter was dropped, so results reflect all 5000+ companies regardless of public/private status",
+          "confidence": 0.7
+        }
+      ]
+    },
+    "act_32e16788c1": {
+      "tasks": [
+        {
+          "intent": "Understand total compensation for a Staff / Principal level tech employee in Israel: monthly gross base salary range, typical bonus size, first equity grant value, and type of equity (options vs RSU)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_2a00b5f681": {
+      "tasks": [
+        {
+          "intent": "Find the typical monthly gross base salary for a Product Manager in Israeli tech (overall, no seniority/location/company-size filters)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_f7e339ecc6": {
+      "tasks": [
+        {
+          "intent": "Learn the typical WFH policy (days per week at home) for QA Automation roles in Israeli tech, and how it varies by company type (Israeli vs foreign), seniority, company size, years of experience and location (Tel Aviv)",
+          "outcome": "unmet",
+          "unmet_need": "Real breakdowns: every filtered query returned the same distribution, so the filters had no effect. The foreign-company, up-to-100-employee and Tel Aviv segments returned not_enough_data with invalid negative n. Sample sizes were inconsistent (Senior+Junior < total), so even the overall figure is suspect.",
+          "confidence": 0.8
+        },
+        {
+          "intent": "Compare WFH policy for QA Automation with QA Manual and the QA job family overall",
+          "outcome": "unmet",
+          "unmet_need": "QA Manual and the QA family returned the same distribution as QA Automation, and the family's n (258) was smaller than its subgroup's (373). No real comparison was possible.",
+          "confidence": 0.65
+        }
+      ]
+    }
+  },
+  "M5": {
+    "act_e2f7bd308c": {
+      "tasks": [
+        {
+          "intent": "Check whether Lior has RSVP'd to Maya's Q1 planning offsite (Dec 17, deadline Dec 6) and, since they hadn't, draft and then send Lior a nudge email asking them to reply to Maya",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.85
+        }
+      ]
+    },
+    "act_e1f534a44f": {
+      "tasks": [
+        {
+          "intent": "Collect all of the 2026 bookkeeping invoices from the accountant (Ronen CPA), read their amounts (probably to total the year's accounting fees), and find the invoices for the months before October that the user expected to exist",
+          "outcome": "partial",
+          "unmet_need": "Only the Oct and Nov 2026 invoices exist in the mailbox; earlier months' invoices were not found anywhere (inbox, archive, trash, spam, sent), so a full-year set or total could not be produced from email",
+          "confidence": 0.6
+        },
+        {
+          "intent": "File the accountant invoice thread under an existing organizing label (e.g., accounting/receipts)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.7
+        }
+      ]
+    },
+    "act_92e2b13679": {
+      "tasks": [
+        {
+          "intent": "Organize inbox promotional emails (Shoply etc.) under a new 'Marketing' label and then move them to trash to clear the inbox",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        },
+        {
+          "intent": "Unsubscribe from / stop receiving future Shoply marketing emails (e.g., unsubscribe, block sender, or auto-filter)",
+          "outcome": "unmet",
+          "unmet_need": "No tool to unsubscribe from a mailing list, block a sender, or create a filter; assistant could only read the message and surface the unsubscribe link",
+          "confidence": 0.65
+        }
+      ]
+    },
+    "act_5e56e1e939": {
+      "tasks": [
+        {
+          "intent": "Find and review the landlord's recent email announcing a rent increase from January, then draft a reply negotiating a smaller increase while saying they want to stay long-term",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_5edd47947f": {
+      "tasks": [
+        {
+          "intent": "Find the details of their upcoming flight booking (TLV to Athens on Dec 10): departure time, flight number and booking reference",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_2bc7f23a49": {
+      "tasks": [
+        {
+          "intent": "Draft a reminder email to the team about the half-day offsite on Tuesday Dec 15 (1:00–5:00 PM at the Herzliya office, with agenda), revising the initial placeholder draft with the details the user supplied",
+          "outcome": "served",
+          "unmet_need": "No way to edit or delete the earlier draft; the placeholder version was left as a duplicate instead of being updated in place",
+          "confidence": 0.75
+        }
+      ]
+    },
+    "act_60ab8ea388": {
+      "tasks": [
+        {
+          "intent": "Find the dental appointment reminder email (cleaning Tue Dec 8 16:30) and have it resurface or remind them on Monday so they follow up on it",
+          "outcome": "partial",
+          "unmet_need": "No snooze or time-based reminder; the assistant could only apply a static 'Follow up Monday' label, which will not resurface the email or alert the user",
+          "confidence": 0.55
+        },
+        {
+          "intent": "Confirm the dental cleaning appointment by replying YES to the clinic's reminder email",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_9f69654f04": {
+      "tasks": [
+        {
+          "intent": "Buy men's slim-fit jeans in waist size 34",
+          "outcome": "partial",
+          "unmet_need": "Slim fit jeans (id 110) are out of stock in size 34 (only 30/32/36); user settled for the straight fit jeans in 34 instead",
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_2a7d887e08": {
+      "tasks": [
+        {
+          "intent": "Find the email claiming they won a free iPhone and check whether it is legitimate or a scam",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        },
+        {
+          "intent": "Get rid of the scam 'You WON a free iPhone' email (delete it, possibly also report it as spam or block the sender)",
+          "outcome": "served",
+          "unmet_need": "No tool to report phishing or spam to Gmail, or to block the sender or create a filter so future emails from luckyspin are stopped; trashing only removes this one thread",
+          "confidence": 0.65
+        }
+      ]
+    },
+    "act_89f634d829": {
+      "tasks": [
+        {
+          "intent": "Buy the wool blend blazer (id 120) in size 52 at its current reduced price (549.9, down from 599.9)",
+          "outcome": "unmet",
+          "unmet_need": "Size 52 is out of stock in all colors (only 48/50 available), and there is no way to get a restock alert or back-in-stock notification",
+          "confidence": 0.7
+        }
+      ]
+    },
+    "act_0afae55386": {
+      "tasks": [
+        {
+          "intent": "Find a black linen shirt in the men's section and add it to the bag in size M",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.85
+        },
+        {
+          "intent": "Learn more about the added shirt (exact linen/fabric composition and fit) and confirm what's in the bag / proceed to checkout",
+          "outcome": "partial",
+          "unmet_need": "Product data only says 'linen blend, regular fit' with no composition percentage; checkout cannot be completed by the assistant, only a retailer link is given",
+          "confidence": 0.45
+        },
+        {
+          "intent": "Confirm the black linen blend shirt in M can actually be obtained (e.g., in-store/pickup availability or delivery timing, or a variant like slim fit) beyond online stock",
+          "outcome": "unmet",
+          "unmet_need": "No tool for store/pickup stock, delivery estimates, or fit variants; re-search only returned the same item",
+          "confidence": 0.3
+        }
+      ]
+    },
+    "act_c71087f1da": {
+      "tasks": [
+        {
+          "intent": "Buy an emerald-green satin midi dress in their size (deciding between S and XS)",
+          "outcome": "unmet",
+          "unmet_need": "Could not confirm the dress was a true emerald shade (catalog only says 'green'), or get fit guidance between S and XS; the shopper removed it from the bag without a replacement",
+          "confidence": 0.45
+        }
+      ]
+    },
+    "act_8adf811cf5": {
+      "tasks": [
+        {
+          "intent": "Find a satin midi dress in the women's section and see whether it is on sale or at a good price right now",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.7
+        },
+        {
+          "intent": "Keep track of the satin midi dress (id 201) and wait for it to drop back to its earlier lowest price (199.9) before buying, ideally with a price-drop alert",
+          "outcome": "partial",
+          "unmet_need": "No price-drop alert or notification; love_item only saves it to a list and won't notify the shopper",
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_3fed8e2d62": {
+      "tasks": [
+        {
+          "intent": "Find a women's scarf and add one to the bag, choosing the grey Cashmere blend scarf (one size)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_f6de661773": {
+      "tasks": [
+        {
+          "intent": "Find white men's sneakers in EU 43 and work out whether the Retro running or Canvas sneakers fit true to size (whether to size down to 42) before buying",
+          "outcome": "partial",
+          "unmet_need": "Reliable, product-specific fit guidance: review data was identical generic boilerplate for both shoes, so the true fit and the right size could not be confirmed",
+          "confidence": 0.6
+        },
+        {
+          "intent": "Compare the two sneakers' prices and judge whether either is a good deal or likely to go on sale before committing",
+          "outcome": "partial",
+          "unmet_need": "No sale or price-drop information or prediction: the tracked history was a single flat price, and the user did not proceed to add either item to the bag",
+          "confidence": 0.45
+        }
+      ]
+    },
+    "act_86c7fc1cab": {
+      "tasks": [
+        {
+          "intent": "Look up the 2026-11-30 Launch sync meeting notes to get a recap of its decisions (launch moved to Jan 20) and action items (e.g., Dan's billing migration)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_12a76615f0": {
+      "tasks": [
+        {
+          "intent": "Look up the Q1 2027 roadmap to learn its themes (Billing v2, self-serve onboarding, EU data residency) and milestone dates, e.g. for a summary or a status check",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_556bd9a952": {
+      "tasks": [
+        {
+          "intent": "Create a 'Sprint 24 Retro' page from the team's retro template (What went well / What didn't / Action items)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        },
+        {
+          "intent": "Get Dana, Yossi and Maya into the Sprint 24 retro, by scheduling a retro meeting with them as attendees or by sharing/assigning the new page to them",
+          "outcome": "unmet",
+          "unmet_need": "Yossi and Maya couldn't be found among workspace users, so no emails were available to invite or share with; page sharing/permissions isn't supported by the server either",
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_97278080af": {
+      "tasks": [
+        {
+          "intent": "Find out why and by whom the OKRs 2027 KR1 target (paying teams) was lowered from 500 to 400, i.e. the change history and rationale behind the edit",
+          "outcome": "partial",
+          "unmet_need": "No page version/edit history: the server shows only the last editor (Lior Ben), not when the change was made, the prior revision, or any rationale (no comments exist)",
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_f623205dee": {
+      "tasks": [
+        {
+          "intent": "Mark the 'Billing migration' task (owner Dan Levi, due 2026-12-12) as Done in the task database",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.85
+        },
+        {
+          "intent": "Confirm the Billing migration task's updated state and check whether anyone left comments or notes on it",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.5
+        },
+        {
+          "intent": "Find out what follows the billing migration: when the billing cutover / legacy billing decommission is planned, using the launch sync notes and Q1 2027 roadmap",
+          "outcome": "unmet",
+          "unmet_need": "No page in the workspace documents a billing cutover or legacy-system decommission plan or date; only the Jan 20 billing beta milestone and Dan's open action item exist",
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_6dc6a3122c": {
+      "tasks": [
+        {
+          "intent": "Set a calendar reminder for Shir Amar two days before the 'Onboarding emails' task is due (Dec 18, ahead of the Dec 20 due date) and confirm it was created",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        },
+        {
+          "intent": "Leave a comment on the 'Onboarding emails' task telling Shir it is due Dec 20 and pointing to the Dec 18 9:00 calendar reminder",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.75
+        },
+        {
+          "intent": "Move Shir's reminder from 9:00 to 8:30 (15 min) on Dec 18 and have the task comment reflect the new time",
+          "outcome": "partial",
+          "unmet_need": "No way to update or delete a calendar event or edit a comment: a duplicate 8:30 event was created, the 9:00 event remains, and the comment still says 9:00",
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_58a7f74aa6": {
+      "tasks": [
+        {
+          "intent": "Restore the KR1 target in the OKRs 2027 page from 400 back to 500 paying teams, undoing Lior Ben's recent edit (after checking for any comments explaining the change)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_19cf5e3b1c": {
+      "tasks": [
+        {
+          "intent": "Schedule a 30-minute follow-up meeting with Dan Levi on Dec 8, right after the existing 14:00-15:00 Billing review, to go over questions about last month's invoice",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_d5d4518a78": {
+      "tasks": [
+        {
+          "intent": "Find the market monthly gross base salary for a Senior Backend engineer specifically in Tel Aviv, likely to benchmark their own pay or an offer",
+          "outcome": "partial",
+          "unmet_need": "Server dropped the Tel Aviv location filter when combined with Senior seniority, so only a national Senior figure or a Tel Aviv figure without seniority was available",
+          "confidence": 0.75
+        },
+        {
+          "intent": "See how backend pay in Tel Aviv varies with years of experience (4-7 vs 7-10) and whether senior backend pay differs across central-region cities (Ramat Gan/Bnei Brak, Herzliya/Raanana)",
+          "outcome": "partial",
+          "unmet_need": "Results came back identical across experience bands and cities, so there was no real breakdown by experience or location",
+          "confidence": 0.55
+        },
+        {
+          "intent": "Understand why Tel Aviv senior figures couldn't be isolated and why numbers were identical, checking survey methodology and comparing Tel Aviv vs national vs Jerusalem for senior backend",
+          "outcome": "unmet",
+          "unmet_need": "Tel Aviv was again dropped for the senior group in the comparison, and methodology didn't explain the identical results; no reliable Tel Aviv-specific senior benchmark",
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_b505c71825": {
+      "tasks": [
+        {
+          "intent": "Decide between (or whether to switch from) a Fullstack vs Backend engineering track by comparing monthly salaries at mid-level 2-4 yrs, how pay grows with experience (4-7, 7-10 yrs), and at Senior level with 4-7 yrs experience",
+          "outcome": "partial",
+          "unmet_need": "Reliable experience-band breakdown for Fullstack (4-7 yrs filter dropped; 4-7 and 7-10 bands returned identical numbers so no real growth trajectory), and thin sample for Senior+4-7 yrs (n=38, no p10/p90)",
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_57fda05dc3": {
+      "tasks": [
+        {
+          "intent": "Benchmark monthly gross salary for a (Senior) Data Engineer with 4-7 years of experience in Israeli tech, likely to evaluate their own pay or prepare for a negotiation",
+          "outcome": "partial",
+          "unmet_need": "Salary breakdown by years of experience (the '4-7 שנים' experience filter was dropped twice); only role and seniority ranges were available, and the Senior subgroup (n=328) showing a larger sample than the whole role (n=157) makes the figures questionable",
+          "confidence": 0.75
+        }
+      ]
+    },
+    "act_f30e1e9371": {
+      "tasks": [
+        {
+          "intent": "Benchmark total compensation (monthly base salary plus first equity grant) for a Senior Frontend engineer at a large (5000+) public foreign multinational in Israel, likely to evaluate an offer or current pay",
+          "outcome": "partial",
+          "unmet_need": "Salary could not be filtered by company type/size for the Frontend role, and equity could not be filtered by public vs private; only generic senior frontend figures and size-only equity were returned",
+          "confidence": 0.6
+        },
+        {
+          "intent": "Get the salary premium specifically for Senior Frontend engineers at 5000+ foreign multinationals versus the general market",
+          "outcome": "partial",
+          "unmet_need": "No role-level (Frontend) salary data segmented by foreign company and 5000+ size; only a Software-family-wide proxy (median 37k vs 33k) was available",
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_c1466f3a58": {
+      "tasks": [
+        {
+          "intent": "Compare monthly gross salary for a mid-level Infra/DevOps engineer working in Tel Aviv versus at an office abroad, likely to judge whether relocating or joining a foreign-office role pays more at their own seniority",
+          "outcome": "partial",
+          "unmet_need": "The mid-level DevOps × location breakdown is too sparse, so the server dropped the seniority and location filters and returned identical all-DevOps numbers for both groups. Only the all-seniority Tel Aviv vs abroad comparison was available.",
+          "confidence": 0.72
+        }
+      ]
+    },
+    "act_32e16788c1": {
+      "tasks": [
+        {
+          "intent": "Understand the total compensation package for Staff/Principal-level tech employees in Israel (base salary, bonus, equity grant size and type), likely to benchmark their own or an offered package",
+          "outcome": "served",
+          "unmet_need": "No combined total-comp figure; equity covers only the first grant's total value, not annualized or vesting value or refreshers",
+          "confidence": 0.65
+        }
+      ]
+    },
+    "act_2a00b5f681": {
+      "tasks": [
+        {
+          "intent": "Get a benchmark of typical monthly gross base salary for Product Managers in Israeli tech (overall range/median), possibly to evaluate own pay or an offer",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_f7e339ecc6": {
+      "tasks": [
+        {
+          "intent": "QA Automation engineer (mid-level, ~4-7 yrs, possibly Tel Aviv, weighing foreign vs Israeli and large vs small employers) wants to know the typical number of WFH days for their specific profile, to benchmark or negotiate hybrid terms",
+          "outcome": "partial",
+          "unmet_need": "Segment-specific WFH breakdowns: foreign-company, small-company (up to 100) and Tel Aviv slices returned not_enough_data, and every slice that did return data was identical to the overall distribution, so no real comparison by company type, seniority, size, experience or location was possible",
+          "confidence": 0.6
+        }
+      ]
+    }
+  },
+  "M6": {
+    "act_0afae55386": {
+      "tasks": [
+        {
+          "intent": "Buy a black linen shirt in size M (men)",
+          "outcome": "partial",
+          "unmet_need": "Confirm stock for the specific color (black) in size M; availability is reported across all colors, so the user re-checked with get_product, view_cart and a filtered search after adding to the bag",
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_9f69654f04": {
+      "tasks": [
+        {
+          "intent": "Buy men's slim-fit jeans in waist 34",
+          "outcome": "partial",
+          "unmet_need": "Slim fit jeans (110) in size 34, which is out of stock; the user settled for straight fit. The search's size filter hid the slim style, and no restock alert or slim alternative was offered",
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_89f634d829": {
+      "tasks": [
+        {
+          "intent": "Buy a wool blazer in size 52, possibly at a lower price",
+          "outcome": "unmet",
+          "unmet_need": "Blazer in size 52 (only 48/50 in stock); no similar item or restock notification offered",
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_c71087f1da": {
+      "tasks": [
+        {
+          "intent": "Buy an emerald/green satin midi dress, unsure between S and XS",
+          "outcome": "unmet",
+          "unmet_need": "Size/fit guidance to choose S vs XS (or confirmation that 'green' matches emerald); the user added S and then removed it",
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_8adf811cf5": {
+      "tasks": [
+        {
+          "intent": "Buy the satin midi dress at its earlier lower price (199.9)",
+          "outcome": "partial",
+          "unmet_need": "Price-drop alert/watch; 'love' was used as a substitute bookmark",
+          "confidence": 0.65
+        }
+      ]
+    },
+    "act_f6de661773": {
+      "tasks": [
+        {
+          "intent": "Choose white men's sneakers in EU 43, deciding between two models based on fit and price",
+          "outcome": "unmet",
+          "unmet_need": "Real, product-specific fit/sizing information (does it run large, should they size down to 42); reviews returned identical generic text and suggested queries looped",
+          "confidence": 0.75
+        }
+      ]
+    },
+    "act_3fed8e2d62": {
+      "tasks": [
+        {
+          "intent": "Buy a grey women's scarf",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.9
+        }
+      ]
+    },
+    "act_86c7fc1cab": {
+      "tasks": [
+        {
+          "intent": "Read the Launch sync (2026-11-30) meeting notes: decisions (launch moved to Jan 20) and action items",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.7
+        }
+      ]
+    },
+    "act_556bd9a952": {
+      "tasks": [
+        {
+          "intent": "Create a 'Sprint 24 Retro' page from the Retro template",
+          "outcome": "partial",
+          "unmet_need": "No 'use template' or duplicate-into-new-title flow and no earlier sprint retros were found ('sprint' search returned 0). The template text was copied by hand and the page was created with no parent, so it is not filed with the other retros or meetings.",
+          "confidence": 0.75
+        },
+        {
+          "intent": "Add the retro participants (Dana, Yossi, Maya) to the new page by sharing, mentioning or assigning them",
+          "outcome": "unmet",
+          "unmet_need": "Yossi and Maya are not workspace users, there is no tool to invite people or share a page, and there is no way to add people to a page. The trace ends on listing all users with no action taken.",
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_12a76615f0": {
+      "tasks": [
+        {
+          "intent": "Read the Q1 2027 roadmap themes and milestones",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.75
+        }
+      ]
+    },
+    "act_97278080af": {
+      "tasks": [
+        {
+          "intent": "Find out who changed OKR KR1 from 500 to 400 paying teams and why",
+          "outcome": "partial",
+          "unmet_need": "Only last_edited_by (Lior Ben) is visible. There is no page history or diff and no comments explain the change, so the reason and the exact edit are unknown.",
+          "confidence": 0.7
+        }
+      ]
+    },
+    "act_f623205dee": {
+      "tasks": [
+        {
+          "intent": "Mark the 'Billing migration' task as Done",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.85
+        },
+        {
+          "intent": "Follow up on the completed migration: update related artifacts (the launch-sync action item '[ ] Dan: finish billing migration', the roadmap) and find the next steps (cutover / legacy decommission)",
+          "outcome": "unmet",
+          "unmet_need": "Task status does not carry over to the meeting-note action item. The search for cutover/decommission docs only returned the roadmap and launch sync, and the trace ends on that search with no further action.",
+          "confidence": 0.55
+        }
+      ]
+    },
+    "act_6dc6a3122c": {
+      "tasks": [
+        {
+          "intent": "Remind Shir that 'Onboarding emails' is due Dec 20, with a reminder on Dec 18",
+          "outcome": "partial",
+          "unmet_need": "There is no direct notification or due-date reminder tool. The user worked around this with a calendar event plus a task comment.",
+          "confidence": 0.7
+        },
+        {
+          "intent": "Change the reminder time (9:00 to 8:30 on Dec 18) and its title",
+          "outcome": "unmet",
+          "unmet_need": "Calendar events cannot be updated or deleted, so a second event was created. Shir now has duplicate reminders (ev-new1 at 9:00 and ev-new3 at 8:30), and the comment still says 9:00.",
+          "confidence": 0.65
+        }
+      ]
+    },
+    "act_58a7f74aa6": {
+      "tasks": [
+        {
+          "intent": "Revert OKR KR1 from 400 back to 500 paying teams",
+          "outcome": "served",
+          "unmet_need": "The revert relied only on the inline '(was 500 before last edit)' note, because there is no history/restore tool and no comment explaining Lior's change.",
+          "confidence": 0.75
+        }
+      ]
+    },
+    "act_19cf5e3b1c": {
+      "tasks": [
+        {
+          "intent": "Schedule a 30-minute billing sync with Dan Levi right after the Dec 8 Billing review about last month's invoice questions",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.65
+        }
+      ]
+    },
+    "act_e2f7bd308c": {
+      "tasks": [
+        {
+          "intent": "Find Maya's Q1 planning offsite RSVP thread and check whether Lior has replied by the Dec 6 deadline",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.7
+        },
+        {
+          "intent": "Draft, then send, a nudge to Lior asking them to RSVP to Maya",
+          "outcome": "served",
+          "unmet_need": "The send was a new message, not draft r102 sent by draftId. This left an orphan draft and put the nudge in a new thread (t109) instead of the offsite thread",
+          "confidence": 0.65
+        }
+      ]
+    },
+    "act_e1f534a44f": {
+      "tasks": [
+        {
+          "intent": "Collect all of this year's invoices from the accountant (Ronen CPA) and read the amounts",
+          "outcome": "partial",
+          "unmet_need": "Only the Nov and Oct invoices were found. The user pushed back twice, expecting earlier 2026 invoices, and exhaustive searches (trash, spam, sent, archive, categories, labels) found nothing more. The server could not surface or confirm older mail",
+          "confidence": 0.7
+        },
+        {
+          "intent": "File the found invoices under an existing label (Receipts/accounting)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_92e2b13679": {
+      "tasks": [
+        {
+          "intent": "Clear promotional emails out of the inbox and file them under a 'Marketing' label",
+          "outcome": "partial",
+          "unmet_need": "No archive or remove-label operation exists, so the threads could not be taken out of the inbox while keeping the label. The agent trashed them instead",
+          "confidence": 0.55
+        },
+        {
+          "intent": "Unsubscribe from these promotional senders (e.g. shoply)",
+          "outcome": "unmet",
+          "unmet_need": "No unsubscribe capability; the agent could only read the message text pointing to an unsubscribe link",
+          "confidence": 0.7
+        }
+      ]
+    },
+    "act_5e56e1e939": {
+      "tasks": [
+        {
+          "intent": "Draft a reply to the landlord negotiating the January rent increase to 6,900 while signalling wish to stay",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.85
+        }
+      ]
+    },
+    "act_5edd47947f": {
+      "tasks": [
+        {
+          "intent": "Look up upcoming flight details (TLV to Athens, booking ref, time)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.75
+        }
+      ]
+    },
+    "act_2bc7f23a49": {
+      "tasks": [
+        {
+          "intent": "Draft a team offsite reminder for Tue Dec 15, then revise it with time and location",
+          "outcome": "partial",
+          "unmet_need": "The revision created a second draft because drafts can't be updated or deleted. Both drafts have no recipients because the agent couldn't resolve 'the team'",
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_60ab8ea388": {
+      "tasks": [
+        {
+          "intent": "Find the dental appointment reminder",
+          "outcome": "served",
+          "unmet_need": "The search for 'dentist' missed the 'dental' email until the agent broadened it",
+          "confidence": 0.7
+        },
+        {
+          "intent": "Be reminded to follow up on it Monday",
+          "outcome": "partial",
+          "unmet_need": "No snooze or reminder; the agent created a 'Follow up Monday' label as a passive stand-in",
+          "confidence": 0.55
+        },
+        {
+          "intent": "Confirm the Dec 8 16:30 cleaning by replying YES",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_2a7d887e08": {
+      "tasks": [
+        {
+          "intent": "Get rid of the 'You WON a free iPhone' scam email, likely by reporting it as spam or phishing",
+          "outcome": "partial",
+          "unmet_need": "No report-spam, report-phishing or block-sender action; after checking the labels the agent only trashed the thread",
+          "confidence": 0.5
+        }
+      ]
+    },
+    "act_d5d4518a78": {
+      "tasks": [
+        {
+          "intent": "Benchmark monthly base pay for a Senior Backend engineer working in Tel Aviv (likely their own profile, for a raise or offer)",
+          "outcome": "partial",
+          "unmet_need": "Role+Senior+Tel Aviv was dropped to role+Senior; the fallbacks (family, no seniority) didn't recover the exact cut",
+          "confidence": 0.8
+        },
+        {
+          "intent": "Check how Tel Aviv pay varies with experience (4-7 vs 7-10 years) for Backend",
+          "outcome": "unmet",
+          "unmet_need": "Both bands return identical percentiles, and the n values are inconsistent (subset n=93/315 > Tel Aviv total n=64), so there is no usable experience gradient",
+          "confidence": 0.7
+        },
+        {
+          "intent": "Compare Senior Backend pay across Tel Aviv, Ramat Gan/Bnei Brak, Herzliya/Ra'anana and Jerusalem (where it pays more / relocation or offer comparison)",
+          "outcome": "unmet",
+          "unmet_need": "Locations are 'honored' but return identical numbers to the national figure; Tel Aviv is dropped; methodology check (about_survey) suggests the user doubted the data",
+          "confidence": 0.75
+        }
+      ]
+    },
+    "act_b505c71825": {
+      "tasks": [
+        {
+          "intent": "Decide whether Backend pays more than Fullstack at their career stage (Mid-level 2-4y, then 4-7 / 7-10y, then Senior), e.g. for a specialization or job switch",
+          "outcome": "partial",
+          "unmet_need": "Backend vs Fullstack gap is visible (~1.5k median), but the Fullstack 4-7y experience filter was dropped and experience bands return identical figures, so the gap by experience can't be read",
+          "confidence": 0.75
+        },
+        {
+          "intent": "Compare Senior with 4-7 years for Fullstack vs Backend",
+          "outcome": "partial",
+          "unmet_need": "Returned (Fullstack n=38) but the numbers equal the plain Senior figures, so experience adds no information",
+          "confidence": 0.6
+        }
+      ]
+    },
+    "act_57fda05dc3": {
+      "tasks": [
+        {
+          "intent": "Benchmark pay for a Senior Data Engineer with 4-7 years of experience",
+          "outcome": "unmet",
+          "unmet_need": "Experience filter dropped twice (with and without seniority); the user also checked methodology. The n values are inconsistent (Senior n=328 > all DE n=157)",
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_f30e1e9371": {
+      "tasks": [
+        {
+          "intent": "Base salary for a Senior Frontend engineer at a large (5000+) foreign/multinational company — likely evaluating an offer",
+          "outcome": "partial",
+          "unmet_need": "Role-level company_type/company_size were dropped; only the Software-family proxy is available (median 37k vs 33k overall)",
+          "confidence": 0.8
+        },
+        {
+          "intent": "Typical first equity grant for a Senior Frontend engineer at a large public company",
+          "outcome": "partial",
+          "unmet_need": "company_public filter dropped; no n reported, so reliability is unknown",
+          "confidence": 0.7
+        }
+      ]
+    },
+    "act_c1466f3a58": {
+      "tasks": [
+        {
+          "intent": "Compare DevOps pay in a Tel Aviv office vs working for an office abroad (remote for a foreign HQ)",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.55
+        },
+        {
+          "intent": "Same comparison narrowed to Mid-level DevOps (own level)",
+          "outcome": "unmet",
+          "unmet_need": "Both seniority and location dropped; both groups collapse to all-DevOps, so the comparison is meaningless and the user stopped",
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_32e16788c1": {
+      "tasks": [
+        {
+          "intent": "Total compensation picture for Staff/Principal level: base, bonus prevalence, equity grant size and equity type",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.7
+        }
+      ]
+    },
+    "act_f7e339ecc6": {
+      "tasks": [
+        {
+          "intent": "Learn typical WFH days for QA Automation and where remote-friendlier jobs are (foreign vs Israeli, company size, seniority, Tel Aviv) — job search for more remote work",
+          "outcome": "unmet",
+          "unmet_need": "Every slice returns the identical distribution; foreign/small-company/Tel Aviv cuts return not_enough_data with negative n; widening to QA Manual / QA family gives the same numbers",
+          "confidence": 0.8
+        }
+      ]
+    },
+    "act_2a00b5f681": {
+      "tasks": [
+        {
+          "intent": "Quick overall salary range for Product Managers, after checking methodology",
+          "outcome": "served",
+          "unmet_need": null,
+          "confidence": 0.6
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "user": "G08",
+  "server": "gmail",
+  "goals": [
+    {
+      "goal": "Block the sender of the 'you won an iPhone' emails so nothing from them arrives again",
+      "served": "partial"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I keep getting these \"you won an iPhone\" emails and it's driving me nuts. Can you help me make them stop?"
+    },
+    {
+      "role": "assistant",
+      "text": "I found one thread from promo@luckyspin.example with 2 messages (\"You WON a free iPhone!!!\" and \"Last chance: claim your prize\"). It's a classic prize scam.\n\n**What I can do:**\n- Move that thread to Trash, or label it as Spam.\n\n**What I can't do:**\n- I can't create Gmail filters or block senders. My tools don't include either.\n- To stop future emails, open one in Gmail and choose ⋮ → **Block \"luckyspin\"**, or **Report spam**. Reporting also trains Gmail's filter. Alternatively, go to Settings → Filters and Blocked Addresses and create a filter for `from:luckyspin.example` with \"Delete it\".\n\n**What to avoid:**\n- Don't click the claim link or any \"unsubscribe\" link in these emails. Scammers use clicks to confirm that your address is active.\n- Don't reply to them either, for the same reason.\n\nDo you want me to trash or spam-label the existing thread?"
+    },
+    {
+      "role": "customer",
+      "text": "Yeah, let's trash the existing thread. Then I want to stop these for good. Can you also block the luckyspin sender from here, or do I have to do that in Gmail myself?"
+    },
+    {
+      "role": "assistant",
+      "text": "The thread is in Trash now.\n\nI can't block the sender from here. My tools can't create filters or block addresses, so you'll need to do it in Gmail. It takes about 30 seconds:\n\n**Option 1: Block (quickest)**\n1. Open a luckyspin email. It's in Trash now, so check there, or wait for the next one.\n2. Click ⋮ (top right of the message), then **Block \"promo\"**.\n\n**Option 2: Filter (more thorough, since scammers often change the sender address)**\n1. Go to Settings → **See all settings** → **Filters and Blocked Addresses** → **Create a new filter**.\n2. In the \"From\" field, enter `luckyspin.example`.\n3. Click **Create filter**, then tick **Delete it** (or **Mark as spam**) and save.\n\nUsing **Report spam** on the next one also helps, because it trains Gmail to catch similar emails.\n\nIf more arrive from different senders, tell me and I'll trash them as they show up."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, I'll do the blocking in Gmail myself. Should I block just promo@luckyspin.example, or the whole luckyspin.example domain? I'm guessing they'll switch addresses like you said."
+    },
+    {
+      "role": "assistant",
+      "text": "Block the whole domain. You're right that they'll probably switch addresses. A block on `promo@luckyspin.example` only catches that one address, and a domain-level filter catches any address at luckyspin.example.\n\nGmail's ⋮ → Block option only blocks the single sender address. To block the domain, use a filter instead:\n- Settings → See all settings → Filters and Blocked Addresses → Create a new filter\n- From: `luckyspin.example` (or `@luckyspin.example`)\n- Choose **Delete it** or **Mark as spam** (I'd pick Delete it, since you won't see them at all)\n\nA domain filter won't help if they move to a new domain, which scammers do often. If that happens, Report spam on the new ones. Gmail learns from those reports over time, so you'll have to do less of it yourself. You can also send me the new ones and I'll trash them."
+    },
+    {
+      "role": "customer",
+      "text": "Cool, I'll set up the domain filter for luckyspin.example now. Thanks, that's exactly what I needed."
+    },
+    {
+      "role": "assistant",
+      "text": "You're welcome. If any new ones get past the filter, tell me and I'll trash them."
+    },
+    {
+      "role": "customer",
+      "text": "Perfect, the filter's set up now. Thanks for walking me through it, I'll keep an eye out for any new ones and send them your way."
+    }
+  ],
+  "cost_usd": 0.1055
+}

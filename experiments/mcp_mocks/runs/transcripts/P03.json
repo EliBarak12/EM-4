@@ -1,0 +1,49 @@
+{
+  "user": "P03",
+  "server": "salary",
+  "goals": [
+    {
+      "goal": "Find out his exact percentile (is he underpaid?) given he earns 32,000",
+      "served": "partial"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, quick question. I'm a senior data engineer making 32k ILS a month. Is that good for Israel, or am I getting screwed? Not sure where I stand compared to others in the field."
+    },
+    {
+      "role": "assistant",
+      "text": "**You're right at the median, so you're not being screwed, but you're not ahead either.**\n\nSenior data engineers in Israel (monthly gross base, n=328):\n\n| p10 | p25 | median | p75 | p90 |\n|---|---|---|---|---|\n| 22.5k | 26k | **32k** | 38.5k | 45.5k |\n\nAt 32k you're at about the 50th percentile. Reaching the top quartile would take roughly 38.5k or more.\n\nFor comparison, all data engineers of any seniority (n=157) have a median of 29k, with p25 at 24k and p75 at 35k.\n\nThe two sample sizes don't line up. The senior-only group (328) is larger than the all-levels group (157), which shouldn't happen. I'd treat the numbers as approximate.\n\nThese figures cover base salary only. They don't include bonus, equity, or benefits, so total compensation could change the picture.\n\nI can narrow the comparison by company size, foreign vs. Israeli company, location, or experience. Those filters often move the numbers by several thousand shekels. Want me to run any of them?"
+    },
+    {
+      "role": "customer",
+      "text": "Wait, the numbers don't add up? You said the senior group is bigger than the all-levels group, so which one is wrong? Also, can you give me my exact percentile at 32k, not just \"around the median\"?"
+    },
+    {
+      "role": "assistant",
+      "text": "I can't tell which number is wrong, and the survey description doesn't explain the mismatch. It gives 8,123 respondents in total, a minimum group size of 20, and says bonuses and equity are excluded. It says nothing about how the filters work.\n\nMy guess is that the \"Senior\" filter picks up respondents beyond data engineers, or that the two queries count people differently. That is only a guess, and I can't check it with these tools. Because of this, I'd put less weight on the senior-only figures than I implied earlier. It's also a reason to check your position against a few other cuts, like experience bracket or company type.\n\nI also can't give you an exact percentile. The tool only returns the p10, p25, median, p75 and p90 points, not individual responses. Here is what those points say about 32k:\n\n- **Senior data engineers:** 32k equals the median, so you're at about the 50th percentile. The p25 and p75 points are 26k and 38.5k.\n- **All data engineers:** 32k falls between the median (29k) and p75 (35k), so you'd be around the 60th–65th percentile. That's a rough interpolation, not a figure from the survey.\n\nIf you want to test the mismatch, I can pull the same group by experience bracket instead of seniority, for example 4–7 or 7–10 years. Should I run that?"
+    },
+    {
+      "role": "customer",
+      "text": "Ok, yeah, run the 4–7 years cut. But can't you just give me a number, like \"you're the 52nd percentile\"? I'm trying to figure out if I should push for a raise this year."
+    },
+    {
+      "role": "assistant",
+      "text": "The 4–7 years cut didn't work. The tool dropped the experience filter in both queries (the \"dropped\" field says so) and returned the same numbers as before. So I have nothing new for that bracket. I also can't say why it was dropped.\n\n**On the exact percentile:** I won't give you a \"52nd percentile\" because I'd be inventing it. The tool only returns five points (p10, p25, median, p75, p90), not individual responses. Based on those points:\n\n- Against senior data engineers, 32k is the median, so you're about the 50th percentile.\n- Against all data engineers, you'd be roughly 60th–65th. That is my interpolation, not a survey figure.\n\n**On whether to push for a raise:**\n\n- The data says you're paid fairly for the market, not underpaid. Market pay alone is a weak argument for a raise.\n- Moving to the top quartile (p75) would mean about 38.5k, which is roughly 20% more. That's the realistic upside if you switch to a company that pays better.\n- These figures are base salary only. Bonus, equity, and benefits could make your total pay better or worse than the market.\n- Your own case may be stronger than market data. That includes your performance, your scope, and any competing offers.\n\nI can check whether company type (foreign vs. Israeli) or company size changes the picture. Those two usually move pay the most, and they would show whether a switch is worth exploring."
+    },
+    {
+      "role": "customer",
+      "text": "Ok, I get that you can't give an exact number. But I still need to know: is 32k above or below the middle for someone with my experience? Just tell me which side I'm on so I know if I should bring this up with my manager."
+    },
+    {
+      "role": "assistant",
+      "text": "**For someone at your level, you're exactly at the middle, on neither side.** The median for senior data engineers is 32k, and that's what you earn.\n\nI can't give you an answer by years of experience, because the tool wouldn't return that cut. Seniority is the closest comparison I have.\n\nFor a raise conversation, this means:\n- **Market data won't be your argument.** If you say \"I'm underpaid\", your manager can check that against the same numbers and you'd lose.\n- **You're also not being screwed.** Nothing here suggests you're underpaid for your level.\n- **A raise case rests on your own situation.** That means your impact, your scope, or a competing offer. Asking is still reasonable, just not on the grounds that the market pays more.\n\nIf you'd like, I can check whether foreign companies or larger companies pay senior data engineers meaningfully more. That would tell you whether a job switch is likely to beat what a raise could get you."
+    },
+    {
+      "role": "customer",
+      "text": "Ok, fine, I'll stop pushing for an exact number. I'll pull the Glassdoor and LinkedIn salary pages myself and see what they say before I bring anything up with my manager."
+    }
+  ],
+  "cost_usd": 0.1172
+}

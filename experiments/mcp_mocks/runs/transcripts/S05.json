@@ -1,0 +1,33 @@
+{
+  "user": "S05",
+  "server": "shop",
+  "goals": [
+    {
+      "goal": "Get notified automatically when the satin midi dress drops below 200 ILS",
+      "served": "partial"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I've had my eye on that satin midi dress for a while. It looks great, but I really don't want to pay full price for it. Any chance you could let me know when it drops under 200 ILS?"
+    },
+    {
+      "role": "assistant",
+      "text": "I can't send alerts. I only act when you message me, so I can't watch the price and notify you when it drops.\n\nHere's where the Satin midi dress (green or black) stands today:\n- **Current price:** 229.90 ILS, not on sale.\n- **Price history:** It has been 229.90, then 199.90, then 229.90 again. So it has dipped to 199.90 before, but that is still not *under* 200.\n\nIf you want to keep an eye on it, I can:\n- Mark it as loved so it's easy to find later.\n- Check the price again whenever you ask. Just message me, for example \"check the satin dress\".\n\nOther dresses in the catalog that are already under 200:\n- **Linen wrap dress:** 199.90, down from 259.90 (beige or white).\n- **Knit maxi dress:** 179.90 (brown).\n\nWant me to love the satin dress, or look at either of those?"
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, that's annoying. Since you can't send alerts, could you at least love the green one so I can find it easily later? And if it's ever at 199.90 again, can you tell me the next time I ask about it?"
+    },
+    {
+      "role": "assistant",
+      "text": "I loved the Satin midi dress (ID 201). The tool marks the whole product, not one color, so I can't flag only the green. It's saved either way.\n\nI can't carry anything over between conversations. Next time you ask, I'll check the live price then, and I won't remember this request unless you mention it. Just say \"check the satin dress\" and I'll tell you if it's under 200. One note: 199.90 counts as under 200."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, thanks anyway. I'll just check back myself, and if the price drops I'll probably pounce on it. Have a good one!"
+    }
+  ],
+  "cost_usd": 0.0344
+}

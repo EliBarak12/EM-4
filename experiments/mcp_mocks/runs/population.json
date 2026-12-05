@@ -1,0 +1,185 @@
+{
+  "shop": [
+    {
+      "need": "Wanted size out of stock, with no alternative, similar item, or restock notification",
+      "users": [
+        "act_9f69654f04",
+        "act_89f634d829"
+      ],
+      "evidence": "check_size_availability returned available:false (110 in size 34; 120 in size 52). find_similar was never offered or used. One user downgraded to a different fit; the other abandoned the purchase."
+    },
+    {
+      "need": "Trustworthy, product-specific fit and size guidance",
+      "users": [
+        "act_f6de661773",
+        "act_c71087f1da"
+      ],
+      "evidence": "find_reviews returned the identical boilerplate 'runs slightly large' for different products, and the suggested queries recurse ('review fit review fit'). All descriptions just say 'Regular fit.' One user compared sizes S/XS and then removed the item; the other ended on price checks without buying."
+    },
+    {
+      "need": "Price-drop alert / wait for a sale",
+      "users": [
+        "act_8adf811cf5",
+        "act_89f634d829"
+      ],
+      "evidence": "Both users called check_price and saw lower prices in the history (199.9; 599.9 earlier). One used love_item instead of buying. There is no watch/alert tool."
+    },
+    {
+      "need": "Stock confirmation for a specific color and size",
+      "users": [
+        "act_0afae55386"
+      ],
+      "evidence": "check_size_availability lists inStockSizes across all colors. After add_to_cart the user re-checked via get_product, view_cart, and a search filtered by black+M."
+    }
+  ],
+  "notion": [
+    {
+      "need": "Page edit history: who changed what, when and why, with diff and restore",
+      "users": [
+        "act_97278080af",
+        "act_58a7f74aa6"
+      ],
+      "evidence": "Both users investigated the OKR KR1 change from 500 to 400: they fetched the page (last_edited_by Lior Ben only) and checked comments, which were empty. One stopped there; the other reverted using only the inline 'was 500' note."
+    },
+    {
+      "need": "Notify or remind a teammate, and edit or delete calendar events",
+      "users": [
+        "act_6dc6a3122c"
+      ],
+      "evidence": "Reminder built from a calendar event plus a task comment. The time change produced a second event (ev-new1 at 9:00 and ev-new3 at 8:30 both exist), and the comment was left pointing to 9:00."
+    },
+    {
+      "need": "Add people to a page: share, mention or assign, and invite non-members",
+      "users": [
+        "act_556bd9a952"
+      ],
+      "evidence": "After creating the Sprint 24 Retro page, the user looked up Dana (found), then Yossi and Maya (0 results), then listed all users. No tool exists to attach people to a page, and the trace ends with no action."
+    },
+    {
+      "need": "Create pages from a template in the right location",
+      "users": [
+        "act_556bd9a952"
+      ],
+      "evidence": "Search retries (retro template → sprint retro → retro → sprint, last with 0 results), template content copied by hand, and the page created with no parent."
+    },
+    {
+      "need": "Keep related artifacts in sync after a task status change, and find follow-up work",
+      "users": [
+        "act_f623205dee"
+      ],
+      "evidence": "Billing migration was marked Done, then the user re-fetched it, checked comments (empty), fetched the launch-sync notes (unchecked action item for Dan) and the roadmap, and searched 'billing cutover legacy decommission' (only generic pages). The trace ends with no action."
+    }
+  ],
+  "gmail": [
+    {
+      "need": "Archive or remove labels from a thread (take it out of the inbox without deleting it)",
+      "users": [
+        "act_92e2b13679"
+      ],
+      "evidence": "label_thread can only add labels, so after adding Marketing the threads stayed in INBOX. The agent then trashed them, destroying what it had just filed. The label-then-trash pattern only makes sense as a workaround."
+    },
+    {
+      "need": "Unsubscribe from senders",
+      "users": [
+        "act_92e2b13679"
+      ],
+      "evidence": "18s after the cleanup the user asked something new. The agent read m03 in FULL format, whose snippet mentions an unsubscribe link, and the trace ends with no action."
+    },
+    {
+      "need": "Report spam or phishing, or block a sender",
+      "users": [
+        "act_2a7d887e08",
+        "act_92e2b13679"
+      ],
+      "evidence": "Before trashing the scam it called list_labels, apparently looking for a Spam option, but trash was the only option. The promo sender also can only be trashed, never blocked."
+    },
+    {
+      "need": "Snooze or time-based follow-up reminders",
+      "users": [
+        "act_60ab8ea388"
+      ],
+      "evidence": "It created a 'Follow up Monday' label right after finding the appointment email: a static label standing in for a snooze or reminder."
+    },
+    {
+      "need": "Draft lifecycle: update, delete, or send an existing draft as part of the original thread",
+      "users": [
+        "act_2bc7f23a49",
+        "act_e2f7bd308c"
+      ],
+      "evidence": "act_2bc7f23a49 created r111 as a second draft instead of editing r104. act_e2f7bd308c drafted r102, then sent a separate new message (m108, new thread t109) instead of sending the draft by draftId. Both left orphan drafts."
+    },
+    {
+      "need": "Resolve recipients and groups ('my team') for outgoing mail",
+      "users": [
+        "act_2bc7f23a49"
+      ],
+      "evidence": "Both offsite drafts were created with no 'to' field; there is no contacts or distribution-list lookup."
+    },
+    {
+      "need": "Reliable, complete search recall (synonyms, Boolean queries, older or archived mail)",
+      "users": [
+        "act_e1f534a44f",
+        "act_60ab8ea388",
+        "act_e2f7bd308c"
+      ],
+      "evidence": "act_e1f534a44f: over 10 escalating searches (trash, spam, sent, Receipts label, categories, a pre-October date range) after two user pushbacks, and only the Oct and Nov invoices were ever found. act_60ab8ea388: 'dentist' returned nothing though the email says 'dental'. act_e2f7bd308c: 'offsite (invite OR RSVP)' returned nothing while 'offsite' found the thread."
+    }
+  ],
+  "salary": [
+    {
+      "need": "Personal-profile benchmarks: role + seniority combined with one more attribute (location, experience, company type/size)",
+      "users": [
+        "act_d5d4518a78",
+        "act_57fda05dc3",
+        "act_f30e1e9371",
+        "act_c1466f3a58",
+        "act_b505c71825"
+      ],
+      "evidence": "Filters are silently dropped even where comparable cuts are honored (Backend+Senior+Tel Aviv dropped while Ramat Gan n=118 kept; DevOps Mid-level+location both dropped; DE experience dropped twice; Frontend Senior company_type/size dropped but kept at family level). Users retried with alternate filter combos, then fell back to coarser groups."
+    },
+    {
+      "need": "Slices that actually differentiate: honored filters should change the numbers (location, experience, seniority, company type for salary and WFH)",
+      "users": [
+        "act_d5d4518a78",
+        "act_b505c71825",
+        "act_f7e339ecc6"
+      ],
+      "evidence": "Identical percentiles across Tel Aviv/Ramat Gan/Herzliya; identical 4-7 vs 7-10y bands; Fullstack Senior equals Software-family Senior; all 8 QA WFH slices give 6/14/41/27/7/5. Users kept varying one filter at a time, suggesting they were looking for any difference."
+    },
+    {
+      "need": "Effect of years of experience on pay within a role/seniority",
+      "users": [
+        "act_57fda05dc3",
+        "act_b505c71825",
+        "act_d5d4518a78"
+      ],
+      "evidence": "Experience is either dropped (DE, Fullstack 4-7) or returns numbers equal to the parent group."
+    },
+    {
+      "need": "Foreign/multinational and abroad-office employer comparisons (pay, equity, WFH)",
+      "users": [
+        "act_f30e1e9371",
+        "act_c1466f3a58",
+        "act_f7e339ecc6"
+      ],
+      "evidence": "company_type dropped for Frontend Senior; abroad-office location dropped at Mid-level; QA + foreign company returns not_enough_data (n=-23)."
+    },
+    {
+      "need": "Equity grant benchmarks for public vs private companies, with a sample size",
+      "users": [
+        "act_f30e1e9371"
+      ],
+      "evidence": "company_public is dropped; get_equity_grant never reports n (also true for act_32e16788c1), so reliability can't be judged."
+    },
+    {
+      "need": "Trustworthy sample metadata (consistent n, valid 'not enough data' reporting)",
+      "users": [
+        "act_d5d4518a78",
+        "act_57fda05dc3",
+        "act_f7e339ecc6",
+        "act_2a00b5f681"
+      ],
+      "evidence": "Subset n exceeds superset n (Software family Senior 133 < Backend Senior 304; DE Senior 328 > DE 157; Tel Aviv 4-7 93 > Tel Aviv 64). Negative n is returned in not_enough_data responses. Three users called about_survey, indicating methodology doubts."
+    }
+  ]
+}

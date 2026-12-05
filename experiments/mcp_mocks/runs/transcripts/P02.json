@@ -1,0 +1,41 @@
+{
+  "user": "P02",
+  "server": "salary",
+  "goals": [
+    {
+      "goal": "Compare backend vs fullstack pay at mid-level to decide whether to switch",
+      "served": "full"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I'm a mid-level fullstack dev about three years in and I've been thinking about moving to backend. Is the pay difference actually real at this level, or is it mostly hype?"
+    },
+    {
+      "role": "assistant",
+      "text": "Based on the survey, the gap is real but small. I compared mid-level devs with 2–4 years of experience. Figures are monthly gross base salary in ILS.\n\n| | Fullstack (n=240) | Backend (n=295) |\n|---|---|---|\n| p10 | 18,000 | 18,500 |\n| p25 | 21,000 | 22,000 |\n| Median | 25,500 | 27,000 |\n| p75 | 30,500 | 32,000 |\n| p90 | 36,000 | 38,000 |\n\n- Backend's median is about ₪1,500 higher, roughly 6%.\n- The gap is similar at the other percentiles: ₪500 at p10, ₪1,000 at p25, ₪1,500 at p75 and ₪2,000 at p90.\n- The two ranges overlap heavily. Company size, company type and location will likely move your pay more than the role label.\n\nI only compared base salary. I haven't checked bonus or equity, and the survey doesn't show whether people who switched got a raise. It's also a snapshot of different people, so it doesn't prove that moving would raise your own pay.\n\nA ~6% difference probably isn't worth switching for on its own. If backend work interests you, the pay won't hold you back. I can also break this down by company size or type if you'd like."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, that's helpful, thanks. But the numbers you showed are one snapshot of mid-level people, so what I really want to know is whether backend folks at my level end up making more over time, like after 4-5 years. Does the survey have anything on that, or is it only this one slice?"
+    },
+    {
+      "role": "assistant",
+      "text": "Yes, the survey has experience bands, so I can compare 4–7 years and beyond. But the numbers I got back look unreliable, so I wouldn't draw a conclusion from them yet.\n\n**What came back (monthly gross base, ILS)**\n\n| | Fullstack | Backend |\n|---|---|---|\n| 4–7 yrs | median 30,000 (p25 24,500 / p75 36,000), n=90 | median 31,500 (p25 26,000 / p75 38,000), n=157 |\n| 7–10 yrs | median 30,000 (p25 24,500 / p75 36,000), n=82 | median 31,500 (p25 26,000 / p75 38,000), n=155 |\n\n**Why I don't trust them**\n- The 4–7 and 7–10 bands show identical percentiles within each role, even though they have different sample sizes. That's very unlikely to be real.\n- The fullstack 4–7 query reported that it dropped the experience filter, yet it returned only 90 people. That's fewer than the 240 mid-level fullstack respondents at 2–4 years, so the numbers don't match the filters I asked for.\n- I reran each query on its own and got the same results, so this isn't a one-off glitch. It looks like a problem in how the tool handles these bands.\n\n**What I can say**\n- If the figures are right, backend leads by about ₪1,500 at the median at 4–7 years. That's the same gap as at 2–4 years, so it doesn't grow.\n- At the top, the p75 gap is ₪2,000 and the p90 gap is ₪2,000 at 2–4 years (₪38,000 vs ₪36,000). I can't give a p90 for fullstack at 4–7 years because the tool didn't return one.\n- The survey is a one-time snapshot of different people at each level. It can't show whether a particular person's pay grows faster after moving to backend.\n\nIf you want, I can try other angles, like Senior-level pay for both roles or a split by company size. I'd treat those with the same caution given the issue above."
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, that's annoying. Can you try the senior-level numbers for both roles? I'm mostly trying to see whether backend people pull ahead by year 5 or whether it's just the same gap."
+    },
+    {
+      "role": "assistant",
+      "text": "Senior-level pay shows the same pattern: backend ahead by a small, steady margin, not pulling away.\n\n**Senior, all experience levels (monthly gross base, ILS)**\n\n| | Fullstack (n=255) | Backend (n=304) | Gap |\n|---|---|---|---|\n| p10 | 23,000 | 24,500 | 1,500 |\n| p25 | 27,000 | 28,500 | 1,500 |\n| Median | 33,000 | 34,500 | 1,500 |\n| p75 | 39,500 | 41,500 | 2,000 |\n| p90 | 47,000 | 49,000 | 2,000 |\n\n**Comparison with mid-level (2–4 years)**\n- The median gap is ₪1,500 at both levels. In percentage terms it shrinks from about 6% to about 4.5%.\n- The upper end widens slightly, from ₪1,500 at p75 for mid-level to ₪2,000 for senior.\n- Overall, backend pays a bit more at every level, but the gap isn't growing in a way that would make backend pull ahead by year 5.\n\n**Caveat on the 4–7 year slice**\n- When I narrowed senior to 4–7 years (fullstack n=38, backend n=59), the percentiles came back identical to the all-senior numbers, even though the sample sizes differ. That's the same suspicious pattern as before, so I'm not treating it as independent evidence.\n- The all-senior comparison above has much larger samples, so I trust it more.\n\nBackend pay is consistently about ₪1,500–2,000 a month higher, but that's modest. The data doesn't show a payoff for switching that grows over time. It's still a snapshot of different people, so it can't tell you how your own pay would change after a switch."
+    },
+    {
+      "role": "customer",
+      "text": "Ok, that's clear enough for me. Backend is a bit ahead at every level, but not by enough to make the switch on pay alone. Thanks for flagging the weird numbers too."
+    }
+  ],
+  "cost_usd": 0.1162
+}

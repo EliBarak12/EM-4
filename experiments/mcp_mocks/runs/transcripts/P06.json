@@ -1,0 +1,41 @@
+{
+  "user": "P06",
+  "server": "salary",
+  "goals": [
+    {
+      "goal": "Know typical TOTAL yearly compensation (base + bonus + equity per year, in ILS) for a staff software engineer",
+      "served": "partial"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I've got a staff engineer offer on the table and I'm trying to figure out if it's in the normal range. What do people usually make in total per year for that level in Israel, counting base, bonus, and equity?"
+    },
+    {
+      "role": "assistant",
+      "text": "The survey has no single total-compensation figure, so here are the three components for Staff / Principal (n=356).\n\n**Base salary (monthly gross, ILS)**\n- p25 / median / p75: 33,000 / 40,500 / 48,500\n- p10 / p90: 28,500 / 57,500\n- Annualized (×12): about 396K / 486K / 582K\n\n**Bonus (share of respondents)**\n- No bonus: 38%\n- Up to 1: 33%\n- 1-2: 19%\n- 2+: 10%\n- The tool doesn't state the unit. I'm assuming it means monthly salaries, so the typical bonus is 0 to 1 month, or roughly 0 to 40K.\n\n**Equity**\n- Equity types: options 48%, RSU 37%, none 15%.\n- First grant total value (USD): p25 / median / p75 = 45K / 89K / 160K.\n- The survey doesn't give the vesting period. If it's the usual 4 years, the median works out to about $22K a year. That's my assumption, not survey data.\n\n**Rough total for a typical Staff offer:** about 486K base, plus 0 to 40K bonus, plus about $22K a year in equity at the median. Most of the spread comes from equity.\n\n**Checking your offer:**\n- Compare your base against 40.5K a month. Above 48.5K puts you in the top quarter.\n- Equity depends heavily on whether the company is public or private, and on whether it's RSUs or options. Options can end up worth much less than their stated value.\n- I can narrow all of this by role, company size, Israeli vs. foreign company, or experience. Tell me those details and I'll pull a closer comparison."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, that helps. The equity number is in dollars though, so can you give me a total in shekels? I'm trying to compare it to my current salary, which is all in ILS."
+    },
+    {
+      "role": "assistant",
+      "text": "I can't give you an exact shekel total because none of my tools has an exchange rate, and I don't want to make one up. Here is the calculation with the rate left as a variable (**R** = shekels per dollar).\n\n**Annual total at the median, in ILS**\n- Base plus bonus: about 486K to 526K (the bonus is 0 to ~40K, assuming it's in monthly salaries).\n- Equity: about $22K a year × R, assuming a 4-year vest.\n- **Total ≈ 486K–526K + (22,000 × R)**\n\n**Equity at other points in the survey**\n- p25: $45K grant, about $11K a year, so 11,000 × R.\n- Median: $89K grant, about $22K a year, so 22,000 × R.\n- p75: $160K grant, about $40K a year, so 40,000 × R.\n\nCheck today's rate and plug it in. As a rough guide, each 1 shekel per dollar adds about 22K to the median equity figure.\n\nWhen you compare with your current salary, line up like with like. Compare base to base first (your monthly ×12 against the 486K median). Then add bonus and equity on both sides. Equity is the least certain part, especially if it's options in a private company."
+    },
+    {
+      "role": "customer",
+      "text": "Got it, but I need a single number to compare against my payslip. Can you just assume a rate around 3.6 and give me the full yearly total in shekels?"
+    },
+    {
+      "role": "assistant",
+      "text": "Using your 3.6 rate, the median Staff / Principal total comes to about **₪585K a year**, or about 49K a month.\n\n| Component | Yearly (ILS) |\n|---|---|\n| Base (40,500 × 12) | 486,000 |\n| Bonus (assumed ~half a month) | ~20,000 |\n| Equity ($89K ÷ 4 yrs × 3.6) | ~80,000 |\n| **Total** | **~586,000** |\n\n**Assumptions:**\n- **Bonus:** the survey only gives ranges. The most common answers are none or up to 1 month, so I used about half a month (~20K) as a midpoint. Without a bonus the total is about 566K, and with a full month it's about 606K.\n- **Equity:** the 4-year vest is my assumption, and the survey doesn't give the grant's vesting schedule. The $89K median is the value of the first grant as reported, not what it will ultimately be worth.\n- **Gross vs. net:** all figures are gross. Your payslip will show lower net numbers, and equity usually isn't on the monthly payslip at all.\n\nFor an apples-to-apples check, compare your payslip's gross base ×12 against 486K, then add your own bonus and equity."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, that's the number I needed. I'll compare it against my payslip and ask HR about the vesting schedule."
+    }
+  ],
+  "cost_usd": 0.0926
+}

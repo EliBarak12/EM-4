@@ -1,0 +1,33 @@
+{
+  "user": "P04",
+  "server": "salary",
+  "goals": [
+    {
+      "goal": "Know what Google Israel specifically pays senior frontend engineers",
+      "served": "none"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I've got a senior frontend interview at Google Israel coming up and I'm honestly trying to figure out what I should be asking for. Do you know roughly what they pay senior frontend folks there?"
+    },
+    {
+      "role": "assistant",
+      "text": "I can't give you Google-specific numbers. The survey has no company-name filter, and when I narrowed to foreign companies with 5000+ employees, the group was too small and those filters were dropped. So the figures below are for all senior frontend engineers in Israel.\n\n**Monthly gross base salary, senior frontend (n=87)**\n- 25th percentile: ₪27,000\n- Median: ₪33,000\n- 75th percentile: ₪39,500\n\n**First equity grant, senior frontend at companies with 5000+ employees**\n- 25th percentile: $36K\n- Median: $73K\n- 75th percentile: $131K\n\nThis grant figure is for large companies generally. The public/private filter was dropped, and the tool didn't report a sample size. Treat it as a rough guide.\n\n**What this means for your ask**\n- Big foreign tech companies usually pay above the overall market. Expect the upper half of this range, roughly ₪33–40K base or more. That's my inference, since the data couldn't confirm it.\n- Equity is a large part of the package at a company like Google. Negotiate the grant size and vesting alongside the base salary.\n- Your level matters. If Google levels you above \"senior\", for example as a staff engineer, the numbers shift. I can pull Staff / Principal data if you want it.\n\nI can also split the salary data by experience, or check bonus and equity refresher norms."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, that's helpful. Is there any way to narrow it to Google specifically, even roughly? Like, do people usually land above that 75th percentile there, or is it more in line with the median?"
+    },
+    {
+      "role": "assistant",
+      "text": "I can't narrow it to Google, and these results don't settle your question. One of them also looks inconsistent.\n\n**What the tool returned (monthly gross base, senior)**\n\n| Group | n | p25 | Median | p75 |\n|---|---|---|---|---|\n| All senior software roles at foreign companies with 5000+ employees | 271 | ₪30,500 | ₪37,000 | ₪44,500 |\n| Senior frontend, all companies | 87 | ₪27,000 | ₪33,000 | ₪39,500 |\n| All senior software roles, all companies | 133 | ₪27,000 | ₪33,000 | ₪39,500 |\n\n- **The inconsistency:** the large-foreign-company group (n=271) is bigger than the all-companies group (n=133), which shouldn't happen. The all-software and frontend-only rows also have identical percentiles despite different sample sizes. I'd treat the n values and the all-software row with caution.\n- **Frontend at foreign companies:** the tool dropped the foreign-company filter, so I have no frontend-specific number for that group.\n- **Large foreign companies:** the 271-person group suggests they pay more than the overall market. Its median (₪37K) is about ₪4K above the overall senior frontend median. Its p75 (₪44.5K) is above the p75 for senior frontend overall. The p90 is ₪52.5K.\n\n**Do people at Google land above the 75th percentile?** The data can't answer that. A reasonable guess is that a Google senior base falls around the median to p75 of the large-foreign-company group, roughly ₪37–44K. That's my inference, not something the survey shows.\n\nGoogle's pay bands and levels (L4, L5 and so on) are better checked on Levels.fyi or by asking your recruiter. I can't see that data here."
+    },
+    {
+      "role": "customer",
+      "text": "Ok, that helps a bit. I'll check Levels.fyi and ask the recruiter directly. Thanks!"
+    }
+  ],
+  "cost_usd": 0.0602
+}

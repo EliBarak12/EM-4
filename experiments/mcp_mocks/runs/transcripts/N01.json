@@ -1,0 +1,25 @@
+{
+  "user": "N01",
+  "server": "notion",
+  "goals": [
+    {
+      "goal": "Get the open action items from last week's launch sync meeting notes",
+      "served": "full"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I'm back from vacation! Can you pull up the open action items from last week's launch sync notes? I'm trying to catch up before tomorrow."
+    },
+    {
+      "role": "assistant",
+      "text": "Open action items from **Launch sync – 2026-11-30** (attendees: Dana, Dan, Shir):\n\n- [ ] **Dan:** finish billing migration, due **Dec 12**\n- [ ] **Shir:** draft launch email (no due date listed)\n\nAlready done: Dana briefed sales.\n\nThe launch date moved to **Jan 20**. The Dec 12 billing migration deadline is next week, so you may want to check in with Dan on it."
+    },
+    {
+      "role": "customer",
+      "text": "Perfect, that's what I needed, thanks! Guess I'll go bug Dan about the billing migration before it's due."
+    }
+  ],
+  "cost_usd": 0.0214
+}
