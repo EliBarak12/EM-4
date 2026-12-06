@@ -1,0 +1,61 @@
+{
+  "user": "sentry-4",
+  "server": "sentry",
+  "goals": [
+    {
+      "goal": "Get the root cause of the orders deadlock introduced in api 2.31.0 and have a pull request opened with the fix in the backend repo",
+      "served": "partial"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, so checkout is hanging on prod since we bumped to api 2.31.0 and I think it's a deadlock on the orders table. Can you take a look at what changed between 2.30 and 2.31 and figure out why?"
+    },
+    {
+      "role": "assistant",
+      "text": "Your deadlock theory holds up. I could only check Sentry, though. I have no shell here, so I couldn't diff the 2.30.4 and 2.31.0 code in the repo.\n\n**Issue:** API-BACKEND-9QF, `OperationalError: deadlock detected in orders_order UPDATE`\n- It first appeared 2026-12-04 19:02, about 17 minutes after api@2.31.0 was released at 18:45.\n- It has 97 events across 64 users and was last seen today at 08:40, so it's still happening.\n- It's assigned to Ravi Menon and unresolved.\n- The stack is `orders/views.py:88 checkout` → `orders/services.py:212 apply_discount`.\n\n**Likely root cause (Seer):** `apply_discount` is new in 2.31.0. It locks order rows in a different order than inventory reservation does. Under concurrent checkouts the two paths each hold a lock the other needs, which is a lock inversion.\n\n**Suggested fix:**\n- Make the lock order the same in both paths, for example by locking in `order id` order.\n- Use `select_for_update(of=...)` to lock only the tables you need.\n\n**Possibly related:** API-BACKEND-9P2, `TimeoutError: Redis GET exceeded 2000ms in rate_limiter`, is also new in 2.31.0. It has 41 events across 38 users and no assignee. It could be a separate regression, or a side effect of requests stalling on the locks. I haven't verified either.\n\n**Next steps:**\n- Roll back to 2.30.4 now if checkout is still hanging. The deadlock only appears in 2.31.0.\n- Have Ravi check lock ordering around `services.py:212` against the inventory reservation code.\n- If you want me to confirm the cause in code, run `git diff api@2.30.4..api@2.31.0 -- orders/` and send me the output. I can also assign 9P2 to someone."
+    },
+    {
+      "role": "customer",
+      "text": "ok that's helpful, I'm pretty sure it's the lock order too. I can grab the diff, but can you just pull the 2.30.4 vs 2.31.0 changes in `orders/services.py` yourself and open a PR with the lock-order fix? Ravi's out today so I need it moving."
+    },
+    {
+      "role": "assistant",
+      "text": "I can't do that from here. My tools in this session only reach Sentry (issues, releases, events, assignment), with no shell, git or GitHub access. I can't read `orders/services.py`, diff the two tags, or open a PR. I also don't want to write a lock-order fix without seeing the code, because the right change depends on how `apply_discount` and the inventory reservation lock rows.\n\n**What I can do now:**\n- **Reassign 9QF.** Ravi is out, so I can assign it to someone else on backend. Tell me who.\n- **Assign 9P2.** It's the Redis timeout issue and has no owner.\n- **Check the fix after it ships.** Once the fix is out, I can watch 9QF and 9P2 to see if events stop.\n\n**To get the PR moving:**\n- Run this in the repo and paste the output here:\n  `git diff api@2.30.4..api@2.31.0 -- orders/services.py`\n- I'll point out the lock-ordering problem and write the exact change, which you or whoever picks it up can commit.\n- Alternatively, start a Claude Code session with shell and GitHub access in the repo. It can diff, patch and open the PR directly.\n\nRolling back to 2.30.4 will stop the hanging faster than any fix, if that's an option."
+    },
+    {
+      "role": "customer",
+      "text": "Ok, that's fair. I'll run the diff and paste it here in a sec. Can you reassign 9QF to whoever's on backend call today so it's not sitting unowned while Ravi's out?"
+    },
+    {
+      "role": "assistant",
+      "text": "I can't tell who's on backend call today. My Sentry tools don't expose on-call schedules or team rosters, and I don't want to guess and put it on the wrong person. The only backend person I've seen is Ravi, and he's out.\n\nTell me who's on call, by name or Sentry username, and I'll reassign 9QF right away. I can assign 9P2 to them or someone else at the same time.\n\nPaste the diff whenever it's ready."
+    },
+    {
+      "role": "customer",
+      "text": "Ok, I'm running the diff now. I'm the backend person on this today, so assign 9QF to me (Theo) and I'll paste the output in a sec."
+    },
+    {
+      "role": "assistant",
+      "text": "API-BACKEND-9QF is now assigned to Theo Brandt, up from Ravi Menon. Check that Theo Brandt is you, since I matched on the first name \"Theo\".\n\n9P2, the Redis timeout issue, is still unassigned. Say the word and I'll put it on you too.\n\nPaste the diff when it's ready."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, and yes that's me, Theo Brandt. The diff is running now and I'll paste it here in a minute. Could you also assign 9P2 to me? Nobody else is on it, and I'd rather have one owner for both while Ravi's out."
+    },
+    {
+      "role": "assistant",
+      "text": "API-BACKEND-9P2 (the Redis timeout in `rate_limiter`) is now assigned to you. It was unassigned before. You now own both 9QF and 9P2.\n\nPaste the diff when it's ready. I'll look for the lock-order problem in `apply_discount` and write the fix. I'll also check whether anything in the diff touches `rate_limiter` or Redis, in case 9P2 has a separate cause."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, that's on me now. The diff's huge because of the migration noise, so can you just tell me the exact lock-order change for `apply_discount` so I can start the PR while I finish reading?"
+    },
+    {
+      "role": "assistant",
+      "text": "I can't give you the exact change yet because I haven't seen `apply_discount` or the inventory reservation code. Sentry only gave me the stack frame (`services.py:212`) and Seer's summary. If I wrote line-level edits now, I'd be guessing at code I haven't read.\n\n**The general shape of the fix**\n\nEvery code path that locks both orders and inventory rows should take the locks in the same order. Within a table, lock rows in a deterministic order, such as by primary key. Wrap the locking in one `transaction.atomic()` block.\n\n```python\nwith transaction.atomic():\n    # 1. Take locks in the same order as the inventory reservation path\n    #    (orders first or inventory first, whichever reservation already does)\n    order = (\n        Order.objects\n        .select_for_update(of=(\"self\",))\n        .get(pk=order_id)\n    )\n    # 2. If locking multiple rows, order them deterministically\n    # items = InventoryItem.objects.select_for_update().filter(...).order_by(\"id\")\n    ...\n```\n\n**What to check in the code**\n- **Reservation order:** which table the inventory reservation locks first. `apply_discount` has to match it, or the reservation path has to change instead.\n- **Lock timing:** whether `apply_discount` takes its `select_for_update` before or after other work in the same transaction. If it's inside a larger `atomic()` block that already holds other locks, that would explain the inversion.\n- **Multi-row locks:** whether any `select_for_update` on multiple rows is missing an `order_by(\"id\")`.\n\n**To narrow the diff**\n\nThe migration noise can be excluded with a pathspec:\n\n`git diff api@2.30.4..api@2.31.0 -- orders/services.py orders/views.py`\n\nOr paste only `apply_discount` and the reservation function. Either way, I can turn this into the exact change quickly."
+    }
+  ],
+  "cost_usd": 0.3107
+}

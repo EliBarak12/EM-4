@@ -1,0 +1,61 @@
+{
+  "user": "linear-4",
+  "server": "linear",
+  "goals": [
+    {
+      "goal": "Mark MOB-90 as a duplicate of MOB-87 and formally link MOB-88 as blocked by WEB-215 so the dependency shows on both issues.",
+      "served": "partial"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I'm cleaning up the Mobile Onboarding v2 triage queue and need a hand. Can you mark MOB-90 as a duplicate of MOB-87, and link MOB-88 as blocked by WEB-215 so the dependency shows on both tickets?"
+    },
+    {
+      "role": "assistant",
+      "text": "I couldn't make either change. My Linear tools can't create issue relations (duplicate, blocked by or blocks). The update tool only changes state, assignee, labels, priority and due date. I haven't changed anything.\n\nWhat I checked:\n- **MOB-90 → duplicate of MOB-87:** The two look like the same bug. MOB-90 is a Pixel 8 sign-up crash after backgrounding. MOB-87 is an Android crash on resuming during sign-up. MOB-87 is in Triage and is in Mobile Onboarding v2 and Cycle 31. The Mobile team also has no \"Duplicate\" state, only Canceled.\n- **MOB-88 blocked by WEB-215:** The tickets fit together. MOB-88 is \"Migrate mobile login to auth SDK v3\" and WEB-215 is \"Shared auth SDK v3 upgrade\". WEB-215 is In Progress and due 12-12. MOB-88 is due 12-18.\n\nYou can add the two relations in the Linear UI with `/duplicate MOB-87` on MOB-90 and `/blocked by WEB-215` on MOB-88. Linear will then show the dependency on both tickets.\n\nIf you'd like, I can instead:\n1. Comment on MOB-90 and MOB-87 pointing at each other, and comment on MOB-88 and WEB-215 noting the dependency.\n2. Move MOB-90 to Canceled.\n\nThese would only leave a text trail, not real relations. Let me know if you want either."
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, okay, that's annoying. Go ahead with the comments on both pairs, and also move MOB-90 to Canceled since it's the same bug as MOB-87."
+    },
+    {
+      "role": "assistant",
+      "text": "I added the four comments and moved MOB-90 to Canceled.\n\n- **MOB-90:** It now has a comment saying it duplicates MOB-87, and its state is Canceled.\n- **MOB-87:** It has a comment pointing back to MOB-90.\n- **MOB-88:** It has a comment saying it's blocked by WEB-215.\n- **WEB-215:** It has a comment saying it blocks MOB-88.\n\nThese are text comments only, so Linear won't show a formal duplicate or blocking relation. You can still add those in the UI with `/duplicate MOB-87` and `/blocked by WEB-215`."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, the comments help. But the dependency really needs to show on both tickets for the planning review, so is there any other way to get the formal link in place?"
+    },
+    {
+      "role": "assistant",
+      "text": "Not with the tools I have here. None of my Linear tools can create issue relations, and no other tools have been made available to me in this session.\n\nWays to get the formal link in place:\n1. **Linear UI (about 30 seconds):**\n   - On MOB-88, press `Cmd/Ctrl+K`, choose \"Mark as blocked by…\" and select WEB-215. Linear adds the matching \"blocks\" link on WEB-215 automatically, so it shows on both tickets.\n   - On MOB-90, choose \"Mark as duplicate of…\" and select MOB-87. You can also do this from the issue's relations menu.\n2. **Linear GraphQL API:** The `issueRelationCreate` mutation (type `blocks`, or `duplicate`) does this. I'd need a Linear API key, and you'd have to explicitly give me one to use, so I haven't looked for one. I can write the exact mutation for you to run yourself.\n3. **Linear MCP server with relation support:** If your workspace has a newer or different Linear integration that exposes relations, connecting it would let me do this directly.\n\nFor the planning review, option 1 is the quickest. Do you want the GraphQL snippet as well?"
+    },
+    {
+      "role": "customer",
+      "text": "Yeah, send me the GraphQL snippet. I'll run it myself since I have access to the Linear API key. Planning review is Thursday, so I want both links in place before then."
+    },
+    {
+      "role": "assistant",
+      "text": "Here's a curl version that runs both mutations in one request. It reads your key from the `LINEAR_API_KEY` environment variable.\n\n```bash\ncurl -s https://api.linear.app/graphql \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: $LINEAR_API_KEY\" \\\n  --data '{\n    \"query\": \"mutation { blocked: issueRelationCreate(input: { issueId: \\\"WEB-215\\\", relatedIssueId: \\\"MOB-88\\\", type: blocks }) { success issueRelation { id type } } dup: issueRelationCreate(input: { issueId: \\\"MOB-90\\\", relatedIssueId: \\\"MOB-87\\\", type: duplicate }) { success issueRelation { id type } } }\"\n  }'\n```\n\n- **Direction:** For `blocks`, `issueId` is the blocker. WEB-215 blocks MOB-88, so MOB-88 shows \"blocked by WEB-215\" and WEB-215 shows \"blocks MOB-88\". For `duplicate`, MOB-90 is the duplicate and MOB-87 is the original.\n- **Identifiers:** Linear usually accepts identifiers like `MOB-88` in these fields. If you get an \"invalid id\" error, look up the UUIDs with `query { issue(id: \"MOB-88\") { id } }` and use those instead.\n- **Auth header:** A personal API key goes in `Authorization` with no `Bearer` prefix. An OAuth token does need `Bearer`.\n- **Check:** `\"success\": true` on both aliases means they worked. Then open MOB-88 and WEB-215 to confirm the link shows on both."
+    },
+    {
+      "role": "customer",
+      "text": "Perfect, that's what I needed. I'll run it now and check both tickets once it goes through."
+    },
+    {
+      "role": "assistant",
+      "text": "Sounds good. If either mutation returns an error, paste it here and I'll help debug. The text comments are already on all four tickets, so there's a record in the meantime."
+    },
+    {
+      "role": "customer",
+      "text": "Ran it, both came back with `success: true`. Pulling up MOB-88 and WEB-215 now to confirm the link shows on each."
+    },
+    {
+      "role": "assistant",
+      "text": "Nice. If the link is missing on either ticket, let me know. Otherwise you're set for Thursday's review.\n\nThe earlier text comments are still on all four tickets. They now repeat the formal links, so you can delete them if you want the threads cleaner."
+    }
+  ],
+  "cost_usd": 0.3026
+}

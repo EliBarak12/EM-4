@@ -1,0 +1,57 @@
+{
+  "user": "stripe-6",
+  "server": "stripe",
+  "goals": [
+    {
+      "goal": "See monthly churn rate and MRR trend for the All-Access Membership over the past year, and which students cancelled after the Black Friday promo ended",
+      "served": "none"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I need to pull together some numbers for the All-Access Membership. Can you give me the monthly churn rate and MRR trend over the past year? I'm also curious which students cancelled right after the Black Friday promo ended."
+    },
+    {
+      "role": "assistant",
+      "text": "I can only give you a current snapshot. The Stripe data doesn't support a 12-month churn rate or MRR trend, and no one cancelled right after the promo.\n\n**Current All-Access MRR** (monthly price $29, yearly $290)\n\n| Subscription | Plan | MRR |\n|---|---|---|\n| Maya Okafor | Monthly | $29.00 |\n| Tomás Ibarra | Yearly | $24.17 |\n| Northwind Logistics | Monthly × 12 seats | $348.00 |\n| **Active total** | | **$401.17** |\n| Lena Schultz (past_due) | Monthly | $29.00 at risk |\n\nIf Lena's payment recovers, MRR would be $430.17.\n\n**Churn**\n- There is one cancelled subscription: Sam Whitfield, on the yearly plan. He cancelled on 2026-11-20.\n- That makes 1 cancellation among 5 subscriptions. In November it works out to about 1 of 5 subscriptions, or about 7% of MRR ($24.17 of roughly $425).\n- I can't give you a month-by-month churn rate. The API only returns each subscription's current state and cancellation date. It has no start dates and no history of plan or seat changes. Customer creation dates are the only proxy for start dates.\n\n**Cancellations after the Black Friday promo**\n- The BLACKFRI40 coupon expired on 2025-12-01, and it shows 0 redemptions.\n- No subscription was cancelled in the weeks after that date.\n- Sam is the only cancellation, and it came about 11 months after the promo ended. He signed up on 2025-12-01, the day the promo ended. He wasn't a promo customer and didn't cancel right after it.\n- If you meant a more recent Black Friday (2026-11-27), the coupon list shows no 2026 promo. Sam's 2026-11-20 cancellation was a week before that date.\n\nFor a real 12-month trend, I'd need a Stripe data export, such as the subscriptions or MRR report from the Dashboard. Do you want me to check anything else, like Lena's past-due invoices?"
+    },
+    {
+      "role": "customer",
+      "text": "Got it, but the 12-month view is what I really need for the board deck. Can you pull whatever Stripe gives us, even if it's just cancellation dates and start dates per customer? I can rebuild the monthly numbers from that myself."
+    },
+    {
+      "role": "assistant",
+      "text": "Stripe has no subscription start dates or history. The nearest proxies are customer creation dates and invoice or payment dates, and those are what I used. I also rebuilt the monthly MRR from them, which I didn't do last time.\n\n**Per-subscription timeline** (start is the customer creation date, which is a proxy)\n\n| Customer | Plan | Start (approx.) | End | Status |\n|---|---|---|---|---|\n| Sam Whitfield | Yearly | 2025-12-01 | cancelled 2026-11-20 | Cancelled |\n| Tomás Ibarra | Yearly | 2026-01-09 (paid $290) | none | Active |\n| Maya Okafor | Monthly | 2026-03-14 | none | Active |\n| Northwind | Monthly × 12 | 2026-06-20 | none | Active ($348 paid 11/20) |\n| Lena Schultz | Monthly | 2026-10-11 | none | Past due (11/11 renewal failed, invoice open and overdue since 11/25) |\n\n**Estimated month-end MRR** (yearly plans counted as $24.17 a month)\n\n| Month | MRR |\n|---|---|\n| Dec 2025 | $24.17 |\n| Jan–Feb 2026 | $48.33 |\n| Mar–May | $77.33 |\n| Jun–Sep | $425.33 |\n| Oct | $454.33 |\n| Nov | $430.17 (or $401.17 without Lena) |\n\n**Churn**\n- Sam is the only churn event: 1 of 5 subscriptions in November, or $24.17 of $454.33 MRR, which is about 5.3%. Last time I put that at about 7%, which was a rough figure. The 5.3% is the correct one.\n- Every other month shows 0%.\n- Lena would be involuntary churn if her payment doesn't recover.\n\n**Caveats for the deck**\n- **Small base:** this is only 5 subscriptions. Northwind makes up about 80% of MRR, so the numbers are very sensitive to that one account.\n- **Northwind seats:** I don't know their seat count before November, so the 12 seats are assumed back to June.\n- **Sam's cancellation:** a $290 invoice for him was voided on 2025-11-01, before he cancelled.\n- **Future-dated record:** a second \"Maya Okafor\" customer, cus_R1gMaya2, has a creation date of about 2026-12-11, which is in the future. It has no subscription.\n- **Earlier history:** if you had subscriptions before December 2025 or other cancelled subscriptions, they aren't in this account's data. A Dashboard export (Billing → Subscriptions, or the MRR report) would show them."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, the timeline helps. But I'm surprised BLACKFRI40 shows 0 redemptions, since we ran that promo for a whole month. Can you check whether anyone signed up with a discount code during the promo window, even if it's not showing on the coupon?"
+    },
+    {
+      "role": "assistant",
+      "text": "I found no sign that anyone used a discount in the promo window, but my tools can't see everything that would show one.\n\n**What the data shows**\n- **Coupon dates:** BLACKFRI40 was created on 2025-11-24 and had a redeem-by date of 2025-12-01. That is a one-week window, not a month. If the promo ran longer, it may have used a different coupon or promo code. The only coupons on the account are BLACKFRI40, ALUMNI20 and TEAM50OFF, and the other two show 0 redemptions as well.\n- **Signups in the window:** the only customer created near it is Sam Whitfield, at 2025-12-01 00:00 UTC. That is the exact moment the coupon expired. His one invoice, a voided $290, is the full yearly price. A 40% discount would have made it $174.\n- **Discounts on customers:** every customer record has `discount: null`.\n- **Amounts paid:**\n  - Tomás paid $290.\n  - Maya paid $29.\n  - Northwind paid $348, which is 12 × $29.\n  - All are full list price.\n\n**What I can't check**\n- The tools I have don't show promotion codes, checkout sessions, or discounts on subscriptions or invoices, and the invoice data has no line-item detail. A discount applied that way wouldn't appear to me. It could also have been applied to a subscription that has since been deleted.\n- The account is in test mode (`livemode: false`) and only has 5 subscriptions. If the promo ran in your live account, this data wouldn't include it. That could also explain the 0 redemptions.\n\nTo confirm, check the Dashboard under Product catalog → Coupons → BLACKFRI40, and look at Payments filtered by coupon. I can look into something else if you want, but I can't get further on this with what's connected."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, that's helpful. Just to be sure: Sam's the only one who cancelled at all, right? I want to make sure I'm not missing anyone who left after the promo ended."
+    },
+    {
+      "role": "assistant",
+      "text": "Yes, Sam is the only cancelled subscription. I filtered for cancelled subscriptions and only sub_Sam01 came back. The earlier all-status list had 5 subscriptions in total, with no `has_more` flag, so nothing was cut off.\n\n- **Sam Whitfield:** cancelled 2026-11-20 on the yearly plan. That is about 11 months after the BLACKFRI40 promo ended on 2025-12-01, so he didn't leave right after it.\n- **Lena Schultz:** her subscription is still `past_due`, not cancelled. Her 11/11 renewal failed, and the $29 invoice is open and overdue. If it isn't recovered, Stripe may cancel it automatically, so she's the one to watch.\n- **Everyone else:** Maya, Tomás and Northwind are active.\n\nThis covers only what's in this account. A subscription deleted outright wouldn't show up, and if the promo ran in a live account, that data isn't here."
+    },
+    {
+      "role": "customer",
+      "text": "Sam's the only one in this account, but I'm pretty sure we lost more people after the promo. Can you check for deleted subscriptions or old invoices going back to last December? Those would show who actually left."
+    },
+    {
+      "role": "assistant",
+      "text": "I can't check for deleted subscriptions. Nothing I have access to lists them, and Stripe removes a deleted subscription from the normal list endpoints. On the second part, I already pulled everything the account holds, so there are no older invoices to find.\n\n- **Invoices:** I pulled all of them earlier, and only 4 exist. None is dated before 2026-11-01, and `has_more` was false, so nothing was cut off.\n- **Payments:** the 7 payment intents run from 2026-01-09 to 2026-11-14, and none is a December 2025 charge.\n- **Customers:** there are 8 records, and the oldest is Sam at 2025-12-01. Nobody signed up before the promo window who could have left after it.\n- **Gap:** Sam's yearly subscription started in December 2025 and should have a first-payment record. It isn't in this data, so the account doesn't hold complete history for that period. That supports your suspicion that other people are missing.\n\nI think the account is missing history, either a different environment or data that was removed. The account is in test mode, so a live account may exist that I'm not connected to.\n\nTo confirm who left, you can use any of these in the live Dashboard:\n- **Subscriptions:** filter by status \"Canceled\" and a date range from 2025-12-01.\n- **Billing reports:** the Subscriber churn and Cancellations reports show who left and when.\n- **Events log:** search for `customer.subscription.deleted` events. This is the only place deleted subscriptions appear.\n- **Data export:** an export of Customers and Subscriptions, if you'd like to send it to me to analyze.\n\nI can rebuild the churn and MRR numbers from an export if you share one."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, I'll check the live Dashboard events log for deleted subscriptions and rebuild the numbers from there. Thanks, the timeline gives me enough to work with for now."
+    }
+  ],
+  "cost_usd": 0.4536
+}

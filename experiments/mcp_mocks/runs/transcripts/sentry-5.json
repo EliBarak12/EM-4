@@ -1,0 +1,33 @@
+{
+  "user": "sentry-5",
+  "server": "sentry",
+  "goals": [
+    {
+      "goal": "Set up an alert rule that pages the backend team on Slack whenever checkout errors in api-backend exceed 100 per hour",
+      "served": "none"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I need a Slack alert set up for checkout errors in api-backend. If they go over 100 an hour, the backend team should get paged. Can you help with that?"
+    },
+    {
+      "role": "assistant",
+      "text": "I can't create the alert from here. The Sentry tools I have can read and triage issues, but they can't create or edit alert rules, and they can't connect Slack or PagerDuty. You'll need to set it up in the Sentry UI. The `api-backend` project exists in `lumen-labs`, so you're in the right org.\n\n**Setup steps** (Alerts → Create Alert → Issues, or Metric Alert for a count threshold):\n1. **Project:** `api-backend`\n2. **Alert type:** Metric Alert, with the query `event.type:error transaction:\"POST /api/v2/checkout\"`. Adjust the filter if your checkout errors are tagged differently, for example `url:*checkout*`.\n3. **Aggregate:** `count()`, with a 1-hour time window.\n4. **Critical threshold:** above 100.\n5. **Actions:**\n   - Notify the Slack channel for the backend team. This needs the Slack integration installed under Settings → Integrations.\n   - Page the backend team. Paging needs a PagerDuty or Opsgenie integration, or a Slack message that mentions the on-call group. A Slack message on its own won't page anyone.\n6. Optionally add a warning threshold at about 70 so the team gets an early heads-up.\n\n**Volume check:** my query returned 412 checkout errors on `POST /api/v2/checkout` over a 15-hour window (2026-12-04 18:00Z to 2026-12-05 09:00Z). That's roughly 27 an hour on average. It's a single aggregate rather than hourly buckets, so I can't tell whether any single hour went over 100. A threshold of 100 looks reasonable, but check for spikes before relying on it.\n\nIf you tell me the Slack channel and paging tool you use, I can write out the exact alert config. I can also look at the current checkout error issues in `api-backend`."
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, I was hoping you could just make it. Can you at least check whether any single hour in that window went over 100? That's the number that matters for this threshold. If there's no way to create the rule from here, I'll set it up in the UI."
+    },
+    {
+      "role": "assistant",
+      "text": "**No hour in that window went over 100.** The peak was 55 errors, in the 08:00Z hour (2026-12-05). The hourly buckets add up to 412, which matches the earlier total.\n\n| Hour (UTC) | Errors |\n|---|---|\n| 12-04 18:00 | 0 |\n| 19:00 | 18 |\n| 20:00 | 31 |\n| 21:00 | 29 |\n| 22:00 | 34 |\n| 23:00 | 27 |\n| 12-05 00:00 | 22 |\n| 01:00 | 19 |\n| 02:00 | 21 |\n| 03:00 | 18 |\n| 04:00 | 26 |\n| 05:00 | 33 |\n| 06:00 | 38 |\n| 07:00 | 41 |\n| 08:00 | 55 |\n\n- **Threshold:** 100 an hour would not have fired in this window, and it's about 2x the latest peak. That's reasonable for a page. It would only catch a large spike, not the current slow climb.\n- **Trend:** errors rose steadily from 18 an hour at 03:00Z to 55 at 08:00Z. The cause is probably the deadlock issue below.\n- **Deadlock issue:** `API-BACKEND-9QF` (`OperationalError: deadlock detected in orders_order UPDATE`) first appeared at 19:02Z on 12-04. It has 97 events, was last seen at 08:40Z, and is assigned to Ravi Menon. Its culprit path runs through `checkout`.\n- **Card declines:** `API-BACKEND-9QA` (`stripe.error.CardError`) is a warning-level issue with 3,301 events. It's mostly expected noise, so I'd exclude it from the alert with `level:error` so declines don't trigger pages.\n- **Window:** this covers only 15 hours, and the 24-hour range I asked for earlier wasn't fully available. It doesn't show how busy peak traffic days get.\n\nWhen you set it up in the UI, use `level:error transaction:\"POST /api/v2/checkout\"` as the filter. If you want an earlier warning, a warning threshold at about 60 would sit just above today's peak."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, that's helpful, thanks. I'll set it up in the UI myself and use the `level:error` filter you suggested."
+    }
+  ],
+  "cost_usd": 0.0595
+}

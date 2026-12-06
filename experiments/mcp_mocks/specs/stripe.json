@@ -1,0 +1,422 @@
+{
+ "world": {
+  "account": {
+   "business": "Brightline Academy (online courses)",
+   "currency": "usd",
+   "today": "2026-12-05"
+  },
+  "balance": {
+   "available": [
+    {
+     "amount": 1843200,
+     "currency": "usd"
+    }
+   ],
+   "pending": [
+    {
+     "amount": 219700,
+     "currency": "usd"
+    }
+   ]
+  },
+  "customers": [
+   {
+    "id": "cus_R1aMaya",
+    "name": "Maya Okafor",
+    "email": "maya.okafor@example.com",
+    "created": "2026-03-14"
+   },
+   {
+    "id": "cus_R1bDev",
+    "name": "Devin Hartley",
+    "email": "devin.hartley@example.com",
+    "created": "2026-09-02"
+   },
+   {
+    "id": "cus_R1cNorth",
+    "name": "Northwind Logistics (Training Dept)",
+    "email": "training@northwind.example",
+    "created": "2026-06-20"
+   },
+   {
+    "id": "cus_R1dPriya",
+    "name": "Priya Raman",
+    "email": "priya.raman@example.com",
+    "created": "2026-11-28"
+   },
+   {
+    "id": "cus_R1eTomas",
+    "name": "Tomás Ibarra",
+    "email": "tomas.ibarra@example.com",
+    "created": "2026-01-09"
+   },
+   {
+    "id": "cus_R1fLena",
+    "name": "Lena Schultz",
+    "email": "lena.schultz@example.com",
+    "created": "2026-10-11"
+   },
+   {
+    "id": "cus_R1gMaya2",
+    "name": "Maya Okafor",
+    "email": "m.okafor@work.example",
+    "created": "2026-11-30"
+   },
+   {
+    "id": "cus_R1hSam",
+    "name": "Sam Whitfield",
+    "email": "sam.whitfield@example.com",
+    "created": "2025-12-01"
+   }
+  ],
+  "products": [
+   {
+    "id": "prod_Py101",
+    "name": "Python for Data Analysis",
+    "description": "Self-paced 8-module course",
+    "created": "2025-11-01"
+   },
+   {
+    "id": "prod_Ux201",
+    "name": "UX Design Bootcamp",
+    "description": "6-week cohort course with live sessions",
+    "created": "2026-02-15"
+   },
+   {
+    "id": "prod_AllAccess",
+    "name": "All-Access Membership",
+    "description": "Every course, billed monthly or yearly",
+    "created": "2025-10-01"
+   },
+   {
+    "id": "prod_Coach1",
+    "name": "1:1 Coaching Session",
+    "description": "60-minute call with an instructor",
+    "created": "2026-04-03"
+   },
+   {
+    "id": "prod_SQL050",
+    "name": "SQL Crash Course",
+    "description": "Weekend mini-course (legacy)",
+    "created": "2025-06-10"
+   }
+  ],
+  "prices": [
+   {
+    "id": "price_Py_199",
+    "product": "prod_Py101",
+    "unit_amount": 19900,
+    "currency": "usd",
+    "type": "one_time",
+    "active": true
+   },
+   {
+    "id": "price_Py_149_old",
+    "product": "prod_Py101",
+    "unit_amount": 14900,
+    "currency": "usd",
+    "type": "one_time",
+    "active": false
+   },
+   {
+    "id": "price_Ux_899",
+    "product": "prod_Ux201",
+    "unit_amount": 89900,
+    "currency": "usd",
+    "type": "one_time",
+    "active": true
+   },
+   {
+    "id": "price_AA_mo",
+    "product": "prod_AllAccess",
+    "unit_amount": 2900,
+    "currency": "usd",
+    "type": "recurring",
+    "interval": "month",
+    "active": true
+   },
+   {
+    "id": "price_AA_yr",
+    "product": "prod_AllAccess",
+    "unit_amount": 29000,
+    "currency": "usd",
+    "type": "recurring",
+    "interval": "year",
+    "active": true
+   },
+   {
+    "id": "price_Coach_120",
+    "product": "prod_Coach1",
+    "unit_amount": 12000,
+    "currency": "usd",
+    "type": "one_time",
+    "active": true
+   },
+   {
+    "id": "price_SQL_49",
+    "product": "prod_SQL050",
+    "unit_amount": 4900,
+    "currency": "usd",
+    "type": "one_time",
+    "active": true
+   }
+  ],
+  "payment_links": [
+   {
+    "id": "plink_Py01",
+    "price": "price_Py_199",
+    "url": "https://buy.stripe.com/test_py101",
+    "active": true
+   },
+   {
+    "id": "plink_AAmo",
+    "price": "price_AA_mo",
+    "url": "https://buy.stripe.com/test_aamo",
+    "active": true
+   }
+  ],
+  "subscriptions": [
+   {
+    "id": "sub_Maya01",
+    "customer": "cus_R1aMaya",
+    "status": "active",
+    "items": [
+     {
+      "id": "si_Maya01",
+      "price": "price_AA_mo",
+      "quantity": 1
+     }
+    ],
+    "current_period_end": "2026-12-14"
+   },
+   {
+    "id": "sub_Tomas01",
+    "customer": "cus_R1eTomas",
+    "status": "active",
+    "items": [
+     {
+      "id": "si_Tomas01",
+      "price": "price_AA_yr",
+      "quantity": 1
+     }
+    ],
+    "current_period_end": "2027-01-09"
+   },
+   {
+    "id": "sub_Lena01",
+    "customer": "cus_R1fLena",
+    "status": "past_due",
+    "items": [
+     {
+      "id": "si_Lena01",
+      "price": "price_AA_mo",
+      "quantity": 1
+     }
+    ],
+    "current_period_end": "2026-12-11"
+   },
+   {
+    "id": "sub_Sam01",
+    "customer": "cus_R1hSam",
+    "status": "canceled",
+    "items": [
+     {
+      "id": "si_Sam01",
+      "price": "price_AA_yr",
+      "quantity": 1
+     }
+    ],
+    "canceled_at": "2026-11-20"
+   },
+   {
+    "id": "sub_North01",
+    "customer": "cus_R1cNorth",
+    "status": "active",
+    "items": [
+     {
+      "id": "si_North01",
+      "price": "price_AA_mo",
+      "quantity": 12
+     }
+    ],
+    "current_period_end": "2026-12-20"
+   }
+  ],
+  "payment_intents": [
+   {
+    "id": "pi_Dev_Ux",
+    "customer": "cus_R1bDev",
+    "amount": 89900,
+    "status": "succeeded",
+    "created": "2026-11-25",
+    "description": "UX Design Bootcamp"
+   },
+   {
+    "id": "pi_Dev_Coach",
+    "customer": "cus_R1bDev",
+    "amount": 12000,
+    "status": "succeeded",
+    "created": "2026-11-26",
+    "description": "1:1 Coaching Session"
+   },
+   {
+    "id": "pi_Priya_Py",
+    "customer": "cus_R1dPriya",
+    "amount": 19900,
+    "status": "succeeded",
+    "created": "2026-11-28",
+    "description": "Python for Data Analysis"
+   },
+   {
+    "id": "pi_Priya_Py2",
+    "customer": "cus_R1dPriya",
+    "amount": 19900,
+    "status": "succeeded",
+    "created": "2026-11-28",
+    "description": "Python for Data Analysis (duplicate)"
+   },
+   {
+    "id": "pi_Lena_AA",
+    "customer": "cus_R1fLena",
+    "amount": 2900,
+    "status": "requires_payment_method",
+    "created": "2026-11-11",
+    "description": "All-Access monthly renewal"
+   },
+   {
+    "id": "pi_Maya_AA",
+    "customer": "cus_R1aMaya",
+    "amount": 2900,
+    "status": "succeeded",
+    "created": "2026-11-14",
+    "description": "All-Access monthly"
+   },
+   {
+    "id": "pi_Tomas_AA",
+    "customer": "cus_R1eTomas",
+    "amount": 29000,
+    "status": "succeeded",
+    "created": "2026-01-09",
+    "description": "All-Access yearly"
+   }
+  ],
+  "invoices": [
+   {
+    "id": "in_North_1101",
+    "customer": "cus_R1cNorth",
+    "status": "paid",
+    "total": 34800,
+    "created": "2026-11-20",
+    "due_date": "2026-12-20"
+   },
+   {
+    "id": "in_North_1201",
+    "customer": "cus_R1cNorth",
+    "status": "draft",
+    "total": 0,
+    "created": "2026-12-04",
+    "due_date": null
+   },
+   {
+    "id": "in_Lena_1111",
+    "customer": "cus_R1fLena",
+    "status": "open",
+    "total": 2900,
+    "created": "2026-11-11",
+    "due_date": "2026-11-25"
+   },
+   {
+    "id": "in_Sam_old",
+    "customer": "cus_R1hSam",
+    "status": "void",
+    "total": 29000,
+    "created": "2026-11-01"
+   }
+  ],
+  "coupons": [
+   {
+    "id": "BLACKFRI40",
+    "name": "Black Friday 40%",
+    "percent_off": 40,
+    "duration": "once",
+    "valid": false,
+    "redeem_by": "2026-12-01"
+   },
+   {
+    "id": "ALUMNI20",
+    "name": "Alumni 20%",
+    "percent_off": 20,
+    "duration": "forever",
+    "valid": true
+   },
+   {
+    "id": "TEAM50OFF",
+    "name": "$50 off team seats",
+    "amount_off": 5000,
+    "currency": "usd",
+    "duration": "once",
+    "valid": true
+   }
+  ]
+ },
+ "users": [
+  {
+   "persona": "Founder of Brightline Academy, solo operator who runs the business from their phone between recording lessons",
+   "goals": [
+    {
+     "goal": "Northwind's training department wants 3 more UX Design Bootcamp seats; put them on the existing December draft invoice for Northwind with 30-day terms and send it off finalized",
+     "served": "full"
+    },
+    {
+     "goal": "Then set up a 'Holiday Gift 25%' coupon valid once, and a checkout link for the All-Access yearly plan to share in the newsletter",
+     "served": "full"
+    }
+   ]
+  },
+  {
+   "persona": "Part-time support assistant handling student emails",
+   "goals": [
+    {
+     "goal": "Priya Raman was charged twice for Python for Data Analysis on Nov 28; refund the duplicate charge in full and confirm her other purchase is untouched",
+     "served": "full"
+    }
+   ]
+  },
+  {
+   "persona": "Course creator launching a new cohort",
+   "goals": [
+    {
+     "goal": "Create the 'AI for Marketers' cohort course at $499 and get a buy link, and also make the link automatically enroll buyers in the course platform and send them a welcome email",
+     "served": "partial"
+    }
+   ]
+  },
+  {
+   "persona": "Bookkeeper who reconciles the books monthly",
+   "goals": [
+    {
+     "goal": "Get a November revenue summary broken down by course, including the current balance, and export it as a CSV with Stripe fees and payout dates for the accountant",
+     "served": "partial"
+    }
+   ]
+  },
+  {
+   "persona": "Support lead dealing with failed renewals",
+   "goals": [
+    {
+     "goal": "Lena Schultz's All-Access renewal failed; email her a secure link to update her card and automatically retry the charge once she does",
+     "served": "none"
+    }
+   ]
+  },
+  {
+   "persona": "Founder reviewing growth",
+   "goals": [
+    {
+     "goal": "See monthly churn rate and MRR trend for the All-Access Membership over the past year, and which students cancelled after the Black Friday promo ended",
+     "served": "none"
+    }
+   ]
+  }
+ ]
+}

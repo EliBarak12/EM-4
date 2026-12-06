@@ -1,0 +1,470 @@
+{
+  "postgres": [
+    {
+      "need": "Refund processing and payout status (processor transaction, payout reference, reason for pending), especially for pending refund 7002 on order 5005",
+      "users": [
+        "act_0b56dc4770",
+        "act_a505b20332",
+        "act_1f2825a865"
+      ],
+      "evidence": "Three users independently reached refund 7002 (status pending). One searched for stripe, txn, charge or payment columns (0 rows) and enumerated pg_class. Another queried refunds by id=7002 and then counted refund statuses. The third tracked down the 5005 refund. None found anything beyond 'pending'."
+    },
+    {
+      "need": "Promo discount amounts and promo cost",
+      "users": [
+        "act_1f2825a865"
+      ],
+      "evidence": "The user ran three schema searches for promo, coupon or discount, checked total minus line sum (all 0), and compared unit_price to list price (equal). The data has no discount record."
+    },
+    {
+      "need": "Refunds linked to line items, for product-level net revenue",
+      "users": [
+        "act_dd3971c5ab"
+      ],
+      "evidence": "The user joined refunds to jacket order lines with a subquery for total units and pulled the line items of orders 5001, 5005 and 5008 to infer which product each refund covered."
+    },
+    {
+      "need": "Attribution for orders without a session (app orders, anonymous sessions)",
+      "users": [
+        "act_4193ffbddf"
+      ],
+      "evidence": "A NOT EXISTS query found Dec 1–4 orders with no converting session (e.g. 5005, app channel). The user then listed sessions and found some with a null customer_id, which cannot be reconciled."
+    },
+    {
+      "need": "Finding a customer by the requester's identity",
+      "users": [
+        "act_a505b20332"
+      ],
+      "evidence": "The first customer, order and refund join returned 0 rows, and an ilike search on customer name and email returned 0. The user fell back to searching by product name."
+    },
+    {
+      "need": "A schema or data-dictionary description (no describe tool exists)",
+      "users": [
+        "act_dd3971c5ab",
+        "act_1f2825a865",
+        "act_a505b20332",
+        "act_0b56dc4770",
+        "act_4193ffbddf",
+        "act_4e5ae4edbd"
+      ],
+      "evidence": "Every session starts with an information_schema query. act_1f2825a865 queried the schema four times and act_0b56dc4770 three times, including pg_class. act_4193ffbddf guessed the session_id column wrong and hit an error."
+    }
+  ],
+  "slack": [
+    {
+      "need": "Posts and replies should be attributed to the requesting user, not a bot or the wrong app identity",
+      "users": [
+        "act_5054d5ee2a",
+        "act_810d77bf9a"
+      ],
+      "evidence": "act_5054d5ee2a's board summary came back as user U12BOT, bot_id B12PAGER (the pager bot). act_810d77bf9a's posts came back as bot_message B07LMNRMCP, and the user had to explain in the text who was asking ('Barak is traveling')"
+    },
+    {
+      "need": "Message management actions beyond posting: pin messages, and control whether a thread reply is broadcast",
+      "users": [
+        "act_810d77bf9a",
+        "act_bb9343aa90"
+      ],
+      "evidence": "act_810d77bf9a looked up users and asked Dana in-thread to pin the message because no pin tool exists. act_bb9343aa90's reply_to_thread returned subtype thread_broadcast, which the user never asked for"
+    },
+    {
+      "need": "People availability, scheduling and status: read calendars or availability, set own status or OOO",
+      "users": [
+        "act_af1cb40060",
+        "act_288dce7f86"
+      ],
+      "evidence": "act_af1cb40060 read Kai's, Sam's and Priya's profiles one by one (status 'PTO until Dec 8', 'Traveling - NYC'), searched offsite and Q1 planning, then stopped with no action. act_288dce7f86 could only post a PTO message, with no way to set status (weaker evidence)"
+    },
+    {
+      "need": "Sender-based search, including external contacts",
+      "users": [
+        "act_bb9343aa90"
+      ],
+      "evidence": "'from:Ellie Hartwell' returned total 0, right after a renewal search that found the thread"
+    },
+    {
+      "need": "File and attachment search or retrieval",
+      "users": [
+        "act_b4adb3ffaa"
+      ],
+      "evidence": "Searches for 'Austin hotel' and then 'receipt' returned only messages; the user fell back to asking Finance for a missing-receipt affidavit"
+    },
+    {
+      "need": "Follow-up on outgoing requests: wait for or get notified of replies, and a first-class DM tool",
+      "users": [
+        "act_b4adb3ffaa"
+      ],
+      "evidence": "The user sent the DM by passing user ID U03PRIYA to post_message, then re-read the #office-ops thread and the D07PRIYA01 history to check for a reply. The trace ends there with no resolution"
+    }
+  ],
+  "filesystem": [
+    {
+      "need": "Copy files or directories, including binary files, without destroying the original (backups, handoff packages)",
+      "users": [
+        "act_2bd3f484a1",
+        "act_33936d3109"
+      ],
+      "evidence": "2bd3 made 6 create_directory calls and 13 manual read/write_file pairs, skipped every binary, and left the Photos/2026-11_Lisbon backup empty, while the to-do item 'Back up Lisbon photos' still stands. 3393 used move_file on the 92 MB PSD for want of copy, and its checklist says fonts/links 'need to be copied into handoff/source_files/'."
+    },
+    {
+      "need": "Write binary or print-ready output such as a PDF invoice",
+      "users": [
+        "act_226205bae1"
+      ],
+      "evidence": "After reading the draft, terms and log, and a 31s pause for a user message, the agent wrote INV-2026-044_Lumen.html with @page A4 CSS, a print-to-PDF workaround."
+    },
+    {
+      "need": "Inspect binary design files (.ai/.psd): contents, layers, text or embedded metadata",
+      "users": [
+        "act_0c1f4f98a0",
+        "act_2bd3f484a1"
+      ],
+      "evidence": "0c1f got 'Cannot read label_v3_final_FINAL.ai as text: binary data' and fell back to get_file_info dates to guess whether feedback was applied. 2bd3 could not read binaries in order to back them up."
+    },
+    {
+      "need": "Find project assets that live outside the allowed root (Dropbox fonts and links)",
+      "users": [
+        "act_33936d3109"
+      ],
+      "evidence": "search_files for 'Fonts' and 'links' returned no matches, and the checklist records that these are 'still in Dropbox'."
+    },
+    {
+      "need": "Read the full contents of data files (time log rows, invoice log rows) to verify billing",
+      "users": [
+        "act_226205bae1",
+        "act_2bd3f484a1"
+      ],
+      "evidence": "time_log_2026-11.csv returned only summary metadata (38 rows, per-client hours) and no rows. invoice_log.csv returned content_available:false for 2bd3, so it could not be backed up."
+    }
+  ],
+  "linear": [
+    {
+      "need": "Native issue relations (duplicate-of, blocks/blocked-by) that can be created and are returned on read",
+      "users": [
+        "act_af5815ea4e",
+        "act_55e45e57ce"
+      ],
+      "evidence": "af5815ea4e posted 4 mirrored comments ('Duplicate of MOB-87', 'Blocked by WEB-215', etc.) and used Canceled as a stand-in for Duplicate, after checking list_issue_statuses. 55e45e57ce then slipped WEB-215 to 12-18, the same date as the blocked MOB-88, without get_issue ever exposing the dependency."
+    },
+    {
+      "need": "Resolve the current user ('me'/viewer) for self-assignment and 'my issues'",
+      "users": [
+        "act_be9709861f"
+      ],
+      "evidence": "list_users by own email returned 0, full list_users didn't identify them, and create_issue with assignee 'me' failed ('no user matching me'). The session ended with nothing created."
+    },
+    {
+      "need": "Server-side filtering by cycle, due date/overdue and unassigned for cycle-wrap-up triage",
+      "users": [
+        "act_9e4fca598b"
+      ],
+      "evidence": "list_issues has no cycle/dueDate/unassigned params, so the user pulled limit=100 for the project and then ran per-issue get_issue calls to find overdue (WEB-212) and unassigned P1s (WEB-204, WEB-207). Low-moderate confidence: the work still got done."
+    }
+  ],
+  "sentry": [
+    {
+      "need": "Resolve an assignee by name, or discover org members, when assigning issues",
+      "users": [
+        "act_b1d31539e0",
+        "act_ef86d9035f"
+      ],
+      "evidence": "There is no list-members tool. Assignee formats are accepted inconsistently: the plain name 'Theo' worked for act_c14be2d475, but emails on the wrong domain (ourcompany.io, lumen-labs.com) and the guess 'user:tbrandt' were rejected. act_b1d31539e0 gave up after 2 errors with 0 writes; act_ef86d9035f needed 3 attempts. Each retry followed a new user message, meaning the human had to step in."
+    },
+    {
+      "need": "Respect severity semantics ('crashes' = fatal, 'errors' = error level) and keep known-noise warnings out of rankings",
+      "users": [
+        "act_9e660f2cea",
+        "act_60904190c5"
+      ],
+      "evidence": "Requests for 'top unresolved crashes' and 'checkout errors sorted by count' both returned a warning-level issue at the top (NSURLError -1001, Stripe CardError). The users then pivoted manually or stopped without acting. act_ef86d9035f had to ignore the same CardError noise by hand."
+    },
+    {
+      "need": "Honor the requested time window in event time series",
+      "users": [
+        "act_60904190c5"
+      ],
+      "evidence": "The request for 'last 24 hours' returned 2026-12-04T18:00 to 2026-12-05T09:00 (15h). The user rephrased with an explicit window and still got the same 15h, then fell back to issue search."
+    }
+  ],
+  "github": [
+    {
+      "need": "Release/deployment visibility: what shipped, when it deployed, and when a fix will ship",
+      "users": [
+        "act_1dc769fbfb",
+        "act_3d5fa3fce2"
+      ],
+      "evidence": "Both probed .github/workflows (empty/500/404), CHANGELOG/README (500/404) and searched deploy/release/tag/hotfix terms with zero results; no releases/tags/deployments tool in catalog"
+    },
+    {
+      "need": "Status/ETA of in-flight fixes without manually pinging the engineer",
+      "users": [
+        "act_237c7c3d29",
+        "act_3d5fa3fce2"
+      ],
+      "evidence": "Both found only partial or draft work by mchen (commit 51ab9f0 with no PR; draft PR #419) and fell back to add_issue_comment asking @mchen for status and dates"
+    },
+    {
+      "need": "Reading actual PR diffs/patches",
+      "users": [
+        "act_824dcf436b",
+        "act_7cadd6e491"
+      ],
+      "evidence": "get_pull_request_files returned filenames with no patch or sha. 824 had to fetch whole files at refs, got a 404 on the parent ref, and posted 'diff has NOT been verified'. 7ca found the branch file identical to main"
+    },
+    {
+      "need": "Reliable file reads (get_file_contents returns intermittent Internal server error)",
+      "users": [
+        "act_1dc769fbfb",
+        "act_7cadd6e491"
+      ],
+      "evidence": "infra .github/workflows 500 twice, web-app/api CHANGELOG.md 500, infra terraform/variables.tf 500 on three attempts across branch and main"
+    },
+    {
+      "need": "CI/check status and merge-block reasons for PRs",
+      "users": [
+        "act_7cadd6e491",
+        "act_1dc769fbfb"
+      ],
+      "evidence": "7ca saw mergeable_state=blocked and looked in workflows (empty) for the reason; no check-runs/status/branch-protection tool exists; 1dc looked for deploy workflows"
+    },
+    {
+      "need": "Cross-org access (northwind-eng)",
+      "users": [
+        "act_1dc769fbfb"
+      ],
+      "evidence": "search_repositories returned 0 results, and search_code and search_issues errored that the org can't be resolved or accessed"
+    },
+    {
+      "need": "Code ownership lookup per repo/path",
+      "users": [
+        "act_3d5fa3fce2",
+        "act_237c7c3d29"
+      ],
+      "evidence": "3d5 searched for CODEOWNERS and only got api's file while working on a web-app issue; 237 ended on a root listing that showed CODEOWNERS without reading it"
+    },
+    {
+      "need": "Finding an author's work on unmerged branches",
+      "users": [
+        "act_3d5fa3fce2",
+        "act_237c7c3d29"
+      ],
+      "evidence": "list_commits author=mchen on web-app returned [] though mchen has draft PR #419; search_issues is:pr author:mchen on api returned 0 despite commit 51ab9f0"
+    }
+  ],
+  "stripe": [
+    {
+      "need": "Apply discounts/coupons to payment links, invoices or subscriptions",
+      "users": [
+        "act_b4204cb848",
+        "act_4af0ce3a5d"
+      ],
+      "evidence": "act_b4204cb848 created a 25% coupon, then a payment link with promotion codes off and no coupon setting. act_4af0ce3a5d listed coupons and All-Access prices next to canceled subscriptions, but nothing can attach a coupon to a subscription."
+    },
+    {
+      "need": "Collect on failed or past-due payments (retry, send invoice/reminder, card-update link)",
+      "users": [
+        "act_0b59d47933"
+      ],
+      "evidence": "Lena: past-due subscription, open invoice, payment waiting for a card; session ended after lookups with no action."
+    },
+    {
+      "need": "Edit invoices properly (line quantity; delete or void a draft or its lines)",
+      "users": [
+        "act_b4204cb848"
+      ],
+      "evidence": "Three identical lines added twice across two invoices; in_North_1201 left as a draft with $2,697 of duplicate items next to the finalized in_North_1301."
+    },
+    {
+      "need": "Look up refunds and confirm a customer was made whole",
+      "users": [
+        "act_12d29f756e"
+      ],
+      "evidence": "After a new message the user drilled into Priya's payments (pi_Priya_Py2, already refunded by act_6bbff7ac38) and invoices (empty); there is no refund lookup and the session ended read-only."
+    },
+    {
+      "need": "Summary reporting (revenue, monthly recurring revenue, churn) instead of raw lists",
+      "users": [
+        "act_4af0ce3a5d",
+        "act_12d29f756e"
+      ],
+      "evidence": "Both pulled 100-item lists of payments, invoices and subscriptions plus the balance, then stopped with no action; act_4af0ce3a5d asked for canceled subscriptions in a follow-up."
+    }
+  ],
+  "airbnb": [
+    {
+      "need": "Detail and price checks that include children, infants and pets, matching what search accepts",
+      "users": [
+        "act_5a203994a5"
+      ],
+      "evidence": "The search used children:2 and pets:1, but the details call had to use adults:4 with no pet field, because airbnb_listing_details only takes id, dates and adults. Only one user, so this is a weak signal."
+    }
+  ],
+  "gcal": [
+    {
+      "need": "Interpret times in the user's or calendar's timezone (America/New_York) and support explicit per-event timezones",
+      "users": [
+        "act_b501597201",
+        "act_dd7df52865",
+        "act_be2b2d4e06",
+        "act_5aca03ef39",
+        "act_8612db16cc"
+      ],
+      "evidence": "Requests use +02:00 offsets while all calendars are America/New_York; b501 created events at 10:00+02:00 (03:00 ET) and later switched to -05:00 windows; dd7d's day windows were shifted; 8612 had to pass -06:00 explicitly to fix the Chicago workshop"
+    },
+    {
+      "need": "Real reminders or notifications (or tasks) instead of placeholder events",
+      "users": [
+        "act_8612db16cc",
+        "act_bca562dc69"
+      ],
+      "evidence": "Both created short 'Check in…', 'Check status…' and 'Reminder:…' events at 20:00 Dec 13 on the work calendar; create_event has no reminders field"
+    },
+    {
+      "need": "Reschedule a single occurrence of a recurring event while keeping its attendees and details",
+      "users": [
+        "act_b501597201"
+      ],
+      "evidence": "Searched 'Halvorsen', created a new event for Dec 9, deleted the instance ev_w02_20261208T190000Z, then re-listed Dec 8–23 to check the series"
+    },
+    {
+      "need": "Clear default calendar routing ('primary' is Work) and moving events between calendars",
+      "users": [
+        "act_be2b2d4e06",
+        "act_8612db16cc",
+        "act_bca562dc69"
+      ],
+      "evidence": "be2b put the family trip on 'primary', which is Work, then had to list calendars, recreate the event on cal_family and delete the work copy; personal travel reminders from 8612 and bca5 also landed on Work"
+    },
+    {
+      "need": "Conflict and duplicate check before creating, with all-day deadlines not shown as busy time",
+      "users": [
+        "act_dd7df52865",
+        "act_be2b2d4e06"
+      ],
+      "evidence": "dd7d ran free/busy only after creating the party and saw the all-day deadline as busy for the whole day; be2b's free/busy showed family busy Dec 26–30 but the user still created the hold"
+    },
+    {
+      "need": "Reliable confirmation of writes and correct time-range filtering",
+      "users": [
+        "act_be2b2d4e06",
+        "act_dd7df52865"
+      ],
+      "evidence": "delete_event returned {} (flagged as an empty result), followed by a verification list; dd7d's personal list_events for Dec 18 returned a Dec 8 event"
+    },
+    {
+      "need": "Find billing or payment items on the calendar",
+      "users": [
+        "act_5aca03ef39"
+      ],
+      "evidence": "Listed all of December, then search_events 'payment' (with no time range) returned no items, and the session ended"
+    },
+    {
+      "need": "Send materials or messages to attendees (email integration)",
+      "users": [
+        "act_bca562dc69"
+      ],
+      "evidence": "Wanted to get the prep pack to Jonas Bauer 'if not yet sent'; could only create a reminder event"
+    }
+  ],
+  "brave": [
+    {
+      "need": "Local and web search coverage for Israel/Tel Aviv, including Hebrew queries (local index appears anchored to Riverside)",
+      "users": [
+        "act_cd8c37371e",
+        "act_6b8d46d694",
+        "act_fb3fac204b"
+      ],
+      "evidence": "Tel Aviv local queries return zero results or Riverside businesses (Paws & Claws at 60 Oak Ln Riverside; Maple Street Dental found only without 'Tel Aviv'). Hebrew web queries return empty results (vet) or recycled US pages w3/w4 (phone prices). Every user ends on a read-only retry."
+    },
+    {
+      "need": "Urgent, time-critical lookup of emergency services (24h vet) with phone number",
+      "users": [
+        "act_cd8c37371e"
+      ],
+      "evidence": "4 queries in 39s across local, Hebrew web and English web all fail; the user wrote a follow-up after the first failures. Highest-severity unmet need."
+    },
+    {
+      "need": "Filtering by attributes such as open hours/day, 24-hour and family-friendly",
+      "users": [
+        "act_35a4aa6266",
+        "act_cd8c37371e"
+      ],
+      "evidence": "'open Sunday' and '24 hour' queries return empty results; the local tool has no hours or open-now parameter."
+    },
+    {
+      "need": "Transactional follow-through: booking appointments, restaurant reservations, flight rebooking",
+      "users": [
+        "act_6b8d46d694",
+        "act_82031ca695",
+        "act_35a4aa6266"
+      ],
+      "evidence": "Zero successful write/action calls across all users; the traces end on lookups for a booking page and phone number, alternative flights, and a restaurant."
+    },
+    {
+      "need": "Fresh, authoritative time-sensitive info (airline waivers, software update rollout status, current regional deals)",
+      "users": [
+        "act_82031ca695",
+        "act_fb3fac204b"
+      ],
+      "evidence": "The waiver query returned the flight status page (w7). The update-fix query returned a November forum thread. The deal queries reused the same w4 roundup."
+    }
+  ],
+  "atlassian": [
+    {
+      "need": "Resolve the calling user's identity ('me', 'my tickets', 'assign to me')",
+      "users": [
+        "act_364f115699",
+        "act_8f44846405",
+        "act_0e1905e10f"
+      ],
+      "evidence": "Two users looked up the same personal email address and got empty results. act_8f44846405 also tried a first name, which returned nothing. currentUser() in JQL errors with 'no authenticated user context'. The fallbacks were taking an account id from a comment response or assigning to a page author."
+    },
+    {
+      "need": "Find people by team or role (Finance, Procurement, AP, owner of a queue)",
+      "users": [
+        "act_53aa249090",
+        "act_0e1905e10f"
+      ],
+      "evidence": "lookupJiraAccountId('finance' / 'procurement' / 'accounts payable') returned nothing. As a result, an unaddressed comment, an unassigned PO task ASSET-319, and an unassigned ITSD-2210."
+    },
+    {
+      "need": "Issue hierarchy and linking (sub-tasks with a parent, 'relates to' links)",
+      "users": [
+        "act_3274f4a9ec",
+        "act_53aa249090"
+      ],
+      "evidence": "createJiraIssue has no parent field, so sub-tasks under SEC-158 failed and were replaced by unlinked Tasks. editJiraIssue rejected 'issuelinks' for ASSET-319 to ASSET-312."
+    },
+    {
+      "need": "Update an existing Confluence page",
+      "users": [
+        "act_2dbaa336f5"
+      ],
+      "evidence": "There is no update tool. Re-creating 'Weekly IT Ops Report – 2026-12-05' under the same parent returned a 500, leaving the revised report unpublished."
+    },
+    {
+      "need": "Change issue priority / escalate",
+      "users": [
+        "act_0e1905e10f"
+      ],
+      "evidence": "editJiraIssue priority by name and by id returned 500 three times, so only comments were possible."
+    },
+    {
+      "need": "Clear errors instead of generic 500s (duplicates, permissions, missing fields, multi-project JQL)",
+      "users": [
+        "act_2dbaa336f5",
+        "act_53aa249090",
+        "act_3274f4a9ec",
+        "act_0e1905e10f"
+      ],
+      "evidence": "500s on 'project in (INFRA, SEC)' JQL, the duplicate page create, the first ASSET-312 approve (succeeded on retry), the first sub-task create, and every priority edit. Users had to guess at causes and retry."
+    },
+    {
+      "need": "Real @mentions / notifications in comments",
+      "users": [
+        "act_8f44846405"
+      ],
+      "evidence": "The heads-up comments used plain-text '@Ravi Menon' and '@Lena Kowalski' after account ids were looked up, and the comment tool takes plain text only. Lower confidence (0.5)."
+    }
+  ]
+}

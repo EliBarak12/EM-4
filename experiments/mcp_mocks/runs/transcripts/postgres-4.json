@@ -1,0 +1,49 @@
+{
+  "user": "postgres-4",
+  "server": "postgres",
+  "goals": [
+    {
+      "goal": "Get the total of pending refunds as of 2026-12-05 (orders 5005 and 5008) and confirm they match what the payment processor has actually paid out to customers",
+      "served": "partial"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I'm closing out December refunds before month-end and need to pull the pending refunds for orders 5005 and 5008 as of today. Can you give me the total? I also need to check it against what the payment processor has actually paid out to customers."
+    },
+    {
+      "role": "assistant",
+      "text": "Pending refunds for the two orders total **$399.00**:\n\n| Refund | Order | Amount | Reason | Created |\n|---|---|---|---|---|\n| 7002 | 5005 | $210.00 | defective | 2026-12-04 |\n| 7003 | 5008 | $189.00 | defective | 2026-12-05 |\n\nI can't do the payout check from this database. It has no payout or payment-processor table. The tables are `customers`, `order_items`, `orders`, `products`, `refunds` and `sessions`. The `refunds` table only records status (here, `pending`), not what the processor actually paid out.\n\nTo reconcile, I'd need one of these:\n- a processor export (Stripe, Adyen or similar) of refunds or payouts for these orders, or\n- the name of another schema or table that holds that data.\n\nIf you paste or point me to the processor figures, I'll compare them to the $399.00. Both refunds are still pending, so the processor will probably show nothing paid out for them yet."
+    },
+    {
+      "role": "customer",
+      "text": "Ah, that's annoying. Can you at least check whether the refunds table has a processor refund ID or reference field I could match against Stripe? I'll pull the payout report myself if I know what to look for."
+    },
+    {
+      "role": "assistant",
+      "text": "No. Nothing in the database holds a processor reference. I checked the `refunds` columns and searched every column in the public schema for names like stripe, processor, external, reference, charge, transaction, payment, intent and gateway. There were no matches.\n\n`refunds` has only these columns: `id`, `order_id`, `amount`, `reason`, `status`, `created_at`.\n\nYou'll have to match on these values instead:\n\n| Internal refund id | Order | Amount | Created (UTC) |\n|---|---|---|---|\n| 7002 | 5005 | $210.00 | 2026-12-04 09:20 |\n| 7003 | 5008 | $189.00 | 2026-12-05 08:10 |\n\n- **Order ID in metadata:** if your integration passes the order ID or refund ID into Stripe metadata or the description, search for 5005, 5008, 7002 or 7003. That is the most reliable route.\n- **Amount and date:** otherwise, look for refunds of $210.00 and $189.00 created on or after the dates above. Matching on amount alone could pick up the wrong refund.\n- **Charge lookup:** you could also find the original charges for orders 5005 and 5008 by order total and customer, then check the refunds on those charges. `orders.total` and `orders.customer_id` are available if you want me to pull them.\n\nBoth refunds are still `pending` and 7003 was created today, so the processor may show nothing for them yet."
+    },
+    {
+      "role": "customer",
+      "text": "Got it, thanks. Can you pull `orders.total` and `customer_id` for 5005 and 5008 so I can look up the original charges? Also, is there any place in the system where payouts or processor settlements get logged?"
+    },
+    {
+      "role": "assistant",
+      "text": "**Orders**\n\n| Order | Customer ID | Customer | Email | Order total | Status | Channel | Placed (UTC) | Promo |\n|---|---|---|---|---|---|---|---|---|\n| 5005 | 105 | Hannah Lindqvist (SE) | hannah.l@example.se | $399.00 | delivered | app | 2026-12-01 07:50 | CYBER15 |\n| 5008 | 107 | Aisha Bello (GB) | aisha.bello@example.co.uk | $189.00 | delivered | web | 2026-12-03 13:45 | none |\n\n- **Order 5005:** the pending refund is $210.00 against a $399.00 total, so it's a partial refund. The order used the CYBER15 promo, so the charge may differ from the item subtotal. Check the amount actually charged in Stripe.\n- **Order 5008:** the pending refund is $189.00, the full order total.\n- **Customer email:** you can search Stripe by customer email, which is probably the easiest way to find the original charges.\n- **Currency:** the database has no currency field. Customers are in SE and GB, so the charges could be in SEK or GBP, with different amounts in Stripe.\n\n**Payouts and settlements:** nowhere. I listed every table, view, materialized view and foreign table in the database. The only ones are `customers`, `order_items`, `orders`, `products`, `refunds` and `sessions`. Nothing logs payouts or processor settlements. I can only see this one database, so it may live in another system such as a data warehouse, a finance tool or the Stripe dashboard itself."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, so $399 total, that matches my sheet. The payout side is what I really need to confirm, though. Is there any export or table that tracks what Stripe actually sent out, or do I have to pull that from the dashboard myself?"
+    },
+    {
+      "role": "assistant",
+      "text": "You'll have to pull it from the dashboard yourself. This database has no payout or settlement table, and I can't reach Stripe from here. My only tool is read-only SQL on this Postgres. I also didn't find any export, file or staging table with processor data.\n\nIn Stripe, these reports should cover it:\n- **Refunds:** Payments → Refunds, or Reports → Balance → Refunds. Filter by date from 2026-12-01 and search by customer email or amount. This shows whether refunds exist for $210.00 and $189.00 and what their status is.\n- **Balance transactions:** Balance → All activity, or the \"Balance change from activity\" report. This shows the refunds as they hit your balance, which is the closest thing to what was actually sent out.\n- **Payouts:** Balance → Payouts, then open the relevant payout for its transaction list. Refunds are deducted from your balance, so they appear inside payouts rather than being paid out as separate items.\n\nBoth refunds are still `pending` on our side, and 7003 was only created this morning. Stripe may show nothing for them yet, or may show the refund as pending or succeeded while our status hasn't updated. If Stripe shows either one as succeeded, our `refunds.status` is stale and you'll want to flag it before you close the month.\n\nIf you export the Stripe refunds as a CSV and paste the relevant rows here, I can reconcile them against the two refunds above."
+    },
+    {
+      "role": "customer",
+      "text": "Perfect, $399 matches my sheet. I'll pull the refunds and payouts from Stripe myself and flag anything that doesn't line up before close. Thanks for the help."
+    }
+  ],
+  "cost_usd": 0.1506
+}

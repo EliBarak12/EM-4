@@ -1,0 +1,33 @@
+{
+  "user": "linear-6",
+  "server": "linear",
+  "goals": [
+    {
+      "goal": "See the change history of MOB-87 — who changed its priority or project and when — over the last week.",
+      "served": "none"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, so I've been looking at the board and MOB-87 is showing as way less urgent than it was. Do you know what happened to it? Like, did someone bump it down or move it somewhere? I'm trying to figure out if I missed something."
+    },
+    {
+      "role": "assistant",
+      "text": "I can't see what happened to it, and nothing I can see shows it being bumped down or moved.\n\n**MOB-87's current state:**\n- **Priority:** 1, which is Urgent in Linear, the highest level. So it doesn't look downgraded.\n- **Status:** Triage\n- **Assignee:** None\n- **Project and cycle:** Mobile Onboarding v2, Cycle 31\n- **Comments:** Only one, from Tom Haddad on Dec 3. He says it happens on Android 14 and 15 and the stack trace points to the SignupViewModel restore.\n\nMy tools don't expose the issue's activity history, so I can't tell whether its priority, status, project or cycle changed. The Linear issue page's activity feed would show that.\n\nHere are some possible reasons it looks less urgent on the board:\n- **No assignee, still in Triage:** it may sit lower or look stalled in your view.\n- **Board grouping or sorting:** your view may sort by something other than priority, or hide the priority badge.\n- **Cycle:** if it was moved into Cycle 31, it may now sit under a different grouping.\n\nI can assign it or move it out of Triage if you like. I can also check whether a similar issue duplicates it."
+    },
+    {
+      "role": "customer",
+      "text": "Yeah, that's the thing, I don't see anything obvious. Can you check the history for the last week and tell me who changed the priority or project, and when? I just want to know if someone moved it on purpose."
+    },
+    {
+      "role": "assistant",
+      "text": "I can't do that. None of my tools return an issue's activity log, so I can't see who changed the priority or project, or when. `get_issue` only returns the current state, and the comments don't mention any change. I'd be guessing if I named anyone.\n\nTo find out whether someone moved it on purpose:\n- **Issue page:** open MOB-87 in Linear and scroll to the activity feed at the bottom. It lists each priority, project and cycle change with the person and timestamp.\n- **Tom Haddad:** he commented on Dec 3 and may know if it was reprioritized.\n- **Cycle 31 and Mobile Onboarding v2:** I can list the other issues in them to see if the board looks different there. That won't show history, though.\n\nI can also comment on MOB-87 asking whoever changed it to explain. Do you want me to do any of these?"
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, okay. I'll just check the activity feed on the issue page myself then. Thanks anyway."
+    }
+  ],
+  "cost_usd": 0.0336
+}

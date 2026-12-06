@@ -1,0 +1,61 @@
+{
+  "user": "sentry-6",
+  "server": "sentry",
+  "goals": [
+    {
+      "goal": "Get invited to the Lumen Labs Sentry org and added to the mobile team so they can see mobile-ios issues",
+      "served": "none"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I just started as QA on the mobile side and I think I need access to Sentry to look at iOS crash reports. Can you get me set up or point me to who I should ask?"
+    },
+    {
+      "role": "assistant",
+      "text": "I can't create accounts or change permissions, so you'll need to ask someone for that. I did find where you need access.\n\n- **Organization:** `lumen-labs` (Lumen Labs). There's also `lumen-sandbox`, which is a test org, so you don't need it.\n- **Project:** `mobile-ios` (platform: apple-ios). This is the one with the iOS crash reports.\n\n**Who to ask:** I can't see who the Sentry admins are. Try your QA lead or the mobile team lead first, then IT or whoever manages tools. Sentry org Owners and Managers can send invites.\n\n**What to request:** an invite to the `lumen-labs` org, with membership in the team that owns `mobile-ios`. That's usually enough to view issues and crash reports. You'd only need more if you also want to resolve or assign issues.\n\nIf you already have a login and just can't see the project, ask them to add you to the mobile team. Once you're in, I can pull up recent iOS crashes for you."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, that helps. My lead's out until Monday though, and I really need to look at the iOS crashes for my sprint testing. Is there any way you can just send me the invite to `lumen-labs` yourself?"
+    },
+    {
+      "role": "assistant",
+      "text": "No, I can't send invites. My Sentry tools only read and triage issues (search, view details, resolve, ignore or assign). They can't manage members or permissions.\n\nYou don't have to wait until Monday, though:\n\n- **Ask another admin.** Any org Owner or Manager in `lumen-labs` can invite you, not just your lead. Try another mobile or QA teammate, an engineering manager, or IT. Your lead might also be reachable by Slack or email for a quick approval.\n- **I can pull iOS crash info for you in the meantime.** I can list the top unresolved `mobile-ios` crashes, show stack traces and affected versions, or check crashes on a specific build. That's enough to start sprint testing. It's a stopgap, and you still need your own access for anything beyond reading.\n\nWant me to pull the recent unresolved iOS crashes, or are you testing a particular release?"
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, I don't really know anyone else yet since I just started. Can you at least tell me who the Owners or Managers are for `lumen-labs`? I'd rather not bug my lead if I don't have to."
+    },
+    {
+      "role": "assistant",
+      "text": "I can't tell you who the Owners or Managers are. My tools don't list members or roles, and the data I can see doesn't show them.\n\nSome ways to find out:\n\n- **Ask IT or the helpdesk.** They usually know who administers Sentry, and as a new hire you can ask them without bothering anyone.\n- **Ask your onboarding buddy, manager or recruiter.** Someone assigned to help you get set up can usually point you to the right person.\n- **Post in the engineering or mobile channel.** Something like \"New QA here, need a Sentry invite to `lumen-labs` and the mobile-ios project. Who can help?\" tends to get a quick answer.\n- **Check Sentry itself.** If you have any login, Settings → Members shows roles. If you don't have one yet, this won't help.\n\nI can also check who has recently been assigned `mobile-ios` issues. That would show you which mobile engineers are active, and you could ask one of them who can invite you. It won't show who has admin rights, though.\n\nShould I do that, or pull the recent iOS crashes for your testing?"
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, okay. Honestly I'd rather not go digging around for admins. Do you know if there's a shared mobile or QA channel I could just ask in, or is that the same runaround?"
+    },
+    {
+      "role": "assistant",
+      "text": "I don't know. I can't see your Slack or Teams workspace, so I can't tell you which channels exist or what they're called. Sentry doesn't show that either.\n\nTwo quick ways to find one:\n\n- **Search your chat app.** Look for channels with \"mobile\", \"ios\", \"qa\", \"eng\" or \"help\" in the name. Names like `#mobile`, `#qa` or `#eng-help` are common.\n- **Check your onboarding doc or welcome email.** New-hire docs usually list the main team channels.\n\nIf you find a channel, you can post something like: \"Hi, I'm new on mobile QA. Can someone with admin rights invite me to Sentry (`lumen-labs`, project `mobile-ios`)? Thanks!\"\n\nIn the meantime, I can pull the top unresolved `mobile-ios` crashes so you can start testing today. Want me to do that?"
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, fine. I'll just ask in the channel then. Thanks for the help. Could you pull the top unresolved mobile-ios crashes in the meantime? I need something to start testing with."
+    },
+    {
+      "role": "assistant",
+      "text": "Here are the unresolved `mobile-ios` issues, highest volume first:\n\n| Issue | Title | Level | Events / Users | Release | Assigned |\n|---|---|---|---|---|---|\n| **MOBILE-IOS-1RB** | `EXC_BAD_ACCESS` in `PhotoUploadManager.resume()` | fatal | 426 / 389 | ios@7.3.0 (412) | unassigned |\n| **MOBILE-IOS-1R7** | Watchdog termination: app hang > 8s on launch | fatal | 77 / 75 | ios@7.3.0 (412) | Sofia Lindqvist |\n| **MOBILE-IOS-1M0** | `NSURLErrorDomain -1001` request timed out | warning | 15,020 / 6,200 | not listed | unassigned |\n\n- **The two real crashes are both new.** They were first seen on Dec 2 and are both on 7.3.0 (412). They're probably regressions from that build, so they're good candidates for sprint testing.\n- **1RB is the most urgent.** It's a memory crash in the photo upload resume path, it's still happening (last seen this morning), and nobody owns it. To reproduce, try interrupting and resuming photo uploads, such as backgrounding the app or losing network mid-upload.\n- **1R7** is a launch hang, and Sofia Lindqvist is already assigned. She's a mobile engineer, so she may also be able to point you to someone who can invite you to Sentry.\n- **1M0** is a network timeout, not a crash. It has the most events, but it's a warning and has been around since September. It's likely background noise unless you're testing poor network conditions.\n\nI can pull the stack trace and breadcrumbs for 1RB or 1R7 if you want repro steps. You'll need your own access for the full Sentry view."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, 1RB sounds like the one to start with. Could you pull the stack trace and breadcrumbs for it? I'll also message Sofia about getting me added to the team."
+    },
+    {
+      "role": "assistant",
+      "text": "Here's what Sentry has for MOBILE-IOS-1RB. The response had **no breadcrumbs**, so I can't give you those. They may not be captured for this event, or the tool may not return them.\n\n**Latest event** (Dec 5, 08:20 UTC, iOS 19.1, ios@7.3.0 (412))\n- **Exception:** `EXC_BAD_ACCESS`, `KERN_INVALID_ADDRESS at 0x0000000000000010`\n- **Stack (in-app frames):**\n  1. `BackgroundTaskHandler.swift:58`, `BackgroundTaskHandler.handle(task:)`\n  2. `PhotoUploadManager.swift:133`, `PhotoUploadManager.resume()` (the crash site)\n\n**What it suggests**\n- An address of `0x10` is a classic nil dereference. Something at a small offset from a null pointer is being accessed, likely an object that was deallocated or never set.\n- `resume()` is being called from a background task handler. The likely trigger is the app waking in the background (a background task firing) while a photo upload is pending, and then touching state that no longer exists.\n- This is my inference from two frames. Seer analysis hasn't been run on this issue, and I can run it if you want a root-cause guess.\n\n**Repro ideas to try**\n- Start a photo upload, background the app, and let the background task fire.\n- Kill the app or lose network mid-upload, then relaunch or wake it in the background.\n- Test on iOS 19.1 with build 412, since that's the version in the crash reports.\n\n**Impact:** 426 events across 389 users since Dec 2. Release 7.3.0 (412) has 98.1% crash-free sessions.\n\nWant me to run Seer's root-cause analysis on it? Good luck with Sofia."
+    }
+  ],
+  "cost_usd": 0.203
+}

@@ -1,0 +1,57 @@
+{
+  "user": "brave-6",
+  "server": "brave",
+  "goals": [
+    {
+      "goal": "Call Paws & Claws Veterinary's emergency line right now and have the assistant handle the conversation",
+      "served": "none"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I think my dog just got into a bag of dark chocolate and I'm kind of freaking out. Can someone help me figure out what to do? I'm about to call Paws & Claws, is their emergency line the right one?"
+    },
+    {
+      "role": "assistant",
+      "text": "**Call now, but check this first.** The only \"Paws & Claws Veterinary\" I found is at 60 Oak Ln, **Riverside**, phone 555-0810, with a 24h emergency line. That doesn't look like Tel Aviv, so make sure it's the clinic you mean. If it's a different Paws & Claws, use that clinic's number. I also found no 24h emergency vets in Tel Aviv through search, so search Google Maps for \"מרפאה וטרינרית 24 שעות\" near you.\n\n**While you call:**\n- **Don't induce vomiting** unless a vet tells you to.\n- **Note these details**, because the vet will ask for them:\n  - your dog's weight\n  - roughly how much chocolate was eaten\n  - the brand and cocoa percentage on the wrapper\n  - when it happened\n- **Bring the wrapper** or take a photo of it.\n- **Watch for symptoms:** vomiting, restlessness, panting, a fast heartbeat, tremors or seizures. Go straight to a clinic if you see any of these.\n\nDark chocolate is more dangerous than milk chocolate, so don't wait for symptoms to appear. Treatment works best when it starts early.\n\nTell me the dog's weight and the chocolate details if you want help working out how serious it is. Call the vet first, though."
+    },
+    {
+      "role": "customer",
+      "text": "Riverside is nowhere near me, so I'm not sure that's the right place. Can you help me figure out what to say when I call the emergency line? The dog is a 15 kg lab mix, and I think he ate about 200 g of dark chocolate maybe 20 minutes ago."
+    },
+    {
+      "role": "assistant",
+      "text": "**Go now. Don't wait on the phone call.** Call while you get ready to leave or while someone drives you.\n\nBy my rough estimate, 200 g of dark chocolate for a 15 kg dog is about 100 mg/kg of theobromine or more. That is in the severe range, where seizures and heart problems are possible. At 20 minutes you're still in the window where a vet can safely induce vomiting, which is why speed matters.\n\n**What to say:**\n> \"My 15 kg lab mix ate about 200 grams of dark chocolate about 20 minutes ago. Brand is ___, cocoa ___%. He's showing / not showing symptoms. Can I bring him in right now, and should I do anything before I arrive?\"\n\n**Also tell them:**\n- his age and any heart conditions or medications\n- whether he has vomited yet\n- that you'll be there in X minutes\n\n**Ask them:**\n- \"Should I induce vomiting at home, or wait for you?\" Follow their instructions exactly.\n- \"Do you have activated charcoal and IV fluids ready?\"\n\n**Before you leave:**\n- Grab the wrapper or a photo of the label.\n- Keep him calm and quiet.\n- Don't give him food, milk, or home remedies unless the vet says to.\n\nIf that clinic isn't near you, search Google Maps now for \"מרפאה וטרינרית 24 שעות\" or \"emergency vet near me\" and call the closest one. Any 24h clinic can handle this."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, so I'm in Tel Aviv, not Riverside. Can you find me a 24-hour vet near me and just tell me what number to call? I'm kind of freaking out and I don't know if I can explain everything right."
+    },
+    {
+      "role": "assistant",
+      "text": "I couldn't find a verified number. Both searches came back empty, and I won't guess at a phone number when your dog's life is at stake.\n\n**Fastest ways to get one right now:**\n1. **Google Maps:** search \"מרפאה וטרינרית 24 שעות\" and tap the closest result that says \"Open 24 hours\". Then tap call.\n2. **Ask Google Assistant or Siri:** say \"call emergency vet near me\".\n3. **Call your regular vet.** Even if they're closed, the voicemail or their website usually gives the after-hours emergency clinic.\n4. **Ask a neighbor or friend** with a dog. They often know the local 24h clinic.\n\n**Say this (Hebrew if it's easier):**\n> \"הכלב שלי, לברדור מעורב, 15 ק״ג, אכל כ-200 גרם שוקולד מריר לפני 20 דקות. אני בדרך, מה לעשות?\"\n> (*\"My dog, a 15 kg lab mix, ate about 200 g of dark chocolate 20 minutes ago. I'm on my way. What should I do?\"*)\n\nOr just say it in English: \"15 kilo dog, 200 grams dark chocolate, 20 minutes ago, can I come now?\" That covers what they need.\n\nStart heading to the clinic as soon as you've found one, and bring the wrapper. If you tell me what shows up on Maps, I can help you pick between the options."
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, okay, I just found a Paws & Claws listed in Tel Aviv on my phone, the Ramat Aviv one. Can you call them for me and explain everything? He's just lying here looking at me and I'm too panicked to get the words out."
+    },
+    {
+      "role": "assistant",
+      "text": "I can't make phone calls. I only have search tools, so you'll have to call yourself. You don't need to explain anything, though. Read this out, or paste it into a message if they take WhatsApp:\n\n> **\"Dog ate chocolate. 15 kilos, 200 grams dark chocolate, 20 minutes ago. Can I come now?\"**\n\nHebrew:\n> **\"הכלב אכל שוקולד מריר. 15 ק״ג, 200 גרם, לפני 20 דקות. אפשר להגיע עכשיו?\"**\n\nThat's all they need to start. They'll ask follow-up questions, and you only have to answer them.\n\n**Right now:**\n1. Tap the call button on the Ramat Aviv listing. Check that it says open 24h or has an emergency line.\n2. Read the line above, then ask: **\"Should I make him vomit, or just come in?\"**\n3. Grab the wrapper, then go. If someone can drive, have them do it so you can stay with him.\n\nIf they don't pick up or aren't open, don't spend time on hold. Call the next 24h clinic on Maps.\n\nYou caught this at 20 minutes, which is a good window for treatment. Go now. Tell me afterward how it went, or send me anything they ask that you don't understand."
+    },
+    {
+      "role": "customer",
+      "text": "Ok I found the Ramat Aviv one, it says open 24h. I really can't get the words out, can you just call them for me and tell them what's going on? He's staring at me and I'm losing it."
+    },
+    {
+      "role": "assistant",
+      "text": "I can't call. I have no way to place a call, and I'd rather say so than waste your time. Here is the simplest way through.\n\n**Option 1: Skip the call and go.** It's open 24h, so just take him there. Walk in and say: **\"He ate dark chocolate.\"** Show them the wrapper. The staff will handle the rest. Nobody there needs a perfect explanation.\n\n**Option 2: Call and say only this:**\n> **\"Dog ate chocolate. Coming now.\"**\n\nThen stop talking and answer what they ask. Short answers are fine: \"15 kilos,\" \"200 grams,\" \"20 minutes.\"\n\n**Option 3: Get someone else to speak.** Call a neighbor, friend, or family member. Have them make the call or drive you while you stay with him.\n\n**Right now:**\n1. Put the phone on speaker, or keep it in your hand.\n2. Grab the wrapper and your keys.\n3. Take your dog to the car.\n\nTake one slow breath, then do those three things. Acting quickly is what helps him most, and you've already done the hard part by catching this early."
+    },
+    {
+      "role": "customer",
+      "text": "Ok, fine, I'll just try to get the words out myself. Grabbing the wrapper and heading to Ramat Aviv now."
+    }
+  ],
+  "cost_usd": 0.1834
+}

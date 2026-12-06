@@ -1,0 +1,57 @@
+{
+  "user": "postgres-2",
+  "server": "postgres",
+  "goals": [
+    {
+      "goal": "Compare order count, total revenue and average order value for orders using promo code BF2026 versus CYBER15, and list which customers used each",
+      "served": "full"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, can you pull up how the Black Friday and Cyber Monday promo codes did this year? I'm mainly curious whether BF2026 or CYBER15 brought in more."
+    },
+    {
+      "role": "assistant",
+      "text": "**BF2026 brought in more**, though the volumes are very small.\n\n| Code | Orders | Revenue | Avg order | Dates |\n|---|---|---|---|---|\n| BF2026 | 2 | $635 | $317.50 | Nov 27–28 |\n| CYBER15 | 2 | $462 | $231.00 | Dec 1 |\n\n- **BF2026:** one delivered order ($412) and one shipped ($223).\n- **CYBER15:** one delivered order ($399) and one still processing ($63).\n- **Difference:** BF2026 leads by about $173, or 37%. With 2 orders per code, a single order could flip that.\n- **Caveats:** I assumed `total` is the post-discount amount, and I didn't exclude any statuses. No cancelled or refunded orders came up for these codes. I only searched for these two exact code strings, so variants like lowercase or `BF2026-EMAIL` wouldn't show up.\n\nI can check for variant codes or break the results down by channel if you'd like."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, that's really helpful. Could you also list which customers used each code? Names and emails are fine so I can follow up with them."
+    },
+    {
+      "role": "assistant",
+      "text": "Here are the customers who used each code.\n\n**BF2026**\n| Order | Date | Total | Status | Name | Email |\n|---|---|---|---|---|---|\n| 5001 | Nov 27 | $412 | delivered | Maya Okafor | maya.okafor@example.com |\n| 5003 | Nov 28 | $223 | shipped | Priya Raman | priya.r@example.in |\n\n**CYBER15**\n| Order | Date | Total | Status | Name | Email |\n|---|---|---|---|---|---|\n| 5005 | Dec 1 | $399 | delivered | Hannah Lindqvist | hannah.l@example.se |\n| 5006 | Dec 1 | $63 | processing | Derek Choi | dchoi@example.com |\n\nEach customer placed one order. Derek's order is still processing, so you may want to wait on any follow-up to him until it ships. Before you send marketing emails, check these customers' consent or opt-in status. The customers table doesn't have a field for it."
+    },
+    {
+      "role": "customer",
+      "text": "I'm curious about the 2 orders on each code, but I'll be honest, $317 vs $231 avg doesn't tell me much when it's only two orders each. Can you pull the full line items too, not just totals? I want to see if the BF2026 orders were bigger baskets or just pricier single items."
+    },
+    {
+      "role": "assistant",
+      "text": "Neither code had bigger baskets. Every order had 2 distinct products. BF2026's higher average comes mostly from one order with 2 jackets.\n\n| Code | Order | Items | Units | Total |\n|---|---|---|---|---|\n| BF2026 | 5001 | 2× Trailhead Insulated Jacket ($189), 1× Merino Beanie ($34) | 3 | $412 |\n| BF2026 | 5003 | 1× Jacket, 1× Beanie | 2 | $223 |\n| CYBER15 | 5005 | 1× Jacket, 1× Alpine Waterproof Boot (W) ($210) | 2 | $399 |\n| CYBER15 | 5006 | 1× Beanie, 1× Thermal Bottle ($29) | 2 | $63 |\n\n- **BF2026:** 5 units across 2 orders, or 2.5 per order. Both orders were jacket plus beanie. The only difference is that Maya bought two jackets.\n- **CYBER15:** 4 units across 2 orders, or 2 per order. The spread is wide: Hannah's order is high-ticket (jacket plus boots) and Derek's is two low-priced accessories.\n- **Without order 5001:** BF2026 would average $223 against CYBER15's $231. So the BF2026 lead comes from that one 2-jacket order.\n\n**Discounts:** Each order's `total` equals the sum of its line items at full list price. For example, 378 + 34 = 412. So either the discount isn't in `total`, or the codes didn't reduce the price. That means the revenue figures I gave earlier are probably pre-discount. I can't tell which from this data. If you want net revenue, you'd need the discount rules or a discount field, and neither is in these tables."
+    },
+    {
+      "role": "customer",
+      "text": "Wait, so are those revenue numbers before or after the discount? If they're before, can you check whether the codes actually reduced anything on these orders?"
+    },
+    {
+      "role": "assistant",
+      "text": "**The revenue numbers are before any discount, and the data shows no sign that either code reduced anything.**\n\n- **Totals:** For all 10 orders in the table, `total` equals the sum of qty × unit_price exactly. That includes the 6 orders with no promo code. The difference is $0.00 on every order, so the codes had no effect on `total`.\n- **Line prices:** On all 8 promo line items, `unit_price` equals the product's current list price. No line was discounted.\n- **Schema:** The database has `customers`, `order_items`, `orders`, `products`, `refunds` and `sessions`. None of them has a discount amount, a promo rules table, or a percentage field.\n\nEither the discount is applied somewhere outside this database, such as at payment or in the checkout system, or the codes didn't take effect. I can't tell which from here. If CYBER15 means 15% off, its $462 would be about $393 net, but that's an assumption from the name. I don't know what BF2026 offers.\n\n**Refunds:** I found refunds on two of these orders that I hadn't accounted for before:\n- **Order 5001 (BF2026):** $189 refunded, completed, reason \"wrong_size\". This is one of the two jackets.\n- **Order 5005 (CYBER15):** $210 refund, pending, reason \"defective\". This is the boots.\n\nAfter the completed refund, BF2026 is $446 against CYBER15's $462, so **CYBER15 comes out ahead**. If the pending $210 refund also goes through, CYBER15 drops to $252 and BF2026 leads again. The result depends on that pending refund, and with 2 orders per code it's too close to call.\n\nTo get an actual net figure, you'd need the discount terms from whoever manages the codes, or the checkout or payment system's records."
+    },
+    {
+      "role": "customer",
+      "text": "Ok, so the pending refund on Hannah's order could flip the result. Can you check whether it's been approved yet, or if it's still sitting in review?"
+    },
+    {
+      "role": "assistant",
+      "text": "Refund 7002 on Hannah's order (5005) is still **pending**. It was requested Dec 4 at 09:20 UTC, so it's about a day old, and nobody has approved or rejected it yet.\n\nThe refunds table only has `status`, with no separate \"in review\" or \"approved\" state and no reviewer or updated-at field. I can't tell whether someone is actively reviewing it or it's just waiting in a queue.\n\nFor a sense of timing, the two completed refunds in the table (7001, plus one other) were completed within 1 to 2 days of their `created_at`. That suggests 7002 could resolve soon, but it's only a rough guide.\n\nThe BF2026 vs CYBER15 result stays unsettled until 7002 resolves:\n- **If approved:** BF2026 leads, $446 to $252.\n- **If rejected:** CYBER15 leads, $462 to $446.\n\nTo get the actual review state, you'd have to ask whoever handles refunds or look in the payment or support system."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, that's enough for me to work with. I'll check Hannah's refund in the payments system before I decide anything."
+    }
+  ],
+  "cost_usd": 0.2546
+}

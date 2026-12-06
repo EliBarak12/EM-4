@@ -1,0 +1,33 @@
+{
+  "user": "linear-2",
+  "server": "linear",
+  "goals": [
+    {
+      "goal": "File a high-priority Mobile bug for 'Android: sign-up form loses entered data after rotating the device' under the Mobile Onboarding v2 project, labeled Bug, assigned to Kenji Mori, due 2026-12-11.",
+      "served": "full"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I just got a crash report from support and I need it tracked properly before the weekend. It's the Android sign-up form losing what people typed after they rotate their device. Can you file it as a high-priority bug in the Mobile Onboarding v2 project?"
+    },
+    {
+      "role": "assistant",
+      "text": "Filed as **MOB-96**: \"Android sign-up form loses entered data on device rotation\"\n\n- Project: Mobile Onboarding v2 (Mobile team)\n- Priority: High\n- Label: Bug\n- State: Triage, unassigned\n\nI wrote the description from what you told me, and I added a guess that the cause is state not being kept across the configuration change. Support's crash report isn't attached yet, so you may want to add it. I can also assign it or set a due date before the weekend if you'd like."
+    },
+    {
+      "role": "customer",
+      "text": "Yes, please assign it to Kenji Mori and set the due date to Dec 11. He's on point for the sign-up flow, and I want it done before the weekend."
+    },
+    {
+      "role": "assistant",
+      "text": "MOB-96 is now assigned to Kenji Mori (Android Engineer) with a due date of Dec 11.\n\nDec 11, 2026 is a Friday, so the deadline lands on the last working day of the week. The issue is still in Triage. I can move it to a different state if you want."
+    },
+    {
+      "role": "customer",
+      "text": "Perfect, thanks! That's all I needed. I'll get the crash report over to Kenji so he has it before the weekend."
+    }
+  ],
+  "cost_usd": 0.0532
+}

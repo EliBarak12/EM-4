@@ -1,0 +1,454 @@
+{
+ "world": {
+  "customers": [
+   {
+    "id": 101,
+    "name": "Maya Okafor",
+    "email": "maya.okafor@example.com",
+    "country": "US",
+    "signup_date": "2025-03-14",
+    "segment": "vip"
+   },
+   {
+    "id": 102,
+    "name": "Lukas Brenner",
+    "email": "l.brenner@example.de",
+    "country": "DE",
+    "signup_date": "2026-01-22",
+    "segment": "regular"
+   },
+   {
+    "id": 103,
+    "name": "Priya Raman",
+    "email": "priya.r@example.in",
+    "country": "IN",
+    "signup_date": "2026-11-28",
+    "segment": "new"
+   },
+   {
+    "id": 104,
+    "name": "Tomás Ibarra",
+    "email": "tibarra@example.mx",
+    "country": "MX",
+    "signup_date": "2024-08-09",
+    "segment": "regular"
+   },
+   {
+    "id": 105,
+    "name": "Hannah Lindqvist",
+    "email": "hannah.l@example.se",
+    "country": "SE",
+    "signup_date": "2025-11-30",
+    "segment": "vip"
+   },
+   {
+    "id": 106,
+    "name": "Derek Choi",
+    "email": "dchoi@example.com",
+    "country": "US",
+    "signup_date": "2026-11-29",
+    "segment": "new"
+   },
+   {
+    "id": 107,
+    "name": "Aisha Bello",
+    "email": "aisha.bello@example.co.uk",
+    "country": "GB",
+    "signup_date": "2025-06-02",
+    "segment": "regular"
+   }
+  ],
+  "products": [
+   {
+    "id": 201,
+    "sku": "TRL-JKT-BLK",
+    "name": "Trailhead Insulated Jacket",
+    "category": "outerwear",
+    "price": 189.0,
+    "cost": 82.0,
+    "active": true
+   },
+   {
+    "id": 202,
+    "sku": "MRN-BNE-GRY",
+    "name": "Merino Beanie",
+    "category": "accessories",
+    "price": 34.0,
+    "cost": 9.5,
+    "active": true
+   },
+   {
+    "id": 203,
+    "sku": "SUM-BPK-40",
+    "name": "Summit 40L Backpack",
+    "category": "bags",
+    "price": 145.0,
+    "cost": 61.0,
+    "active": true
+   },
+   {
+    "id": 204,
+    "sku": "TRM-BTL-750",
+    "name": "Thermal Bottle 750ml",
+    "category": "accessories",
+    "price": 29.0,
+    "cost": 7.8,
+    "active": true
+   },
+   {
+    "id": 205,
+    "sku": "ALP-BOOT-W",
+    "name": "Alpine Waterproof Boot (W)",
+    "category": "footwear",
+    "price": 210.0,
+    "cost": 95.0,
+    "active": true
+   },
+   {
+    "id": 206,
+    "sku": "FLC-MID-NVY",
+    "name": "Fleece Midlayer Navy",
+    "category": "outerwear",
+    "price": 79.0,
+    "cost": 30.0,
+    "active": false
+   }
+  ],
+  "orders": [
+   {
+    "id": 5001,
+    "customer_id": 101,
+    "created_at": "2026-11-27T09:14:00Z",
+    "status": "delivered",
+    "channel": "web",
+    "total": 412.0,
+    "promo_code": "BF2026"
+   },
+   {
+    "id": 5002,
+    "customer_id": 102,
+    "created_at": "2026-11-28T18:40:00Z",
+    "status": "delivered",
+    "channel": "app",
+    "total": 145.0,
+    "promo_code": null
+   },
+   {
+    "id": 5003,
+    "customer_id": 103,
+    "created_at": "2026-11-28T21:05:00Z",
+    "status": "shipped",
+    "channel": "web",
+    "total": 223.0,
+    "promo_code": "BF2026"
+   },
+   {
+    "id": 5004,
+    "customer_id": 104,
+    "created_at": "2026-11-30T11:22:00Z",
+    "status": "cancelled",
+    "channel": "web",
+    "total": 210.0,
+    "promo_code": null
+   },
+   {
+    "id": 5005,
+    "customer_id": 105,
+    "created_at": "2026-12-01T07:50:00Z",
+    "status": "delivered",
+    "channel": "app",
+    "total": 399.0,
+    "promo_code": "CYBER15"
+   },
+   {
+    "id": 5006,
+    "customer_id": 106,
+    "created_at": "2026-12-01T15:31:00Z",
+    "status": "processing",
+    "channel": "web",
+    "total": 63.0,
+    "promo_code": "CYBER15"
+   },
+   {
+    "id": 5007,
+    "customer_id": 101,
+    "created_at": "2026-12-02T10:02:00Z",
+    "status": "shipped",
+    "channel": "app",
+    "total": 210.0,
+    "promo_code": null
+   },
+   {
+    "id": 5008,
+    "customer_id": 107,
+    "created_at": "2026-12-03T13:45:00Z",
+    "status": "delivered",
+    "channel": "web",
+    "total": 189.0,
+    "promo_code": null
+   },
+   {
+    "id": 5009,
+    "customer_id": 102,
+    "created_at": "2026-12-04T19:12:00Z",
+    "status": "processing",
+    "channel": "web",
+    "total": 68.0,
+    "promo_code": null
+   },
+   {
+    "id": 5010,
+    "customer_id": 105,
+    "created_at": "2026-12-04T22:30:00Z",
+    "status": "payment_failed",
+    "channel": "app",
+    "total": 145.0,
+    "promo_code": null
+   }
+  ],
+  "order_items": [
+   {
+    "id": 9001,
+    "order_id": 5001,
+    "product_id": 201,
+    "qty": 2,
+    "unit_price": 189.0
+   },
+   {
+    "id": 9002,
+    "order_id": 5001,
+    "product_id": 202,
+    "qty": 1,
+    "unit_price": 34.0
+   },
+   {
+    "id": 9003,
+    "order_id": 5002,
+    "product_id": 203,
+    "qty": 1,
+    "unit_price": 145.0
+   },
+   {
+    "id": 9004,
+    "order_id": 5003,
+    "product_id": 201,
+    "qty": 1,
+    "unit_price": 189.0
+   },
+   {
+    "id": 9005,
+    "order_id": 5003,
+    "product_id": 202,
+    "qty": 1,
+    "unit_price": 34.0
+   },
+   {
+    "id": 9006,
+    "order_id": 5004,
+    "product_id": 205,
+    "qty": 1,
+    "unit_price": 210.0
+   },
+   {
+    "id": 9007,
+    "order_id": 5005,
+    "product_id": 205,
+    "qty": 1,
+    "unit_price": 210.0
+   },
+   {
+    "id": 9008,
+    "order_id": 5005,
+    "product_id": 201,
+    "qty": 1,
+    "unit_price": 189.0
+   },
+   {
+    "id": 9009,
+    "order_id": 5006,
+    "product_id": 202,
+    "qty": 1,
+    "unit_price": 34.0
+   },
+   {
+    "id": 9010,
+    "order_id": 5006,
+    "product_id": 204,
+    "qty": 1,
+    "unit_price": 29.0
+   },
+   {
+    "id": 9011,
+    "order_id": 5007,
+    "product_id": 205,
+    "qty": 1,
+    "unit_price": 210.0
+   },
+   {
+    "id": 9012,
+    "order_id": 5008,
+    "product_id": 201,
+    "qty": 1,
+    "unit_price": 189.0
+   },
+   {
+    "id": 9013,
+    "order_id": 5009,
+    "product_id": 202,
+    "qty": 2,
+    "unit_price": 34.0
+   },
+   {
+    "id": 9014,
+    "order_id": 5010,
+    "product_id": 203,
+    "qty": 1,
+    "unit_price": 145.0
+   }
+  ],
+  "refunds": [
+   {
+    "id": 7001,
+    "order_id": 5001,
+    "amount": 189.0,
+    "reason": "wrong_size",
+    "status": "completed",
+    "created_at": "2026-12-01T12:00:00Z"
+   },
+   {
+    "id": 7002,
+    "order_id": 5005,
+    "amount": 210.0,
+    "reason": "defective",
+    "status": "pending",
+    "created_at": "2026-12-04T09:20:00Z"
+   },
+   {
+    "id": 7003,
+    "order_id": 5008,
+    "amount": 189.0,
+    "reason": "defective",
+    "status": "pending",
+    "created_at": "2026-12-05T08:10:00Z"
+   },
+   {
+    "id": 7004,
+    "order_id": 5002,
+    "amount": 20.0,
+    "reason": "late_delivery_goodwill",
+    "status": "completed",
+    "created_at": "2026-12-02T16:45:00Z"
+   }
+  ],
+  "sessions": [
+   {
+    "id": "s-8812",
+    "customer_id": 106,
+    "started_at": "2026-12-01T15:10:00Z",
+    "source": "instagram_ads",
+    "device": "mobile",
+    "converted_order_id": 5006
+   },
+   {
+    "id": "s-8813",
+    "customer_id": 103,
+    "started_at": "2026-11-28T20:41:00Z",
+    "source": "google_cpc",
+    "device": "desktop",
+    "converted_order_id": 5003
+   },
+   {
+    "id": "s-8814",
+    "customer_id": null,
+    "started_at": "2026-12-04T10:05:00Z",
+    "source": "instagram_ads",
+    "device": "mobile",
+    "converted_order_id": null
+   },
+   {
+    "id": "s-8815",
+    "customer_id": 105,
+    "started_at": "2026-12-04T22:18:00Z",
+    "source": "email",
+    "device": "mobile",
+    "converted_order_id": 5010
+   },
+   {
+    "id": "s-8816",
+    "customer_id": null,
+    "started_at": "2026-12-05T07:30:00Z",
+    "source": "organic",
+    "device": "desktop",
+    "converted_order_id": null
+   },
+   {
+    "id": "s-8817",
+    "customer_id": 102,
+    "started_at": "2026-12-04T18:58:00Z",
+    "source": "email",
+    "device": "desktop",
+    "converted_order_id": 5009
+   }
+  ]
+ },
+ "users": [
+  {
+   "persona": "Merchandising analyst at an outdoor-gear e-shop preparing the weekly trading report on Thursday morning",
+   "goals": [
+    {
+     "goal": "Find which product generated the most gross revenue (qty × unit_price) across orders placed from 2026-11-27 through 2026-12-04, excluding cancelled orders",
+     "served": "full"
+    },
+    {
+     "goal": "For that top product (Trailhead Insulated Jacket), work out what share of its units sold in that window were later refunded and what the main refund reasons were",
+     "served": "full"
+    }
+   ]
+  },
+  {
+   "persona": "Growth marketer checking how the Black Friday and Cyber Monday promo codes performed",
+   "goals": [
+    {
+     "goal": "Compare order count, total revenue and average order value for orders using promo code BF2026 versus CYBER15, and list which customers used each",
+     "served": "full"
+    }
+   ]
+  },
+  {
+   "persona": "Customer support lead handling an escalation from VIP customer Hannah Lindqvist about her defective Alpine boots",
+   "goals": [
+    {
+     "goal": "Review Hannah's order history and the status of her pending €210 refund on order 5005, then actually approve the refund and push it through so she gets her money today",
+     "served": "partial"
+    }
+   ]
+  },
+  {
+   "persona": "Finance controller reconciling December refunds ahead of month-end close",
+   "goals": [
+    {
+     "goal": "Get the total of pending refunds as of 2026-12-05 (orders 5005 and 5008) and confirm they match what the payment processor has actually paid out to customers",
+     "served": "partial"
+    }
+   ]
+  },
+  {
+   "persona": "Paid-social manager running Instagram ad campaigns who wants to know whether last week's spend paid off",
+   "goals": [
+    {
+     "goal": "Calculate return on ad spend for the Instagram campaign that drove session s-8812 and other instagram_ads traffic this week, using the actual campaign spend and cost-per-click",
+     "served": "none"
+    }
+   ]
+  },
+  {
+   "persona": "Operations manager worried about delayed shipments during the holiday rush",
+   "goals": [
+    {
+     "goal": "Get live carrier tracking and the expected delivery date for Maya Okafor's shipped order 5007 and Priya Raman's shipped order 5003, and email both customers an update",
+     "served": "none"
+    }
+   ]
+  }
+ ]
+}

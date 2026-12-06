@@ -1,0 +1,53 @@
+{
+  "user": "stripe-1",
+  "server": "stripe",
+  "goals": [
+    {
+      "goal": "Northwind's training department wants 3 more UX Design Bootcamp seats; put them on the existing December draft invoice for Northwind with 30-day terms and send it off finalized",
+      "served": "full"
+    },
+    {
+      "goal": "Then set up a 'Holiday Gift 25%' coupon valid once, and a checkout link for the All-Access yearly plan to share in the newsletter",
+      "served": "full"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I'm in between lessons so quick one. Northwind's training team asked for 3 more UX Design Bootcamp seats, can you add those to the December draft invoice for them? Net 30 terms, and once it's updated go ahead and finalize it and send it over."
+    },
+    {
+      "role": "assistant",
+      "text": "I added 3 UX Design Bootcamp seats at $899 each to draft invoice in_North_1201, which comes to $2,697 for Northwind Logistics (Training Dept). I haven't finalized it yet, for two reasons:\n\n1. **Net 30 may not be set.** The draft has no due date, and my tools can't edit terms on an existing draft. If I finalize it as is, it won't be Net 30. I can create a new draft with days_until_due=30 and the 3 seats instead, but then the old empty draft would still need to be discarded in the dashboard.\n2. **I can't send it.** I have no email tool, so finalizing would only make the invoice payable. You'd need to send it from the dashboard, or Stripe will email it if auto-send is on.\n\nWhich do you want: finalize in_North_1201 as is, or rebuild it as a new Net 30 draft and finalize that?"
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, net 30 matters for their accounting, so go ahead and rebuild it as a new Net 30 draft with the 3 seats and finalize that one. Toss the old empty draft if you can. I'll send it from the dashboard myself."
+    },
+    {
+      "role": "assistant",
+      "text": "The new invoice is finalized, but the old draft is still there, and I couldn't delete it.\n\n**Invoice in_North_1301 (BLA-0001)**\n- **Customer:** Northwind Logistics (Training Dept)\n- **Items:** 3 × UX Design Bootcamp at $899, **total $2,697.00**\n- **Terms:** Net 30, due 2026-12-31 (Stripe's due_date value works out to Dec 31, not Jan 4)\n- **Status:** open, not sent yet\n- **Link:** https://invoice.stripe.com/i/acct_BrightlineAcademy/test_in_North_1301\n\n**Old draft in_North_1201:** I have no delete or void tool. It now holds the 3 seats I added earlier, so it's no longer empty. Please delete it in the dashboard before anyone finalizes it, or Northwind would be billed twice.\n\nYou can send the new invoice from the dashboard."
+    },
+    {
+      "role": "customer",
+      "text": "Perfect, thanks. I'll delete the old draft and send the new one from the dashboard. While you're in there, can you make a \"Holiday Gift 25%\" coupon that's valid for one redemption, plus a checkout link for the All-Access yearly plan? I want both for the newsletter."
+    },
+    {
+      "role": "assistant",
+      "text": "Both are created, but they don't work together yet, and the coupon isn't limited to one redemption.\n\n**Coupon \"Holiday Gift 25%\"** (ID `Yq7LmR2x`)\n- It takes 25% off and applies once, to the first invoice only.\n- `max_redemptions` is null, so it isn't capped at one redemption in total. My tools can't set that cap. If you meant one use across the whole newsletter, set max redemptions to 1 in the dashboard. If you meant one use per customer, it already does that.\n\n**All-Access yearly checkout link:** https://buy.stripe.com/test_aayr01\n- It costs $290 per year.\n- The link has `allow_promotion_codes` set to false, so subscribers can't enter the coupon at checkout. Turn that on in the dashboard. A coupon also needs a promotion code made from it before customers can type it in. I can't create those either."
+    },
+    {
+      "role": "customer",
+      "text": "Got it, thanks. Can you just make the coupon one-time somehow? If you can't, I'll set it in the dashboard, but I need that link ready for the newsletter today."
+    },
+    {
+      "role": "assistant",
+      "text": "No, I can't. The coupon tool only takes a name, a percent or amount off, and a duration. It has no field for a redemption cap, and making a second coupon wouldn't change that. You'll need to set max redemptions to 1 in the dashboard.\n\n**The link isn't ready for the newsletter yet.** It's live and charges $290 per year, but customers can't enter the coupon. You'd need to do three things in the dashboard:\n1. Set max redemptions to 1 on coupon `Yq7LmR2x`.\n2. Create a promotion code from that coupon.\n3. Turn on \"Allow promotion codes\" for payment link `plink_AAyr01`, which is https://buy.stripe.com/test_aayr01.\n\n**I also need to correct something from earlier.** I said invoice in_North_1301 is due 2026-12-31. That was wrong. Net 30 from today (2026-12-05) is **2027-01-04**, and that's what Stripe set. The Net 30 terms are right, so nothing needs fixing on the invoice."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, I'll set the redemption cap, promo code, and checkout toggle in the dashboard myself. Thanks for catching the due date too."
+    }
+  ],
+  "cost_usd": 0.3252
+}

@@ -1,0 +1,325 @@
+{
+ "world": {
+  "web_results": [
+   {
+    "id": "w1",
+    "title": "Holiday Train Show 2026 at Riverside Botanical Garden - Dates & Tickets",
+    "url": "https://riversidebotanical.org/events/holiday-train-show-2026",
+    "date": "2026-11-14",
+    "snippet": "Runs Nov 21, 2026 - Jan 18, 2027. Adults $28, children 3-12 $14, under 3 free. Timed entry; weekends sell out. Closed Dec 25."
+   },
+   {
+    "id": "w2",
+    "title": "Riverside Botanical Garden Holiday Train Show review - Metro Family Guide",
+    "url": "https://metrofamilyguide.com/train-show-review-2026",
+    "date": "2026-11-28",
+    "snippet": "Allow 90 minutes. Stroller parking at Conservatory entrance. Go weekday mornings to avoid crowds."
+   },
+   {
+    "id": "w3",
+    "title": "Pixel 10 vs iPhone 18: camera comparison",
+    "url": "https://techpulse.example/pixel10-vs-iphone18",
+    "date": "2026-11-30",
+    "snippet": "Pixel 10 wins low-light; iPhone 18 better video stabilization. Pixel 10 $799, iPhone 18 $899."
+   },
+   {
+    "id": "w4",
+    "title": "Best Black Friday-to-Christmas phone deals still live (Dec 2026)",
+    "url": "https://dealhound.example/phone-deals-dec-2026",
+    "date": "2026-12-03",
+    "snippet": "Pixel 10 down to $649 at BestMart through Dec 10; iPhone 18 $100 gift card with carrier activation."
+   },
+   {
+    "id": "w5",
+    "title": "Winter storm warning: Lake-effect snow Dec 6-7 - National Weather Service",
+    "url": "https://weather.gov/example/wsw-2026-12-06",
+    "date": "2026-12-05",
+    "snippet": "8-14 inches expected in northern counties Sat night into Sun. Travel discouraged."
+   },
+   {
+    "id": "w6",
+    "title": "How to renew a US passport in 2026: online renewal, fees, timing",
+    "url": "https://travel.state.gov/example/renew-2026",
+    "date": "2026-10-02",
+    "snippet": "Online renewal fee $130. Routine processing 4-6 weeks; expedited 2-3 weeks (+$60)."
+   },
+   {
+    "id": "w7",
+    "title": "Flight UA 1482 Chicago-Denver status",
+    "url": "https://flightstatus.example/ua1482",
+    "date": "2026-12-05",
+    "snippet": "Status pages update live; check airline app for gate changes."
+   },
+   {
+    "id": "w8",
+    "title": "Easy make-ahead Christmas brunch casserole",
+    "url": "https://homekitchen.example/brunch-casserole",
+    "date": "2025-12-10",
+    "snippet": "Serves 8. Assemble night before; bake 45 min at 350F."
+   },
+   {
+    "id": "w9",
+    "title": "Ibuprofen and acetaminophen together: what to know",
+    "url": "https://healthinfo.example/ibuprofen-acetaminophen",
+    "date": "2026-06-15",
+    "snippet": "Generally may be alternated in adults; follow label dosing and ask a pharmacist or doctor."
+   },
+   {
+    "id": "w10",
+    "title": "Maple Street Dental - Patient portal login",
+    "url": "https://maplestreetdental.example/portal",
+    "date": "2026-01-01",
+    "snippet": "Log in to view and manage appointments. Online booking requires an account."
+   },
+   {
+    "id": "w11",
+    "title": "City of Riverside holiday trash pickup schedule 2026",
+    "url": "https://riverside.gov/example/trash-holidays-2026",
+    "date": "2026-11-20",
+    "snippet": "No pickup Dec 25; Thursday routes shift to Friday Dec 26."
+   },
+   {
+    "id": "w12",
+    "title": "Taylor Swift Eras-style fan event rumors debunked",
+    "url": "https://gossip.example/rumor",
+    "date": "2026-12-01",
+    "snippet": "Unverified social posts; no event confirmed."
+   },
+   {
+    "id": "w13",
+    "title": "Mortgage rates today: 30-year fixed averages 5.9%",
+    "url": "https://ratewatch.example/mortgage-2026-12-04",
+    "date": "2026-12-04",
+    "snippet": "Weekly average 5.92%, down from 6.05%."
+   },
+   {
+    "id": "w14",
+    "title": "Pixel 10 battery problems after November update - forum thread",
+    "url": "https://androidforum.example/pixel10-battery",
+    "date": "2026-12-02",
+    "snippet": "Some users report drain; Google says fix coming in December patch."
+   }
+  ],
+  "local_results": [
+   {
+    "id": "l1",
+    "name": "Luigi's Trattoria",
+    "category": "Italian restaurant",
+    "address": "412 Elm St, Riverside",
+    "rating": 4.6,
+    "reviews": 812,
+    "price": "$$",
+    "hours": "Tue-Sun 5-10pm, closed Mon",
+    "phone": "555-0142",
+    "open_now": false
+   },
+   {
+    "id": "l2",
+    "name": "Basil & Vine",
+    "category": "Italian restaurant",
+    "address": "88 Harbor Ave, Riverside",
+    "rating": 4.3,
+    "reviews": 295,
+    "price": "$$$",
+    "hours": "Daily 11:30am-11pm",
+    "phone": "555-0188",
+    "open_now": true
+   },
+   {
+    "id": "l3",
+    "name": "Noodle Barn",
+    "category": "Asian restaurant",
+    "address": "19 Market Sq, Riverside",
+    "rating": 4.1,
+    "reviews": 540,
+    "price": "$",
+    "hours": "Daily 11am-9pm",
+    "phone": "555-0107",
+    "open_now": true
+   },
+   {
+    "id": "l4",
+    "name": "Riverside 24/7 Pharmacy (CareRx)",
+    "category": "Pharmacy",
+    "address": "700 Main St, Riverside",
+    "rating": 3.9,
+    "reviews": 210,
+    "hours": "Open 24 hours",
+    "phone": "555-0300",
+    "open_now": true
+   },
+   {
+    "id": "l5",
+    "name": "Elm Street Pharmacy",
+    "category": "Pharmacy",
+    "address": "455 Elm St, Riverside",
+    "rating": 4.7,
+    "reviews": 120,
+    "hours": "Mon-Sat 9am-7pm",
+    "phone": "555-0311",
+    "open_now": true
+   },
+   {
+    "id": "l6",
+    "name": "QuickCare Urgent Care Riverside",
+    "category": "Urgent care",
+    "address": "1200 Lakeview Rd, Riverside",
+    "rating": 4.0,
+    "reviews": 388,
+    "hours": "Daily 8am-8pm",
+    "phone": "555-0420",
+    "open_now": true
+   },
+   {
+    "id": "l7",
+    "name": "Maple Street Dental",
+    "category": "Dentist",
+    "address": "31 Maple St, Riverside",
+    "rating": 4.5,
+    "reviews": 164,
+    "hours": "Mon-Fri 8am-5pm",
+    "phone": "555-0501",
+    "open_now": false
+   },
+   {
+    "id": "l8",
+    "name": "Northside Auto Repair",
+    "category": "Auto repair",
+    "address": "2201 North Blvd, Riverside",
+    "rating": 4.8,
+    "reviews": 402,
+    "hours": "Mon-Sat 7:30am-6pm",
+    "phone": "555-0611",
+    "open_now": true
+   },
+   {
+    "id": "l9",
+    "name": "Tire Depot Riverside",
+    "category": "Tire shop",
+    "address": "95 Industrial Way, Riverside",
+    "rating": 4.2,
+    "reviews": 233,
+    "hours": "Mon-Sat 8am-6pm",
+    "phone": "555-0622",
+    "open_now": true
+   },
+   {
+    "id": "l10",
+    "name": "BestMart Electronics Riverside",
+    "category": "Electronics store",
+    "address": "500 Mall Dr, Riverside",
+    "rating": 4.0,
+    "reviews": 1290,
+    "hours": "Daily 9am-10pm (holiday hours)",
+    "phone": "555-0700",
+    "open_now": true
+   },
+   {
+    "id": "l11",
+    "name": "Paws & Claws Veterinary",
+    "category": "Veterinarian",
+    "address": "60 Oak Ln, Riverside",
+    "rating": 4.6,
+    "reviews": 318,
+    "hours": "Mon-Sat 8am-6pm; emergency line 24h",
+    "phone": "555-0810",
+    "open_now": true
+   },
+   {
+    "id": "l12",
+    "name": "Riverside Botanical Garden",
+    "category": "Botanical garden",
+    "address": "1 Garden Way, Riverside",
+    "rating": 4.8,
+    "reviews": 5210,
+    "hours": "Daily 10am-9pm during train show",
+    "phone": "555-0900",
+    "open_now": true
+   },
+   {
+    "id": "l13",
+    "name": "The Daily Grind",
+    "category": "Coffee shop",
+    "address": "14 Elm St, Riverside",
+    "rating": 4.4,
+    "reviews": 610,
+    "price": "$",
+    "hours": "Daily 6am-6pm",
+    "phone": "555-0123",
+    "open_now": true
+   },
+   {
+    "id": "l14",
+    "name": "Harborview Hotel",
+    "category": "Hotel",
+    "address": "200 Harbor Ave, Riverside",
+    "rating": 4.2,
+    "reviews": 980,
+    "price": "$$$",
+    "hours": "24h front desk",
+    "phone": "555-0950",
+    "open_now": true
+   }
+  ]
+ },
+ "users": [
+  {
+   "persona": "Dana, parent of two kids (5 and 9) in Riverside, planning a weekend outing",
+   "goals": [
+    {
+     "goal": "Find dates, ticket prices for adults and children, and crowd tips for the Holiday Train Show at Riverside Botanical Garden",
+     "served": "full"
+    },
+    {
+     "goal": "Then find a well-rated, mid-priced Italian restaurant near the garden that is open Sunday evening for dinner afterward",
+     "served": "full"
+    }
+   ]
+  },
+  {
+   "persona": "Sam, deciding between two phones as a holiday gift",
+   "goals": [
+    {
+     "goal": "Compare the Pixel 10 and iPhone 18 cameras and prices, check for current deals, and note any known Pixel 10 battery issues",
+     "served": "full"
+    }
+   ]
+  },
+  {
+   "persona": "Priya, needs to book a dental cleaning before the year ends",
+   "goals": [
+    {
+     "goal": "Book an appointment at Maple Street Dental for the week of Dec 14",
+     "served": "partial"
+    }
+   ]
+  },
+  {
+   "persona": "Marcus, flying Chicago to Denver tomorrow ahead of a winter storm",
+   "goals": [
+    {
+     "goal": "Get the live status and gate of flight UA 1482 and rebook to an earlier flight if the Dec 6 snow affects it",
+     "served": "partial"
+    }
+   ]
+  },
+  {
+   "persona": "Elena, busy professional managing holiday logistics",
+   "goals": [
+    {
+     "goal": "Set a reminder for Dec 26 to put the trash out because Thursday pickup shifts to Friday",
+     "served": "none"
+    }
+   ]
+  },
+  {
+   "persona": "Tom, dog owner whose pet just ate chocolate",
+   "goals": [
+    {
+     "goal": "Call Paws & Claws Veterinary's emergency line right now and have the assistant handle the conversation",
+     "served": "none"
+    }
+   ]
+  }
+ ]
+}

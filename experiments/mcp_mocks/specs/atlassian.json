@@ -1,0 +1,554 @@
+{
+ "world": {
+  "site": {
+   "cloudId": "c7e1-it-acme",
+   "baseUrl": "https://acme-it.atlassian.net"
+  },
+  "users": [
+   {
+    "accountId": "5f1a01",
+    "name": "Dana Whitfield",
+    "email": "dana.whitfield@acme.example",
+    "role": "IT Service Desk Lead"
+   },
+   {
+    "accountId": "5f1a02",
+    "name": "Ravi Menon",
+    "email": "ravi.menon@acme.example",
+    "role": "Network Engineer"
+   },
+   {
+    "accountId": "5f1a03",
+    "name": "Lena Kowalski",
+    "email": "lena.kowalski@acme.example",
+    "role": "Systems Administrator"
+   },
+   {
+    "accountId": "5f1a04",
+    "name": "Tomás Ibarra",
+    "email": "tomas.ibarra@acme.example",
+    "role": "IT Asset & Procurement Coordinator"
+   },
+   {
+    "accountId": "5f1a05",
+    "name": "Priya Shah",
+    "email": "priya.shah@acme.example",
+    "role": "IT Security Analyst"
+   },
+   {
+    "accountId": "5f1a06",
+    "name": "Marcus Bell",
+    "email": "marcus.bell@acme.example",
+    "role": "IT Manager"
+   },
+   {
+    "accountId": "5f1a07",
+    "name": "Jordan Lee",
+    "email": "jordan.lee@acme.example",
+    "role": "Service Desk Agent"
+   },
+   {
+    "accountId": "5f1a08",
+    "name": "Sam Okafor",
+    "email": "sam.okafor@acme.example",
+    "role": "Finance Business Partner (non-IT)"
+   }
+  ],
+  "projects": [
+   {
+    "id": "10001",
+    "key": "ITSD",
+    "name": "IT Service Desk",
+    "type": "service_desk",
+    "lead": "5f1a01"
+   },
+   {
+    "id": "10002",
+    "key": "NET",
+    "name": "Network Operations",
+    "type": "software",
+    "lead": "5f1a02"
+   },
+   {
+    "id": "10003",
+    "key": "INFRA",
+    "name": "Infrastructure & Servers",
+    "type": "software",
+    "lead": "5f1a03"
+   },
+   {
+    "id": "10004",
+    "key": "SEC",
+    "name": "IT Security",
+    "type": "software",
+    "lead": "5f1a05"
+   },
+   {
+    "id": "10005",
+    "key": "ASSET",
+    "name": "Hardware & Licensing",
+    "type": "business",
+    "lead": "5f1a04"
+   }
+  ],
+  "issues": [
+   {
+    "key": "ITSD-2201",
+    "type": "Incident",
+    "summary": "VPN drops every 20 min for Lyon office users",
+    "status": "In Progress",
+    "priority": "High",
+    "assignee": "5f1a07",
+    "reporter": "5f1a01",
+    "created": "2026-12-02T08:14:00Z",
+    "updated": "2026-12-04T16:40:00Z",
+    "labels": [
+     "vpn",
+     "lyon"
+    ],
+    "links": [
+     {
+      "type": "is caused by",
+      "key": "NET-418"
+     }
+    ],
+    "comments": [
+     {
+      "author": "5f1a07",
+      "created": "2026-12-03T10:02:00Z",
+      "body": "Reproduced on 3 laptops; GlobalProtect logs show IKE rekey failures."
+     }
+    ]
+   },
+   {
+    "key": "ITSD-2205",
+    "type": "Service Request",
+    "summary": "New starter laptop for Hannah Cole (Marketing) – start date 2026-12-14",
+    "status": "Waiting for Support",
+    "priority": "Medium",
+    "assignee": null,
+    "reporter": "5f1a06",
+    "created": "2026-12-03T09:30:00Z",
+    "duedate": "2026-12-11",
+    "labels": [
+     "onboarding"
+    ]
+   },
+   {
+    "key": "ITSD-2207",
+    "type": "Incident",
+    "summary": "Printer PR-3F-02 jamming on duplex jobs",
+    "status": "Open",
+    "priority": "Low",
+    "assignee": null,
+    "reporter": "5f1a07",
+    "created": "2026-12-04T11:05:00Z",
+    "labels": [
+     "printer"
+    ]
+   },
+   {
+    "key": "ITSD-2190",
+    "type": "Incident",
+    "summary": "Outlook search not returning results after M365 update",
+    "status": "Resolved",
+    "priority": "Medium",
+    "assignee": "5f1a07",
+    "created": "2026-11-27T13:20:00Z",
+    "resolutiondate": "2026-12-01T15:00:00Z"
+   },
+   {
+    "key": "ITSD-2210",
+    "type": "Service Request",
+    "summary": "Shared mailbox access: finance-ap@ for Sam Okafor",
+    "status": "Open",
+    "priority": "Medium",
+    "assignee": null,
+    "reporter": "5f1a08",
+    "created": "2026-12-05T07:48:00Z"
+   },
+   {
+    "key": "ITSD-2178",
+    "type": "Incident",
+    "summary": "MFA prompts looping for 2 Sales users",
+    "status": "Waiting for Customer",
+    "priority": "High",
+    "assignee": "5f1a01",
+    "created": "2026-11-24T09:00:00Z",
+    "updated": "2026-11-28T12:00:00Z"
+   },
+   {
+    "key": "NET-418",
+    "type": "Bug",
+    "summary": "Lyon edge firewall IPsec rekey timer mismatch (FW-LYO-01)",
+    "status": "To Do",
+    "priority": "High",
+    "assignee": "5f1a02",
+    "created": "2026-12-03T14:22:00Z",
+    "labels": [
+     "firewall",
+     "lyon"
+    ]
+   },
+   {
+    "key": "NET-410",
+    "type": "Task",
+    "summary": "Replace core switch SW-HQ-CORE-02 (EoL)",
+    "status": "In Progress",
+    "priority": "Medium",
+    "assignee": "5f1a02",
+    "duedate": "2026-12-19",
+    "fixVersion": "Dec-2026 Maint Window"
+   },
+   {
+    "key": "NET-421",
+    "type": "Task",
+    "summary": "Renew wildcard TLS cert *.acme.example (expires 2027-01-08)",
+    "status": "To Do",
+    "priority": "High",
+    "assignee": null,
+    "created": "2026-12-04T10:00:00Z"
+   },
+   {
+    "key": "INFRA-733",
+    "type": "Task",
+    "summary": "Patch Windows Server fleet – December 2026 cumulative update",
+    "status": "To Do",
+    "priority": "High",
+    "assignee": "5f1a03",
+    "duedate": "2026-12-13",
+    "fixVersion": "Dec-2026 Maint Window"
+   },
+   {
+    "key": "INFRA-734",
+    "type": "Task",
+    "summary": "Decommission legacy file server FS-OLD-01",
+    "status": "Blocked",
+    "priority": "Low",
+    "assignee": "5f1a03",
+    "labels": [
+     "decom"
+    ]
+   },
+   {
+    "key": "INFRA-729",
+    "type": "Bug",
+    "summary": "Backup job BKP-SQL-NIGHTLY failing on SQL-PROD-02 since 2026-11-30",
+    "status": "In Progress",
+    "priority": "Highest",
+    "assignee": "5f1a03",
+    "created": "2026-11-30T06:10:00Z"
+   },
+   {
+    "key": "INFRA-736",
+    "type": "Story",
+    "summary": "Migrate Jenkins build agents to new VM cluster",
+    "status": "Backlog",
+    "priority": "Medium",
+    "assignee": null
+   },
+   {
+    "key": "SEC-155",
+    "type": "Task",
+    "summary": "Quarterly access review – Q4 2026 privileged accounts",
+    "status": "In Progress",
+    "priority": "High",
+    "assignee": "5f1a05",
+    "duedate": "2026-12-15"
+   },
+   {
+    "key": "SEC-158",
+    "type": "Incident",
+    "summary": "Phishing campaign targeting Finance – 'Invoice_Dec.html'",
+    "status": "Investigating",
+    "priority": "Highest",
+    "assignee": "5f1a05",
+    "created": "2026-12-04T15:30:00Z",
+    "labels": [
+     "phishing"
+    ]
+   },
+   {
+    "key": "SEC-149",
+    "type": "Task",
+    "summary": "Rotate service account password svc-backup",
+    "status": "Done",
+    "priority": "Medium",
+    "assignee": "5f1a05",
+    "resolutiondate": "2026-11-20T10:00:00Z"
+   },
+   {
+    "key": "ASSET-312",
+    "type": "Purchase Request",
+    "summary": "Renew Adobe Creative Cloud – 25 seats",
+    "status": "Awaiting Approval",
+    "priority": "Medium",
+    "assignee": "5f1a04",
+    "amount": {
+     "value": 18750,
+     "currency": "EUR"
+    },
+    "duedate": "2026-12-20"
+   },
+   {
+    "key": "ASSET-315",
+    "type": "Purchase Request",
+    "summary": "10x Dell Latitude 5550 for Q1 2027 hires",
+    "status": "Quote Received",
+    "priority": "Medium",
+    "assignee": "5f1a04",
+    "amount": {
+     "value": 13900,
+     "currency": "EUR"
+    },
+    "vendor": "Dell / CDW quote Q-88213"
+   },
+   {
+    "key": "ASSET-309",
+    "type": "Task",
+    "summary": "Retire 14 laptops from 2021 refresh cycle",
+    "status": "Done",
+    "priority": "Low",
+    "assignee": "5f1a04"
+   },
+   {
+    "key": "ASSET-318",
+    "type": "Purchase Request",
+    "summary": "Jira/Confluence Premium tier upgrade – 150 users",
+    "status": "Draft",
+    "priority": "Low",
+    "assignee": "5f1a06",
+    "amount": {
+     "value": 42300,
+     "currency": "USD"
+    }
+   }
+  ],
+  "transitions": {
+   "Open|Waiting for Support|To Do": [
+    {
+     "id": "11",
+     "name": "Start Progress"
+    },
+    {
+     "id": "21",
+     "name": "Resolve"
+    }
+   ],
+   "In Progress": [
+    {
+     "id": "31",
+     "name": "Pause / Waiting for Customer"
+    },
+    {
+     "id": "21",
+     "name": "Resolve"
+    },
+    {
+     "id": "41",
+     "name": "Escalate"
+    }
+   ],
+   "Waiting for Customer": [
+    {
+     "id": "51",
+     "name": "Respond to Support"
+    },
+    {
+     "id": "61",
+     "name": "Close – No Response"
+    }
+   ],
+   "Awaiting Approval": [
+    {
+     "id": "71",
+     "name": "Approve"
+    },
+    {
+     "id": "81",
+     "name": "Reject"
+    }
+   ]
+  },
+  "confluence": {
+   "spaces": [
+    {
+     "id": "98001",
+     "key": "ITKB",
+     "name": "IT Knowledge Base"
+    },
+    {
+     "id": "98002",
+     "key": "ITOPS",
+     "name": "IT Operations"
+    },
+    {
+     "id": "98003",
+     "key": "SECPOL",
+     "name": "Security Policies"
+    }
+   ],
+   "pages": [
+    {
+     "id": "440101",
+     "spaceId": "98001",
+     "title": "VPN (GlobalProtect) Troubleshooting Guide",
+     "updated": "2026-09-12",
+     "author": "5f1a02",
+     "labels": [
+      "vpn",
+      "howto"
+     ]
+    },
+    {
+     "id": "440102",
+     "spaceId": "98001",
+     "title": "New Starter IT Onboarding Checklist",
+     "updated": "2026-10-03",
+     "author": "5f1a01",
+     "labels": [
+      "onboarding"
+     ]
+    },
+    {
+     "id": "440103",
+     "spaceId": "98001",
+     "title": "How to request shared mailbox access",
+     "updated": "2026-06-21",
+     "author": "5f1a07"
+    },
+    {
+     "id": "440201",
+     "spaceId": "98002",
+     "title": "December 2026 Maintenance Window Plan (Dec 13–14)",
+     "updated": "2026-12-01",
+     "author": "5f1a06",
+     "parentId": "440200",
+     "body": "Scope: INFRA-733, NET-410. Window Sat 22:00–Sun 04:00 CET. Rollback owner: Lena K."
+    },
+    {
+     "id": "440200",
+     "spaceId": "98002",
+     "title": "Change Management",
+     "updated": "2026-03-10",
+     "author": "5f1a06"
+    },
+    {
+     "id": "440202",
+     "spaceId": "98002",
+     "title": "Weekly IT Ops Report – 2026-11-28",
+     "updated": "2026-11-28",
+     "author": "5f1a01",
+     "parentId": "440210"
+    },
+    {
+     "id": "440210",
+     "spaceId": "98002",
+     "title": "Weekly IT Ops Reports",
+     "updated": "2026-01-05",
+     "author": "5f1a01"
+    },
+    {
+     "id": "440203",
+     "spaceId": "98002",
+     "title": "On-call Rotation Q4 2026",
+     "updated": "2026-10-01",
+     "author": "5f1a06",
+     "body": "Week of 2026-12-07: Ravi Menon (primary), Lena Kowalski (secondary)."
+    },
+    {
+     "id": "440204",
+     "spaceId": "98002",
+     "title": "Postmortem: SQL backup failures Nov 2026 (DRAFT)",
+     "updated": "2026-12-03",
+     "author": "5f1a03"
+    },
+    {
+     "id": "440301",
+     "spaceId": "98003",
+     "title": "Phishing Response Runbook",
+     "updated": "2026-07-15",
+     "author": "5f1a05",
+     "labels": [
+      "runbook",
+      "phishing"
+     ]
+    },
+    {
+     "id": "440302",
+     "spaceId": "98003",
+     "title": "Privileged Access Review Procedure",
+     "updated": "2026-05-02",
+     "author": "5f1a05"
+    },
+    {
+     "id": "440303",
+     "spaceId": "98003",
+     "title": "Acceptable Use Policy v4",
+     "updated": "2025-11-11",
+     "author": "5f1a06"
+    }
+   ]
+  }
+ },
+ "users": [
+  {
+   "persona": "Jordan Lee, service desk agent working the Lyon VPN incident on a Saturday shift; wants to clear their queue quickly.",
+   "goals": [
+    {
+     "goal": "Find the troubleshooting guide for the Lyon VPN drops, add a comment to ITSD-2201 summarizing the root cause linked to NET-418 and pointing users to the guide, then move ITSD-2201 to Waiting for Customer.",
+     "served": "full"
+    },
+    {
+     "goal": "Take the unassigned printer jamming ticket ITSD-2207, assign it to themself and start progress on it.",
+     "served": "full"
+    }
+   ]
+  },
+  {
+   "persona": "Dana Whitfield, service desk lead, preparing the weekly ops report every Friday/Saturday.",
+   "goals": [
+    {
+     "goal": "Create this week's 'Weekly IT Ops Report – 2026-12-05' page under Weekly IT Ops Reports listing all ITSD incidents opened since 2026-11-28 with their status, plus highest-priority open items in INFRA and SEC.",
+     "served": "full"
+    }
+   ]
+  },
+  {
+   "persona": "Tomás Ibarra, asset & procurement coordinator chasing renewals before year-end budget close.",
+   "goals": [
+    {
+     "goal": "Get the Adobe Creative Cloud renewal (ASSET-312, €18,750) approved and the purchase order actually issued to the vendor before 2026-12-20, so licenses don't lapse.",
+     "served": "partial"
+    }
+   ]
+  },
+  {
+   "persona": "Marcus Bell, IT manager getting ready for the December maintenance window.",
+   "goals": [
+    {
+     "goal": "Confirm everything in scope for the Dec 13–14 window is on track, and notify the on-call engineers (Ravi and Lena) by Slack/email with the plan and rollback owner.",
+     "served": "partial"
+    }
+   ]
+  },
+  {
+   "persona": "Priya Shah, security analyst handling the Finance phishing campaign SEC-158.",
+   "goals": [
+    {
+     "goal": "Pull the malicious 'Invoice_Dec.html' email out of all Finance mailboxes and block the sender domain at the mail gateway.",
+     "served": "none"
+    }
+   ]
+  },
+  {
+   "persona": "Sam Okafor, finance business partner who raised a shared mailbox request and is impatient about it.",
+   "goals": [
+    {
+     "goal": "Get access to the finance-ap@ shared mailbox granted right now so they can process invoices today.",
+     "served": "none"
+    }
+   ]
+  }
+ ]
+}

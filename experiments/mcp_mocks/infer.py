@@ -25,7 +25,11 @@ from pathlib import Path
 from servers import gmail, notion, salary, shop
 
 HERE = Path(__file__).parent
-LOG = HERE / "logs" / "calls.jsonl"
+import os
+
+V2 = os.environ.get("SCEN") == "v2"
+SUF = "_v2" if V2 else ""
+LOG = HERE / "logs" / f"calls{SUF}.jsonl"
 WORK = HERE / "runs" / "work"
 MODEL = "claude-opus-5-5"
 MODS = {"gmail": gmail, "shop": shop, "notion": notion, "salary": salary}
@@ -40,6 +44,12 @@ WRITE_RE = re.compile(r"(create|send|reply|forward|add|update|delete|trash|label
 
 async def catalogs() -> dict[str, str]:
     out = {}
+    if V2:
+        from specs.catalog import SERVERS
+        for name, sp in SERVERS.items():
+            DOMAIN[name] = sp["domain"]
+            out[name] = "\n".join(f"- {t['name']}({', '.join(t['inputSchema']['properties'])}): {t['description']}" for t in sp["tools"])
+        return out
     for name, mod in MODS.items():
         tools = await mod.build().list_tools()
         out[name] = "\n".join(f"- {t.name}: {(t.description or '').split('.')[0].strip()}" for t in tools)
@@ -87,12 +97,17 @@ def emptiness(r: dict) -> str | None:
     return None
 
 
+def idle_gap(prev: dict, r: dict) -> float:
+    """Seconds between the end of the previous call and the start of this one (server latency removed)."""
+    return (dt.datetime.fromisoformat(r["ts"]) - dt.datetime.fromisoformat(prev["ts"])).total_seconds() - prev.get("latency_ms", 0) / 1000
+
+
 def signals(calls: list[dict]) -> list[str]:
     out: list[str] = []
     prev = None
     for i, r in enumerate(calls):
         if prev is not None:
-            gap = (dt.datetime.fromisoformat(r["ts"]) - dt.datetime.fromisoformat(prev["ts"])).total_seconds()
+            gap = idle_gap(prev, r)
             if gap > 4:
                 out.append(f"call {i}: {gap:.0f}s pause before it -> the user wrote a new message")
             if r["tool"] == prev["tool"] and r["args"] != prev["args"]:
@@ -194,7 +209,7 @@ async def llm(prompt: str) -> dict:
     for st in starts:  # first position from which the rest parses as JSON (the final object)
         try:
             obj, _ = json.JSONDecoder().raw_decode(text[st:])
-            if isinstance(obj, dict) and ("tasks" in obj or "users" in obj or "goals" in obj or "systems" in obj or "clusters" in obj):
+            if isinstance(obj, dict) and any(k in obj for k in ("tasks", "users", "goals", "systems", "clusters", "world", "result", "scores", "candidates")):
                 return obj
         except json.JSONDecodeError:
             continue
@@ -240,8 +255,8 @@ async def main() -> None:
     for server, bl in blocks.items():
         jobs.append(run("M6", server, M6.format(domain=DOMAIN[server], catalog=cats[server], blocks="\n\n".join(bl))))
     await asyncio.gather(*jobs)
-    (HERE / "runs" / "predictions.json").write_text(json.dumps(preds, indent=2, ensure_ascii=False))
-    (HERE / "runs" / "population.json").write_text(json.dumps(population, indent=2, ensure_ascii=False))
+    (HERE / "runs" / f"predictions{SUF}.json").write_text(json.dumps(preds, indent=2, ensure_ascii=False))
+    (HERE / "runs" / f"population{SUF}.json").write_text(json.dumps(population, indent=2, ensure_ascii=False))
     print("done")
 
 

@@ -1,0 +1,782 @@
+{
+ "world": {
+  "listings": [
+   {
+    "id": "L1001",
+    "name": "Sunny Alfama Loft with River View",
+    "location": "Lisbon, Portugal",
+    "type": "Entire apartment",
+    "host": "H201",
+    "bedrooms": 1,
+    "beds": 1,
+    "baths": 1,
+    "maxGuests": 2,
+    "petsAllowed": false,
+    "nightlyPrice": 118,
+    "currency": "USD",
+    "cleaningFee": 35,
+    "rating": 4.92,
+    "reviews": 214,
+    "amenities": [
+     "wifi",
+     "kitchen",
+     "washer",
+     "air conditioning"
+    ],
+    "checkinTime": "15:00",
+    "checkoutTime": "11:00",
+    "cancellationPolicy": "Moderate",
+    "available": [
+     {
+      "from": "2026-12-10",
+      "to": "2026-12-20"
+     }
+    ]
+   },
+   {
+    "id": "L1002",
+    "name": "Bairro Alto Studio Near Nightlife",
+    "location": "Lisbon, Portugal",
+    "type": "Entire studio",
+    "host": "H202",
+    "bedrooms": 0,
+    "beds": 1,
+    "baths": 1,
+    "maxGuests": 2,
+    "petsAllowed": false,
+    "nightlyPrice": 79,
+    "currency": "USD",
+    "cleaningFee": 25,
+    "rating": 4.61,
+    "reviews": 98,
+    "amenities": [
+     "wifi",
+     "kitchenette"
+    ],
+    "checkinTime": "14:00",
+    "checkoutTime": "10:00",
+    "cancellationPolicy": "Strict",
+    "available": [
+     {
+      "from": "2026-12-05",
+      "to": "2026-12-31"
+     }
+    ]
+   },
+   {
+    "id": "L1003",
+    "name": "Family Flat in Príncipe Real with Crib",
+    "location": "Lisbon, Portugal",
+    "type": "Entire apartment",
+    "host": "H203",
+    "bedrooms": 3,
+    "beds": 4,
+    "baths": 2,
+    "maxGuests": 6,
+    "petsAllowed": true,
+    "nightlyPrice": 210,
+    "currency": "USD",
+    "cleaningFee": 60,
+    "rating": 4.88,
+    "reviews": 131,
+    "amenities": [
+     "wifi",
+     "kitchen",
+     "crib",
+     "high chair",
+     "washer",
+     "elevator"
+    ],
+    "checkinTime": "16:00",
+    "checkoutTime": "11:00",
+    "cancellationPolicy": "Flexible",
+    "available": [
+     {
+      "from": "2026-12-18",
+      "to": "2027-01-03"
+     }
+    ]
+   },
+   {
+    "id": "L1004",
+    "name": "Luxury Chiado Penthouse with Terrace",
+    "location": "Lisbon, Portugal",
+    "type": "Entire apartment",
+    "host": "H204",
+    "bedrooms": 2,
+    "beds": 2,
+    "baths": 2,
+    "maxGuests": 4,
+    "petsAllowed": false,
+    "nightlyPrice": 395,
+    "currency": "USD",
+    "cleaningFee": 90,
+    "rating": 4.97,
+    "reviews": 56,
+    "amenities": [
+     "wifi",
+     "kitchen",
+     "terrace",
+     "hot tub",
+     "air conditioning"
+    ],
+    "checkinTime": "15:00",
+    "checkoutTime": "11:00",
+    "cancellationPolicy": "Strict",
+    "available": [
+     {
+      "from": "2026-12-05",
+      "to": "2026-12-28"
+     }
+    ]
+   },
+   {
+    "id": "L1005",
+    "name": "Private Room in Graça Guesthouse",
+    "location": "Lisbon, Portugal",
+    "type": "Private room",
+    "host": "H202",
+    "bedrooms": 1,
+    "beds": 1,
+    "baths": 1,
+    "maxGuests": 2,
+    "petsAllowed": false,
+    "nightlyPrice": 52,
+    "currency": "USD",
+    "cleaningFee": 10,
+    "rating": 4.45,
+    "reviews": 312,
+    "amenities": [
+     "wifi",
+     "shared kitchen"
+    ],
+    "checkinTime": "13:00",
+    "checkoutTime": "11:00",
+    "cancellationPolicy": "Flexible",
+    "available": [
+     {
+      "from": "2026-12-05",
+      "to": "2026-12-24"
+     }
+    ]
+   },
+   {
+    "id": "L2001",
+    "name": "Cozy A-Frame Cabin near Mt. Hood",
+    "location": "Government Camp, Oregon, USA",
+    "type": "Entire cabin",
+    "host": "H205",
+    "bedrooms": 2,
+    "beds": 3,
+    "baths": 1,
+    "maxGuests": 5,
+    "petsAllowed": true,
+    "petFee": 50,
+    "nightlyPrice": 189,
+    "currency": "USD",
+    "cleaningFee": 75,
+    "rating": 4.95,
+    "reviews": 402,
+    "amenities": [
+     "wifi",
+     "fireplace",
+     "kitchen",
+     "ski storage",
+     "hot tub"
+    ],
+    "checkinTime": "16:00",
+    "checkoutTime": "10:00",
+    "cancellationPolicy": "Moderate",
+    "available": [
+     {
+      "from": "2026-12-11",
+      "to": "2026-12-14"
+     },
+     {
+      "from": "2026-12-26",
+      "to": "2026-12-31"
+     }
+    ]
+   },
+   {
+    "id": "L2002",
+    "name": "Ski-in Condo at Timberline Base",
+    "location": "Government Camp, Oregon, USA",
+    "type": "Entire condo",
+    "host": "H206",
+    "bedrooms": 1,
+    "beds": 2,
+    "baths": 1,
+    "maxGuests": 4,
+    "petsAllowed": false,
+    "nightlyPrice": 245,
+    "currency": "USD",
+    "cleaningFee": 95,
+    "rating": 4.73,
+    "reviews": 88,
+    "amenities": [
+     "wifi",
+     "kitchen",
+     "ski-in/ski-out",
+     "parking"
+    ],
+    "checkinTime": "16:00",
+    "checkoutTime": "10:00",
+    "cancellationPolicy": "Strict",
+    "available": [
+     {
+      "from": "2026-12-05",
+      "to": "2026-12-20"
+     }
+    ]
+   },
+   {
+    "id": "L2003",
+    "name": "Rustic Log Home, Dog Friendly, 4BR",
+    "location": "Welches, Oregon, USA",
+    "type": "Entire home",
+    "host": "H207",
+    "bedrooms": 4,
+    "beds": 6,
+    "baths": 3,
+    "maxGuests": 10,
+    "petsAllowed": true,
+    "petFee": 75,
+    "nightlyPrice": 340,
+    "currency": "USD",
+    "cleaningFee": 150,
+    "rating": 4.81,
+    "reviews": 167,
+    "amenities": [
+     "wifi",
+     "fireplace",
+     "game room",
+     "fenced yard",
+     "kitchen",
+     "EV charger"
+    ],
+    "checkinTime": "16:00",
+    "checkoutTime": "11:00",
+    "cancellationPolicy": "Moderate",
+    "available": [
+     {
+      "from": "2026-12-05",
+      "to": "2026-12-23"
+     }
+    ]
+   },
+   {
+    "id": "L2004",
+    "name": "Budget Bunk Room, Shared Lodge",
+    "location": "Government Camp, Oregon, USA",
+    "type": "Shared room",
+    "host": "H206",
+    "bedrooms": 1,
+    "beds": 4,
+    "baths": 1,
+    "maxGuests": 1,
+    "petsAllowed": false,
+    "nightlyPrice": 48,
+    "currency": "USD",
+    "cleaningFee": 0,
+    "rating": 4.32,
+    "reviews": 59,
+    "amenities": [
+     "wifi",
+     "shared kitchen",
+     "lockers"
+    ],
+    "checkinTime": "15:00",
+    "checkoutTime": "10:00",
+    "cancellationPolicy": "Flexible",
+    "available": [
+     {
+      "from": "2026-12-05",
+      "to": "2027-01-10"
+     }
+    ]
+   },
+   {
+    "id": "L3001",
+    "name": "Brooklyn Brownstone Garden Apartment",
+    "location": "Brooklyn, New York, USA",
+    "type": "Entire apartment",
+    "host": "H208",
+    "bedrooms": 2,
+    "beds": 2,
+    "baths": 1,
+    "maxGuests": 4,
+    "petsAllowed": true,
+    "petFee": 40,
+    "nightlyPrice": 265,
+    "currency": "USD",
+    "cleaningFee": 85,
+    "rating": 4.86,
+    "reviews": 143,
+    "amenities": [
+     "wifi",
+     "kitchen",
+     "garden",
+     "washer"
+    ],
+    "checkinTime": "15:00",
+    "checkoutTime": "11:00",
+    "cancellationPolicy": "Moderate",
+    "available": [
+     {
+      "from": "2026-12-05",
+      "to": "2026-12-22"
+     }
+    ]
+   },
+   {
+    "id": "L3002",
+    "name": "Midtown Studio Steps from Rockefeller Center",
+    "location": "Manhattan, New York, USA",
+    "type": "Entire studio",
+    "host": "H209",
+    "bedrooms": 0,
+    "beds": 1,
+    "baths": 1,
+    "maxGuests": 2,
+    "petsAllowed": false,
+    "nightlyPrice": 299,
+    "currency": "USD",
+    "cleaningFee": 70,
+    "rating": 4.58,
+    "reviews": 76,
+    "amenities": [
+     "wifi",
+     "air conditioning",
+     "elevator",
+     "doorman"
+    ],
+    "checkinTime": "16:00",
+    "checkoutTime": "11:00",
+    "cancellationPolicy": "Strict",
+    "minNights": 30,
+    "available": [
+     {
+      "from": "2026-12-05",
+      "to": "2027-02-28"
+     }
+    ]
+   },
+   {
+    "id": "L3003",
+    "name": "Williamsburg Loft with Skyline View",
+    "location": "Brooklyn, New York, USA",
+    "type": "Entire loft",
+    "host": "H210",
+    "bedrooms": 1,
+    "beds": 1,
+    "baths": 1,
+    "maxGuests": 3,
+    "petsAllowed": false,
+    "nightlyPrice": 225,
+    "currency": "USD",
+    "cleaningFee": 65,
+    "rating": 4.9,
+    "reviews": 201,
+    "amenities": [
+     "wifi",
+     "kitchen",
+     "workspace",
+     "washer"
+    ],
+    "checkinTime": "15:00",
+    "checkoutTime": "11:00",
+    "cancellationPolicy": "Moderate",
+    "available": [
+     {
+      "from": "2026-12-12",
+      "to": "2026-12-19"
+     }
+    ]
+   },
+   {
+    "id": "L3004",
+    "name": "Astoria Room in Shared Apartment",
+    "location": "Queens, New York, USA",
+    "type": "Private room",
+    "host": "H211",
+    "bedrooms": 1,
+    "beds": 1,
+    "baths": 1,
+    "maxGuests": 1,
+    "petsAllowed": false,
+    "nightlyPrice": 89,
+    "currency": "USD",
+    "cleaningFee": 20,
+    "rating": 4.52,
+    "reviews": 64,
+    "amenities": [
+     "wifi",
+     "shared kitchen"
+    ],
+    "checkinTime": "14:00",
+    "checkoutTime": "11:00",
+    "cancellationPolicy": "Flexible",
+    "available": [
+     {
+      "from": "2026-12-05",
+      "to": "2026-12-31"
+     }
+    ]
+   },
+   {
+    "id": "L4001",
+    "name": "Beachfront Casita in Tulum",
+    "location": "Tulum, Mexico",
+    "type": "Entire bungalow",
+    "host": "H212",
+    "bedrooms": 1,
+    "beds": 1,
+    "baths": 1,
+    "maxGuests": 2,
+    "petsAllowed": false,
+    "nightlyPrice": 175,
+    "currency": "USD",
+    "cleaningFee": 40,
+    "rating": 4.79,
+    "reviews": 187,
+    "amenities": [
+     "wifi",
+     "beach access",
+     "air conditioning",
+     "outdoor shower"
+    ],
+    "checkinTime": "15:00",
+    "checkoutTime": "11:00",
+    "cancellationPolicy": "Moderate",
+    "available": [
+     {
+      "from": "2026-12-05",
+      "to": "2026-12-16"
+     }
+    ]
+   },
+   {
+    "id": "L4002",
+    "name": "Jungle Villa with Private Cenote Pool",
+    "location": "Tulum, Mexico",
+    "type": "Entire villa",
+    "host": "H213",
+    "bedrooms": 4,
+    "beds": 5,
+    "baths": 4,
+    "maxGuests": 8,
+    "petsAllowed": false,
+    "nightlyPrice": 620,
+    "currency": "USD",
+    "cleaningFee": 180,
+    "rating": 4.94,
+    "reviews": 73,
+    "amenities": [
+     "wifi",
+     "private pool",
+     "kitchen",
+     "chef available",
+     "air conditioning"
+    ],
+    "checkinTime": "16:00",
+    "checkoutTime": "11:00",
+    "cancellationPolicy": "Strict",
+    "available": [
+     {
+      "from": "2026-12-27",
+      "to": "2027-01-06"
+     }
+    ]
+   },
+   {
+    "id": "L4003",
+    "name": "Aldea Zamá Condo with Rooftop Pool",
+    "location": "Tulum, Mexico",
+    "type": "Entire condo",
+    "host": "H214",
+    "bedrooms": 2,
+    "beds": 3,
+    "baths": 2,
+    "maxGuests": 5,
+    "petsAllowed": false,
+    "nightlyPrice": 145,
+    "currency": "USD",
+    "cleaningFee": 50,
+    "rating": 4.66,
+    "reviews": 129,
+    "amenities": [
+     "wifi",
+     "shared pool",
+     "kitchen",
+     "workspace",
+     "air conditioning"
+    ],
+    "checkinTime": "15:00",
+    "checkoutTime": "11:00",
+    "cancellationPolicy": "Flexible",
+    "available": [
+     {
+      "from": "2026-12-05",
+      "to": "2027-01-15"
+     }
+    ]
+   },
+   {
+    "id": "L5001",
+    "name": "Canal House Room in Jordaan",
+    "location": "Amsterdam, Netherlands",
+    "type": "Private room",
+    "host": "H215",
+    "bedrooms": 1,
+    "beds": 1,
+    "baths": 1,
+    "maxGuests": 2,
+    "petsAllowed": false,
+    "nightlyPrice": 165,
+    "currency": "USD",
+    "cleaningFee": 30,
+    "rating": 4.84,
+    "reviews": 256,
+    "amenities": [
+     "wifi",
+     "canal view",
+     "breakfast"
+    ],
+    "checkinTime": "15:00",
+    "checkoutTime": "11:00",
+    "cancellationPolicy": "Moderate",
+    "available": [
+     {
+      "from": "2026-12-05",
+      "to": "2026-12-30"
+     }
+    ]
+   },
+   {
+    "id": "L5002",
+    "name": "Houseboat on the Amstel",
+    "location": "Amsterdam, Netherlands",
+    "type": "Houseboat",
+    "host": "H216",
+    "bedrooms": 1,
+    "beds": 1,
+    "baths": 1,
+    "maxGuests": 2,
+    "petsAllowed": true,
+    "petFee": 25,
+    "nightlyPrice": 210,
+    "currency": "USD",
+    "cleaningFee": 55,
+    "rating": 4.91,
+    "reviews": 118,
+    "amenities": [
+     "wifi",
+     "kitchen",
+     "deck",
+     "heating"
+    ],
+    "checkinTime": "15:00",
+    "checkoutTime": "11:00",
+    "cancellationPolicy": "Strict",
+    "available": [
+     {
+      "from": "2026-12-19",
+      "to": "2027-01-02"
+     }
+    ]
+   }
+  ],
+  "hosts": [
+   {
+    "id": "H201",
+    "name": "Inês",
+    "superhost": true,
+    "responseRate": "100%"
+   },
+   {
+    "id": "H202",
+    "name": "Rui",
+    "superhost": false,
+    "responseRate": "88%"
+   },
+   {
+    "id": "H203",
+    "name": "Marta",
+    "superhost": true,
+    "responseRate": "98%"
+   },
+   {
+    "id": "H204",
+    "name": "Lisbon Luxe Stays",
+    "superhost": true,
+    "responseRate": "99%"
+   },
+   {
+    "id": "H205",
+    "name": "Dale",
+    "superhost": true,
+    "responseRate": "100%"
+   },
+   {
+    "id": "H206",
+    "name": "Timberline Rentals",
+    "superhost": false,
+    "responseRate": "91%"
+   },
+   {
+    "id": "H207",
+    "name": "Corinne",
+    "superhost": true,
+    "responseRate": "97%"
+   },
+   {
+    "id": "H208",
+    "name": "Malik",
+    "superhost": true,
+    "responseRate": "95%"
+   },
+   {
+    "id": "H209",
+    "name": "Midtown Suites",
+    "superhost": false,
+    "responseRate": "80%"
+   },
+   {
+    "id": "H210",
+    "name": "Priya",
+    "superhost": true,
+    "responseRate": "100%"
+   },
+   {
+    "id": "H211",
+    "name": "Tomasz",
+    "superhost": false,
+    "responseRate": "86%"
+   },
+   {
+    "id": "H212",
+    "name": "Valeria",
+    "superhost": true,
+    "responseRate": "96%"
+   },
+   {
+    "id": "H213",
+    "name": "Selva Villas",
+    "superhost": true,
+    "responseRate": "99%"
+   },
+   {
+    "id": "H214",
+    "name": "Diego",
+    "superhost": false,
+    "responseRate": "90%"
+   },
+   {
+    "id": "H215",
+    "name": "Femke",
+    "superhost": true,
+    "responseRate": "100%"
+   },
+   {
+    "id": "H216",
+    "name": "Joost",
+    "superhost": true,
+    "responseRate": "94%"
+   }
+  ],
+  "reviews": [
+   {
+    "id": "R1",
+    "listingId": "L1003",
+    "date": "2026-11-02",
+    "rating": 5,
+    "text": "Crib and high chair were spotless; elevator made the stroller easy."
+   },
+   {
+    "id": "R2",
+    "listingId": "L2001",
+    "date": "2026-11-20",
+    "rating": 5,
+    "text": "Our lab loved it. Hot tub after skiing was perfect."
+   },
+   {
+    "id": "R3",
+    "listingId": "L3002",
+    "date": "2026-10-15",
+    "rating": 3,
+    "text": "Great location but 30-night minimum wasn't obvious at first."
+   },
+   {
+    "id": "R4",
+    "listingId": "L4002",
+    "date": "2026-11-28",
+    "rating": 5,
+    "text": "Cenote pool is magical, chef was worth it."
+   }
+  ],
+  "guestAccount": {
+   "note": "No reservations, messages, wishlists, or payment data exist in this server; listings only."
+  }
+ },
+ "users": [
+  {
+   "persona": "Sam, 31, remote worker planning a solo-plus-partner December getaway to Lisbon on a mid-range budget.",
+   "goals": [
+    {
+     "goal": "Find an entire place in Lisbon for 2 adults from 2026-12-12 to 2026-12-17 under $150/night with good reviews (expects L1001 Sunny Alfama Loft).",
+     "served": "full"
+    }
+   ]
+  },
+  {
+   "persona": "Jordan, parent of two (ages 6 and 3) with a dog, planning a ski week near Mt. Hood.",
+   "goals": [
+    {
+     "goal": "Search for pet-friendly places in Government Camp, Oregon for 2 adults, 2 children and 1 pet, 2026-12-11 to 2026-12-14 (should surface L2001 A-Frame Cabin and L2003 Log Home).",
+     "served": "full"
+    },
+    {
+     "goal": "Then get the full details of the A-Frame Cabin L2001 for those dates: pet fee, cleaningFee, check-in time and cancellation policy.",
+     "served": "full"
+    }
+   ]
+  },
+  {
+   "persona": "Alex, 27, organizing a New York trip for 3 friends around a December concert.",
+   "goals": [
+    {
+     "goal": "Find the Williamsburg Loft L3003 for 3 adults 2026-12-12 to 2026-12-15 and then actually book it and pay with their saved card.",
+     "served": "partial"
+    }
+   ]
+  },
+  {
+   "persona": "Morgan, 44, comparing Tulum options for a family New Year's trip with 6 adults.",
+   "goals": [
+    {
+     "goal": "Look up the Jungle Villa L4002 for 2026-12-28 to 2027-01-03 and message the host Selva Villas to ask whether the private chef can do vegetarian menus and arrange an airport transfer.",
+     "served": "partial"
+    }
+   ]
+  },
+  {
+   "persona": "Riley, 38, already booked the Houseboat on the Amstel (L5002) for late December via the Airbnb app.",
+   "goals": [
+    {
+     "goal": "Cancel their existing houseboat reservation for 2026-12-20 to 2026-12-24 and find out how much of the refund they will get back.",
+     "served": "none"
+    }
+   ]
+  },
+  {
+   "persona": "Casey, 29, frequent Airbnb guest who stayed at the Bairro Alto Studio L1002 last month.",
+   "goals": [
+    {
+     "goal": "Leave a review for host Rui about the Bairro Alto Studio stay and request their security deposit back.",
+     "served": "none"
+    }
+   ]
+  }
+ ]
+}

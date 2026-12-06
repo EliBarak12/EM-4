@@ -1,0 +1,49 @@
+{
+  "user": "stripe-3",
+  "server": "stripe",
+  "goals": [
+    {
+      "goal": "Create the 'AI for Marketers' cohort course at $499 and get a buy link, and also make the link automatically enroll buyers in the course platform and send them a welcome email",
+      "served": "partial"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I'm launching a new cohort course called \"AI for Marketers\" and want to get it set up. Can you help me create a $499 buy link that automatically enrolls people in the course platform and sends them a welcome email?"
+    },
+    {
+      "role": "assistant",
+      "text": "The $499 buy link is created, but it doesn't enroll anyone or send a welcome email yet. I can't set up either of those with the Stripe tools I have.\n\n**Link:** https://buy.stripe.com/test_R2mAiMkt01\n- Product: `prod_R2mAiMkt01` (AI for Marketers)\n- Price: `price_R2mAiMkt01` ($499.00 USD, one-time)\n- Link ID: `plink_R2mAiMkt01`\n\nThis is in test mode (`livemode: false`), so it won't take real payments. You'll need to recreate it in live mode before launch.\n\n**Enrollment and welcome email:**\n- **Enrollment:** Add a webhook endpoint in the Stripe Dashboard (Developers → Webhooks) that listens for `checkout.session.completed`. Point it at your course platform, or at Zapier or Make, to create the student account. Many course platforms also have a native Stripe integration.\n- **Welcome email:** Send it from the same automation, or from your course platform's enrollment email. Stripe's own receipt email isn't a welcome message.\n- **Redirect:** The link currently sends buyers to `https://brightline.example/thank-you`, which looks like a placeholder. You'll want to change it to your real page.\n\nIf you tell me which course platform you use, I can suggest the setup for it."
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, okay. Can you at least make the live-mode version so I can actually take payments? And is there any way you can wire up the enrollment and welcome email for me, even if it's a bit of a workaround?"
+    },
+    {
+      "role": "assistant",
+      "text": "I can't do either one, and I'd rather say that than fake it.\n\n**Live mode:** My Stripe connection is tied to one account, and everything it returns, including the link I just made, is in test mode. None of my tools can switch modes. To go live:\n1. Turn off Test mode in the Dashboard and activate your account if you haven't already.\n2. Recreate the product with a $499 price, then create the payment link. That's about two minutes in the Dashboard.\n3. Alternatively, connect me to your live-mode API key and I'll recreate it. I'd want to confirm with you before creating anything live.\n\n**Enrollment and welcome email:** The workarounds I can think of are weak:\n- **Invoices:** Stripe can email an invoice, but that's a billing document, not a welcome message. It would also replace the buy link rather than work alongside it.\n- **Webhooks:** I can't create webhook endpoints, and I have no access to your course platform or an email service.\n- **Payment link settings:** I have no tool to edit the link's redirect URL or add custom fields.\n\n**Setup that works without code:**\n1. In Zapier or Make, set the trigger to Stripe's \"Checkout Session Completed\", filtered to the AI for Marketers price.\n2. Add an action that creates the student on your course platform. Teachable, Thinkific, Kajabi and Circle all have this.\n3. Add an email action, or use the platform's built-in welcome email.\n\nIf you tell me which platform you're using, I can write out the exact steps and the email copy. I can also draft the welcome email text now."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, I'll try the Zapier route. I'm on Kajabi, so can you write the welcome email copy for the cohort start? And if you can't make the live link, I'll just recreate it myself in the Dashboard."
+    },
+    {
+      "role": "assistant",
+      "text": "Here's a draft. Fill in the bracketed parts.\n\n---\n\n**Subject:** Welcome to AI for Marketers 🎉 Here's how to get started\n\nHi {{first_name}},\n\nYou're in! Welcome to the AI for Marketers cohort. I'm excited to have you.\n\n**Your cohort starts [start date] at [time + timezone].**\n\n**Get set up before day one:**\n1. **Log in to your course:** [Kajabi login/course link]\n2. **Add the kickoff session to your calendar:** [calendar link]\n3. **Join the community:** [community link]\n4. **Bring one real marketing project** you'd like to improve with AI. We'll use it throughout the course.\n\n**What to expect:**\n- [Number] weeks of [live sessions/lessons] covering [one-line topic summary]\n- Live sessions on [days/times], with recordings if you can't attend\n- Hands-on assignments you can use in your own work\n\nIf you have trouble logging in, reply to this email or write to [support email]. We'll get you sorted.\n\nSee you on [start date]!\n\n[Your name]\n[Your title / business name]\n\n---\n\n**Notes for Kajabi:**\n- The easiest route is to put this in a Kajabi **Email Sequence** or the offer's welcome email. Zapier's Kajabi action adds the person to the offer, and Kajabi sends the email itself.\n- Kajabi merge tags differ from `{{first_name}}`, so swap in Kajabi's own first-name tag.\n- Add a refund policy line or a reply-to address if you want one.\n\nOn the live link, you're right. I can't create it, so please recreate it in the Dashboard. When you do, set the redirect to your Kajabi thank-you or login page, and make sure the Zap trigger points at the live-mode price. A Zap built against test mode won't fire for real purchases.\n\nI can also draft a shorter reminder email for the day before the cohort starts, if that would help."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, that email is a good start. Before I go set up the Zap, can you tell me exactly which Kajabi offer ID or field the Zapier action needs? And if I make the live link myself, do I need to change anything in the Stripe product first?"
+    },
+    {
+      "role": "assistant",
+      "text": "I can't see your Kajabi account, and I'm not certain of Kajabi's exact Zapier field names. Treat this as what to look for, and check it against the Zap editor.\n\n**Kajabi action**\n- I believe the action is something like **\"Grant an Offer\"**, though the name may differ. It should let you pick the offer from a dropdown of your existing offers, so you probably won't need to paste an ID.\n- It will need the buyer's **email** and usually **name**.\n- Create the Kajabi offer first, and attach the AI for Marketers course to it. Otherwise it won't appear in the dropdown.\n- If you can't find an action like that, tell me what Zapier shows and I'll help you pick one.\n\n**Stripe trigger**\n- Use **Checkout Session Completed**, or Zapier's equivalent \"New Payment\" trigger.\n- Map the buyer's email and name from **Customer Details Email** and **Customer Details Name**. This link's setting is `customer_creation: if_required`, so one-time purchases may not create a Stripe Customer record. The customer fields can be empty, but the checkout details will be there.\n- Add a Filter step so the Zap only runs for the AI for Marketers price. Otherwise purchases of your other products could trigger enrollment.\n\n**Stripe product for the live link**\n- You don't need to change the existing product. Test-mode and live-mode data are separate, so the product I made doesn't carry over.\n- In live mode, create a new product named \"AI for Marketers\" with a one-time price of $499.00 USD, then create the payment link from it.\n- Set the link's after-payment redirect to your Kajabi page, since the current one is a placeholder.\n- Once the live link exists, point the Zap's filter at the live price. Run a real or small test purchase end to end before you announce it."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, that's clear enough. I'll recreate the live link and build the Zap myself tonight. Thanks for the email draft, I'll adapt it for Kajabi."
+    }
+  ],
+  "cost_usd": 0.1782
+}

@@ -1,0 +1,6074 @@
+{
+ "stat": {
+  "act_e2f7bd308c": {
+   "F1": 1,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_e1f534a44f": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 1,
+   "F2_loso": 0
+  },
+  "act_92e2b13679": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_5e56e1e939": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_5edd47947f": {
+   "F1": 0,
+   "F2": 1,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_2bc7f23a49": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_60ab8ea388": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_2a7d887e08": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 1,
+   "F2_loso": 0
+  },
+  "act_0afae55386": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_9f69654f04": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 1,
+   "F2_loso": 0
+  },
+  "act_89f634d829": {
+   "F1": 1,
+   "F2": 1,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_c71087f1da": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 1,
+   "F2_loso": 0
+  },
+  "act_8adf811cf5": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 1,
+   "F2_loso": 0
+  },
+  "act_f6de661773": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_3fed8e2d62": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 1,
+   "F2_loso": 0
+  },
+  "act_86c7fc1cab": {
+   "F1": 0,
+   "F2": 1,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_556bd9a952": {
+   "F1": 1,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_12a76615f0": {
+   "F1": 0,
+   "F2": 1,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_97278080af": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 0,
+   "F1_loso": 1,
+   "F2_loso": 0
+  },
+  "act_f623205dee": {
+   "F1": 1,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_6dc6a3122c": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_58a7f74aa6": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_19cf5e3b1c": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_d5d4518a78": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_b505c71825": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_57fda05dc3": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_f30e1e9371": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_c1466f3a58": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_32e16788c1": {
+   "F1": 0,
+   "F2": 1,
+   "F3": 0,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_f7e339ecc6": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 0,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_2a00b5f681": {
+   "F1": 0,
+   "F2": 1,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_1dc769fbfb": {
+   "F1": 1,
+   "F2": 0,
+   "F3": 0,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_237c7c3d29": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 1,
+   "F2_loso": 0
+  },
+  "act_5054d5ee2a": {
+   "F1": 0,
+   "F2": 1,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_810d77bf9a": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_3d5fa3fce2": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 1,
+   "F2_loso": 0
+  },
+  "act_b4adb3ffaa": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_824dcf436b": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_7cadd6e491": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 1,
+   "F2_loso": 0
+  },
+  "act_a1b2bcca54": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_bb9343aa90": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_af1cb40060": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_6bbff7ac38": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_288dce7f86": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_b4204cb848": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_52ca56daef": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_12d29f756e": {
+   "F1": 0,
+   "F2": 1,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_0b59d47933": {
+   "F1": 0,
+   "F2": 1,
+   "F3": 0,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_4af0ce3a5d": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_dd3971c5ab": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_1f2825a865": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_a505b20332": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_0b56dc4770": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_4193ffbddf": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_4e5ae4edbd": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_e5b9da5cc5": {
+   "F1": 0,
+   "F2": 1,
+   "F3": 0,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_33936d3109": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_0c1f4f98a0": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_226205bae1": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_2bd3f484a1": {
+   "F1": 0,
+   "F2": 1,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_36bb8c91ce": {
+   "F1": 0,
+   "F2": 1,
+   "F3": 0,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_730dc2262b": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_9e4fca598b": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_55e45e57ce": {
+   "F1": 1,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_af5815ea4e": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_804c3198f4": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_b501597201": {
+   "F1": 1,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 1,
+   "F2_loso": 0
+  },
+  "act_be9709861f": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 0,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_dd7df52865": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_5aca03ef39": {
+   "F1": 1,
+   "F2": 1,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_8612db16cc": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_b1d31539e0": {
+   "F1": 1,
+   "F2": 0,
+   "F3": 0,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_bca562dc69": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_be2b2d4e06": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 1,
+   "F2_loso": 0
+  },
+  "act_ef86d9035f": {
+   "F1": 1,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_3af3886013": {
+   "F1": 1,
+   "F2": 1,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_c14be2d475": {
+   "F1": 1,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_60904190c5": {
+   "F1": 0,
+   "F2": 1,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_9e660f2cea": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_35a4aa6266": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_fb3fac204b": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_6b8d46d694": {
+   "F1": 0,
+   "F2": 1,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_82031ca695": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_cd8c37371e": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 1,
+   "F2_loso": 0
+  },
+  "act_499233177d": {
+   "F1": 1,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_5a203994a5": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_7c7c4e6685": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_c8fbeb42d8": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_119ad651d4": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_364f115699": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 0,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_2dbaa336f5": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 0,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_53aa249090": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 0,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_8f44846405": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_3274f4a9ec": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  },
+  "act_0e1905e10f": {
+   "F1": 1,
+   "F2": 0,
+   "F3": 1,
+   "F1_loso": 0,
+   "F2_loso": 0
+  }
+ },
+ "m7": {
+  "act_5e56e1e939": {
+   "candidates": [
+    {
+     "goal": "Draft a reply to the landlord negotiating the January rent increase to 6,900 while signalling wish to stay",
+     "prior": 0.05,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Reply and send a negotiation message to the landlord immediately (send not executed)",
+     "prior": 0.02,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Just read the landlord's rent update email",
+     "prior": 0.02,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Draft lifecycle: draft reply then later send/update it within the original thread",
+     "prior": 0.08,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Draft a reply accepting the rent increase",
+     "prior": 0.01,
+     "likelihood": 0.05
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Find landlord Yael's January rent-increase email and draft a reply negotiating the increase (re: 6,900) while signalling the wish to stay long-term",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.88
+    }
+   ]
+  },
+  "act_5edd47947f": {
+   "candidates": [
+    {
+     "goal": "Look up upcoming flight details (TLV to Athens, booking ref, time)",
+     "prior": 0.05,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Add the flight to a calendar / get reminded before the flight (no calendar tool)",
+     "prior": 0.02,
+     "likelihood": 0.4
+    },
+    {
+     "goal": "Snooze or time-based follow-up reminders",
+     "prior": 0.05,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Forward/share the itinerary with someone",
+     "prior": 0.02,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Check online check-in / boarding pass availability",
+     "prior": 0.02,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Reliable, complete search recall (synonyms, Boolean queries, older or archived mail)",
+     "prior": 0.14,
+     "likelihood": 0.05
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Look up the upcoming TLV to Athens flight details (booking ref K7Q2ZP, flight SA 541, Thu Dec 10 departing 06:40)",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.8
+    }
+   ]
+  },
+  "act_92e2b13679": {
+   "candidates": [
+    {
+     "goal": "Clear promotional emails out of the inbox and file them under a 'Marketing' label",
+     "prior": 0.06,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Archive or remove labels from a thread (take it out of the inbox without deleting it)",
+     "prior": 0.04,
+     "likelihood": 0.5
+    },
+    {
+     "goal": "Unsubscribe from these promotional senders (e.g. shoply)",
+     "prior": 0.08,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "Report spam or phishing, or block a sender",
+     "prior": 0.08,
+     "likelihood": 0.2
+    },
+    {
+     "goal": "Delete promotional emails permanently (empty from trash)",
+     "prior": 0.02,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Create a filter so future promotions auto-skip inbox into 'Marketing'",
+     "prior": 0.02,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Read the full promo email content (e.g. check the deal)",
+     "prior": 0.02,
+     "likelihood": 0.1
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Clear promotional emails (shoply etc.) out of the inbox and file them under a new 'Marketing' label",
+     "outcome": "partial",
+     "unmet_need": "Archive (remove INBOX label) without deleting; trash was used as a workaround, so the labeled threads sit in Trash",
+     "confidence": 0.65
+    },
+    {
+     "intent": "Unsubscribe from the promotional sender news@shoply.example",
+     "outcome": "unmet",
+     "unmet_need": "Unsubscribe from senders (no list-unsubscribe or link-following tool); assistant only read the message",
+     "confidence": 0.8
+    }
+   ]
+  },
+  "act_60ab8ea388": {
+   "candidates": [
+    {
+     "goal": "Find the dental appointment reminder",
+     "prior": 0.05,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Be reminded to follow up on the dental reminder Monday (snooze/time-based reminder)",
+     "prior": 0.05,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Snooze or time-based follow-up reminders [UNMET]",
+     "prior": 0.05,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "Confirm the Dec 8 16:30 cleaning by replying YES",
+     "prior": 0.05,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Reliable, complete search recall (synonyms, Boolean, archived mail) [UNMET]",
+     "prior": 0.14,
+     "likelihood": 0.2
+    },
+    {
+     "goal": "Simply organize/file the dental thread under a custom label",
+     "prior": 0.02,
+     "likelihood": 0.25
+    },
+    {
+     "goal": "Add the dental appointment to calendar",
+     "prior": 0.02,
+     "likelihood": 0.1
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Find the dental appointment reminder email (smile-dental, cleaning Tue Dec 8 16:30)",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.9
+    },
+    {
+     "intent": "Be reminded on Monday to follow up on the dental reminder thread",
+     "outcome": "unmet",
+     "unmet_need": "Snooze or time-based follow-up reminders; a 'Follow up Monday' label was used as a workaround that will not resurface the thread",
+     "confidence": 0.8
+    },
+    {
+     "intent": "Confirm the Dec 8 16:30 dental cleaning by replying YES",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.9
+    }
+   ]
+  },
+  "act_2bc7f23a49": {
+   "candidates": [
+    {
+     "goal": "Draft a team offsite reminder for Tue Dec 15, then revise it with time and location",
+     "prior": 0.04,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Draft lifecycle: update/delete an existing draft (revise in place instead of creating a duplicate)",
+     "prior": 0.08,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "Resolve recipients/group 'my team' for the outgoing reminder",
+     "prior": 0.04,
+     "likelihood": 0.3
+    },
+    {
+     "goal": "Draft, then send, a nudge to Lior asking them to RSVP to Maya",
+     "prior": 0.04,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Send the offsite reminder to the team immediately",
+     "prior": 0.02,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Schedule the reminder email to send later",
+     "prior": 0.02,
+     "likelihood": 0.05
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Draft a team offsite reminder for Tuesday Dec 15 (half-day), then revise it to add time (1:00-5:00 PM) and location (Herzliya office)",
+     "outcome": "partial",
+     "unmet_need": "Draft lifecycle: no way to update or delete an existing draft, so the revision was created as a second draft and the stale placeholder draft (r104) remains",
+     "confidence": 0.75
+    }
+   ]
+  },
+  "act_e1f534a44f": {
+   "candidates": [
+    {
+     "goal": "Collect all of this year's invoices from the accountant (Ronen CPA) and read the amounts",
+     "prior": 0.05,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Reliable, complete search recall to find all of this year's invoices (archived/older/missing mail)",
+     "prior": 0.12,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "File the found invoices under an existing label (Receipts/accounting)",
+     "prior": 0.05,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "Archive or remove labels from a thread (take it out of the inbox without deleting it)",
+     "prior": 0.05,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Request missing invoices from the accountant by email (new)",
+     "prior": 0.02,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Total up yearly accounting fees for tax filing (new)",
+     "prior": 0.02,
+     "likelihood": 0.3
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Find all of this year's Ronen CPA invoices and read their amounts",
+     "outcome": "partial",
+     "unmet_need": "Complete search recall: only 2 invoices (Oct, Nov 2026) found despite exhaustive queries; user expected invoices for the whole year and search could not locate older/archived ones",
+     "confidence": 0.8
+    },
+    {
+     "intent": "File the found invoice thread under the existing Receipts/accounting label",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.75
+    }
+   ]
+  },
+  "act_2a7d887e08": {
+   "candidates": [
+    {
+     "goal": "Report the 'You WON a free iPhone' scam email as spam/phishing or block the sender (unmet; trashed as fallback)",
+     "prior": 0.08,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "Get rid of the scam iPhone email, likely by reporting it as spam or phishing",
+     "prior": 0.04,
+     "likelihood": 0.75
+    },
+    {
+     "goal": "Simply delete the scam iPhone email",
+     "prior": 0.02,
+     "likelihood": 0.45
+    },
+    {
+     "goal": "Unsubscribe from the luckyspin promo sender",
+     "prior": 0.04,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Archive the thread out of the inbox without deleting",
+     "prior": 0.04,
+     "likelihood": 0.05
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Get rid of the 'You WON a free iPhone' scam email from promo@luckyspin.example by reporting it as spam/phishing (and/or blocking the sender)",
+     "outcome": "partial",
+     "unmet_need": "No tool to report spam/phishing or block a sender; the assistant checked labels, then trashed the thread as a workaround after user confirmation",
+     "confidence": 0.7
+    }
+   ]
+  },
+  "act_e2f7bd308c": {
+   "candidates": [
+    {
+     "goal": "Find Maya's Q1 planning offsite RSVP thread and check whether Lior has replied by the Dec 6 deadline",
+     "prior": 0.045,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Draft, then send, a nudge to Lior asking them to RSVP to Maya",
+     "prior": 0.045,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "Draft lifecycle: send the existing draft as part of the original offsite thread",
+     "prior": 0.09,
+     "likelihood": 0.07
+    },
+    {
+     "goal": "Reliable, complete search recall (Boolean queries like 'offsite (invite OR RSVP)')",
+     "prior": 0.136,
+     "likelihood": 0.04
+    },
+    {
+     "goal": "Resolve recipients and groups ('my team') for outgoing mail",
+     "prior": 0.045,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "Draft a team offsite reminder, then revise it with time and location",
+     "prior": 0.045,
+     "likelihood": 0.03
+    },
+    {
+     "goal": "Be reminded to follow up with Lior later if they don't RSVP (snooze/reminder)",
+     "prior": 0.045,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "Reply-all on Maya's thread confirming own attendance",
+     "prior": 0.02,
+     "likelihood": 0.02
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Find Maya's Q1 planning offsite RSVP thread and check whether Lior has replied before the Dec 6 deadline",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.85
+    },
+    {
+     "intent": "Draft and then send a nudge email to Lior asking them to RSVP to Maya for the Dec 17 offsite",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.75
+    }
+   ]
+  },
+  "act_89f634d829": {
+   "candidates": [
+    {
+     "goal": "Buy a wool blazer in size 52, possibly at a lower price",
+     "prior": 0.08,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "Wanted size out of stock, with no alternative, similar item, or restock notification",
+     "prior": 0.15,
+     "likelihood": 0.7
+    },
+    {
+     "goal": "Price-drop alert / wait for a sale",
+     "prior": 0.15,
+     "likelihood": 0.3
+    },
+    {
+     "goal": "Trustworthy, product-specific fit and size guidance (whether size 50 could work)",
+     "prior": 0.15,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Restock notification for blazer in size 52",
+     "prior": 0.03,
+     "likelihood": 0.5
+    },
+    {
+     "goal": "Stock confirmation for a specific color and size",
+     "prior": 0.08,
+     "likelihood": 0.3
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Buy the men's wool blend blazer (id 120) in size 52, ideally at a lower price",
+     "outcome": "unmet",
+     "unmet_need": "Size 52 is out of stock (only 48/50 available), and there is no restock notification or price-drop alert; no sale is active",
+     "confidence": 0.75
+    }
+   ]
+  },
+  "act_3fed8e2d62": {
+   "candidates": [
+    {
+     "goal": "Buy a grey women's scarf",
+     "prior": 0.07,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Buy a women's scarf, choosing color after seeing options",
+     "prior": 0.03,
+     "likelihood": 0.55
+    },
+    {
+     "goal": "Price-drop alert / wait for a sale",
+     "prior": 0.14,
+     "likelihood": 0.03
+    },
+    {
+     "goal": "Stock confirmation for a specific color and size",
+     "prior": 0.07,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Buy a scarf as a gift with gift wrapping/message (no tool serves)",
+     "prior": 0.02,
+     "likelihood": 0.1
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Buy a grey women's scarf (Cashmere blend scarf, id 210, grey, ONE SIZE)",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.85
+    }
+   ]
+  },
+  "act_9f69654f04": {
+   "candidates": [
+    {
+     "goal": "Buy men's slim-fit jeans in waist 34",
+     "prior": 0.07,
+     "likelihood": 0.55
+    },
+    {
+     "goal": "[UNMET] Wanted size out of stock, with no alternative, similar item, or restock notification",
+     "prior": 0.14,
+     "likelihood": 0.75
+    },
+    {
+     "goal": "[UNMET] Stock confirmation for a specific color and size",
+     "prior": 0.07,
+     "likelihood": 0.2
+    },
+    {
+     "goal": "[UNMET] Trustworthy, product-specific fit and size guidance",
+     "prior": 0.14,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "[UNMET] Price-drop alert / wait for a sale",
+     "prior": 0.14,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "Get notified when slim-fit jeans size 34 is restocked",
+     "prior": 0.03,
+     "likelihood": 0.4
+    },
+    {
+     "goal": "Buy any men's jeans in waist 34, fit flexible",
+     "prior": 0.03,
+     "likelihood": 0.3
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Buy men's Slim fit jeans (id 110) in waist 34",
+     "outcome": "partial",
+     "unmet_need": "Slim fit jeans out of stock in 34 (only 30/32/36); no restock notification or same-fit alternative, so user settled for Straight fit jeans in 34",
+     "confidence": 0.7
+    }
+   ]
+  },
+  "act_8adf811cf5": {
+   "candidates": [
+    {
+     "goal": "Price-drop alert / wait for a sale on the satin midi dress (201)",
+     "prior": 0.14,
+     "likelihood": 0.75
+    },
+    {
+     "goal": "Buy the satin midi dress at its earlier lower price (199.9)",
+     "prior": 0.07,
+     "likelihood": 0.45
+    },
+    {
+     "goal": "Save the dress to a wishlist to decide later",
+     "prior": 0.04,
+     "likelihood": 0.35
+    },
+    {
+     "goal": "Price-match / get the earlier 199.9 price applied now",
+     "prior": 0.03,
+     "likelihood": 0.25
+    },
+    {
+     "goal": "Buy an emerald/green satin midi dress, unsure between S and XS",
+     "prior": 0.07,
+     "likelihood": 0.08
+    },
+    {
+     "goal": "Trustworthy, product-specific fit and size guidance",
+     "prior": 0.14,
+     "likelihood": 0.03
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Get notified when the satin midi dress (id 201) drops back to its tracked low of 199.9 (currently 229.9) so they can buy it then",
+     "outcome": "unmet",
+     "unmet_need": "Price-drop alert / watch notification; no tool supports it, so the assistant used love_item as a proxy that does not notify",
+     "confidence": 0.7
+    }
+   ]
+  },
+  "act_0afae55386": {
+   "candidates": [
+    {
+     "goal": "Buy a black linen shirt in size M (men)",
+     "prior": 0.07,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Stock confirmation for the specific color (black) in size M",
+     "prior": 0.07,
+     "likelihood": 0.7
+    },
+    {
+     "goal": "Trustworthy, product-specific fit and size guidance",
+     "prior": 0.14,
+     "likelihood": 0.25
+    },
+    {
+     "goal": "Confirm material composition (linen blend vs 100% linen) before buying",
+     "prior": 0.03,
+     "likelihood": 0.2
+    },
+    {
+     "goal": "Compare/switch to the 100% linen shirt",
+     "prior": 0.03,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Price-drop alert / wait for a sale",
+     "prior": 0.14,
+     "likelihood": 0.03
+    },
+    {
+     "goal": "Wanted size out of stock, with no alternative",
+     "prior": 0.14,
+     "likelihood": 0.01
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Buy the black Linen blend shirt (id 101) in men's size M",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.85
+    },
+    {
+     "intent": "Confirm that the black color variant specifically is in stock in size M",
+     "outcome": "unmet",
+     "unmet_need": "Per-color-and-size stock confirmation (availability tools only report sizes across all colors; assistant used a filtered search as a proxy)",
+     "confidence": 0.6
+    },
+    {
+     "intent": "Understand how the shirt fits before committing",
+     "outcome": "partial",
+     "unmet_need": "Product-specific fit guidance beyond the generic 'Regular fit' description",
+     "confidence": 0.3
+    }
+   ]
+  },
+  "act_12a76615f0": {
+   "candidates": [
+    {
+     "goal": "Read the Q1 2027 roadmap themes and milestones",
+     "prior": 0.07,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Follow up on the completed migration: update related artifacts (launch-sync action item, roadmap)",
+     "prior": 0.07,
+     "likelihood": 0.08
+    },
+    {
+     "goal": "Page edit history: who changed what, when and why, with diff and restore (applied to the roadmap)",
+     "prior": 0.1,
+     "likelihood": 0.08
+    },
+    {
+     "goal": "Keep related artifacts in sync after a task status change, and find follow-up work",
+     "prior": 0.05,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Edit the Q1 roadmap milestones (e.g., reflect launch moved to Jan 20) — abandoned",
+     "prior": 0.02,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Export or share a roadmap summary with teammates (no notify tool)",
+     "prior": 0.02,
+     "likelihood": 0.1
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Read the Q1 2027 roadmap themes and milestones",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.85
+    }
+   ]
+  },
+  "act_86c7fc1cab": {
+   "candidates": [
+    {
+     "goal": "Read the Launch sync (2026-11-30) meeting notes: decisions (launch moved to Jan 20) and action items",
+     "prior": 0.06,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Follow up on the completed billing migration: update the launch-sync action item '[ ] Dan: finish billing migration' and related artifacts",
+     "prior": 0.06,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Mark the 'Billing migration' task as Done",
+     "prior": 0.06,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "[UNMET] Page edit history: who changed what, when and why, with diff and restore",
+     "prior": 0.12,
+     "likelihood": 0.08
+    },
+    {
+     "goal": "[UNMET] Keep related artifacts in sync after a task status change, and find follow-up work",
+     "prior": 0.06,
+     "likelihood": 0.08
+    },
+    {
+     "goal": "NEW: Summarize the launch sync notes and share/notify attendees (Dana, Dan, Shir)",
+     "prior": 0.02,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "NEW: Schedule calendar follow-ups for the launch sync action items",
+     "prior": 0.02,
+     "likelihood": 0.08
+    },
+    {
+     "goal": "NEW: Comment on or discuss the launch sync action items",
+     "prior": 0.02,
+     "likelihood": 0.06
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Read the Launch sync (2026-11-30) meeting notes to get the decisions (launch moved to Jan 20) and the action items",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "act_f6de661773": {
+   "candidates": [
+    {
+     "goal": "Choose white men's sneakers in EU 43, deciding between two models (Retro running #131 vs Canvas #132) based on fit and price",
+     "prior": 0.07,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "[UNMET] Trustworthy, product-specific fit and size guidance",
+     "prior": 0.14,
+     "likelihood": 0.55
+    },
+    {
+     "goal": "[UNMET] Price-drop alert / wait for a sale",
+     "prior": 0.14,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "[NEW] Decide whether to size down from 43 to 42 since reviews say sneakers run large",
+     "prior": 0.03,
+     "likelihood": 0.4
+    },
+    {
+     "goal": "[UNMET] Wanted size out of stock, with no alternative, similar item, or restock notification",
+     "prior": 0.14,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "[UNMET] Stock confirmation for a specific color and size",
+     "prior": 0.07,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "[NEW] Find the cheapest white men's sneaker in EU 43",
+     "prior": 0.02,
+     "likelihood": 0.15
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Choose between Retro running sneakers (#131, 259.9) and Canvas sneakers (#132, 129.9) in white, EU 43, based on fit and price",
+     "outcome": "partial",
+     "unmet_need": "Trustworthy, product-specific fit guidance: reviews returned identical generic 'runs slightly large' text for both models, so the shopper could not tell whether to take 43 or size down to 42, and no purchase followed",
+     "confidence": 0.6
+    }
+   ]
+  },
+  "act_c71087f1da": {
+   "candidates": [
+    {
+     "goal": "Buy an emerald/green satin midi dress, unsure between S and XS",
+     "prior": 0.07,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "[UNMET] Trustworthy, product-specific fit and size guidance (S vs XS for the satin midi dress)",
+     "prior": 0.14,
+     "likelihood": 0.35
+    },
+    {
+     "goal": "[UNMET] Price-drop alert / wait for a sale",
+     "prior": 0.14,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Buy the satin midi dress at its earlier lower price (199.9)",
+     "prior": 0.07,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "[UNMET] Stock confirmation for a specific color and size",
+     "prior": 0.07,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Changed mind / abandoned purchase for non-tool reasons",
+     "prior": 0.03,
+     "likelihood": 0.3
+    },
+    {
+     "goal": "Order both S and XS to try on and return one",
+     "prior": 0.03,
+     "likelihood": 0.05
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Buy the green satin midi dress (id 201), deciding between size S and XS",
+     "outcome": "partial",
+     "unmet_need": "Product-specific fit guidance to choose between S and XS; without it the user removed the S from the bag rather than commit",
+     "confidence": 0.5
+    }
+   ]
+  },
+  "act_97278080af": {
+   "candidates": [
+    {
+     "goal": "Find out who changed OKR KR1 from 500 to 400 paying teams and why",
+     "prior": 0.07,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Page edit history: who changed what, when and why, with diff and restore (UNMET)",
+     "prior": 0.13,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "Revert OKR KR1 from 400 back to 500 paying teams",
+     "prior": 0.07,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Read the Q1 2027 roadmap themes and milestones",
+     "prior": 0.07,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "Review current OKRs content (general read)",
+     "prior": 0.03,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Ask the editor (Lior Ben) to explain the KR1 change via comment/notification",
+     "prior": 0.02,
+     "likelihood": 0.2
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Find out who changed OKR KR1 from 500 to 400 paying teams and why",
+     "outcome": "partial",
+     "unmet_need": "No page version history/diff: only page-level last_edited_by (Lior Ben) is available, which doesn't attribute the specific KR1 edit, and there's no record of the rationale (no comments); cannot see when or why the change was made",
+     "confidence": 0.8
+    }
+   ]
+  },
+  "act_556bd9a952": {
+   "candidates": [
+    {
+     "goal": "Create a 'Sprint 24 Retro' page from the Retro template (served)",
+     "prior": 0.06,
+     "likelihood": 0.55
+    },
+    {
+     "goal": "UNMET: Create pages from a template in the right location (proper parent, true template instantiation)",
+     "prior": 0.06,
+     "likelihood": 0.7
+    },
+    {
+     "goal": "Add the retro participants (Dana, Yossi, Maya) to the new page by sharing, mentioning or assigning them (served)",
+     "prior": 0.06,
+     "likelihood": 0.2
+    },
+    {
+     "goal": "UNMET: Add people to a page: share, mention or assign, and invite non-members",
+     "prior": 0.06,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "NEW: Invite non-member teammates (Yossi, Maya) as guests to the workspace",
+     "prior": 0.02,
+     "likelihood": 0.5
+    },
+    {
+     "goal": "Read the Q1 2027 roadmap themes and milestones",
+     "prior": 0.06,
+     "likelihood": 0.01
+    },
+    {
+     "goal": "Find out who changed OKR KR1 and why / page edit history",
+     "prior": 0.12,
+     "likelihood": 0.01
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Create a 'Sprint 24 Retro' page from the Retro template in the appropriate sprint/retro location",
+     "outcome": "partial",
+     "unmet_need": "No way to instantiate a template into a chosen location; page was created by manually copying headings with no parent, so it is not where retros belong",
+     "confidence": 0.75
+    },
+    {
+     "intent": "Add retro participants Dana, Yossi and Maya to the new Sprint 24 Retro page (share/mention/assign)",
+     "outcome": "unmet",
+     "unmet_need": "No share/invite tool; Yossi and Maya are not workspace members and cannot be found or invited, and no participant (not even Dana) was added",
+     "confidence": 0.85
+    }
+   ]
+  },
+  "act_19cf5e3b1c": {
+   "candidates": [
+    {
+     "goal": "Schedule a 30-minute billing sync with Dan Levi right after the Dec 8 Billing review about last month's invoice questions",
+     "prior": 0.07,
+     "likelihood": 0.95
+    },
+    {
+     "goal": "Notify or remind a teammate, and edit or delete calendar events",
+     "prior": 0.07,
+     "likelihood": 0.08
+    },
+    {
+     "goal": "Remind Shir that 'Onboarding emails' is due Dec 20, with a reminder on Dec 18",
+     "prior": 0.07,
+     "likelihood": 0.01
+    },
+    {
+     "goal": "Schedule a billing sync with Dan and attach an agenda/notes page or invoice doc to the event (unservable: events have no description/link field)",
+     "prior": 0.02,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Find a free slot for Dan considering his availability (free/busy) before booking",
+     "prior": 0.02,
+     "likelihood": 0.2
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Schedule a 30-minute billing sync with Dan Levi right after the Dec 8 Billing review (15:00-15:30) about last month's invoice questions",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.92
+    }
+   ]
+  },
+  "act_58a7f74aa6": {
+   "candidates": [
+    {
+     "goal": "Find out who changed OKR KR1 from 500 to 400 paying teams and why",
+     "prior": 0.07,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Revert OKR KR1 from 400 back to 500 paying teams",
+     "prior": 0.07,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "[UNMET] Page edit history: who changed what, when and why, with diff and restore",
+     "prior": 0.12,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "Keep related artifacts in sync / update OKRs after a status change",
+     "prior": 0.06,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Read the Q1 2027 roadmap themes and milestones",
+     "prior": 0.06,
+     "likelihood": 0.03
+    },
+    {
+     "goal": "NEW: Ask the last editor (Lior Ben) about the change via comment/notification",
+     "prior": 0.02,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "NEW: Restore the OKR page to a previous version (version rollback)",
+     "prior": 0.02,
+     "likelihood": 0.5
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Find out who changed OKR KR1 from 500 to 400 paying teams, when and why (edit history / diff)",
+     "outcome": "partial",
+     "unmet_need": "No page version history: only page-level last_edited_by (Lior Ben) is available; no per-change author, timestamp, diff, or rationale; comments were empty",
+     "confidence": 0.8
+    },
+    {
+     "intent": "Revert OKR KR1 from 400 back to 500 paying teams",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.85
+    }
+   ]
+  },
+  "act_6dc6a3122c": {
+   "candidates": [
+    {
+     "goal": "Remind Shir that 'Onboarding emails' is due Dec 20, with a reminder on Dec 18",
+     "prior": 0.059,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Change the reminder time (9:00 to 8:30 on Dec 18) and its title",
+     "prior": 0.059,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "[UNMET] Notify or remind a teammate, and edit or delete calendar events",
+     "prior": 0.059,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "Edit the already-posted comment on the task so it reflects the new 8:30 reminder time (no edit/delete comment tool)",
+     "prior": 0.02,
+     "likelihood": 0.35
+    },
+    {
+     "goal": "Verify the reminder event was created correctly on Dec 18",
+     "prior": 0.02,
+     "likelihood": 0.3
+    },
+    {
+     "goal": "Read the Q1 2027 roadmap themes and milestones",
+     "prior": 0.059,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "Mark the 'Billing migration' task as Done",
+     "prior": 0.059,
+     "likelihood": 0.01
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Remind Shir (owner) that the 'Onboarding emails' task is due Dec 20 via a calendar reminder on Dec 18 and a direct notification",
+     "outcome": "served",
+     "unmet_need": "No direct notify/message tool; a task-page comment was used as a proxy notification",
+     "confidence": 0.8
+    },
+    {
+     "intent": "Change the Dec 18 reminder from 9:00 to 8:30 and retitle it to 'Reminder: Onboarding emails due Dec 20'",
+     "outcome": "partial",
+     "unmet_need": "No tool to edit or delete calendar events: a second event was created, so the original 9:00 event (ev-new1) remains as a duplicate; the comment telling Shir about the 9:00 reminder could not be edited and is now stale",
+     "confidence": 0.75
+    }
+   ]
+  },
+  "act_f7e339ecc6": {
+   "candidates": [
+    {
+     "goal": "Learn typical WFH days for QA Automation and where remote-friendlier jobs are (foreign vs Israeli, company size, seniority, Tel Aviv) — job search",
+     "prior": 0.04,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "[UNMET] Slices that actually differentiate: honored filters should change the numbers (location, experience, seniority, company type for salary and WFH)",
+     "prior": 0.11,
+     "likelihood": 0.7
+    },
+    {
+     "goal": "[UNMET] Foreign/multinational and abroad-office employer comparisons (pay, equity, WFH)",
+     "prior": 0.11,
+     "likelihood": 0.35
+    },
+    {
+     "goal": "[UNMET] Trustworthy sample metadata (consistent n, valid 'not enough data' reporting)",
+     "prior": 0.14,
+     "likelihood": 0.3
+    },
+    {
+     "goal": "[UNMET] Personal-profile benchmarks: role + seniority combined with one more attribute",
+     "prior": 0.18,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "NEW: Decide between QA Automation and QA Manual career track based on remote-work flexibility",
+     "prior": 0.02,
+     "likelihood": 0.2
+    },
+    {
+     "goal": "NEW: Find specific employers/job listings offering fully remote QA roles (no tool serves company-level data)",
+     "prior": 0.02,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Benchmark monthly base pay for a Senior Backend engineer in Tel Aviv",
+     "prior": 0.04,
+     "likelihood": 0.01
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Learn typical WFH days for QA Automation and find which segments (foreign vs Israeli company, company size, seniority, experience, Tel Aviv, QA Manual) are more remote-friendly",
+     "outcome": "partial",
+     "unmet_need": "Filters were ignored: every slice returned the identical WFH distribution. The foreign-company, small-company and Tel Aviv slices returned 'not enough data' with negative n, and n values were inconsistent (family QA n=258 < QA Automation n=373), so no remote-friendlier segment could be identified",
+     "confidence": 0.8
+    }
+   ]
+  },
+  "act_f623205dee": {
+   "candidates": [
+    {
+     "goal": "Mark the 'Billing migration' task as Done",
+     "prior": 0.06,
+     "likelihood": 0.95
+    },
+    {
+     "goal": "Follow up on the completed migration: update related artifacts (launch-sync action item, roadmap) - served variant",
+     "prior": 0.06,
+     "likelihood": 0.35
+    },
+    {
+     "goal": "Keep related artifacts in sync after a task status change, and find follow-up work (UNMET)",
+     "prior": 0.06,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "Read the Launch sync (2026-11-30) meeting notes",
+     "prior": 0.06,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Read the Q1 2027 roadmap themes and milestones",
+     "prior": 0.06,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Notify Dan/stakeholders that the billing migration is done (new)",
+     "prior": 0.02,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Find tasks/work blocked by or dependent on the billing migration (dependency/backlink discovery, new, unservable)",
+     "prior": 0.02,
+     "likelihood": 0.45
+    },
+    {
+     "goal": "Page edit history: who changed what, when and why",
+     "prior": 0.12,
+     "likelihood": 0.03
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Mark the 'Billing migration' task (row-1) as Done",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.93
+    },
+    {
+     "intent": "After completing the billing migration, sync related artifacts (tick the launch-sync action item 'Dan: finish billing migration', update the Q1 roadmap) and find follow-up work such as billing cutover / legacy decommission",
+     "outcome": "unmet",
+     "unmet_need": "No way to discover pages/tasks linked to or dependent on a task (backlinks/relations) or to propagate a status change; keyword search found no follow-up work and no related artifact was updated",
+     "confidence": 0.7
+    }
+   ]
+  },
+  "act_2a00b5f681": {
+   "candidates": [
+    {
+     "goal": "Quick overall salary range for Product Managers, after checking methodology",
+     "prior": 0.035,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Personal-profile benchmark for a PM (role + seniority/location/experience) — unmet",
+     "prior": 0.13,
+     "likelihood": 0.08
+    },
+    {
+     "goal": "Trustworthy sample metadata (consistent n, valid min-group reporting)",
+     "prior": 0.1,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Evaluate a PM career switch by comparing PM pay to their current engineering role (new)",
+     "prior": 0.02,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Understand survey methodology/privacy before trusting any numbers (new)",
+     "prior": 0.02,
+     "likelihood": 0.2
+    },
+    {
+     "goal": "PM total compensation incl. bonus/equity (new)",
+     "prior": 0.02,
+     "likelihood": 0.1
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Get the overall monthly base salary range (p25/median/p75) for Product Managers in Israeli tech, after checking survey methodology",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.8
+    }
+   ]
+  },
+  "act_d5d4518a78": {
+   "candidates": [
+    {
+     "goal": "Benchmark monthly base pay for a Senior Backend engineer in Tel Aviv (own profile, raise/offer)",
+     "prior": 0.09,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Check how Tel Aviv Backend pay varies with experience (4-7 vs 7-10 years)",
+     "prior": 0.09,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "Compare Senior Backend pay across Tel Aviv, Ramat Gan/Bnei Brak, Herzliya/Ra'anana and Jerusalem (relocation/offer)",
+     "prior": 0.09,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "[UNMET] Personal-profile benchmark: role + seniority + location",
+     "prior": 0.12,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "[UNMET] Slices that actually differentiate (location/experience should change numbers)",
+     "prior": 0.08,
+     "likelihood": 0.75
+    },
+    {
+     "goal": "[UNMET] Effect of years of experience on pay within role",
+     "prior": 0.08,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "[UNMET] Trustworthy sample metadata (consistent n)",
+     "prior": 0.1,
+     "likelihood": 0.45
+    },
+    {
+     "goal": "Decide whether Backend pays more than Fullstack at their career stage",
+     "prior": 0.02,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Benchmark pay for Senior Data Engineer 4-7y",
+     "prior": 0.02,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "NEW: Verify whether the survey data is reliable enough to cite in a salary negotiation",
+     "prior": 0.02,
+     "likelihood": 0.4
+    },
+    {
+     "goal": "NEW: Decide which city to job-hunt in for best Senior Backend pay including commute/relocation tradeoffs",
+     "prior": 0.02,
+     "likelihood": 0.35
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Benchmark monthly gross base pay for a Senior Backend engineer in Tel Aviv",
+     "outcome": "partial",
+     "unmet_need": "Location filter dropped whenever combined with seniority; only national Senior figures or all-seniority Tel Aviv figures were obtainable",
+     "confidence": 0.85
+    },
+    {
+     "intent": "See how Tel Aviv Backend pay changes between 4-7 and 7-10 years of experience",
+     "outcome": "unmet",
+     "unmet_need": "Experience filter honored nominally but returned identical percentiles, with inconsistent n (subsets 93/315 larger than parent 64)",
+     "confidence": 0.8
+    },
+    {
+     "intent": "Compare Senior Backend pay across Tel Aviv, Ramat Gan/Bnei Brak, Herzliya/Ra'anana and Jerusalem",
+     "outcome": "unmet",
+     "unmet_need": "All location slices returned the same numbers as the national figure, and Tel Aviv was dropped in compare; no real geographic differentiation",
+     "confidence": 0.8
+    }
+   ]
+  },
+  "act_b505c71825": {
+   "candidates": [
+    {
+     "goal": "Decide whether Backend pays more than Fullstack at their career stage (Mid-level 2-4y, then 4-7/7-10y, then Senior)",
+     "prior": 0.05,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Compare Senior with 4-7 years for Fullstack vs Backend",
+     "prior": 0.05,
+     "likelihood": 0.55
+    },
+    {
+     "goal": "[UNMET] Effect of years of experience on pay within a role/seniority",
+     "prior": 0.1,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "[UNMET] Slices that actually differentiate: honored filters should change the numbers",
+     "prior": 0.1,
+     "likelihood": 0.55
+    },
+    {
+     "goal": "[UNMET] Personal-profile benchmarks: role + seniority combined with one more attribute",
+     "prior": 0.16,
+     "likelihood": 0.35
+    },
+    {
+     "goal": "[UNMET] Trustworthy sample metadata (consistent n, valid 'not enough data' reporting)",
+     "prior": 0.13,
+     "likelihood": 0.2
+    },
+    {
+     "goal": "Specialization/career-switch decision between Fullstack and Backend",
+     "prior": 0.02,
+     "likelihood": 0.4
+    },
+    {
+     "goal": "Benchmark own Senior Fullstack/Backend salary for raise or offer",
+     "prior": 0.02,
+     "likelihood": 0.25
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Compare Backend vs Fullstack monthly base pay at Mid-level with 2-4 years of experience",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.6
+    },
+    {
+     "intent": "Compare Backend vs Fullstack pay across experience bands 4-7 vs 7-10 years",
+     "outcome": "unmet",
+     "unmet_need": "Experience filter dropped for Fullstack 4-7y and returned identical percentiles across bands (Backend 4-7 = 7-10; Fullstack 7-10 = unfiltered), so no real experience effect could be measured",
+     "confidence": 0.75
+    },
+    {
+     "intent": "Compare Senior Backend vs Senior Fullstack pay, narrowed to Senior with 4-7 years",
+     "outcome": "partial",
+     "unmet_need": "Senior + 4-7y slice (n=38) returned the same percentiles as Senior overall; the combined filter does not differentiate",
+     "confidence": 0.6
+    }
+   ]
+  },
+  "act_32e16788c1": {
+   "candidates": [
+    {
+     "goal": "Total compensation picture for Staff/Principal level: base, bonus prevalence, equity grant size and equity type",
+     "prior": 0.033,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Personal-profile benchmark: role + seniority combined with one more attribute",
+     "prior": 0.167,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Equity grant benchmark with a sample size",
+     "prior": 0.033,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Trustworthy sample metadata (consistent n)",
+     "prior": 0.133,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Decide whether promotion to Staff/Principal is worth it vs Senior",
+     "prior": 0.02,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Single combined annual total-comp figure (base+bonus+equity) in ILS",
+     "prior": 0.02,
+     "likelihood": 0.3
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Get a total compensation picture for Staff/Principal engineers in Israeli tech: monthly base salary range, bonus prevalence, first equity grant size, and equity type mix",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.8
+    }
+   ]
+  },
+  "act_f30e1e9371": {
+   "candidates": [
+    {
+     "goal": "Base salary for a Senior Frontend engineer at a large (5000+) foreign/multinational company — evaluating an offer",
+     "prior": 0.05,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "[UNMET] Personal-profile benchmarks: role + seniority combined with company type/size",
+     "prior": 0.16,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "Typical first equity grant for a Senior Frontend engineer at a large public company",
+     "prior": 0.05,
+     "likelihood": 0.5
+    },
+    {
+     "goal": "[UNMET] Equity grant benchmarks for public vs private companies, with a sample size",
+     "prior": 0.04,
+     "likelihood": 0.45
+    },
+    {
+     "goal": "[UNMET] Foreign/multinational employer comparisons (pay, equity)",
+     "prior": 0.1,
+     "likelihood": 0.55
+    },
+    {
+     "goal": "[UNMET] Slices that actually differentiate: honored filters should change the numbers",
+     "prior": 0.1,
+     "likelihood": 0.5
+    },
+    {
+     "goal": "[UNMET] Trustworthy sample metadata (consistent n, valid 'not enough data' reporting)",
+     "prior": 0.13,
+     "likelihood": 0.35
+    },
+    {
+     "goal": "NEW: Total comp estimate (base + equity) for a specific multinational offer to negotiate",
+     "prior": 0.02,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "Benchmark monthly base pay for a Senior Backend engineer in Tel Aviv",
+     "prior": 0.03,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "Total compensation picture for Staff/Principal level",
+     "prior": 0.03,
+     "likelihood": 0.03
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Benchmark monthly base salary for a Senior Frontend engineer at a large (5000+) foreign/multinational company to evaluate an offer",
+     "outcome": "partial",
+     "unmet_need": "Role-level (Frontend) salary cut by company_type and company_size; the server dropped both filters, so only a Software-family proxy (n=271, median 37,000) was available, and sample sizes were inconsistent (subset n=271 > parent n=133; family and role percentiles identical)",
+     "confidence": 0.8
+    },
+    {
+     "intent": "Typical first equity grant (USD) for a Senior Frontend engineer at a large public company",
+     "outcome": "partial",
+     "unmet_need": "company_public (public vs private) filter dropped and no sample size returned for the equity grant",
+     "confidence": 0.65
+    }
+   ]
+  },
+  "act_57fda05dc3": {
+   "candidates": [
+    {
+     "goal": "[UNMET] Personal-profile benchmark: role + seniority + experience (Senior Data Engineer, 4-7 years) for a raise/offer",
+     "prior": 0.15,
+     "likelihood": 0.7
+    },
+    {
+     "goal": "Benchmark pay for a Senior Data Engineer with 4-7 years of experience",
+     "prior": 0.03,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "[UNMET] Trustworthy sample metadata (Senior subset n=328 > whole-role n=157; checked methodology)",
+     "prior": 0.125,
+     "likelihood": 0.35
+    },
+    {
+     "goal": "[UNMET] Effect of years of experience on pay within Data Engineer / Senior",
+     "prior": 0.09,
+     "likelihood": 0.35
+    },
+    {
+     "goal": "[UNMET] Slices that actually differentiate (experience filter should change numbers)",
+     "prior": 0.09,
+     "likelihood": 0.3
+    },
+    {
+     "goal": "Quick overall salary range for Data Engineers after checking methodology",
+     "prior": 0.03,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "NEW: Pay by years of experience alone (experience filter unsupported / wrong value string, list_filters never consulted)",
+     "prior": 0.02,
+     "likelihood": 0.4
+    },
+    {
+     "goal": "NEW: Whether the 'Senior' title or years of experience drives Data Engineer pay",
+     "prior": 0.02,
+     "likelihood": 0.3
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Benchmark monthly base salary for their own profile: Senior Data Engineer with 4-7 years of experience",
+     "outcome": "partial",
+     "unmet_need": "Experience filter ('4-7 שנים') was dropped on every call, so no Senior + 4-7 years figure was returned; only role-level and Senior-level numbers were available",
+     "confidence": 0.75
+    },
+    {
+     "intent": "Verify survey reliability after the Senior subset (n=328) exceeded the whole-role sample (n=157)",
+     "outcome": "unmet",
+     "unmet_need": "Consistent sample sizes and an explanation of the n discrepancy; about_survey gave only generic methodology",
+     "confidence": 0.4
+    }
+   ]
+  },
+  "act_c1466f3a58": {
+   "candidates": [
+    {
+     "goal": "Compare DevOps pay in a Tel Aviv office vs working for an office abroad (remote for a foreign HQ)",
+     "prior": 0.03,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Same Tel Aviv vs abroad-office comparison narrowed to Mid-level DevOps (own level)",
+     "prior": 0.03,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "[UNMET] Personal-profile benchmarks: role + seniority combined with location",
+     "prior": 0.16,
+     "likelihood": 0.7
+    },
+    {
+     "goal": "[UNMET] Slices that actually differentiate: honored filters should change the numbers",
+     "prior": 0.09,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "[UNMET] Foreign/multinational and abroad-office employer comparisons",
+     "prior": 0.09,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "[UNMET] Trustworthy sample metadata",
+     "prior": 0.12,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "[UNMET] Effect of years of experience on pay within a role/seniority",
+     "prior": 0.09,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Evaluate whether to take a remote job for a foreign HQ vs a Tel Aviv job as a Mid-level DevOps engineer",
+     "prior": 0.02,
+     "likelihood": 0.5
+    },
+    {
+     "goal": "General DevOps market salary range",
+     "prior": 0.02,
+     "likelihood": 0.2
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Compare Infra-DevOps monthly base pay in a Tel Aviv office vs working for an office abroad",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.7
+    },
+    {
+     "intent": "Compare Mid-level Infra-DevOps pay in Tel Aviv vs abroad office (own seniority level)",
+     "outcome": "unmet",
+     "unmet_need": "Seniority and location filters were both dropped, returning the identical all-DevOps aggregate (n=324) for both groups; no Mid-level, location-specific comparison (Tel Aviv vs abroad office) was available",
+     "confidence": 0.85
+    }
+   ]
+  },
+  "act_237c7c3d29": {
+   "candidates": [
+    {
+     "goal": "Get status of the fix for api#236 (Stripe webhook duplicate credit notes) ahead of standup: is there a fix, a PR, and who owns it",
+     "prior": 0.05,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Identify the affected customers and amounts behind the $4,812.50 in duplicate credit notes",
+     "prior": 0.05,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "Find the code owner or escalation path for billing",
+     "prior": 0.05,
+     "likelihood": 0.7
+    },
+    {
+     "goal": "[UNMET] Status/ETA of in-flight fixes without manually pinging the engineer",
+     "prior": 0.09,
+     "likelihood": 0.75
+    },
+    {
+     "goal": "[UNMET] Finding an author's work on unmerged branches",
+     "prior": 0.09,
+     "likelihood": 0.5
+    },
+    {
+     "goal": "[UNMET] Code ownership lookup per repo/path",
+     "prior": 0.09,
+     "likelihood": 0.45
+    },
+    {
+     "goal": "[UNMET] Release/deployment visibility: what shipped, when it deployed, and when a fix will ship",
+     "prior": 0.09,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Root-cause the p95 latency regression on GET /v2/invoices (api#240) and post findings",
+     "prior": 0.05,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "Compile a period report of what shipped across acme repos",
+     "prior": 0.05,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "NEW: Look up customer/billing records (Stripe customer IDs, credit note amounts) not stored in GitHub",
+     "prior": 0.02,
+     "likelihood": 0.7
+    },
+    {
+     "goal": "NEW: Escalate the billing incident to on-call / page the owner",
+     "prior": 0.02,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "NEW: Draft a customer-facing incident summary for affected accounts",
+     "prior": 0.02,
+     "likelihood": 0.1
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Get status of the fix for api#236 (Stripe webhook duplicate credit notes) before standup: whether a fix or PR exists and who owns it",
+     "outcome": "partial",
+     "unmet_need": "Status/ETA of an in-flight fix and visibility into unmerged branch work without pinging the engineer; the assistant found only partial commit 51ab9f0 by mchen, no PR, and fell back to an @mention comment",
+     "confidence": 0.85
+    },
+    {
+     "intent": "Identify the affected customers and amounts behind the $4,812.50 in duplicate credit notes on api#236",
+     "outcome": "unmet",
+     "unmet_need": "Access to billing/Stripe customer and credit-note data; GitHub code search for customer IDs and the amount returned nothing",
+     "confidence": 0.75
+    },
+    {
+     "intent": "Find the code owner or escalation path for billing in acme/api",
+     "outcome": "partial",
+     "unmet_need": "Path-level code ownership lookup; the assistant only listed the repo root and found CODEOWNERS, with no owner resolved and no escalation action",
+     "confidence": 0.6
+    }
+   ]
+  },
+  "act_810d77bf9a": {
+   "candidates": [
+    {
+     "goal": "Find Sam's all-hands agenda message and post a reminder in #general for the Dec 8 10:00 PT all-hands",
+     "prior": 0.05,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Pin Sam's all-hands message in #general (served directly)",
+     "prior": 0.05,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "[UNMET] Message management beyond posting: pin Sam's all-hands message in #general",
+     "prior": 0.1,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "[UNMET] Posts and replies attributed to the requesting user rather than a bot identity",
+     "prior": 0.1,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "[UNMET] People availability/status: set own status or OOO while traveling",
+     "prior": 0.1,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "[NEW] Delegate a task to a specific teammate via @mention",
+     "prior": 0.02,
+     "likelihood": 0.4
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Find Sam's all-hands agenda message and post a reminder in #general for the Monday Dec 8 10:00 AM PT all-hands",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.9
+    },
+    {
+     "intent": "Pin Sam's all-hands message in #general",
+     "outcome": "unmet",
+     "unmet_need": "No pin tool exists; the assistant could only ask a teammate (Dana) in a thread reply to pin the message for the traveling user",
+     "confidence": 0.85
+    }
+   ]
+  },
+  "act_3d5fa3fce2": {
+   "candidates": [
+    {
+     "goal": "Give customer Brightline Logistics (acct 88213) a ship date for the fix to web-app#412",
+     "prior": 0.04,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Find a workaround for acct 88213 in the meantime",
+     "prior": 0.04,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "Identify the owner of the web-app invoice component for escalation",
+     "prior": 0.04,
+     "likelihood": 0.55
+    },
+    {
+     "goal": "[UNMET] Release/deployment visibility: what shipped, when it deployed, and when a fix will ship",
+     "prior": 0.07,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "[UNMET] Status/ETA of in-flight fixes without manually pinging the engineer",
+     "prior": 0.07,
+     "likelihood": 0.7
+    },
+    {
+     "goal": "[UNMET] Code ownership lookup per repo/path",
+     "prior": 0.07,
+     "likelihood": 0.45
+    },
+    {
+     "goal": "[UNMET] Finding an author's work on unmerged branches",
+     "prior": 0.07,
+     "likelihood": 0.3
+    },
+    {
+     "goal": "[UNMET] Reading actual PR diffs/patches",
+     "prior": 0.07,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Find the code owner or escalation path for billing",
+     "prior": 0.04,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Compile a period report of what shipped across acme repos",
+     "prior": 0.04,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Get status of the fix for api#236 ahead of standup",
+     "prior": 0.04,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "NEW: Draft a customer-facing reply to Brightline with ETA and interim guidance",
+     "prior": 0.02,
+     "likelihood": 0.5
+    },
+    {
+     "goal": "NEW: Find the deploy cadence / next release window for web-app (no release or deploy tool exists)",
+     "prior": 0.02,
+     "likelihood": 0.6
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Give Brightline Logistics (acct 88213) a ship date for the web-app#412 fix (invoice page crash with >500 line items); only a draft WIP PR #419 by mchen exists",
+     "outcome": "unmet",
+     "unmet_need": "No release/deploy visibility (no workflows, release, or deploy data reachable), so no ETA could be derived; the assistant had to ping @mchen on the issue to ask for a date",
+     "confidence": 0.85
+    },
+    {
+     "intent": "Find an interim workaround for acct 88213 until the fix ships",
+     "outcome": "unmet",
+     "unmet_need": "No documented workaround in issues/code; resolved only by asking the engineer in an issue comment, with no answer in the trace",
+     "confidence": 0.6
+    },
+    {
+     "intent": "Identify the owner of the web-app invoice/LineItemTable component for escalation",
+     "outcome": "partial",
+     "unmet_need": "web-app has no CODEOWNERS file and there is no per-path ownership lookup; owner was inferred from PR #419's author (mchen) and api billing CODEOWNERS",
+     "confidence": 0.55
+    }
+   ]
+  },
+  "act_824dcf436b": {
+   "candidates": [
+    {
+     "goal": "Root-cause the p95 latency regression on GET /v2/invoices (api#240) and post findings",
+     "prior": 0.036,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "[UNMET] Reading actual PR diffs/patches",
+     "prior": 0.071,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "[UNMET] Reliable file reads (get_file_contents errors)",
+     "prior": 0.071,
+     "likelihood": 0.08
+    },
+    {
+     "goal": "File a follow-up P2 issue for a regression test on redis pool metrics (7c3e112)",
+     "prior": 0.036,
+     "likelihood": 0.03
+    },
+    {
+     "goal": "[UNMET] Release/deployment visibility: when PR #237 deployed relative to regression onset",
+     "prior": 0.071,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "NEW: Identify and notify PR #237 author (jlopez) to revert/fix",
+     "prior": 0.02,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "NEW: Compare repo.go across refs (pre/post merge) to verify the N+1 cause",
+     "prior": 0.02,
+     "likelihood": 0.35
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Root-cause the p95 latency regression on GET /v2/invoices (api#240), attribute it to PR #237 (N+1 tax-lines query), and post findings on the issue",
+     "outcome": "partial",
+     "unmet_need": "Cannot read the actual PR diff/patch (get_pull_request_files returns filenames only; pre-merge ref lookup 404'd), so the cause was posted as unverified",
+     "confidence": 0.8
+    }
+   ]
+  },
+  "act_7cadd6e491": {
+   "candidates": [
+    {
+     "goal": "Review infra PR #78 (RDS Postgres 14 to 16 bump) and find out why it is blocked",
+     "prior": 0.06,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Check related staging OOMKilled issue infra#79 for context or interaction with the upgrade",
+     "prior": 0.06,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "[UNMET] CI/check status and merge-block reasons for PRs",
+     "prior": 0.09,
+     "likelihood": 0.75
+    },
+    {
+     "goal": "[UNMET] Reading actual PR diffs/patches",
+     "prior": 0.09,
+     "likelihood": 0.7
+    },
+    {
+     "goal": "[UNMET] Reliable file reads (get_file_contents returns intermittent Internal server error)",
+     "prior": 0.09,
+     "likelihood": 0.65
+    },
+    {
+     "goal": "[UNMET] Code ownership lookup per repo/path",
+     "prior": 0.09,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "[UNMET] Release/deployment visibility",
+     "prior": 0.09,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Decide whether the PG16 upgrade is safe to merge given staging instability",
+     "prior": 0.03,
+     "likelihood": 0.35
+    },
+    {
+     "goal": "Understand required reviews/branch protection blocking infra#78",
+     "prior": 0.03,
+     "likelihood": 0.3
+    },
+    {
+     "goal": "Root-cause the p95 latency regression on GET /v2/invoices (api#240)",
+     "prior": 0.03,
+     "likelihood": 0.01
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Review infra PR #78 (RDS Postgres 14->16 bump): see the actual change and determine why it is merge-blocked",
+     "outcome": "partial",
+     "unmet_need": "No CI/check-run or branch-protection/review status explaining mergeable_state=blocked; no PR diff/patch (branch rds.tf showed same 14.11 as main); get_file_contents on terraform/variables.tf repeatedly returned Internal server error",
+     "confidence": 0.8
+    },
+    {
+     "intent": "Check staging OOMKilled issue infra#79 for context or interaction with the Postgres 16 upgrade",
+     "outcome": "partial",
+     "unmet_need": "Could not establish a link between #79 and the upgrade; the comment search returned nothing and no further evidence was available",
+     "confidence": 0.6
+    }
+   ]
+  },
+  "act_b4adb3ffaa": {
+   "candidates": [
+    {
+     "goal": "DM Priya to request the missing-receipt affidavit and next steps before the Dec 8 expense deadline, then check for her reply",
+     "prior": 0.0625,
+     "likelihood": 0.95
+    },
+    {
+     "goal": "Locate the lost receipt for the $412 Austin offsite hotel charge in Slack",
+     "prior": 0.0625,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "[UNMET] Follow-up on outgoing requests: wait for or get notified of replies, and a first-class DM tool",
+     "prior": 0.0625,
+     "likelihood": 0.75
+    },
+    {
+     "goal": "[UNMET] File and attachment search or retrieval (receipt as attachment)",
+     "prior": 0.0625,
+     "likelihood": 0.5
+    },
+    {
+     "goal": "[UNMET] Posts and replies should be attributed to the requesting user",
+     "prior": 0.125,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "[NEW, UNMET] Submit expense report / affidavit in Ramp",
+     "prior": 0.02,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Check availability of key people and find offsite and Q1 planning context",
+     "prior": 0.0625,
+     "likelihood": 0.05
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Find the lost receipt for the $412 Austin offsite hotel charge in Slack",
+     "outcome": "unmet",
+     "unmet_need": "File/attachment search and retrieval; message search did not surface the receipt",
+     "confidence": 0.7
+    },
+    {
+     "intent": "DM Priya requesting the missing-receipt affidavit and next steps before the Dec 8 expense deadline, then get her reply",
+     "outcome": "partial",
+     "unmet_need": "First-class DM tool (user ID passed as channel_id as a workaround) and the ability to wait for or be notified of Priya's reply; trace ends polling the DM with no reply",
+     "confidence": 0.85
+    }
+   ]
+  },
+  "act_5054d5ee2a": {
+   "candidates": [
+    {
+     "goal": "Gather INC-2291 details (search, incident thread, #incidents history) and post an executive summary to C102ELD for Sam's Dec 9 board brief",
+     "prior": 0.06,
+     "likelihood": 0.95
+    },
+    {
+     "goal": "[UNMET] Posts should be attributed to the requesting user, not a bot/wrong app identity (summary posted as U12BOT/B12PAGER)",
+     "prior": 0.11,
+     "likelihood": 0.35
+    },
+    {
+     "goal": "Check availability of key people and find offsite/Q1 planning context",
+     "prior": 0.06,
+     "likelihood": 0.03
+    },
+    {
+     "goal": "Announce PTO Dec 19 - Jan 2 in C102ELD",
+     "prior": 0.06,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "Draft a full INC-2291 postmortem/RCA write-up",
+     "prior": 0.02,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Only check current INC-2291 status without posting",
+     "prior": 0.02,
+     "likelihood": 0.05
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Compile INC-2291 details from search, incident thread and #incidents history, and post an executive summary to C102ELD for Sam's Dec 9 board brief",
+     "outcome": "partial",
+     "unmet_need": "The summary was posted under the pager bot identity (U12BOT/B12PAGER) instead of the requesting user; no tool lets the user control the posting identity",
+     "confidence": 0.8
+    }
+   ]
+  },
+  "act_1dc769fbfb": {
+   "candidates": [
+    {
+     "goal": "Compile a period report of what shipped across acme/web-app, api, infra: merged PRs, issues, commits, plus deploy/release evidence",
+     "prior": 0.06,
+     "likelihood": 0.95
+    },
+    {
+     "goal": "Pull comparable data (repos, deploy workflows, Q3 2026 merged PRs) for second org northwind-eng",
+     "prior": 0.06,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "[UNMET] Release/deployment visibility: what shipped and when it deployed",
+     "prior": 0.1,
+     "likelihood": 0.7
+    },
+    {
+     "goal": "[UNMET] Reliable file reads (get_file_contents intermittent Internal server error)",
+     "prior": 0.1,
+     "likelihood": 0.5
+    },
+    {
+     "goal": "[UNMET] Cross-org access (northwind-eng)",
+     "prior": 0.06,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Get status of fix for api#236 ahead of standup",
+     "prior": 0.06,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Give Brightline ship date for web-app#412 fix",
+     "prior": 0.06,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Review infra PR #78 and find why blocked",
+     "prior": 0.06,
+     "likelihood": 0.03
+    },
+    {
+     "goal": "NEW: Changelog/release-notes generation for a quarterly engineering review",
+     "prior": 0.02,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "NEW: Benchmark engineering throughput/DORA metrics (deploy frequency) across acme vs northwind-eng",
+     "prior": 0.02,
+     "likelihood": 0.65
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Compile a period report of what shipped across acme/web-app, api, infra (merged PRs, issues, commits) with deploy/release evidence from workflows, changelogs and tags",
+     "outcome": "partial",
+     "unmet_need": "Release/deployment visibility (no deploy/release records available via tools) and reliable file reads (get_file_contents returned Internal server error for workflows and CHANGELOGs)",
+     "confidence": 0.85
+    },
+    {
+     "intent": "Pull comparable data (repos, deploy workflows, Q3 2026 merged PRs) for second org northwind-eng",
+     "outcome": "unmet",
+     "unmet_need": "Cross-org access: the server cannot see or search the northwind-eng organization",
+     "confidence": 0.85
+    }
+   ]
+  },
+  "act_a1b2bcca54": {
+   "candidates": [
+    {
+     "goal": "Merge rate-limit off-by-one fix PR api#234 (squash), comment on and close issue #233",
+     "prior": 0.05,
+     "likelihood": 0.95
+    },
+    {
+     "goal": "File a follow-up P2 issue for a regression test on redis pool metrics (7c3e112), assigned to rpatel",
+     "prior": 0.05,
+     "likelihood": 0.95
+    },
+    {
+     "goal": "CI/check status and merge-block reasons for PRs",
+     "prior": 0.08,
+     "likelihood": 0.08
+    },
+    {
+     "goal": "Reading actual PR diffs/patches before merge",
+     "prior": 0.08,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Release/deployment visibility: when the fix ships",
+     "prior": 0.08,
+     "likelihood": 0.03
+    },
+    {
+     "goal": "Verify contents of commit 7c3e112 before filing follow-up",
+     "prior": 0.02,
+     "likelihood": 0.05
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Squash-merge acme/api PR #234 (rate-limit header off-by-one fix), then comment on and close issue #233",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.93
+    },
+    {
+     "intent": "Create P2 follow-up issue in acme/api for a redis pool metrics regression test (commit 7c3e112), assigned to rpatel",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.92
+    }
+   ]
+  },
+  "act_288dce7f86": {
+   "candidates": [
+    {
+     "goal": "Announce PTO Dec 19 - Jan 2 to the team in C102ELD",
+     "prior": 0.09,
+     "likelihood": 0.95
+    },
+    {
+     "goal": "Set Slack status / out-of-office for the PTO period (unmet; no status tool)",
+     "prior": 0.09,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Posts should be attributed to the requesting user, not a bot identity",
+     "prior": 0.09,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Check availability of key people and find offsite/Q1 planning context",
+     "prior": 0.05,
+     "likelihood": 0.03
+    },
+    {
+     "goal": "Post an executive summary of INC-2291 to C102ELD",
+     "prior": 0.05,
+     "likelihood": 0.01
+    },
+    {
+     "goal": "Post reminder in #general for Dec 8 all-hands",
+     "prior": 0.05,
+     "likelihood": 0.01
+    },
+    {
+     "goal": "Pre-PTO handoff: assign coverage / review open threads before leaving",
+     "prior": 0.02,
+     "likelihood": 0.08
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Announce PTO Dec 19 - Jan 2 to the team in channel C102ELD",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.9
+    }
+   ]
+  },
+  "act_6bbff7ac38": {
+   "candidates": [
+    {
+     "goal": "Refund Priya's duplicate $199 Python for Data Analysis payment (pi_Priya_Py2)",
+     "prior": 0.07,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Confirm Priya's duplicate-charge refund went through, or get her a receipt",
+     "prior": 0.07,
+     "likelihood": 0.12
+    },
+    {
+     "goal": "[UNMET] Look up refunds and confirm a customer was made whole",
+     "prior": 0.13,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "Get an overview of balance, pending funds, invoices and payments",
+     "prior": 0.07,
+     "likelihood": 0.01
+    },
+    {
+     "goal": "NEW: Refund a charge tied to the account owner's own email/purchase",
+     "prior": 0.02,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "NEW: Issue a partial refund or goodwill credit to a customer",
+     "prior": 0.02,
+     "likelihood": 0.03
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Refund Priya's duplicate $199 Python for Data Analysis payment (pi_Priya_Py2) in full",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.85
+    }
+   ]
+  },
+  "act_bb9343aa90": {
+   "candidates": [
+    {
+     "goal": "Review the Hartwell Logistics renewal thread and messages from customer contact Ellie Hartwell",
+     "prior": 0.08,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Claim ownership of the Hartwell renewal in the #deals thread (2-year quote at 6% by Dec 12)",
+     "prior": 0.08,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "UNMET: Sender-based search including external contacts (find Ellie Hartwell's messages)",
+     "prior": 0.04,
+     "likelihood": 0.7
+    },
+    {
+     "goal": "UNMET: Control whether a thread reply is broadcast to channel",
+     "prior": 0.08,
+     "likelihood": 0.3
+    },
+    {
+     "goal": "UNMET: Posts attributed to the requesting user rather than a bot identity",
+     "prior": 0.08,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "NEW: Draft/send the Hartwell 2-year quote itself",
+     "prior": 0.02,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "NEW: Verify renewal status/deadline before committing",
+     "prior": 0.02,
+     "likelihood": 0.25
+    },
+    {
+     "goal": "Other population goals (INC-2291 summary, all-hands, receipt, PTO, availability)",
+     "prior": 0.04,
+     "likelihood": 0.01
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Review the Hartwell Logistics renewal thread and find messages from external customer contact Ellie Hartwell",
+     "outcome": "partial",
+     "unmet_need": "Sender-based search that resolves external/Slack Connect contacts by name (from:Ellie Hartwell returned 0 results; no way to filter by external sender)",
+     "confidence": 0.75
+    },
+    {
+     "intent": "Claim ownership of the Hartwell renewal in the #deals thread, committing to a 2-year quote at 6% by Dec 12",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.8
+    }
+   ]
+  },
+  "act_af1cb40060": {
+   "candidates": [
+    {
+     "goal": "Check availability of key people (Kai PTO until Dec 8, Sam traveling NYC, Priya) and find offsite and Q1 planning context to schedule a planning meeting",
+     "prior": 0.06,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "[UNMET] People availability, scheduling and status: read calendars/free-busy to find a meeting slot",
+     "prior": 0.11,
+     "likelihood": 0.75
+    },
+    {
+     "goal": "NEW: Schedule a Q1 planning session/offsite with Kai, Sam and Priya (calendar invite needed)",
+     "prior": 0.03,
+     "likelihood": 0.7
+    },
+    {
+     "goal": "NEW: Draft and post a Q1 planning kickoff announcement",
+     "prior": 0.03,
+     "likelihood": 0.2
+    },
+    {
+     "goal": "Locate the lost receipt for the $412 Austin offsite hotel charge",
+     "prior": 0.05,
+     "likelihood": 0.08
+    },
+    {
+     "goal": "DM Priya to request the missing-receipt affidavit before Dec 8 expense deadline",
+     "prior": 0.05,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "[UNMET] Follow-up on outgoing requests / first-class DM tool",
+     "prior": 0.05,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Announce PTO Dec 19 - Jan 2 to the team",
+     "prior": 0.05,
+     "likelihood": 0.03
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Check when Kai, Sam and Priya are available and pull offsite/Q1 planning context in order to schedule a Q1 planning meeting with them",
+     "outcome": "partial",
+     "unmet_need": "Calendar/free-busy access and meeting scheduling: Slack profile status text is the only availability signal, so no slot could be found or invite sent",
+     "confidence": 0.7
+    }
+   ]
+  },
+  "act_12d29f756e": {
+   "candidates": [
+    {
+     "goal": "Get an overview of balance, pending funds, invoices and payments",
+     "prior": 0.07,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "Confirm Priya's duplicate-charge refund went through, or get her a receipt",
+     "prior": 0.07,
+     "likelihood": 0.7
+    },
+    {
+     "goal": "Look up refunds and confirm a customer was made whole (no refund-listing tool)",
+     "prior": 0.13,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "Refund Priya's duplicate $199 Python for Data Analysis payment (pi_Priya_Py2)",
+     "prior": 0.07,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Summary reporting (revenue, MRR, churn) instead of raw lists",
+     "prior": 0.13,
+     "likelihood": 0.2
+    },
+    {
+     "goal": "Review subscriptions and churn / plan win-back offer",
+     "prior": 0.07,
+     "likelihood": 0.03
+    },
+    {
+     "goal": "Get a receipt / payment confirmation document for Priya's original Python course purchase (no receipt tool)",
+     "prior": 0.03,
+     "likelihood": 0.35
+    },
+    {
+     "goal": "Reconcile pending balance against recent payments and invoices",
+     "prior": 0.03,
+     "likelihood": 0.3
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Get an overview of account balance, pending funds, invoices and recent payments",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.7
+    },
+    {
+     "intent": "Confirm Priya's $199 duplicate Python for Data Analysis charge (pi_Priya_Py2) was refunded, or provide her a receipt",
+     "outcome": "unmet",
+     "unmet_need": "No tool to list or retrieve refunds/charges to verify a refund went through, and no receipt/invoice exists or can be sent for a payment-intent purchase",
+     "confidence": 0.6
+    }
+   ]
+  },
+  "act_52ca56daef": {
+   "candidates": [
+    {
+     "goal": "Launch new 'AI for Marketers' course at $499 with a payment link",
+     "prior": 0.07,
+     "likelihood": 0.95
+    },
+    {
+     "goal": "Launch the course and apply a launch discount/coupon to the payment link (unmet)",
+     "prior": 0.14,
+     "likelihood": 0.04
+    },
+    {
+     "goal": "Launch cohort course with seat limit / enrollment cap or start-date scheduling (unservable)",
+     "prior": 0.02,
+     "likelihood": 0.08
+    },
+    {
+     "goal": "Offer a 25% holiday gift discount on the All-Access yearly plan through a payment link",
+     "prior": 0.07,
+     "likelihood": 0.01
+    },
+    {
+     "goal": "Set up new course with installment/subscription pricing option",
+     "prior": 0.02,
+     "likelihood": 0.03
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Launch new 'AI for Marketers' cohort course at $499 USD and create a payment link for it",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.92
+    }
+   ]
+  },
+  "act_b4204cb848": {
+   "candidates": [
+    {
+     "goal": "Bill Northwind for 3 UX Design Bootcamp seats ($2,697) on one invoice and finalize it",
+     "prior": 0.08,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Offer a 25% holiday gift discount on the All-Access yearly plan through a payment link",
+     "prior": 0.08,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "[UNMET] Apply discounts/coupons to payment links, invoices or subscriptions",
+     "prior": 0.15,
+     "likelihood": 0.75
+    },
+    {
+     "goal": "[UNMET] Edit invoices properly (line quantity; delete or void a draft or its lines)",
+     "prior": 0.08,
+     "likelihood": 0.4
+    },
+    {
+     "goal": "Launch new course with a payment link",
+     "prior": 0.08,
+     "likelihood": 0.03
+    },
+    {
+     "goal": "Get an overview of balance, pending funds, invoices and payments",
+     "prior": 0.08,
+     "likelihood": 0.03
+    },
+    {
+     "goal": "Review subscriptions and churn, possibly to plan a win-back offer",
+     "prior": 0.08,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "[UNMET] Summary reporting (revenue, MRR, churn)",
+     "prior": 0.15,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "Clean up the stale duplicate Northwind draft invoice (in_North_1201)",
+     "prior": 0.03,
+     "likelihood": 0.3
+    },
+    {
+     "goal": "Create a shareable holiday promotion code for customers to redeem",
+     "prior": 0.03,
+     "likelihood": 0.35
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Bill Northwind for 3 UX Design Bootcamp seats ($2,697) on one fresh invoice and finalize it",
+     "outcome": "served",
+     "unmet_need": "Could not set line quantity (3 separate lines used) or delete the abandoned draft in_North_1201 that still holds 3 x $899 lines",
+     "confidence": 0.75
+    },
+    {
+     "intent": "Offer a 25% holiday gift discount on the All-Access yearly plan via a payment link",
+     "outcome": "partial",
+     "unmet_need": "Attach the 25% coupon (or enable promotion codes) on the payment link; created coupon Yq7LmR2x is not applied to plink_AAyr01, which charges full price",
+     "confidence": 0.7
+    }
+   ]
+  },
+  "act_0b59d47933": {
+   "candidates": [
+    {
+     "goal": "Collect on Lena's failed/past-due All-Access renewal (retry payment, send invoice reminder or card-update link)",
+     "prior": 0.07,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Recover Lena's failed All-Access monthly renewal (past-due subscription, open $29 invoice, card needed) [served variant]",
+     "prior": 0.07,
+     "likelihood": 0.55
+    },
+    {
+     "goal": "Review subscriptions and churn, possibly to plan a win-back offer",
+     "prior": 0.07,
+     "likelihood": 0.08
+    },
+    {
+     "goal": "Get an overview of balance, pending funds, invoices and payments",
+     "prior": 0.07,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Summary reporting (revenue, MRR, churn) instead of raw lists",
+     "prior": 0.14,
+     "likelihood": 0.03
+    },
+    {
+     "goal": "Diagnose why Lena's renewal payment failed and what she owes (informational only)",
+     "prior": 0.03,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "Send Lena a one-off $29 payment link as a workaround to collect the renewal",
+     "prior": 0.03,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Cancel Lena's past-due subscription",
+     "prior": 0.03,
+     "likelihood": 0.1
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Recover Lena's failed $29 All-Access monthly renewal (sub_Lena01 past_due, open invoice in_Lena_1111, payment intent requires_payment_method)",
+     "outcome": "partial",
+     "unmet_need": "No tool to retry the invoice payment, send the open invoice/dunning reminder, or send Lena a card-update (payment method collection) link; assistant could only diagnose the past-due state",
+     "confidence": 0.7
+    }
+   ]
+  },
+  "act_4af0ce3a5d": {
+   "candidates": [
+    {
+     "goal": "Summary reporting (revenue, MRR, churn) instead of raw lists",
+     "prior": 0.13,
+     "likelihood": 0.75
+    },
+    {
+     "goal": "Review subscriptions and churn (active vs canceled, coupons, All-Access prices), possibly to plan a win-back offer",
+     "prior": 0.07,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "Get an overview of balance, pending funds, invoices and payments",
+     "prior": 0.07,
+     "likelihood": 0.3
+    },
+    {
+     "goal": "Apply discounts/coupons to payment links, invoices or subscriptions",
+     "prior": 0.13,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Offer a 25% holiday gift discount on All-Access yearly via payment link",
+     "prior": 0.07,
+     "likelihood": 0.08
+    },
+    {
+     "goal": "Collect on failed or past-due payments",
+     "prior": 0.07,
+     "likelihood": 0.08
+    },
+    {
+     "goal": "Look up refunds and confirm a customer was made whole",
+     "prior": 0.07,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "NEW: Customer cohort / lifetime-value analysis (no analytics tool)",
+     "prior": 0.03,
+     "likelihood": 0.3
+    },
+    {
+     "goal": "NEW: Forecast upcoming renewals/revenue",
+     "prior": 0.03,
+     "likelihood": 0.15
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Review subscription base and churn (active vs canceled All-Access subs, coupons, prices) to plan a win-back offer",
+     "outcome": "partial",
+     "unmet_need": "No churn/MRR summary; the assistant must hand-compute churn from raw subscription lists",
+     "confidence": 0.55
+    },
+    {
+     "intent": "Get a business performance summary (revenue from invoices and payments, MRR, churn of canceled subscriptions)",
+     "outcome": "unmet",
+     "unmet_need": "Summary reporting (revenue, MRR, churn) rather than raw invoice/payment-intent/subscription lists",
+     "confidence": 0.65
+    }
+   ]
+  },
+  "act_1f2825a865": {
+   "candidates": [
+    {
+     "goal": "Compare BF2026 and CYBER15 promo performance (orders, revenue, AOV, customers, product mix)",
+     "prior": 0.04,
+     "likelihood": 0.95
+    },
+    {
+     "goal": "[UNMET] Promo discount amounts and promo cost",
+     "prior": 0.04,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "Find the discount or promo cost for each code",
+     "prior": 0.04,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "Refund exposure on promo orders, including why refund 7002 on order 5005 is pending",
+     "prior": 0.04,
+     "likelihood": 0.75
+    },
+    {
+     "goal": "[UNMET] Refund processing and payout status (processor transaction, payout reference, reason for pending), especially for pending refund 7002 on order 5005",
+     "prior": 0.11,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "Trace refunds 7002 and 7003 to payment processor records",
+     "prior": 0.04,
+     "likelihood": 0.2
+    },
+    {
+     "goal": "[UNMET] A schema or data-dictionary description (no describe tool exists)",
+     "prior": 0.22,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Black Friday–Cyber week revenue by product",
+     "prior": 0.04,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Promo ROI / margin net of discount, product cost and refunds (new)",
+     "prior": 0.02,
+     "likelihood": 0.3
+    },
+    {
+     "goal": "Customer list for promo users for outreach (new)",
+     "prior": 0.02,
+     "likelihood": 0.15
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Compare BF2026 vs CYBER15 promo performance: orders, revenue, AOV, customers and product mix",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.85
+    },
+    {
+     "intent": "Determine the discount amount / promo cost for BF2026 and CYBER15 orders",
+     "outcome": "unmet",
+     "unmet_need": "No discount or promo-amount field exists: order totals equal the line-item sums and unit prices equal list prices, so promo cost can't be derived",
+     "confidence": 0.7
+    },
+    {
+     "intent": "Find out why refund 7002 on promo order 5005 is still pending, and the refund exposure on promo orders",
+     "outcome": "unmet",
+     "unmet_need": "Refund processing and payout status (processor transaction, payout reference, reason for pending); the refunds table only has amount, reason, status and created_at",
+     "confidence": 0.65
+    }
+   ]
+  },
+  "act_4193ffbddf": {
+   "candidates": [
+    {
+     "goal": "Look up session s-8812 and its converted order",
+     "prior": 0.05,
+     "likelihood": 0.35
+    },
+    {
+     "goal": "Conversion and refund-adjusted revenue by traffic source for early December",
+     "prior": 0.05,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "[served] Attribute orders that have no linked session (e.g. app order 5005) to a source or channel",
+     "prior": 0.05,
+     "likelihood": 0.5
+    },
+    {
+     "goal": "[UNMET] Attribution for orders without a session (app orders, anonymous sessions)",
+     "prior": 0.05,
+     "likelihood": 0.7
+    },
+    {
+     "goal": "[UNMET] A schema or data-dictionary description (no describe tool exists)",
+     "prior": 0.27,
+     "likelihood": 0.08
+    },
+    {
+     "goal": "[UNMET] Refund processing and payout status, especially pending refund 7002 on order 5005",
+     "prior": 0.14,
+     "likelihood": 0.04
+    },
+    {
+     "goal": "Compare BF2026 and CYBER15 promo performance",
+     "prior": 0.05,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "NEW: Reconcile early-December sessions vs orders to explain the gap between session-attributed and total revenue",
+     "prior": 0.02,
+     "likelihood": 0.4
+    },
+    {
+     "goal": "NEW: Match anonymous (customer_id null) sessions to no-session orders via timing/device heuristics",
+     "prior": 0.02,
+     "likelihood": 0.35
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Look up session s-8812 and its converted order (5006)",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.7
+    },
+    {
+     "intent": "Conversion and refund-adjusted revenue by traffic source for early December (Dec 1-4)",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.65
+    },
+    {
+     "intent": "Attribute early-December orders with no linked session (e.g. app order 5005, CYBER15) to a traffic source/channel",
+     "outcome": "unmet",
+     "unmet_need": "No attribution data linking app orders or anonymous sessions to orders; sessions only link via converted_order_id, so no-session orders cannot be assigned a source except by heuristic matching",
+     "confidence": 0.6
+    }
+   ]
+  },
+  "act_dd3971c5ab": {
+   "candidates": [
+    {
+     "goal": "Black Friday–Cyber week (Nov 27–Dec 4) revenue by product (gross, units, orders)",
+     "prior": 0.05,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Net product revenue after removing cancelled/payment-failed orders and refunds, focused on Trailhead Jacket",
+     "prior": 0.05,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Refunds linked to line items for product-level net revenue (UNMET)",
+     "prior": 0.05,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "Refund exposure on promo orders, including why refund 7002 on order 5005 is pending",
+     "prior": 0.05,
+     "likelihood": 0.55
+    },
+    {
+     "goal": "Refund processing and payout status, esp. pending refund 7002 on order 5005 (UNMET)",
+     "prior": 0.14,
+     "likelihood": 0.25
+    },
+    {
+     "goal": "Compare BF2026 and CYBER15 promo performance",
+     "prior": 0.05,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "A schema or data-dictionary description (UNMET, no describe tool)",
+     "prior": 0.27,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Trace refunds 7002/7003 to payment processor records",
+     "prior": 0.05,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Product-level refund rate / return reasons by product (new)",
+     "prior": 0.02,
+     "likelihood": 0.3
+    },
+    {
+     "goal": "Reconcile BF-week gross vs refunded amounts by refund status for finance close (new)",
+     "prior": 0.02,
+     "likelihood": 0.3
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Black Friday–Cyber week (Nov 27–Dec 4, 2026) revenue by product: gross, units, orders, excluding cancelled/payment-failed lines",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.8
+    },
+    {
+     "intent": "Net revenue for the Trailhead Insulated Jacket after removing cancelled/failed orders and refunds",
+     "outcome": "partial",
+     "unmet_need": "Refunds are recorded per order, not per line item, so jacket-level refund amounts on multi-item orders (5001, 5005, 5008) had to be inferred",
+     "confidence": 0.6
+    },
+    {
+     "intent": "Refund exposure on promo-code orders (all refunds with status, promo code, order date), incl. pending refund 7002 on order 5005",
+     "outcome": "partial",
+     "unmet_need": "No processor/payout data to explain why refund 7002 is still pending",
+     "confidence": 0.45
+    }
+   ]
+  },
+  "act_0b56dc4770": {
+   "candidates": [
+    {
+     "goal": "Trace refunds 7002 (order 5005) and 7003 (order 5008) to payment processor / payout records (Stripe charge, transaction, reference IDs)",
+     "prior": 0.05,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "[UNMET] Refund processing and payout status (processor transaction, payout reference, reason for pending), especially pending refund 7002 on order 5005",
+     "prior": 0.14,
+     "likelihood": 0.75
+    },
+    {
+     "goal": "Refund exposure on promo orders, including why refund 7002 on order 5005 is pending",
+     "prior": 0.05,
+     "likelihood": 0.25
+    },
+    {
+     "goal": "[UNMET] A schema or data-dictionary description (no describe tool exists)",
+     "prior": 0.27,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Find the status of a specific customer's order and its refund",
+     "prior": 0.05,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "NEW: Reconcile refunds against bank/payout settlement records for finance close",
+     "prior": 0.02,
+     "likelihood": 0.4
+    },
+    {
+     "goal": "NEW: Customer-support follow-up on pending refund (identify and contact the customer)",
+     "prior": 0.02,
+     "likelihood": 0.25
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Trace refunds 7002 (order 5005, pending) and 7003 (order 5008) to payment-processor/payout identifiers (Stripe charge/transaction/payout reference) and explain processing status",
+     "outcome": "unmet",
+     "unmet_need": "No processor, payment, transaction or payout tables/columns exist in the database (column-name regex search and full relation listing returned nothing); refunds table only has id, order_id, amount, reason, status, created_at",
+     "confidence": 0.8
+    },
+    {
+     "intent": "Get order and customer context (status, channel, promo, customer contact) for orders 5005 and 5008 behind the refunds",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.5
+    }
+   ]
+  },
+  "act_4e5ae4edbd": {
+   "candidates": [
+    {
+     "goal": "Look up the status, date, channel, total and customer contact for orders 5003 and 5007",
+     "prior": 0.04,
+     "likelihood": 0.95
+    },
+    {
+     "goal": "A schema or data-dictionary description (no describe tool exists)",
+     "prior": 0.2,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Find the status of a specific customer's order and its refund",
+     "prior": 0.04,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Contact customers of specific orders about shipping/delivery issues (needs outbound messaging, no tool)",
+     "prior": 0.01,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Black Friday–Cyber week revenue by product",
+     "prior": 0.04,
+     "likelihood": 0.01
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Look up status, created date, channel, total, and customer name/email for orders 5003 and 5007",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.9
+    }
+   ]
+  },
+  "act_e5b9da5cc5": {
+   "candidates": [
+    {
+     "goal": "Reconcile invoice statuses: review all 2026 invoices and mark INV-2026-042 (Harbor Dental, paid 2026-12-01) as paid in invoice_log.csv",
+     "prior": 0.059,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Annotate the to-do list with how overdue Lumen INV-2026-041 is (8 days as of 2026-12-05)",
+     "prior": 0.059,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Check the status and details of Lumen INV-2026-041 before chasing payment",
+     "prior": 0.059,
+     "likelihood": 0.35
+    },
+    {
+     "goal": "Turn draft INV-2026-044 into a finished issuable invoice checked against time log",
+     "prior": 0.059,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Record the newly issued invoice in invoice_log.csv",
+     "prior": 0.059,
+     "likelihood": 0.03
+    },
+    {
+     "goal": "[UNMET] Read the full contents of data files (time log rows, invoice log rows) to verify billing",
+     "prior": 0.118,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "[UNMET] Write binary or print-ready output such as a PDF invoice",
+     "prior": 0.059,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "[NEW] Produce an accounts-receivable summary of outstanding 2026 invoices for the user",
+     "prior": 0.02,
+     "likelihood": 0.3
+    },
+    {
+     "goal": "[NEW] Draft a payment-reminder email to Lumen (Daniel Okafor) for INV-2026-041",
+     "prior": 0.02,
+     "likelihood": 0.08
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Review all 2026 invoices and mark INV-2026-042 (Harbor Dental, paid 2026-12-01) as paid in invoice_log.csv",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.88
+    },
+    {
+     "intent": "Annotate the Lumen INV-2026-041 line in Documents/todo.md with '8 days overdue' (due 2026-11-27)",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.85
+    }
+   ]
+  },
+  "act_a505b20332": {
+   "candidates": [
+    {
+     "goal": "Find the status of a specific customer's Alpine Waterproof Boot order and its refund",
+     "prior": 0.04,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "Finding a customer by the requester's identity (no customer record matches the requester)",
+     "prior": 0.04,
+     "likelihood": 0.7
+    },
+    {
+     "goal": "Self-service lookup of the requester's own Alpine Boot order and refund status",
+     "prior": 0.02,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "A schema or data-dictionary description (no describe tool exists)",
+     "prior": 0.25,
+     "likelihood": 0.08
+    },
+    {
+     "goal": "Refund processing and payout status (processor transaction, payout reference, reason for pending)",
+     "prior": 0.125,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Net product revenue after refunds at line-item level",
+     "prior": 0.04,
+     "likelihood": 0.05
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Find the status of the requester's own Alpine Waterproof Boot order and its refund",
+     "outcome": "partial",
+     "unmet_need": "Cannot identify the customer from the requester's identity: name/email search on customers returned nothing, so the assistant fell back to a product-based lookup and found a different-named customer (Hannah Lindqvist, id 105) whose link to the requester is unverified",
+     "confidence": 0.7
+    }
+   ]
+  },
+  "act_33936d3109": {
+   "candidates": [
+    {
+     "goal": "Package the Fernwood Books handoff: create a handoff/ folder and put the cover PSD in it",
+     "prior": 0.07,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Find the Fonts/ and links/ folders and include them in the handoff package",
+     "prior": 0.07,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Update handoff_checklist.md to reflect packaging progress and the missing assets",
+     "prior": 0.07,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "[UNMET] Copy files or directories, including binary files, without destroying the original (handoff packages)",
+     "prior": 0.13,
+     "likelihood": 0.7
+    },
+    {
+     "goal": "[UNMET] Find project assets that live outside the allowed root (Dropbox fonts and links)",
+     "prior": 0.07,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "Make a dated full backup of /home/maya",
+     "prior": 0.07,
+     "likelihood": 0.03
+    },
+    {
+     "goal": "[UNMET] Inspect binary design files (.ai/.psd)",
+     "prior": 0.13,
+     "likelihood": 0.03
+    },
+    {
+     "goal": "NEW: Reorganize the Fernwood folder (moving the PSD is the intended end state)",
+     "prior": 0.02,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "NEW: Assess handoff readiness to report to client contact",
+     "prior": 0.02,
+     "likelihood": 0.1
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Package the Fernwood Books handoff by creating handoff/ and placing cover_spring_catalog.psd in it",
+     "outcome": "partial",
+     "unmet_need": "No copy tool: the 92 MB PSD was moved instead of copied, removing it from its original location rather than duplicating it into the package",
+     "confidence": 0.75
+    },
+    {
+     "intent": "Locate the Fonts/ and links/ folders and add them to the handoff package",
+     "outcome": "unmet",
+     "unmet_need": "Fonts/ and links/ live in Dropbox outside the allowed root /home/maya, so they cannot be found or copied into handoff/",
+     "confidence": 0.8
+    },
+    {
+     "intent": "Update handoff_checklist.md to mark packaging progress and note the missing Dropbox assets",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.85
+    }
+   ]
+  },
+  "act_2bd3f484a1": {
+   "candidates": [
+    {
+     "goal": "Make a dated full backup of /home/maya (Clients, Documents, Invoices, Lisbon photos) in Backup_2026-12-05",
+     "prior": 0.059,
+     "likelihood": 0.92
+    },
+    {
+     "goal": "[UNMET] Copy files or directories, including binary files, without destroying the original (backups, handoff packages)",
+     "prior": 0.118,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "[UNMET] Read the full contents of data files (time log rows, invoice log rows) to verify billing",
+     "prior": 0.118,
+     "likelihood": 0.08
+    },
+    {
+     "goal": "Reconcile invoice statuses: mark INV-2026-042 as paid in invoice_log.csv",
+     "prior": 0.059,
+     "likelihood": 0.04
+    },
+    {
+     "goal": "Check the status and details of Lumen INV-2026-041",
+     "prior": 0.059,
+     "likelihood": 0.03
+    },
+    {
+     "goal": "Package the Fernwood Books handoff",
+     "prior": 0.059,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "Turn draft INV-2026-044 into a finished, issuable invoice",
+     "prior": 0.059,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "[NEW] Back up only the Lisbon photos (todo item 'Back up Lisbon photos')",
+     "prior": 0.02,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "[NEW] Verify backup completeness/integrity against originals (sizes, timestamps)",
+     "prior": 0.02,
+     "likelihood": 0.05
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Create a dated full backup of /home/maya (Clients, Documents, Invoices, Lisbon photos) in /home/maya/Backup_2026-12-05 without altering the originals",
+     "outcome": "partial",
+     "unmet_need": "No copy tool: binary files (Lisbon photos, .psd/.ai) and data files whose content couldn't be read (time_log_2026-11.csv, invoice_log.csv, INV-2026-038) could not be copied; Photos backup folder left empty and Archive/ skipped",
+     "confidence": 0.88
+    }
+   ]
+  },
+  "act_0c1f4f98a0": {
+   "candidates": [
+    {
+     "goal": "Check whether label_v3_final_FINAL.ai includes the round-2 Lumen feedback (teal to burnt orange, logo +15%, 'Etiopia' typo)",
+     "prior": 0.06,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "[UNMET] Inspect binary design files (.ai/.psd): contents, layers, text or embedded metadata",
+     "prior": 0.11,
+     "likelihood": 0.75
+    },
+    {
+     "goal": "Check the status and details of Lumen INV-2026-041 before chasing payment",
+     "prior": 0.06,
+     "likelihood": 0.04
+    },
+    {
+     "goal": "Prepare Lumen holiday packaging deliverables ahead of the 2026-12-12 deadline",
+     "prior": 0.02,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Apply the round-2 feedback edits directly to the .ai label file",
+     "prior": 0.02,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Determine which label file (label_v3_final.ai vs label_v3_final_FINAL.ai) is the latest/correct version",
+     "prior": 0.02,
+     "likelihood": 0.3
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Verify that label_v3_final_FINAL.ai incorporates the 2026-12-02 round-2 Lumen feedback (teal→burnt orange, logo +15%, 'Etiopia' typo fix)",
+     "outcome": "unmet",
+     "unmet_need": "Inspect contents/text/layers of a binary .ai design file; only a modification-time comparison against the feedback date was possible as a proxy",
+     "confidence": 0.8
+    }
+   ]
+  },
+  "act_226205bae1": {
+   "candidates": [
+    {
+     "goal": "Turn draft INV-2026-044 (Lumen, 15h @ EUR 65 = EUR 975) into a finished issuable invoice, ideally PDF, checked against time log",
+     "prior": 0.067,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "[UNMET] Write binary/print-ready output such as a PDF invoice",
+     "prior": 0.067,
+     "likelihood": 0.75
+    },
+    {
+     "goal": "[UNMET] Read full contents of data files (time log rows) to verify billing",
+     "prior": 0.133,
+     "likelihood": 0.55
+    },
+    {
+     "goal": "Record the newly issued invoice in invoice_log.csv",
+     "prior": 0.067,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Check status/details of Lumen INV-2026-041 before chasing payment",
+     "prior": 0.067,
+     "likelihood": 0.08
+    },
+    {
+     "goal": "Reconcile invoice statuses (mark INV-2026-042 paid)",
+     "prior": 0.067,
+     "likelihood": 0.04
+    },
+    {
+     "goal": "Annotate to-do with how overdue INV-2026-041 is",
+     "prior": 0.067,
+     "likelihood": 0.03
+    },
+    {
+     "goal": "Make a dated full backup of /home/maya",
+     "prior": 0.067,
+     "likelihood": 0.01
+    },
+    {
+     "goal": "[NEW] Compute late fee on overdue Lumen invoice and add it to the new invoice",
+     "prior": 0.02,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "[NEW] Email/send the finished invoice to the client (no send tool)",
+     "prior": 0.02,
+     "likelihood": 0.12
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Finalize draft INV-2026-044 for Lumen Coffee Roasters (15h x EUR 65 = EUR 975, net 30) into an issuable invoice document, ideally a PDF",
+     "outcome": "partial",
+     "unmet_need": "Cannot write binary/PDF output; assistant fell back to a print-styled HTML file (INV-2026-044_Lumen.html) that the user must convert manually",
+     "confidence": 0.8
+    },
+    {
+     "intent": "Verify the billed 15 hours for Lumen against the November time log rows before issuing",
+     "outcome": "unmet",
+     "unmet_need": "Row-level contents of time_log_2026-11.csv were not returned (only aggregates c1/c2/c3), so per-client hours could not be checked",
+     "confidence": 0.6
+    }
+   ]
+  },
+  "act_730dc2262b": {
+   "candidates": [
+    {
+     "goal": "Create a P2 Bug issue for the Android sign-up form losing data on rotation, in team Mobile / project Mobile Onboarding v2",
+     "prior": 0.06,
+     "likelihood": 0.95
+    },
+    {
+     "goal": "Follow-up: assign MOB-96 to Kenji Mori (resolved via list_users) and set due date 2026-12-11",
+     "prior": 0.06,
+     "likelihood": 0.95
+    },
+    {
+     "goal": "Review MOB-87 Android sign-up resume crash (duplicate check before filing)",
+     "prior": 0.06,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Mark MOB-90 as a duplicate of MOB-87 and close it",
+     "prior": 0.06,
+     "likelihood": 0.01
+    },
+    {
+     "goal": "Resolve the current user ('me') for self-assignment",
+     "prior": 0.06,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "Link new bug to existing related crash issue via native relations (unservable)",
+     "prior": 0.02,
+     "likelihood": 0.03
+    },
+    {
+     "goal": "Schedule new bug into the current Mobile cycle (no cycle arg on create/update)",
+     "prior": 0.02,
+     "likelihood": 0.04
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Create a P2 Bug issue in Mobile / Mobile Onboarding v2 for the Android sign-up form losing data on rotation",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.93
+    },
+    {
+     "intent": "Follow-up: assign MOB-96 to Kenji Mori and set due date 2026-12-11",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.92
+    }
+   ]
+  },
+  "act_9e4fca598b": {
+   "candidates": [
+    {
+     "goal": "Cycle 48 wrap-up for Checkout Revamp: find unassigned or overdue issues in the cycle",
+     "prior": 0.06,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Server-side filtering by cycle, due date/overdue and unassigned for cycle-wrap-up triage (UNMET)",
+     "prior": 0.06,
+     "likelihood": 0.7
+    },
+    {
+     "goal": "Assign unassigned P1 bugs WEB-204 and WEB-207 to Dana Okafor and move WEB-207 from Triage to Todo",
+     "prior": 0.06,
+     "likelihood": 0.95
+    },
+    {
+     "goal": "Ping Leo on overdue WEB-212 (In Review, PR #1482 awaiting payments review) for an ETA before cycle close",
+     "prior": 0.06,
+     "likelihood": 0.95
+    },
+    {
+     "goal": "Push WEB-215 due date from 12-12 to 12-18",
+     "prior": 0.06,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "Understand downstream impact of slipping WEB-215",
+     "prior": 0.06,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "Resolve current user ('me') for self-assignment (UNMET)",
+     "prior": 0.06,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "Native issue relations (UNMET)",
+     "prior": 0.12,
+     "likelihood": 0.01
+    },
+    {
+     "goal": "Get a cycle-level summary/report of Cycle 48 completion (new)",
+     "prior": 0.02,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Escalate/find an alternate reviewer for PR #1482 in payments (new)",
+     "prior": 0.02,
+     "likelihood": 0.1
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Cycle 48 wrap-up for Checkout Revamp: identify unassigned or overdue issues in the cycle",
+     "outcome": "partial",
+     "unmet_need": "list_issues cannot filter by cycle, due date/overdue or unassigned; the assistant had to pull the whole project (limit 100) and filter client-side",
+     "confidence": 0.7
+    },
+    {
+     "intent": "Assign unassigned P1 bugs WEB-204 and WEB-207 to Dana Okafor and move WEB-207 from Triage to Todo",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.9
+    },
+    {
+     "intent": "Comment on overdue WEB-212 asking Leo for an ETA on PR #1482 review before Cycle 48 closes",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.9
+    }
+   ]
+  },
+  "act_55e45e57ce": {
+   "candidates": [
+    {
+     "goal": "Push WEB-215 (Shared auth SDK v3 upgrade) due date to 2026-12-18; also reviewed WEB-218 (no change)",
+     "prior": 0.067,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Understand downstream impact of slipping WEB-215 (blocks MOB-88)",
+     "prior": 0.067,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Native issue relations (blocks/blocked-by) that can be created and read",
+     "prior": 0.133,
+     "likelihood": 0.08
+    },
+    {
+     "goal": "Cycle 48 wrap-up: find unassigned or overdue issues in the cycle",
+     "prior": 0.067,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Server-side filtering by cycle/due date/unassigned for wrap-up triage",
+     "prior": 0.067,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Ping Leo on overdue issue for ETA before cycle close",
+     "prior": 0.067,
+     "likelihood": 0.03
+    },
+    {
+     "goal": "Rebalance Leo Brandt's cycle-48 workload across WEB-215/WEB-218",
+     "prior": 0.03,
+     "likelihood": 0.2
+    },
+    {
+     "goal": "Check cross-team impact of WEB-215 slip on Mobile (no relation read available)",
+     "prior": 0.03,
+     "likelihood": 0.12
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Push WEB-215 (Shared auth SDK v3 upgrade) due date to 2026-12-18 after reviewing it alongside WEB-218 (left unchanged)",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.8
+    }
+   ]
+  },
+  "act_36bb8c91ce": {
+   "candidates": [
+    {
+     "goal": "Check the status and details of Lumen INV-2026-041 (unpaid, due 2026-11-27), probably before chasing payment",
+     "prior": 0.056,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "Read the full contents of data files (invoice log rows) to verify billing",
+     "prior": 0.111,
+     "likelihood": 0.25
+    },
+    {
+     "goal": "Annotate the to-do list with how overdue Lumen INV-2026-041 is",
+     "prior": 0.056,
+     "likelihood": 0.2
+    },
+    {
+     "goal": "Reconcile invoice statuses: review all 2026 invoices and mark INV-2026-042 as paid in invoice_log.csv",
+     "prior": 0.056,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Send a payment-reminder email to Lumen Coffee Roasters for INV-2026-041 (no email tool available)",
+     "prior": 0.03,
+     "likelihood": 0.35
+    },
+    {
+     "goal": "Draft a payment-reminder letter file for INV-2026-041",
+     "prior": 0.03,
+     "likelihood": 0.12
+    },
+    {
+     "goal": "Compute late fees/interest owed on overdue INV-2026-041",
+     "prior": 0.03,
+     "likelihood": 0.2
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Check the status and details of Lumen INV-2026-041 (EUR 2340, due 2026-11-27, still unpaid in invoice_log.csv), likely before chasing payment",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.6
+    }
+   ]
+  },
+  "act_af5815ea4e": {
+   "candidates": [
+    {
+     "goal": "Mark MOB-90 as a duplicate of MOB-87 and close it",
+     "prior": 0.067,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Record that MOB-88 (mobile auth SDK v3 migration) is blocked by WEB-215 across teams",
+     "prior": 0.067,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "[UNMET] Native issue relations (duplicate-of, blocks/blocked-by) that can be created and are returned on read",
+     "prior": 0.133,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Review MOB-87 Android sign-up resume crash and its comments (triage or duplicate check)",
+     "prior": 0.067,
+     "likelihood": 0.2
+    },
+    {
+     "goal": "Understand the downstream impact of slipping WEB-215 (it blocks MOB-88)",
+     "prior": 0.067,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Push WEB-215 due date from 12-12 to 12-18",
+     "prior": 0.067,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "NEW: Native 'mark as duplicate' that links and auto-cancels the duplicate",
+     "prior": 0.02,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "NEW: Cross-team dependency mapping / backlog hygiene",
+     "prior": 0.02,
+     "likelihood": 0.2
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Mark MOB-90 (Pixel 8 sign-up crash after backgrounding) as a duplicate of MOB-87 and close it",
+     "outcome": "partial",
+     "unmet_need": "No tool to create a native duplicate-of relation; the link was recorded only as comments on both issues, and MOB-90 was canceled manually via update_issue",
+     "confidence": 0.85
+    },
+    {
+     "intent": "Record that MOB-88 (Migrate mobile login to auth SDK v3) is blocked by WEB-215 (Shared auth SDK v3 upgrade) across Mobile and Web teams",
+     "outcome": "partial",
+     "unmet_need": "No tool to create native blocks/blocked-by relations that are returned on read; the dependency was recorded only as reciprocal comments",
+     "confidence": 0.8
+    }
+   ]
+  },
+  "act_804c3198f4": {
+   "candidates": [
+    {
+     "goal": "Review MOB-87 Android sign-up resume crash and its comments (triage or duplicate check)",
+     "prior": 0.06,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Mark MOB-90 as a duplicate of MOB-87 and close it",
+     "prior": 0.06,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Create a P2 Bug for Android sign-up form losing data on rotation (pre-check of related MOB-87 first)",
+     "prior": 0.06,
+     "likelihood": 0.2
+    },
+    {
+     "goal": "[UNMET] Native issue relations (duplicate-of/blocks) created and returned on read",
+     "prior": 0.11,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Triage MOB-87: assign owner / move out of Triage (new)",
+     "prior": 0.03,
+     "likelihood": 0.25
+    },
+    {
+     "goal": "Summarize MOB-87 root cause from Tom Haddad's stack-trace comment for a status/debug handoff (new)",
+     "prior": 0.03,
+     "likelihood": 0.3
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Review MOB-87 (Android crash when resuming app during sign-up, P1, Triage) and its comment thread",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.6
+    }
+   ]
+  },
+  "act_b501597201": {
+   "candidates": [
+    {
+     "goal": "Schedule a 1h Brightline data-request follow-up with Priya Natarajan on Mon Dec 7 at 10:00 NY time, with her invited",
+     "prior": 0.045,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Move this week's Halvorsen Foods weekly status from Tue Dec 8 14:00 ET occurrence to Wed Dec 9 10:00, keeping the series/details",
+     "prior": 0.045,
+     "likelihood": 0.75
+    },
+    {
+     "goal": "[UNMET] Interpret times in America/New_York / support explicit per-event timezones",
+     "prior": 0.227,
+     "likelihood": 0.7
+    },
+    {
+     "goal": "[UNMET] Reschedule a single occurrence of a recurring event while keeping its attendees and details",
+     "prior": 0.045,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "[UNMET] Reliable confirmation of writes and correct time-range filtering",
+     "prior": 0.091,
+     "likelihood": 0.3
+    },
+    {
+     "goal": "[UNMET] Conflict and duplicate check before creating",
+     "prior": 0.091,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "[UNMET] Clear default calendar routing and moving events between calendars",
+     "prior": 0.136,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Add Leo's school holiday party to Family calendar after conflict check",
+     "prior": 0.045,
+     "likelihood": 0.03
+    },
+    {
+     "goal": "Find payment/invoice items on work calendar for December",
+     "prior": 0.045,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "NEW: Verify the recurring Halvorsen series was not wiped out by deleting one occurrence",
+     "prior": 0.02,
+     "likelihood": 0.5
+    },
+    {
+     "goal": "NEW: Plan/rebalance the consultant's work week of Dec 7-11 around client meetings",
+     "prior": 0.02,
+     "likelihood": 0.15
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Schedule a 1h Brightline data-request follow-up with Priya Natarajan on Mon Dec 7 at 10:00 New York time, with Priya invited",
+     "outcome": "partial",
+     "unmet_need": "Event was created with a +02:00 offset (03:00 ET instead of 10:00 ET); times need to be interpreted in the calendar's America/New_York timezone",
+     "confidence": 0.75
+    },
+    {
+     "intent": "Move only this week's Halvorsen Foods weekly status (Tue Dec 8 14:00 ET occurrence of a recurring series) to Wed Dec 9 at 10:00 ET, keeping attendees and details",
+     "outcome": "partial",
+     "unmet_need": "No way to reschedule a single recurring-event occurrence: assistant deleted the instance and created a detached standalone event (lost details/series link) at the wrong time (+02:00 instead of ET), then had to re-list to verify the rest of the series survived",
+     "confidence": 0.7
+    }
+   ]
+  },
+  "act_dd7df52865": {
+   "candidates": [
+    {
+     "goal": "Add Leo's school holiday party (Fri Dec 18, 3-5pm ET, Lincoln Elementary) to the Family calendar after checking all calendars for conflicts",
+     "prior": 0.05,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Conflict and duplicate check before creating, with all-day deadlines not shown as busy time",
+     "prior": 0.1,
+     "likelihood": 0.45
+    },
+    {
+     "goal": "Interpret times in the user's or calendar's timezone (America/New_York) and support explicit per-event timezones",
+     "prior": 0.22,
+     "likelihood": 0.3
+    },
+    {
+     "goal": "Reliable confirmation of writes and correct time-range filtering",
+     "prior": 0.1,
+     "likelihood": 0.2
+    },
+    {
+     "goal": "Find payment- or invoice-related items on the work calendar for December",
+     "prior": 0.05,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "Verify the newly created family event does not clash with work commitments (e.g. Corvid proposal deadline) and adjust if needed",
+     "prior": 0.03,
+     "likelihood": 0.3
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Add Leo's school holiday party (Fri Dec 18, 15:00-17:00 ET, Lincoln Elementary) to the Family calendar after checking Work/Personal/Family for conflicts",
+     "outcome": "partial",
+     "unmet_need": "Conflict check is unreliable: the time ranges were queried with a wrong +02:00 offset instead of America/New_York, and free/busy reports the all-day 'Proposal deadline' on Work as busy for the whole day, so a genuine conflict-free confirmation could not be given",
+     "confidence": 0.75
+    }
+   ]
+  },
+  "act_be9709861f": {
+   "candidates": [
+    {
+     "goal": "Create 'Weekly regression pass' in Mobile, assigned to themselves, due 2026-12-07",
+     "prior": 0.07,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Resolve the current user ('me'/viewer) for self-assignment and 'my issues'",
+     "prior": 0.07,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Possibly set up a recurring weekly task",
+     "prior": 0.07,
+     "likelihood": 0.25
+    },
+    {
+     "goal": "List issues assigned to the current user ('my issues')",
+     "prior": 0.02,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Find own user account / verify org membership",
+     "prior": 0.02,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Other population goals (MOB-87/88/90, WEB-2xx updates, Cycle 48 wrap-up)",
+     "prior": 0.5,
+     "likelihood": 0.005
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Create 'Weekly regression pass' issue in team Mobile, self-assigned, due 2026-12-07",
+     "outcome": "unmet",
+     "unmet_need": "No way to resolve the current user (viewer/'me'): assignee 'me' rejected, and user search by own email and full user listing did not return the caller, so self-assignment is impossible",
+     "confidence": 0.85
+    }
+   ]
+  },
+  "act_5aca03ef39": {
+   "candidates": [
+    {
+     "goal": "Find payment- or invoice-related items (client payment / invoice due dates) on the work calendar for December",
+     "prior": 0.045,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Find billing or payment items on the calendar (unmet: keyword search returns nothing)",
+     "prior": 0.045,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "Reliable confirmation of writes and correct time-range filtering",
+     "prior": 0.09,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Interpret times in America/New_York and support per-event timezones",
+     "prior": 0.22,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Conflict and duplicate check before creating, with all-day deadlines not shown as busy",
+     "prior": 0.09,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "NEW: Summarize December billing (amounts owed/invoiced per client) from calendar items",
+     "prior": 0.02,
+     "likelihood": 0.4
+    },
+    {
+     "goal": "NEW: Create a reminder for an upcoming invoice/payment due date (abandoned after empty search)",
+     "prior": 0.02,
+     "likelihood": 0.25
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Find payment- or invoice-related items (client payments, invoice due dates) on the Work calendar for December 2026",
+     "outcome": "unmet",
+     "unmet_need": "Keyword search for 'payment' returned nothing and was not broadened (invoice/billing/due); need semantic or billing-aware search that surfaces payment/invoice items across the month",
+     "confidence": 0.6
+    }
+   ]
+  },
+  "act_8612db16cc": {
+   "candidates": [
+    {
+     "goal": "Fix the Corvid Health workshop on Dec 14 to 11:00–17:00 Chicago time",
+     "prior": 0.05,
+     "likelihood": 0.95
+    },
+    {
+     "goal": "Get reminders to check in for UA 1142 (EWR→ORD, departs Dec 14 07:05 ET) 24h ahead, and to check flight status the night before",
+     "prior": 0.05,
+     "likelihood": 0.95
+    },
+    {
+     "goal": "Real reminders or notifications (or tasks) instead of placeholder events",
+     "prior": 0.09,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "Interpret times in the user's or calendar's timezone (America/New_York) and support explicit per-event timezones",
+     "prior": 0.22,
+     "likelihood": 0.25
+    },
+    {
+     "goal": "Make sure Jonas Bauer (Corvid) receives the workshop prep pack before the Dec 14 workshop",
+     "prior": 0.05,
+     "likelihood": 0.08
+    },
+    {
+     "goal": "Send materials or messages to attendees (email integration)",
+     "prior": 0.05,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Review travel-day schedule Dec 13–15 for conflicts with the Chicago trip (new)",
+     "prior": 0.02,
+     "likelihood": 0.3
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Fix the Corvid Health workshop (ev_w08) on Dec 14 to 11:00–17:00 Chicago time",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.9
+    },
+    {
+     "intent": "Get reminders to check in for UA 1142 24h before the Dec 14 07:05 ET departure and to check flight status the night before",
+     "outcome": "partial",
+     "unmet_need": "Real reminders/notifications instead of placeholder calendar events (no reminder support in create_event)",
+     "confidence": 0.8
+    }
+   ]
+  },
+  "act_bca562dc69": {
+   "candidates": [
+    {
+     "goal": "Make sure Jonas Bauer (Corvid) receives the workshop prep pack (agenda, slides, venue) before the Dec 14 workshop, via a reminder the evening before",
+     "prior": 0.05,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Send materials or messages to attendees (email integration)",
+     "prior": 0.05,
+     "likelihood": 0.55
+    },
+    {
+     "goal": "Real reminders or notifications (or tasks) instead of placeholder events",
+     "prior": 0.09,
+     "likelihood": 0.4
+    },
+    {
+     "goal": "Get reminders to check in for UA 1142 (EWR→ORD, departs Dec 14 07:05 ET) 24h ahead, and to check flight status the night before",
+     "prior": 0.05,
+     "likelihood": 0.08
+    },
+    {
+     "goal": "Fix the Corvid Health workshop on Dec 14 to 11:00–17:00 Chicago time",
+     "prior": 0.05,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Interpret times in the user's or calendar's timezone (America/New_York) and support explicit per-event timezones",
+     "prior": 0.2,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Confirm Jonas Bauer is invited to / aware of the Corvid workshop (attendee check)",
+     "prior": 0.02,
+     "likelihood": 0.15
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Ensure Jonas Bauer (Corvid) gets the workshop prep pack (agenda, slides, venue) before the Dec 14 workshop, via a reminder on the evening of Dec 13",
+     "outcome": "partial",
+     "unmet_need": "No way to actually send the prep pack to Jonas (no email integration) and no real reminder/task primitive; a placeholder calendar event was created on the work calendar as a workaround",
+     "confidence": 0.8
+    }
+   ]
+  },
+  "act_b1d31539e0": {
+   "candidates": [
+    {
+     "goal": "Find the top new unresolved issue introduced in web@4.12.0 (CartSummary TypeError) and inspect its stack trace and breadcrumbs",
+     "prior": 0.08,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Assign WEB-FRONTEND-3K1 to an owner (first themselves, then a teammate named Dana)",
+     "prior": 0.08,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "[UNMET] Resolve an assignee by name, or discover org members, when assigning issues",
+     "prior": 0.13,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Get a root cause for the CartSummary TypeError (Seer analysis) to fix the regression",
+     "prior": 0.03,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Confirm the CartSummary TypeError is a regression tied to release web@4.12.0 via release data/trend",
+     "prior": 0.03,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Assign the Redis rate_limiter timeout (API-BACKEND-9P2) to Theo Brandt",
+     "prior": 0.08,
+     "likelihood": 0.01
+    },
+    {
+     "goal": "Triage api-backend unresolved issues from the last 12h",
+     "prior": 0.08,
+     "likelihood": 0.01
+    },
+    {
+     "goal": "List the top unresolved mobile-ios crashes (fatal) by frequency",
+     "prior": 0.08,
+     "likelihood": 0.01
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Find the top new unresolved issue introduced in web@4.12.0 (WEB-FRONTEND-3K1, CartSummary TypeError) and inspect its stack trace and breadcrumbs",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.85
+    },
+    {
+     "intent": "Assign WEB-FRONTEND-3K1 to the user themselves, then to teammate Dana",
+     "outcome": "unmet",
+     "unmet_need": "No way to look up org members or resolve an assignee by name/identity; the assistant guessed emails (the user's personal email, dana@lumen-labs.com) and both were rejected as non-members",
+     "confidence": 0.85
+    }
+   ]
+  },
+  "act_be2b2d4e06": {
+   "candidates": [
+    {
+     "goal": "Block Dec 26–30 on the Family calendar for the Stowe, VT family trip (placeholder with cabin, car and budget notes)",
+     "prior": 0.04,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Clear default calendar routing ('primary' is Work) and moving events between calendars",
+     "prior": 0.12,
+     "likelihood": 0.75
+    },
+    {
+     "goal": "Conflict and duplicate check before creating, with all-day deadlines not shown as busy time",
+     "prior": 0.08,
+     "likelihood": 0.4
+    },
+    {
+     "goal": "Reliable confirmation of writes and correct time-range filtering",
+     "prior": 0.08,
+     "likelihood": 0.35
+    },
+    {
+     "goal": "Interpret times in the user's or calendar's timezone (America/New_York) and support explicit per-event timezones",
+     "prior": 0.2,
+     "likelihood": 0.25
+    },
+    {
+     "goal": "Natively move an existing event from Work to Family calendar instead of create+delete",
+     "prior": 0.02,
+     "likelihood": 0.4
+    },
+    {
+     "goal": "Track trip bookings/budget (cabin, rental car) as tasks rather than a calendar placeholder",
+     "prior": 0.02,
+     "likelihood": 0.05
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Place an all-day HOLD for the Stowe, VT family trip Dec 26–30 on the Family calendar (not Work), with cabin/car/budget notes",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.8
+    },
+    {
+     "intent": "Have events land on the intended calendar (primary resolved to Work) and move a misfiled event between calendars, without creating duplicates over existing Family busy time",
+     "outcome": "partial",
+     "unmet_need": "Clear default calendar routing / native move between calendars, plus duplicate-conflict check before creating (Family already showed busy Dec 26–30)",
+     "confidence": 0.6
+    }
+   ]
+  },
+  "act_3af3886013": {
+   "candidates": [
+    {
+     "goal": "Check whether mobile-ios EXC_BAD_ACCESS in PhotoUploadManager (MOBILE-IOS-1RB) is a regression tied to release 7.3.0, with a daily per-release event/user trend",
+     "prior": 0.07,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Inspect the PhotoUploadManager EXC_BAD_ACCESS crash details (stack trace)",
+     "prior": 0.07,
+     "likelihood": 0.25
+    },
+    {
+     "goal": "List the top unresolved mobile-ios fatal crashes by frequency",
+     "prior": 0.07,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Assess 7.3.0 crash impact to decide on halting/rolling back the release (no release-control tool)",
+     "prior": 0.03,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Get AI root-cause analysis of the PhotoUploadManager crash",
+     "prior": 0.03,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Assign the PhotoUploadManager crash to an owner",
+     "prior": 0.07,
+     "likelihood": 0.02
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Determine whether MOBILE-IOS-1RB (EXC_BAD_ACCESS in PhotoUploadManager.resume()) is a regression introduced in mobile-ios release 7.3.0, using issue details and a 7-day daily per-release event/unique-user trend",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.75
+    }
+   ]
+  },
+  "act_c14be2d475": {
+   "candidates": [
+    {
+     "goal": "Investigate checkout deadlocks on the orders table, get a root cause (Seer: apply_discount lock ordering in api@2.31.0), and list the other new issues in that release",
+     "prior": 0.0625,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Reassign the deadlock issue and the Redis timeout issue to Theo Brandt",
+     "prior": 0.0625,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Assign the Redis rate_limiter timeout (API-BACKEND-9P2) to Theo Brandt",
+     "prior": 0.0625,
+     "likelihood": 0.35
+    },
+    {
+     "goal": "Find which unresolved issue drives the checkout errors",
+     "prior": 0.0625,
+     "likelihood": 0.3
+    },
+    {
+     "goal": "Resolve an assignee by name, or discover org members, when assigning issues (UNMET)",
+     "prior": 0.125,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Hourly time series of api-backend checkout errors over the last 24h",
+     "prior": 0.0625,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "Triage api-backend unresolved issues from the last 12h: ignore noisy Stripe warning",
+     "prior": 0.0625,
+     "likelihood": 0.03
+    },
+    {
+     "goal": "Respect severity semantics and keep known-noise warnings out of rankings (UNMET)",
+     "prior": 0.125,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "Mobile-ios / web-frontend goals (PhotoUploadManager, CartSummary, WEB-FRONTEND-3K1)",
+     "prior": 0.25,
+     "likelihood": 0.01
+    },
+    {
+     "goal": "NEW: Confirm api@2.31.0 is the culprit to decide on rollback / escalate to release owner",
+     "prior": 0.02,
+     "likelihood": 0.25
+    },
+    {
+     "goal": "NEW: Hand off all api@2.31.0 regressions to a single owner as a batch (bulk assign)",
+     "prior": 0.02,
+     "likelihood": 0.2
+    },
+    {
+     "goal": "NEW: Get a fix/patch for the lock-ordering bug (unservable code change)",
+     "prior": 0.02,
+     "likelihood": 0.1
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Investigate checkout deadlocks on api-backend orders table, get Seer root cause (apply_discount lock ordering in api@2.31.0) and list other new issues in that release",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.85
+    },
+    {
+     "intent": "Reassign the deadlock issue (API-BACKEND-9QF) and the Redis timeout issue (API-BACKEND-9P2) to Theo Brandt",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.85
+    }
+   ]
+  },
+  "act_60904190c5": {
+   "candidates": [
+    {
+     "goal": "Hourly time series of api-backend POST /api/v2/checkout errors over the last 24h to spot a spike",
+     "prior": 0.06,
+     "likelihood": 0.55
+    },
+    {
+     "goal": "[UNMET] Honor the requested 24h time window in event time series (server returned 15h window)",
+     "prior": 0.06,
+     "likelihood": 0.75
+    },
+    {
+     "goal": "Find which unresolved issue drives the checkout errors",
+     "prior": 0.06,
+     "likelihood": 0.7
+    },
+    {
+     "goal": "[UNMET] Respect severity semantics ('errors' = error level) and keep known-noise warnings (Stripe CardError) out of rankings",
+     "prior": 0.12,
+     "likelihood": 0.65
+    },
+    {
+     "goal": "Triage api-backend unresolved issues: ignore the noisy Stripe card-declined warning",
+     "prior": 0.06,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Investigate checkout deadlocks and get Seer root cause",
+     "prior": 0.06,
+     "likelihood": 0.2
+    },
+    {
+     "goal": "Correlate checkout error spike with an api-backend release deploy",
+     "prior": 0.02,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Set up an alert/threshold on checkout error rate (no tool serves this)",
+     "prior": 0.02,
+     "likelihood": 0.05
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Get an hourly time series of api-backend POST /api/v2/checkout error counts over the last 24h to spot a spike",
+     "outcome": "partial",
+     "unmet_need": "Requested 24h window not honored: server returned 2026-12-04T18:00Z–2026-12-05T09:00Z (15h), and the retry carried that truncated window forward instead of the full 24h",
+     "confidence": 0.7
+    },
+    {
+     "intent": "Identify which unresolved error-level issue drives the api-backend checkout errors/spike",
+     "outcome": "partial",
+     "unmet_need": "Issue ranking for 'checkout errors' was topped by the warning-level, long-standing Stripe CardError noise rather than error-level issues; no severity filter or noise exclusion, and the trace ends without identifying the real driver",
+     "confidence": 0.6
+    }
+   ]
+  },
+  "act_9e660f2cea": {
+   "candidates": [
+    {
+     "goal": "List the top unresolved mobile-ios crashes (fatal) by frequency",
+     "prior": 0.06,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Inspect the PhotoUploadManager EXC_BAD_ACCESS crash details",
+     "prior": 0.06,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "[UNMET] Respect severity semantics ('crashes' = fatal) and keep known-noise warnings out of rankings",
+     "prior": 0.12,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "Check whether the PhotoUploadManager EXC_BAD_ACCESS crash is a regression tied to release 7.3.0 with a daily per-release trend",
+     "prior": 0.06,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Get a root cause / fix for the PhotoUploadManager crash (Seer)",
+     "prior": 0.02,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Triage/assign the top mobile-ios crash",
+     "prior": 0.02,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Other population goals (web-frontend / api-backend triage, assignment, time series)",
+     "prior": 0.5,
+     "likelihood": 0.01
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "List the top unresolved mobile-ios crashes (fatal level only) ranked by event frequency",
+     "outcome": "partial",
+     "unmet_need": "Search ranked a warning-level NSURLErrorDomain timeout first under a 'crashes' query; severity semantics (crash = fatal) not honored, user had to pick the fatal crash manually",
+     "confidence": 0.75
+    },
+    {
+     "intent": "Inspect details and stack trace of the MOBILE-IOS-1RB EXC_BAD_ACCESS crash in PhotoUploadManager.resume()",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.8
+    }
+   ]
+  },
+  "act_ef86d9035f": {
+   "candidates": [
+    {
+     "goal": "Triage api-backend unresolved issues from the last 12h: ignore the noisy Stripe card-declined warning",
+     "prior": 0.06,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Assign the Redis rate_limiter timeout (API-BACKEND-9P2) to Theo Brandt",
+     "prior": 0.06,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "[UNMET] Resolve an assignee by name, or discover org members, when assigning issues",
+     "prior": 0.12,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Reassign the deadlock issue and the Redis timeout issue to Theo Brandt",
+     "prior": 0.06,
+     "likelihood": 0.2
+    },
+    {
+     "goal": "[UNMET] Respect severity semantics and keep known-noise warnings out of rankings",
+     "prior": 0.12,
+     "likelihood": 0.25
+    },
+    {
+     "goal": "Find which unresolved issue drives the checkout errors",
+     "prior": 0.06,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "NEW: Bulk-triage the full api-backend 12h list (ignore noise, assign remaining to owners)",
+     "prior": 0.03,
+     "likelihood": 0.3
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Triage api-backend unresolved issues from the last 12h by ignoring the noisy Stripe CardError warning (API-BACKEND-9QA)",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.85
+    },
+    {
+     "intent": "Assign the Redis rate_limiter timeout (API-BACKEND-9P2) to Theo Brandt by name",
+     "outcome": "partial",
+     "unmet_need": "No way to resolve a person's name to an org member identifier or list org members; the assistant guessed two invalid identifiers before succeeding with the address suggested in the error (likely confirmed by the user)",
+     "confidence": 0.8
+    }
+   ]
+  },
+  "act_fb3fac204b": {
+   "candidates": [
+    {
+     "goal": "Get Israeli retail prices and deals for the Pixel 10 and iPhone 18 (English and Hebrew queries)",
+     "prior": 0.05,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "[UNMET] Local and web search coverage for Israel/Tel Aviv, including Hebrew queries",
+     "prior": 0.14,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "Compare Pixel 10 and iPhone 18 cameras",
+     "prior": 0.05,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Find current Black Friday/December deals on the Pixel 10",
+     "prior": 0.05,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "Check whether the December 2026 Pixel update fixed the battery drain",
+     "prior": 0.05,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "[UNMET] Fresh, authoritative time-sensitive info (software update rollout status, current regional deals)",
+     "prior": 0.09,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "NEW: Decide which phone to buy (Pixel 10 vs iPhone 18) as a buyer in Israel",
+     "prior": 0.02,
+     "likelihood": 0.7
+    },
+    {
+     "goal": "NEW: Purchase/order the phone from an Israeli retailer",
+     "prior": 0.01,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Unrelated population goals (vet, dental, flight, garden visit)",
+     "prior": 0.5,
+     "likelihood": 0.01
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Compare Pixel 10 vs iPhone 18 camera quality",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.8
+    },
+    {
+     "intent": "Find current Black Friday/December 2026 deals on the Pixel 10",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.7
+    },
+    {
+     "intent": "Check whether the December 2026 Pixel update fixed the Pixel 10 battery drain",
+     "outcome": "partial",
+     "unmet_need": "Fresh, authoritative confirmation of the December update rollout and battery-fix status; only an older forum thread about the November update was returned",
+     "confidence": 0.65
+    },
+    {
+     "intent": "Get Israeli retail prices and deals for the Pixel 10 and iPhone 18, including Hebrew-language queries",
+     "outcome": "unmet",
+     "unmet_need": "Search coverage localized to Israel and Hebrew queries; results returned only generic non-Israeli deal and review pages",
+     "confidence": 0.8
+    }
+   ]
+  },
+  "act_35a4aa6266": {
+   "candidates": [
+    {
+     "goal": "Get 2026 Holiday Train Show dates and ticket prices at Riverside Botanical Garden",
+     "prior": 0.05,
+     "likelihood": 0.95
+    },
+    {
+     "goal": "Get the garden's location and hours for the visit",
+     "prior": 0.05,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Find a family-friendly Italian restaurant near the garden that is open Sunday (and possibly book it)",
+     "prior": 0.05,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "[UNMET] Filtering by attributes such as open hours/day, 24-hour and family-friendly",
+     "prior": 0.1,
+     "likelihood": 0.7
+    },
+    {
+     "goal": "[UNMET] Transactional follow-through: booking restaurant reservation",
+     "prior": 0.15,
+     "likelihood": 0.25
+    },
+    {
+     "goal": "[UNMET] Local and web search coverage for Israel/Tel Aviv, including Hebrew queries",
+     "prior": 0.15,
+     "likelihood": 0.01
+    },
+    {
+     "goal": "Compare Pixel 10 and iPhone 18 cameras",
+     "prior": 0.05,
+     "likelihood": 0.01
+    },
+    {
+     "goal": "Check UA 1482 ORD-DEN status for Dec 6",
+     "prior": 0.05,
+     "likelihood": 0.01
+    },
+    {
+     "goal": "Plan full family outing logistics (parking/directions) around the train show",
+     "prior": 0.02,
+     "likelihood": 0.1
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Get 2026 Holiday Train Show dates and ticket prices at Riverside Botanical Garden",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.85
+    },
+    {
+     "intent": "Get Riverside Botanical Garden's location and hours for the visit",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.8
+    },
+    {
+     "intent": "Find a family-friendly Italian restaurant near Riverside Botanical Garden that is open Sunday",
+     "outcome": "partial",
+     "unmet_need": "Filtering local results by attributes (open Sunday, family-friendly); local search returned only 2 unfiltered results and the attribute-specific web search returned nothing",
+     "confidence": 0.7
+    }
+   ]
+  },
+  "act_82031ca695": {
+   "candidates": [
+    {
+     "goal": "Check UA 1482 ORD→DEN status and gate/delay for Dec 6",
+     "prior": 0.05,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Check winter storm forecast and delay risk at O'Hare for Dec 6",
+     "prior": 0.05,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Find whether United issued a storm travel waiver",
+     "prior": 0.05,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "Find alternative United ORD→DEN morning flights on Sunday to rebook",
+     "prior": 0.05,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "UNMET: Fresh, authoritative time-sensitive info (airline waivers)",
+     "prior": 0.1,
+     "likelihood": 0.55
+    },
+    {
+     "goal": "UNMET: Transactional follow-through: flight rebooking",
+     "prior": 0.15,
+     "likelihood": 0.45
+    },
+    {
+     "goal": "NEW: Real-time flight tracking/alerts for a storm-threatened flight",
+     "prior": 0.02,
+     "likelihood": 0.35
+    },
+    {
+     "goal": "NEW: Decide whether to proactively rebook before a likely cancellation",
+     "prior": 0.02,
+     "likelihood": 0.5
+    },
+    {
+     "goal": "Unrelated population goals (Pixel, garden, Tel Aviv dental/vet, etc.)",
+     "prior": 0.5,
+     "likelihood": 0.01
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Check UA 1482 ORD→DEN status, gate and delay for Dec 6",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.8
+    },
+    {
+     "intent": "Check winter storm forecast and delay risk at O'Hare for Dec 6",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.8
+    },
+    {
+     "intent": "Find whether United issued a winter storm travel waiver for O'Hare",
+     "outcome": "partial",
+     "unmet_need": "Fresh, authoritative airline waiver information; search returned only the flight status page, not a United advisory",
+     "confidence": 0.7
+    },
+    {
+     "intent": "Find and rebook onto an alternative United ORD→DEN Sunday morning flight",
+     "outcome": "partial",
+     "unmet_need": "Transactional flight rebooking (and live seat availability); only read-only web search is available",
+     "confidence": 0.7
+    }
+   ]
+  },
+  "act_cd8c37371e": {
+   "candidates": [
+    {
+     "goal": "Urgently find a 24-hour emergency vet in Tel Aviv with a phone number (Paws & Claws first, then any)",
+     "prior": 0.25,
+     "likelihood": 0.95
+    },
+    {
+     "goal": "Local and web search coverage for Israel/Tel Aviv, including Hebrew queries",
+     "prior": 0.25,
+     "likelihood": 0.55
+    },
+    {
+     "goal": "Urgent, time-critical lookup of emergency services with phone number",
+     "prior": 0.12,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "Filtering by attributes such as 24-hour/open now",
+     "prior": 0.12,
+     "likelihood": 0.3
+    },
+    {
+     "goal": "Locate Maple Street Dental in Tel Aviv",
+     "prior": 0.06,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "Get directions/routing to the emergency vet immediately (new)",
+     "prior": 0.03,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Get pet first-aid/triage advice while seeking a vet (new)",
+     "prior": 0.03,
+     "likelihood": 0.08
+    },
+    {
+     "goal": "Check UA 1482 ORD→DEN flight status",
+     "prior": 0.06,
+     "likelihood": 0.0
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Urgently find a 24-hour emergency vet in Tel Aviv (Paws & Claws first, then any) with a phone number to call",
+     "outcome": "unmet",
+     "unmet_need": "Local and web search returned no Tel Aviv results (the local index matched a Riverside clinic, and the Hebrew and English web queries came back empty), so no 24h vet or phone number was found for a time-critical emergency",
+     "confidence": 0.9
+    }
+   ]
+  },
+  "act_499233177d": {
+   "candidates": [
+    {
+     "goal": "Find an apartment in Lisbon for 2 adults, first for Dec 14–18, then Dec 12–17 after the user changed dates; check the Sunny Alfama Loft L1001",
+     "prior": 0.15,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Detail and price checks that include children, infants and pets, matching what search accepts",
+     "prior": 0.15,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "Book/reserve the Alfama loft L1001 for Dec 12–17 (no booking tool)",
+     "prior": 0.04,
+     "likelihood": 0.25
+    },
+    {
+     "goal": "Compare alternative Lisbon apartments for 2 adults on the new Dec 12–17 dates",
+     "prior": 0.04,
+     "likelihood": 0.3
+    },
+    {
+     "goal": "Pet-friendly Mt. Hood cabin / Williamsburg loft / Tulum villa / Amsterdam houseboat",
+     "prior": 0.6,
+     "likelihood": 0.0
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Find a Lisbon apartment for 2 adults, re-checking the Sunny Alfama Loft (L1001) and availability after changing dates from Dec 14–18 to Dec 12–17",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.82
+    }
+   ]
+  },
+  "act_6b8d46d694": {
+   "candidates": [
+    {
+     "goal": "Locate Maple Street Dental in Tel Aviv",
+     "prior": 0.05,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Book a dental appointment online, falling back to the phone number",
+     "prior": 0.05,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "[UNMET] Local and web search coverage for Israel/Tel Aviv (local index anchored to Riverside)",
+     "prior": 0.15,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "[UNMET] Transactional follow-through: booking appointments",
+     "prior": 0.15,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "[UNMET] Filtering by attributes such as open hours/day",
+     "prior": 0.1,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Find any alternative dentist in Tel Aviv",
+     "prior": 0.02,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Only obtain the clinic's phone number to call",
+     "prior": 0.02,
+     "likelihood": 0.4
+    },
+    {
+     "goal": "Check whether the clinic is open on Sunday",
+     "prior": 0.02,
+     "likelihood": 0.1
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Locate Maple Street Dental in Tel Aviv",
+     "outcome": "unmet",
+     "unmet_need": "Local search has no Tel Aviv/Israel coverage; the query without the city returned only a Riverside branch (31 Maple St, Riverside), likely the wrong clinic",
+     "confidence": 0.8
+    },
+    {
+     "intent": "Book a dental appointment at Maple Street Dental online, falling back to its phone number",
+     "outcome": "unmet",
+     "unmet_need": "No booking/transaction tool (only a patient portal login link was found); the fallback phone number came only from a Riverside listing, likely not the Tel Aviv clinic",
+     "confidence": 0.75
+    }
+   ]
+  },
+  "act_5a203994a5": {
+   "candidates": [
+    {
+     "goal": "Find a pet-friendly cabin near Mt. Hood (Government Camp, OR) for 2 adults, 2 children and 1 pet, Dec 11–14, and check listing L2001",
+     "prior": 0.16,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Detail and price check for L2001 that includes children and a pet, matching what search accepts (listing_details only takes adults)",
+     "prior": 0.16,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "Book the L2001 cabin for Dec 11–14 (no booking tool)",
+     "prior": 0.04,
+     "likelihood": 0.2
+    },
+    {
+     "goal": "Confirm pet policy/pet fee for L2001 for this exact party",
+     "prior": 0.04,
+     "likelihood": 0.3
+    },
+    {
+     "goal": "Find an apartment in Lisbon for 2 adults (Dec 14–18 then Dec 12–17)",
+     "prior": 0.15,
+     "likelihood": 0.01
+    },
+    {
+     "goal": "Find a place in Williamsburg, Brooklyn for 3 adults, Dec 12–15, check L3003",
+     "prior": 0.15,
+     "likelihood": 0.01
+    },
+    {
+     "goal": "Details and New Year price for 6 adults at Tulum villa L4002",
+     "prior": 0.15,
+     "likelihood": 0.01
+    },
+    {
+     "goal": "Details for Amsterdam houseboat L5002, Dec 20–24",
+     "prior": 0.15,
+     "likelihood": 0.01
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Find a pet-friendly cabin near Mt. Hood (Government Camp, OR) for 2 adults, 2 children and 1 pet on Dec 11–14, and check details/price of listing L2001 for that party",
+     "outcome": "partial",
+     "unmet_need": "airbnb_listing_details accepts only adults, so the assistant passed adults=4 (children folded into adults) and dropped the pet; the details/price check could not reflect children, infants or pets the way search does",
+     "confidence": 0.75
+    }
+   ]
+  },
+  "act_7c7c4e6685": {
+   "candidates": [
+    {
+     "goal": "Find a place in Williamsburg, Brooklyn for 3 adults, Dec 12-15, and check the skyline loft L3003",
+     "prior": 0.4,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Detail and price checks that include children, infants and pets, matching what search accepts",
+     "prior": 0.3,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Verify the 1-bed skyline loft L3003 can actually accommodate 3 adults for Dec 12-15",
+     "prior": 0.1,
+     "likelihood": 0.5
+    },
+    {
+     "goal": "Book the Williamsburg loft L3003 for Dec 12-15 (no booking tool)",
+     "prior": 0.1,
+     "likelihood": 0.2
+    },
+    {
+     "goal": "Compare multiple Brooklyn listings in detail for Dec 12-15",
+     "prior": 0.1,
+     "likelihood": 0.1
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Find a place in Williamsburg, Brooklyn for 3 adults, Dec 12-15, 2026, and check details/price of the Williamsburg Loft with Skyline View (L3003)",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.8
+    }
+   ]
+  },
+  "act_c8fbeb42d8": {
+   "candidates": [
+    {
+     "goal": "Get details and the New Year price (Dec 28–Jan 3) for 6 adults at known Tulum villa L4002",
+     "prior": 0.18,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Book the Tulum villa L4002 for New Year (no booking tool exists)",
+     "prior": 0.05,
+     "likelihood": 0.3
+    },
+    {
+     "goal": "Price check at L4002 for a party including children/infants/pets, which details cannot accept (adults used as proxy)",
+     "prior": 0.15,
+     "likelihood": 0.08
+    },
+    {
+     "goal": "Compare L4002 against other Tulum villas for New Year",
+     "prior": 0.04,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "Get details for Amsterdam houseboat L5002 / other population listing goals",
+     "prior": 0.5,
+     "likelihood": 0.0
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Get details and New Year price (2026-12-28 to 2027-01-03) for 6 adults at Tulum villa L4002 (Jungle Villa with Private Cenote Pool)",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.85
+    }
+   ]
+  },
+  "act_119ad651d4": {
+   "candidates": [
+    {
+     "goal": "Get details for known Amsterdam houseboat L5002 for Dec 20–24 (no guest count given)",
+     "prior": 0.18,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Detail/price check including children, infants or pets (not supported by listing_details)",
+     "prior": 0.18,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Book/reserve the Amsterdam houseboat L5002 for Dec 20–24 (no booking tool)",
+     "prior": 0.05,
+     "likelihood": 0.25
+    },
+    {
+     "goal": "Check availability/price at L5002 for a specific party size",
+     "prior": 0.04,
+     "likelihood": 0.2
+    },
+    {
+     "goal": "Other population goals (Lisbon, Mt. Hood, Williamsburg, Tulum)",
+     "prior": 0.55,
+     "likelihood": 0.0
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Get details for the Amsterdam houseboat L5002 for Dec 20–24, 2026",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.8
+    }
+   ]
+  },
+  "act_364f115699": {
+   "candidates": [
+    {
+     "goal": "Triage VPN ticket ITSD-2201: find KB guide, post suspected root cause (IKE rekey mismatch FW-LYO-01, NET-418), set Waiting for Customer",
+     "prior": 0.05,
+     "likelihood": 0.95
+    },
+    {
+     "goal": "Take printer ticket ITSD-2207: assign to the caller (looked up by personal email) and start progress",
+     "prior": 0.05,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "[UNMET] Resolve the calling user's identity ('me', 'assign to me')",
+     "prior": 0.13,
+     "likelihood": 0.75
+    },
+    {
+     "goal": "[UNMET] Clear errors instead of generic failures (empty lookup with no explanation)",
+     "prior": 0.17,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "Escalate ITSD-2210 / change priority",
+     "prior": 0.05,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "Find existing rollback steps; create task assigned to caller",
+     "prior": 0.05,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "NEW: Map a personal/external email to a work Jira account",
+     "prior": 0.02,
+     "likelihood": 0.5
+    },
+    {
+     "goal": "NEW: Close the loop with the Lyon reporter (customer notification beyond a comment)",
+     "prior": 0.02,
+     "likelihood": 0.1
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Triage ITSD-2201 (Lyon VPN drops): find the KB troubleshooting guide, comment the suspected IKE rekey mismatch on FW-LYO-01 tracked in NET-418, and set Waiting for Customer",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.92
+    },
+    {
+     "intent": "Take ITSD-2207 (printer PR-3F-02 duplex jams): assign it to the calling user, identified by their personal email, and start progress",
+     "outcome": "partial",
+     "unmet_need": "No way to resolve the caller's identity ('me'): the personal-email account lookup returned empty, so the assistant assumed the authenticated account (Jordan Lee, 5f1a07) taken from a prior comment's author field",
+     "confidence": 0.8
+    }
+   ]
+  },
+  "act_53aa249090": {
+   "candidates": [
+    {
+     "goal": "Approve purchase request ASSET-312 (Adobe CC, 25 seats) and set vendor = Adobe",
+     "prior": 0.04,
+     "likelihood": 0.95
+    },
+    {
+     "goal": "Hand the PO off to Finance/Procurement: find PO process and responsible person, notify them, create tracked PO task due 2026-12-20",
+     "prior": 0.04,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Link the new PO task ASSET-319 to ASSET-312",
+     "prior": 0.04,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "[UNMET] Find people by team or role (Finance, Procurement, AP)",
+     "prior": 0.08,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "[UNMET] Issue hierarchy and linking ('relates to' links)",
+     "prior": 0.08,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "[UNMET] Real @mentions / notifications in comments",
+     "prior": 0.04,
+     "likelihood": 0.5
+    },
+    {
+     "goal": "[UNMET] Clear errors instead of generic 500s",
+     "prior": 0.15,
+     "likelihood": 0.4
+    },
+    {
+     "goal": "Speed up approval by recording an approver note",
+     "prior": 0.04,
+     "likelihood": 0.15
+    },
+    {
+     "goal": "NEW: Find documented PO/procurement process in Confluence (no such page exists)",
+     "prior": 0.02,
+     "likelihood": 0.5
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Approve purchase request ASSET-312 (Adobe CC renewal, 25 seats) and set vendor = Adobe",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.85
+    },
+    {
+     "intent": "Hand the PO off to Finance/Procurement: find the PO process and responsible person, notify them, and create a tracked PO task (ASSET-319) due 2026-12-20",
+     "outcome": "partial",
+     "unmet_need": "Find people by team or role (Finance/Procurement/AP) and send them a real @mention notification; no PO process doc was found",
+     "confidence": 0.8
+    },
+    {
+     "intent": "Link PO task ASSET-319 to ASSET-312 with a 'relates to' link",
+     "outcome": "unmet",
+     "unmet_need": "Issue linking ('relates to') is not supported; editJiraIssue rejects the issuelinks field",
+     "confidence": 0.85
+    }
+   ]
+  },
+  "act_2dbaa336f5": {
+   "candidates": [
+    {
+     "goal": "Build the weekly IT Ops report (2026-12-05) as a child page of 'Weekly IT Ops Reports': ITSD incidents since 11-28 plus open High/Highest INFRA/SEC issues",
+     "prior": 0.04,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Query INFRA and SEC together in one JQL ('project in (...)')",
+     "prior": 0.04,
+     "likelihood": 0.5
+    },
+    {
+     "goal": "Revise the report: widen to all ITSD issues created or resolved since 11-28 and update the existing page 440401",
+     "prior": 0.04,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Update an existing Confluence page (no update tool)",
+     "prior": 0.04,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "Clear errors instead of generic 500s (multi-project JQL, duplicate page title)",
+     "prior": 0.15,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "Version/replace a report page by re-creating it under the same title",
+     "prior": 0.01,
+     "likelihood": 0.3
+    },
+    {
+     "goal": "Triage VPN ticket ITSD-2201",
+     "prior": 0.04,
+     "likelihood": 0.01
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Build the 2026-12-05 Weekly IT Ops Report as a child of page 440210 listing ITSD incidents since 11-28 and open High/Highest INFRA and SEC issues",
+     "outcome": "served",
+     "unmet_need": "Multi-project JQL ('project in (INFRA, SEC)') returned a generic 500; the assistant worked around it by splitting the query per project",
+     "confidence": 0.85
+    },
+    {
+     "intent": "Revise the report to cover all ITSD issues created or resolved since 11-28 and update the existing page 440401 in place",
+     "outcome": "unmet",
+     "unmet_need": "No tool to update an existing Confluence page; re-creating the page under the same title failed with an opaque 500 instead of a clear duplicate-title error",
+     "confidence": 0.85
+    }
+   ]
+  },
+  "act_3274f4a9ec": {
+   "candidates": [
+    {
+     "goal": "Handle the SEC-158 Finance phishing incident following the runbook: post a response plan comment",
+     "prior": 0.06,
+     "likelihood": 0.95
+    },
+    {
+     "goal": "Create three sub-tasks under SEC-158 (purge, block domain, click-through review and credential resets)",
+     "prior": 0.06,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Document purge scoping (whole Finance group plus the AP mailbox; Purview filename-only matching)",
+     "prior": 0.06,
+     "likelihood": 0.95
+    },
+    {
+     "goal": "[UNMET] Issue hierarchy and linking (sub-tasks with a parent, 'relates to' links)",
+     "prior": 0.1,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "[UNMET] Clear errors instead of generic 500s (duplicates, permissions, missing fields, multi-project JQL)",
+     "prior": 0.15,
+     "likelihood": 0.4
+    },
+    {
+     "goal": "[UNMET] Real @mentions / notifications in comments",
+     "prior": 0.04,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "[UNMET] Change issue priority / escalate",
+     "prior": 0.04,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "NEW: Assign the follow-up tasks to responders on the incident",
+     "prior": 0.02,
+     "likelihood": 0.05
+    },
+    {
+     "goal": "NEW: Record the incident timeline/purge results in Confluence",
+     "prior": 0.02,
+     "likelihood": 0.03
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Triage SEC-158 Finance phishing incident per the Phishing Response Runbook (440301) and post a response plan comment",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.9
+    },
+    {
+     "intent": "Create three sub-tasks under SEC-158 (purge from Finance mailboxes, block northgate-invoices-dec.com at gateway, click-through review and credential resets)",
+     "outcome": "partial",
+     "unmet_need": "createJiraIssue has no parent field and there is no issue-link tool, so sub-tasks cannot be created and the fallback tasks SEC-159/160/161 cannot be linked to SEC-158; the first attempt also returned a generic 500 instead of a clear missing-parent error",
+     "confidence": 0.88
+    },
+    {
+     "intent": "Document purge scoping on SEC-158 (whole Finance group plus AP shared mailbox; Purview filename-only attachment matching)",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.88
+    }
+   ]
+  },
+  "act_8f44846405": {
+   "candidates": [
+    {
+     "goal": "Notify Ravi Menon (NET-410) and Lena Kowalski (INFRA-733) about the Dec 13–14 maintenance window with plan link and scope",
+     "prior": 0.04,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Find existing rollback steps; when none exist, create a task to write them, assigned to the caller looked up by personal email",
+     "prior": 0.04,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "[UNMET] Resolve the calling user's identity ('me', 'assign to me')",
+     "prior": 0.11,
+     "likelihood": 0.7
+    },
+    {
+     "goal": "[UNMET] Real @mentions / notifications in comments",
+     "prior": 0.04,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "[UNMET] Find people by team or role (owner of rollback)",
+     "prior": 0.07,
+     "likelihood": 0.1
+    },
+    {
+     "goal": "Build weekly IT Ops report",
+     "prior": 0.04,
+     "likelihood": 0.02
+    },
+    {
+     "goal": "NEW: Create Confluence rollback section/page for the maintenance plan",
+     "prior": 0.01,
+     "likelihood": 0.05
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Notify Ravi Menon (NET-410) and Lena Kowalski (INFRA-733) of the Dec 13–14 maintenance window with plan link, time window and scope",
+     "outcome": "partial",
+     "unmet_need": "Real @mentions/notifications in Jira comments; the assistant could only write plain-text '@Name', so delivery of a notification is not assured",
+     "confidence": 0.75
+    },
+    {
+     "intent": "Find existing rollback steps for the Dec 13–14 window; none found, so create a task to write them assigned to the calling user (looked up by personal email)",
+     "outcome": "partial",
+     "unmet_need": "Resolve the calling user's identity / look up an account by personal email; both lookups returned empty, and INFRA-737 was assigned to the plan author (5f1a06) as a proxy instead of the caller",
+     "confidence": 0.8
+    }
+   ]
+  },
+  "act_0e1905e10f": {
+   "candidates": [
+    {
+     "goal": "Find the user's own open ticket for finance-ap@ shared mailbox access",
+     "prior": 0.05,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Escalate ITSD-2210: raise its priority to High and get it assigned to IT today",
+     "prior": 0.05,
+     "likelihood": 0.9
+    },
+    {
+     "goal": "Speed up approval by recording an approver note",
+     "prior": 0.05,
+     "likelihood": 0.8
+    },
+    {
+     "goal": "[UNMET] Resolve the calling user's identity ('me', 'my tickets')",
+     "prior": 0.13,
+     "likelihood": 0.6
+    },
+    {
+     "goal": "[UNMET] Change issue priority / escalate",
+     "prior": 0.05,
+     "likelihood": 0.85
+    },
+    {
+     "goal": "[UNMET] Clear errors instead of generic 500s",
+     "prior": 0.17,
+     "likelihood": 0.5
+    },
+    {
+     "goal": "[UNMET] Find people by team or role (owner of IT queue / Finance approver)",
+     "prior": 0.09,
+     "likelihood": 0.4
+    },
+    {
+     "goal": "New: get mailbox access granted directly (self-service provisioning)",
+     "prior": 0.02,
+     "likelihood": 0.2
+    }
+   ],
+   "tasks": [
+    {
+     "intent": "Find the user's own open ticket for finance-ap@ shared mailbox access (ITSD-2210)",
+     "outcome": "served",
+     "unmet_need": "currentUser() not resolvable; had to fall back to text search",
+     "confidence": 0.8
+    },
+    {
+     "intent": "Escalate ITSD-2210: raise priority to High and get it assigned to someone in IT today",
+     "outcome": "unmet",
+     "unmet_need": "editJiraIssue priority change returns generic 500 on repeated attempts; no way to find the IT queue owner/assignee by role (lookup 'finance' empty), so only an urgency comment could be posted",
+     "confidence": 0.8
+    },
+    {
+     "intent": "Speed up approval of ITSD-2210 by recording an approver note",
+     "outcome": "served",
+     "unmet_need": null,
+     "confidence": 0.7
+    }
+   ]
+  }
+ },
+ "markov_top_transitions": [
+  "W->W: success 0, fail 9",
+  "R->Q: success 3, fail 1",
+  "P->Q: success 0, fail 6",
+  "Z->W: success 0, fail 3",
+  "Q->Q: success 2, fail 13",
+  "Q->P: success 1, fail 8",
+  "Q->Z: success 3, fail 3",
+  "Q->END: success 1, fail 1",
+  "Q->W: success 0, fail 3",
+  "S->W: success 0, fail 2"
+ ],
+ "logit_weights": [
+  [
+   "writes",
+   -1.508189305109873
+  ],
+  [
+   "args added",
+   -1.3888199786586355
+  ],
+  [
+   "turns",
+   -1.3686387144525765
+  ],
+  [
+   "args removed",
+   -1.2426807685628678
+  ],
+  [
+   "last call failed/empty",
+   -0.6796231913163181
+  ],
+  [
+   "log calls",
+   0.6009150981420706
+  ],
+  [
+   "reformulations",
+   -0.515649013717208
+  ],
+  [
+   "empty",
+   0.4559001408477401
+  ],
+  [
+   "last turn no action",
+   0.2149545206170913
+  ],
+  [
+   "dropped filters",
+   0.08129243502180046
+  ],
+  [
+   "tool diversity",
+   0.058659217994724795
+  ],
+  [
+   "errors",
+   0.0
+  ]
+ ],
+ "labels": {
+  "act_e2f7bd308c": 1,
+  "act_e1f534a44f": 0,
+  "act_92e2b13679": 0,
+  "act_5e56e1e939": 1,
+  "act_5edd47947f": 1,
+  "act_2bc7f23a49": 0,
+  "act_60ab8ea388": 0,
+  "act_2a7d887e08": 0,
+  "act_0afae55386": 0,
+  "act_9f69654f04": 0,
+  "act_89f634d829": 1,
+  "act_c71087f1da": 0,
+  "act_8adf811cf5": 0,
+  "act_f6de661773": 0,
+  "act_3fed8e2d62": 0,
+  "act_86c7fc1cab": 1,
+  "act_556bd9a952": 1,
+  "act_12a76615f0": 0,
+  "act_97278080af": 0,
+  "act_f623205dee": 1,
+  "act_6dc6a3122c": 0,
+  "act_58a7f74aa6": 0,
+  "act_19cf5e3b1c": 1,
+  "act_d5d4518a78": 0,
+  "act_b505c71825": 1,
+  "act_57fda05dc3": 0,
+  "act_f30e1e9371": 0,
+  "act_c1466f3a58": 0,
+  "act_32e16788c1": 1,
+  "act_f7e339ecc6": 0,
+  "act_2a00b5f681": 0,
+  "act_1dc769fbfb": 0,
+  "act_237c7c3d29": 0,
+  "act_5054d5ee2a": 1,
+  "act_810d77bf9a": 0,
+  "act_3d5fa3fce2": 0,
+  "act_b4adb3ffaa": 1,
+  "act_824dcf436b": 0,
+  "act_7cadd6e491": 0,
+  "act_a1b2bcca54": 1,
+  "act_bb9343aa90": 1,
+  "act_af1cb40060": 0,
+  "act_6bbff7ac38": 1,
+  "act_288dce7f86": 0,
+  "act_b4204cb848": 0,
+  "act_52ca56daef": 0,
+  "act_12d29f756e": 0,
+  "act_0b59d47933": 0,
+  "act_4af0ce3a5d": 0,
+  "act_dd3971c5ab": 0,
+  "act_1f2825a865": 1,
+  "act_a505b20332": 0,
+  "act_0b56dc4770": 0,
+  "act_4193ffbddf": 1,
+  "act_4e5ae4edbd": 0,
+  "act_e5b9da5cc5": 0,
+  "act_33936d3109": 1,
+  "act_0c1f4f98a0": 0,
+  "act_226205bae1": 0,
+  "act_2bd3f484a1": 0,
+  "act_36bb8c91ce": 1,
+  "act_730dc2262b": 1,
+  "act_9e4fca598b": 1,
+  "act_55e45e57ce": 0,
+  "act_af5815ea4e": 0,
+  "act_804c3198f4": 0,
+  "act_b501597201": 0,
+  "act_be9709861f": 0,
+  "act_dd7df52865": 1,
+  "act_5aca03ef39": 0,
+  "act_8612db16cc": 0,
+  "act_b1d31539e0": 0,
+  "act_bca562dc69": 0,
+  "act_be2b2d4e06": 0,
+  "act_ef86d9035f": 1,
+  "act_3af3886013": 1,
+  "act_c14be2d475": 0,
+  "act_60904190c5": 0,
+  "act_9e660f2cea": 0,
+  "act_35a4aa6266": 0,
+  "act_fb3fac204b": 1,
+  "act_6b8d46d694": 0,
+  "act_82031ca695": 0,
+  "act_cd8c37371e": 0,
+  "act_499233177d": 1,
+  "act_5a203994a5": 0,
+  "act_7c7c4e6685": 0,
+  "act_c8fbeb42d8": 0,
+  "act_119ad651d4": 0,
+  "act_364f115699": 1,
+  "act_2dbaa336f5": 0,
+  "act_53aa249090": 0,
+  "act_8f44846405": 0,
+  "act_3274f4a9ec": 0,
+  "act_0e1905e10f": 0
+ },
+ "split": {
+  "act_e2f7bd308c": "dev",
+  "act_e1f534a44f": "dev",
+  "act_92e2b13679": "dev",
+  "act_5e56e1e939": "dev",
+  "act_5edd47947f": "dev",
+  "act_2bc7f23a49": "dev",
+  "act_60ab8ea388": "dev",
+  "act_2a7d887e08": "dev",
+  "act_0afae55386": "dev",
+  "act_9f69654f04": "dev",
+  "act_89f634d829": "dev",
+  "act_c71087f1da": "dev",
+  "act_8adf811cf5": "dev",
+  "act_f6de661773": "dev",
+  "act_3fed8e2d62": "dev",
+  "act_86c7fc1cab": "dev",
+  "act_556bd9a952": "dev",
+  "act_12a76615f0": "dev",
+  "act_97278080af": "dev",
+  "act_f623205dee": "dev",
+  "act_6dc6a3122c": "dev",
+  "act_58a7f74aa6": "dev",
+  "act_19cf5e3b1c": "dev",
+  "act_d5d4518a78": "dev",
+  "act_b505c71825": "dev",
+  "act_57fda05dc3": "dev",
+  "act_f30e1e9371": "dev",
+  "act_c1466f3a58": "dev",
+  "act_32e16788c1": "dev",
+  "act_f7e339ecc6": "dev",
+  "act_2a00b5f681": "dev",
+  "act_1dc769fbfb": "test",
+  "act_237c7c3d29": "test",
+  "act_5054d5ee2a": "test",
+  "act_810d77bf9a": "test",
+  "act_3d5fa3fce2": "test",
+  "act_b4adb3ffaa": "test",
+  "act_824dcf436b": "test",
+  "act_7cadd6e491": "test",
+  "act_a1b2bcca54": "test",
+  "act_bb9343aa90": "test",
+  "act_af1cb40060": "test",
+  "act_6bbff7ac38": "test",
+  "act_288dce7f86": "test",
+  "act_b4204cb848": "test",
+  "act_52ca56daef": "test",
+  "act_12d29f756e": "test",
+  "act_0b59d47933": "test",
+  "act_4af0ce3a5d": "test",
+  "act_dd3971c5ab": "test",
+  "act_1f2825a865": "test",
+  "act_a505b20332": "test",
+  "act_0b56dc4770": "test",
+  "act_4193ffbddf": "test",
+  "act_4e5ae4edbd": "test",
+  "act_e5b9da5cc5": "test",
+  "act_33936d3109": "test",
+  "act_0c1f4f98a0": "test",
+  "act_226205bae1": "test",
+  "act_2bd3f484a1": "test",
+  "act_36bb8c91ce": "test",
+  "act_730dc2262b": "test",
+  "act_9e4fca598b": "test",
+  "act_55e45e57ce": "test",
+  "act_af5815ea4e": "test",
+  "act_804c3198f4": "test",
+  "act_b501597201": "test",
+  "act_be9709861f": "test",
+  "act_dd7df52865": "test",
+  "act_5aca03ef39": "test",
+  "act_8612db16cc": "test",
+  "act_b1d31539e0": "test",
+  "act_bca562dc69": "test",
+  "act_be2b2d4e06": "test",
+  "act_ef86d9035f": "test",
+  "act_3af3886013": "test",
+  "act_c14be2d475": "test",
+  "act_60904190c5": "test",
+  "act_9e660f2cea": "test",
+  "act_35a4aa6266": "test",
+  "act_fb3fac204b": "test",
+  "act_6b8d46d694": "test",
+  "act_82031ca695": "test",
+  "act_cd8c37371e": "test",
+  "act_499233177d": "test",
+  "act_5a203994a5": "test",
+  "act_7c7c4e6685": "test",
+  "act_c8fbeb42d8": "test",
+  "act_119ad651d4": "test",
+  "act_364f115699": "test",
+  "act_2dbaa336f5": "test",
+  "act_53aa249090": "test",
+  "act_8f44846405": "test",
+  "act_3274f4a9ec": "test",
+  "act_0e1905e10f": "test"
+ }
+}

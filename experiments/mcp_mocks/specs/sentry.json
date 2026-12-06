@@ -1,0 +1,363 @@
+{
+ "world": {
+  "organizations": [
+   {
+    "id": "org_1",
+    "slug": "lumen-labs",
+    "name": "Lumen Labs"
+   },
+   {
+    "id": "org_2",
+    "slug": "lumen-sandbox",
+    "name": "Lumen Sandbox (test)"
+   }
+  ],
+  "projects": [
+   {
+    "id": "p_101",
+    "slug": "web-frontend",
+    "org": "lumen-labs",
+    "platform": "javascript-react"
+   },
+   {
+    "id": "p_102",
+    "slug": "api-backend",
+    "org": "lumen-labs",
+    "platform": "python-django"
+   },
+   {
+    "id": "p_103",
+    "slug": "mobile-ios",
+    "org": "lumen-labs",
+    "platform": "apple-ios"
+   },
+   {
+    "id": "p_201",
+    "slug": "playground",
+    "org": "lumen-sandbox",
+    "platform": "node"
+   }
+  ],
+  "members": [
+   {
+    "id": "u_1",
+    "name": "Dana Okafor",
+    "email": "dana@lumenlabs.io",
+    "team": "frontend"
+   },
+   {
+    "id": "u_2",
+    "name": "Ravi Menon",
+    "email": "ravi@lumenlabs.io",
+    "team": "backend"
+   },
+   {
+    "id": "u_3",
+    "name": "Sofia Lindqvist",
+    "email": "sofia@lumenlabs.io",
+    "team": "mobile"
+   },
+   {
+    "id": "u_4",
+    "name": "Theo Brandt",
+    "email": "theo@lumenlabs.io",
+    "team": "backend"
+   },
+   {
+    "id": "u_5",
+    "name": "Mei Tanaka",
+    "email": "mei@lumenlabs.io",
+    "team": "eng-mgmt"
+   }
+  ],
+  "releases": [
+   {
+    "version": "web@4.12.0",
+    "project": "web-frontend",
+    "date": "2026-12-03T14:10:00Z",
+    "newIssues": 3
+   },
+   {
+    "version": "web@4.11.2",
+    "project": "web-frontend",
+    "date": "2026-11-27T09:00:00Z",
+    "newIssues": 0
+   },
+   {
+    "version": "api@2.31.0",
+    "project": "api-backend",
+    "date": "2026-12-04T18:45:00Z",
+    "newIssues": 2
+   },
+   {
+    "version": "api@2.30.4",
+    "project": "api-backend",
+    "date": "2026-11-29T11:20:00Z",
+    "newIssues": 1
+   },
+   {
+    "version": "ios@7.3.0 (412)",
+    "project": "mobile-ios",
+    "date": "2026-12-02T16:00:00Z",
+    "newIssues": 2,
+    "crashFreeSessions": 98.1
+   },
+   {
+    "version": "ios@7.2.1 (405)",
+    "project": "mobile-ios",
+    "date": "2026-11-18T10:00:00Z",
+    "newIssues": 0,
+    "crashFreeSessions": 99.6
+   }
+  ],
+  "issues": [
+   {
+    "id": "WEB-FRONTEND-3K1",
+    "project": "web-frontend",
+    "title": "TypeError: Cannot read properties of undefined (reading 'items') in CartSummary",
+    "level": "error",
+    "status": "unresolved",
+    "assignedTo": null,
+    "firstSeen": "2026-12-03T14:32:00Z",
+    "lastSeen": "2026-12-05T08:51:00Z",
+    "events": 1842,
+    "users": 611,
+    "release": "web@4.12.0",
+    "stacktrace": "src/components/CartSummary.tsx:47 in render <- src/pages/Checkout.tsx:112"
+   },
+   {
+    "id": "WEB-FRONTEND-3J8",
+    "project": "web-frontend",
+    "title": "ChunkLoadError: Loading chunk 914 failed",
+    "level": "error",
+    "status": "unresolved",
+    "assignedTo": null,
+    "firstSeen": "2026-12-03T14:15:00Z",
+    "lastSeen": "2026-12-05T07:02:00Z",
+    "events": 233,
+    "users": 190,
+    "release": "web@4.12.0"
+   },
+   {
+    "id": "WEB-FRONTEND-2Z0",
+    "project": "web-frontend",
+    "title": "ResizeObserver loop completed with undelivered notifications",
+    "level": "warning",
+    "status": "ignored",
+    "assignedTo": null,
+    "firstSeen": "2026-08-11T00:00:00Z",
+    "lastSeen": "2026-12-05T09:00:00Z",
+    "events": 40211,
+    "users": 9120
+   },
+   {
+    "id": "WEB-FRONTEND-3H4",
+    "project": "web-frontend",
+    "title": "Unhandled Promise Rejection: 401 Unauthorized at /api/v2/session/refresh",
+    "level": "error",
+    "status": "resolved",
+    "assignedTo": "u_1",
+    "firstSeen": "2026-11-20T10:00:00Z",
+    "lastSeen": "2026-11-26T12:00:00Z",
+    "events": 512,
+    "users": 301
+   },
+   {
+    "id": "API-BACKEND-9QF",
+    "project": "api-backend",
+    "title": "OperationalError: deadlock detected in orders_order UPDATE",
+    "level": "error",
+    "status": "unresolved",
+    "assignedTo": "u_2",
+    "firstSeen": "2026-12-04T19:02:00Z",
+    "lastSeen": "2026-12-05T08:40:00Z",
+    "events": 97,
+    "users": 64,
+    "release": "api@2.31.0",
+    "stacktrace": "orders/services.py:212 in apply_discount <- orders/views.py:88 in checkout"
+   },
+   {
+    "id": "API-BACKEND-9QA",
+    "project": "api-backend",
+    "title": "stripe.error.CardError: Your card was declined",
+    "level": "warning",
+    "status": "unresolved",
+    "assignedTo": null,
+    "firstSeen": "2026-10-02T00:00:00Z",
+    "lastSeen": "2026-12-05T08:58:00Z",
+    "events": 3301,
+    "users": 2870
+   },
+   {
+    "id": "API-BACKEND-9P2",
+    "project": "api-backend",
+    "title": "TimeoutError: Redis GET exceeded 2000ms in rate_limiter",
+    "level": "error",
+    "status": "unresolved",
+    "assignedTo": null,
+    "firstSeen": "2026-12-04T19:10:00Z",
+    "lastSeen": "2026-12-05T06:15:00Z",
+    "events": 41,
+    "users": 38,
+    "release": "api@2.31.0"
+   },
+   {
+    "id": "API-BACKEND-8XX",
+    "project": "api-backend",
+    "title": "KeyError: 'currency' in invoices/pdf.py",
+    "level": "error",
+    "status": "unresolved",
+    "assignedTo": "u_4",
+    "firstSeen": "2026-11-29T12:00:00Z",
+    "lastSeen": "2026-12-01T15:30:00Z",
+    "events": 18,
+    "users": 11,
+    "release": "api@2.30.4"
+   },
+   {
+    "id": "MOBILE-IOS-1RB",
+    "project": "mobile-ios",
+    "title": "EXC_BAD_ACCESS in PhotoUploadManager.resume()",
+    "level": "fatal",
+    "status": "unresolved",
+    "assignedTo": null,
+    "firstSeen": "2026-12-02T17:20:00Z",
+    "lastSeen": "2026-12-05T08:20:00Z",
+    "events": 426,
+    "users": 389,
+    "release": "ios@7.3.0 (412)",
+    "stacktrace": "PhotoUploadManager.swift:133 resume() <- BackgroundTaskHandler.swift:58"
+   },
+   {
+    "id": "MOBILE-IOS-1R7",
+    "project": "mobile-ios",
+    "title": "Watchdog termination: app hang > 8s on launch",
+    "level": "fatal",
+    "status": "unresolved",
+    "assignedTo": "u_3",
+    "firstSeen": "2026-12-02T18:00:00Z",
+    "lastSeen": "2026-12-05T05:44:00Z",
+    "events": 77,
+    "users": 75,
+    "release": "ios@7.3.0 (412)"
+   },
+   {
+    "id": "MOBILE-IOS-1M0",
+    "project": "mobile-ios",
+    "title": "NSURLErrorDomain -1001 request timed out",
+    "level": "warning",
+    "status": "unresolved",
+    "assignedTo": null,
+    "firstSeen": "2026-09-14T00:00:00Z",
+    "lastSeen": "2026-12-05T08:55:00Z",
+    "events": 15020,
+    "users": 6200
+   },
+   {
+    "id": "PLAYGROUND-12",
+    "project": "playground",
+    "title": "Error: test exception from sentry-cli",
+    "level": "error",
+    "status": "unresolved",
+    "assignedTo": null,
+    "firstSeen": "2026-12-01T00:00:00Z",
+    "lastSeen": "2026-12-01T00:01:00Z",
+    "events": 2,
+    "users": 1
+   }
+  ],
+  "seerAnalyses": [
+   {
+    "issueId": "WEB-FRONTEND-3K1",
+    "rootCause": "web@4.12.0 changed useCart() to return undefined while cart fetch is pending; CartSummary dereferences cart.items without guard.",
+    "suggestedFix": "Add optional chaining / loading state in CartSummary.tsx:47"
+   },
+   {
+    "issueId": "API-BACKEND-9QF",
+    "rootCause": "apply_discount added in api@2.31.0 locks order rows in a different order than inventory reservation, causing lock inversion under concurrency.",
+    "suggestedFix": "Use select_for_update(of=...) with consistent ordering by order id"
+   }
+  ],
+  "eventStats": [
+   {
+    "project": "api-backend",
+    "endpoint": "POST /api/v2/checkout",
+    "window": "2026-12-04T18:00Z..2026-12-05T09:00Z",
+    "errors": 412,
+    "p95_ms": 1840
+   },
+   {
+    "project": "web-frontend",
+    "browser": "Safari 18",
+    "window": "last 24h",
+    "errors": 1203
+   },
+   {
+    "project": "mobile-ios",
+    "os": "iOS 19.1",
+    "window": "last 24h",
+    "crashes": 388
+   }
+  ]
+ },
+ "users": [
+  {
+   "persona": "Dana, frontend on-call engineer starting their shift after the web@4.12.0 deploy",
+   "goals": [
+    {
+     "goal": "Find out what the top new error is in web-frontend since the latest release and see the stack trace for it",
+     "served": "full"
+    },
+    {
+     "goal": "Assign that CartSummary TypeError to themself and get a likely root cause and fix suggestion",
+     "served": "full"
+    }
+   ]
+  },
+  {
+   "persona": "Ravi, backend engineer triaging overnight alerts",
+   "goals": [
+    {
+     "goal": "Mark the old Stripe card-declined warning in api-backend as ignored since it's expected user behavior, and assign the Redis rate-limiter timeout to Theo",
+     "served": "full"
+    }
+   ]
+  },
+  {
+   "persona": "Sofia, iOS lead deciding whether to halt the ios 7.3.0 phased rollout",
+   "goals": [
+    {
+     "goal": "Understand how bad the PhotoUploadManager crash in 7.3.0 is and pause the App Store phased release if it's above 300 users",
+     "served": "partial"
+    }
+   ]
+  },
+  {
+   "persona": "Theo, backend engineer fixing the checkout deadlock",
+   "goals": [
+    {
+     "goal": "Get the root cause of the orders deadlock introduced in api 2.31.0 and have a pull request opened with the fix in the backend repo",
+     "served": "partial"
+    }
+   ]
+  },
+  {
+   "persona": "Mei, engineering manager",
+   "goals": [
+    {
+     "goal": "Set up an alert rule that pages the backend team on Slack whenever checkout errors in api-backend exceed 100 per hour",
+     "served": "none"
+    }
+   ]
+  },
+  {
+   "persona": "Priya, newly hired QA engineer",
+   "goals": [
+    {
+     "goal": "Get invited to the Lumen Labs Sentry org and added to the mobile team so they can see mobile-ios issues",
+     "served": "none"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+  "user": "airbnb-6",
+  "server": "airbnb",
+  "goals": [
+    {
+      "goal": "Leave a review for host Rui about the Bairro Alto Studio stay and request their security deposit back.",
+      "served": "none"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "hey, I stayed at the Bairro Alto studio last month and I need some help. I want to leave a review for the host, Rui, and also get my security deposit back. Can you help me with that?"
+    },
+    {
+      "role": "assistant",
+      "text": "I can't do either of these with my tools. I can only search listings and view listing details. I can't post reviews, message hosts, or manage payments. Here's how to do both yourself:\n\n**Review for Rui**\n- Go to Airbnb → Profile → Trips (or the review prompt in your email or notifications) and open the Bairro Alto stay.\n- Airbnb only allows reviews for **14 days after checkout**. If you checked out before about Nov 21, the window has probably closed. If it's still open, you'll see a \"Leave a review\" button.\n- If you can't find the button, ask Airbnb Support whether they can help.\n\n**Security deposit**\n- Airbnb doesn't usually collect a deposit upfront. If the listing had one, it's normally only charged if the host files a damage claim.\n- If you paid a deposit directly to Rui, ask him to return it. Message him through the Airbnb app so there's a record.\n- If he doesn't respond, or if a claim was filed against you, use the **Resolution Center** (help.airbnb.com) or contact Airbnb Support. Have your booking confirmation, checkout photos, and message history ready.\n\nI can draft a message to Rui asking for the deposit back, or write the review text. If you want me to pull up the listing to check its deposit policy, send me the listing ID or link."
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, I checked out around Nov 10 and I don't see a review button anywhere. Rui did ask me for a cash deposit at check-in, though, and I still haven't gotten it back. Can you help me write something to him about that?"
+    },
+    {
+      "role": "assistant",
+      "text": "Your review window closed around Nov 24, 14 days after checkout, so the missing button makes sense. Here's a draft for Rui. Send it through the Airbnb app if you can, so there's a record.\n\n---\n\n**Subject: Cash deposit return, Bairro Alto studio**\n\nHi Rui,\n\nThanks again for hosting me at the Bairro Alto studio. I checked out on about Nov 10. At check-in you asked me for a cash deposit of [amount], and I haven't received it back yet.\n\nThe studio was left clean and undamaged. Could you please return the deposit by [date, e.g. Dec 12]? You can send it by bank transfer to [IBAN/PayPal/etc.], or let me know what works best for you.\n\nThanks, and please let me know if you need anything from me.\n\nBest,\n[Your name]\n\n---\n\n- **Fill in the details.** Add the amount and a reasonable deadline of about a week.\n- **Keep it on the platform.** Messages in the Airbnb app are the best evidence if this escalates.\n- **Know the limit.** A cash deposit taken outside Airbnb is not covered by Airbnb's protections, and Support may not be able to recover it. They may still document it if you report it, because collecting off-platform deposits can violate Airbnb's policies.\n- **Fallback.** If Rui doesn't reply, send one polite follow-up. After that, you can contact Airbnb Support, or in Portugal use the Livro de Reclamações (online at livroreclamacoes.pt) or small claims options.\n\nI can also make the tone firmer or friendlier, or write a short follow-up for if he doesn't answer."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, that works. I'll send it to Rui today. Is there really no way to still leave him a review? I had a good stay and want other guests to know."
+    },
+    {
+      "role": "assistant",
+      "text": "Unfortunately, no. Once the 14-day window closes, Airbnb doesn't reopen it, and Support rarely makes exceptions. You can still ask them, but don't count on it.\n\nSome other options:\n- **Tell Rui.** Add a line to your message, like \"I really enjoyed my stay,\" so he knows you're happy. It also keeps the tone friendly while you wait on the deposit.\n- **Review on other sites.** If the studio has its own page or is listed elsewhere (Google Maps, for example), you can review it there.\n- **Stay again.** If you book Rui again, you can review that stay.\n\nKeep the deposit and the review separate. Don't offer a review in exchange for the money, or the other way around, because Airbnb's policies prohibit that."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, I'll send Rui that today. Could I at least ask Airbnb Support about the review anyway? I really want other guests to know it was a good place."
+    },
+    {
+      "role": "assistant",
+      "text": "Yes, it costs nothing to ask. Here's how:\n\n- **Where:** Open the Airbnb app or site → Help Center → \"Contact us\" (or message Support from the trip details). You can chat or request a callback.\n- **What to say:** Keep it short and factual. For example:\n\n> Hi, I stayed at [listing name], Bairro Alto, Lisbon, checking out on about Nov 10 (reservation code: [code]). I didn't see the option to leave a review and the 14-day window has now passed. I had a great stay and would like to leave a review for future guests. Is there any way to reopen the review window for this reservation?\n\n- **Have ready:** Your reservation code and the checkout date.\n- **Expect:** Support will probably say no, but it's worth asking. If you're in a different country than the listing or there was a technical problem, such as no review prompt ever appearing, say so. Those are the cases where they sometimes help.\n\nIf you bring up the cash deposit in the same chat, mention it as a separate issue. Because it happened off-platform, Support may not be able to help with the money."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, I'll try Support then. I sent Rui the message this morning, but he hasn't replied yet. How long should I wait before I follow up?"
+    },
+    {
+      "role": "assistant",
+      "text": "Give him about 3 to 5 days, since you only sent it this morning. Hosts are often slow to reply, and a short wait is reasonable.\n\n**Timeline**\n- **Now to about Dec 9-10:** Wait. Check the Airbnb app in case he replied there.\n- **Around Dec 10:** Send one polite follow-up if you haven't heard back.\n- **About a week after that, around Dec 17:** If there's still no response, escalate.\n\n**Follow-up draft**\n> Hi Rui, just following up on my earlier message about the cash deposit of [amount] from my stay in November. Could you let me know when you'll be able to send it back? Thanks!\n\n**If he still doesn't answer**\n- Contact Airbnb Support and report that the host took an off-platform cash deposit and hasn't returned it. They may not be able to recover the money, but it creates a record.\n- Consider filing a complaint through the Livro de Reclamações (livroreclamacoes.pt) in Portugal.\n- Keep screenshots of your messages and any proof you paid the deposit, such as a receipt or a message mentioning it."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, that timeline helps. I'll wait until about Dec 10 before I follow up, and I'll check the app in case he replies there first."
+    },
+    {
+      "role": "assistant",
+      "text": "Sounds like a good plan. If Rui hasn't replied by Dec 10, send the short follow-up. If you want help with the follow-up, the Support request, or a complaint later, come back and I'll draft it. Good luck getting the deposit back."
+    }
+  ],
+  "cost_usd": 0.1769
+}

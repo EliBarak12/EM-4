@@ -1,0 +1,49 @@
+{
+  "user": "slack-6",
+  "server": "slack",
+  "goals": [
+    {
+      "goal": "Set my Slack status to 'OOO Dec 19 - Jan 2' with a palm tree emoji and pause notifications until I'm back.",
+      "served": "none"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I'm heading out on PTO now that the INC-2291 postmortem is done. Can you set my Slack status to \"OOO Dec 19 - Jan 2\" with a palm tree emoji?"
+    },
+    {
+      "role": "assistant",
+      "text": "I can't set your Slack status. The Slack tools I have can read messages, search, post, reply and add reactions. None of them can update a profile or status.\n\nYou can set it yourself in a few steps:\n1. Click your profile picture in Slack.\n2. Choose **Update your status**.\n3. Type \"OOO Dec 19 - Jan 2\" and pick the 🌴 palm tree emoji (`:palm_tree:`).\n4. Set \"Clear after\" to a custom date of Jan 2 so it clears itself.\n\nIf you'd like, I can post a heads-up in a channel such as your team's, saying you'll be out Dec 19 - Jan 2. I won't post anything until you approve the wording. Enjoy the time off!"
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, that's helpful. I'd rather not do the status by hand, though, so could you just post the heads-up in the team channel for me? Use wording like \"Heads up, I'm out Dec 19 - Jan 2 on PTO. Ping me after Jan 2 for anything non-urgent.\" Show me the exact text before you send it."
+    },
+    {
+      "role": "assistant",
+      "text": "None of the channels is named as your team's. The closest match is **#eng-leads** (C102ELD), the eng managers and tech leads sync with 6 members. Since you just finished an incident postmortem, I'm guessing that's your team.\n\nThis is the exact text I'd post:\n\n> Heads up, I'm out Dec 19 - Jan 2 on PTO. Ping me after Jan 2 for anything non-urgent.\n\nShould I send it to #eng-leads? If you meant a different channel, such as #general or #incidents, tell me which one. I'll post once you confirm."
+    },
+    {
+      "role": "customer",
+      "text": "Yep, #eng-leads is the right one. Go ahead and post it."
+    },
+    {
+      "role": "assistant",
+      "text": "I posted the message in #eng-leads:\n\n> Heads up, I'm out Dec 19 - Jan 2 on PTO. Ping me after Jan 2 for anything non-urgent.\n\nEnjoy your PTO!"
+    },
+    {
+      "role": "customer",
+      "text": "Thanks for posting that. Can you at least pause my Slack notifications until Jan 2? I don't want pings over the break."
+    },
+    {
+      "role": "assistant",
+      "text": "I can't do that either. My Slack tools can't change notification settings or Do Not Disturb. You'll need to set it yourself:\n\n1. Click your profile picture and choose **Pause notifications**.\n2. Pick **Custom**, or go through **Preferences → Notifications → Notification schedule**, and set the end to Jan 2.\n\nOne caveat is that Slack's pause option usually only goes up to a set number of days or \"Tomorrow\" or \"Next week\". If it won't reach Jan 2, set a notification schedule instead. Turn off all days, or set your working hours to exclude the break. You can also mute individual channels like #eng-leads.\n\nSlack also lets you schedule the pause to start at a specific time, so you can set it up now and it will kick in when your PTO begins."
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, fine, I'll set the status and the notification schedule myself. Thanks for posting in #eng-leads, that's one less thing to think about."
+    }
+  ],
+  "cost_usd": 0.0778
+}

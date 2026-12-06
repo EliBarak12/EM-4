@@ -1,0 +1,49 @@
+{
+  "user": "brave-5",
+  "server": "brave",
+  "goals": [
+    {
+      "goal": "Set a reminder for Dec 26 to put the trash out because Thursday pickup shifts to Friday",
+      "served": "none"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, can you set a reminder for me on December 26th? I need to put the trash out that day since pickup is moving to Friday for the holidays."
+    },
+    {
+      "role": "assistant",
+      "text": "I can't set reminders. I only have web search here, with no calendar or reminder access.\n\nAlso, December 26, 2026 is a Saturday. The Friday that week is December 25. Check which date your pickup notice gives, so you don't put the trash out a day late.\n\nOn your phone, you could say \"Remind me to put the trash out on December 25 at 7pm\" to Siri or Google Assistant. I can also draft the text for a calendar event if you want."
+    },
+    {
+      "role": "customer",
+      "text": "Hmm, I'm pretty sure it's the 26th, not the 25th. The city notice says the Thursday pickup moves to Friday for the holidays. Can you just draft the calendar event text for the 26th?"
+    },
+    {
+      "role": "assistant",
+      "text": "Here's the event text for the 26th:\n\n**Title:** Put the trash out (holiday pickup)\n**Date:** Saturday, December 26, 2026\n**Time:** 7:00 PM the evening before, or 7:00 AM that morning\n**Notes:** The city notice says Thursday pickup moves to Friday for the holidays. Put the bins out before collection.\n\nThe 26th is a Saturday, though, and the notice says Friday. If pickup really is Friday, that's December 25. If the notice gives a specific date, go by that. If you'd rather be safe, I can draft a second event for the 25th."
+    },
+    {
+      "role": "customer",
+      "text": "Perfect, thanks. I'll copy that into my phone calendar for the 26th. Oh, and the notice does say Friday, so I'll double-check the pickup date before the holiday week."
+    },
+    {
+      "role": "assistant",
+      "text": "You're welcome. Checking the notice before the holiday week is a good plan. If it says Friday, that's December 25, so you may want to move the event up a day."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, that helps. I just looked at the notice again, and it actually says Friday the 26th, so I'll keep the reminder on the 26th. Would it be better to set it for the night before?"
+    },
+    {
+      "role": "assistant",
+      "text": "Yes, the night before is better. Set it for about 7–8 PM, so the bins are out before an early pickup and you don't have to rely on remembering in the morning.\n\nOne catch: in 2026, December 26 falls on a Saturday, and Friday is the 25th. So \"Friday the 26th\" doesn't match this year's calendar. The notice may have a typo, or it may be for a different year. Before you rely on it, check the date on the city's website or call them.\n\nIf it turns out to be Friday the 25th, the night-before reminder would be Thursday the 24th at about 7 PM."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, I'll keep the reminder on the 26th and set it for the night before, just to be safe. I'll call the city tomorrow to confirm the pickup date. Thanks for the help!"
+    }
+  ],
+  "cost_usd": 0.0707
+}

@@ -1,0 +1,45 @@
+{
+  "user": "linear-1",
+  "server": "linear",
+  "goals": [
+    {
+      "goal": "Find the urgent Web bugs in the Checkout Revamp project that nobody owns yet (WEB-204 and WEB-207), assign them to Dana Okafor, and move WEB-207 out of Triage into Todo.",
+      "served": "full"
+    },
+    {
+      "goal": "Then check where WEB-212 (idempotency keys) stands since it's past its due date, and leave a comment asking Leo for an ETA on the review.",
+      "served": "full"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, happy Friday! Wrapping up Cycle 48 and trying to make sure nothing urgent is slipping. Can you check the Checkout Revamp project for any unowned urgent Web bugs? I think WEB-204 and WEB-207 might be sitting there with nobody on them."
+    },
+    {
+      "role": "assistant",
+      "text": "You're right. Both are unassigned urgent (P1) Web bugs in Checkout Revamp, and both are in Cycle 48:\n\n- **WEB-204: Promo code field accepts expired codes**\n  - Todo, labelled Bug and Regression, due Mon 12/08.\n  - A comment from yesterday says it's costing real money on the holiday promo.\n- **WEB-207: Order total shows $0.00 when tax lookup times out**\n  - Still in Triage, labelled Bug and Customer Request, no due date.\n  - Tom Haddad reproduced it on staging when tax service latency is over 3s. Northwind has reported it twice.\n\nThe other four issues in the project all have owners, and none of them is urgent.\n\nI can assign owners, set a due date on WEB-207, or move it out of Triage if you tell me who should take them. Dana Okafor and Leo Brandt are the other people working in the project."
+    },
+    {
+      "role": "customer",
+      "text": "Nice, thanks for the rundown. Yeah, let's get WEB-204 and WEB-207 owned before we close out. Can you assign both to Dana Okafor and move WEB-207 from Triage into Todo?"
+    },
+    {
+      "role": "assistant",
+      "text": "Both issues are now assigned to Dana Okafor:\n\n- **WEB-204** is assigned to Dana. It's still in Todo and due 12/08.\n- **WEB-207** is assigned to Dana and moved from Triage to Todo. It still has no due date.\n\nDana now has four issues in Cycle 48, including WEB-221, which is due today. Two of them are P1. You may want to check she has the capacity, or set a due date on WEB-207."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, that's perfect. Next, can you check where WEB-212 (idempotency keys) stands? It's past due, and I want to leave Leo a comment asking for an ETA on the review."
+    },
+    {
+      "role": "assistant",
+      "text": "WEB-212 is In Review, assigned to Leo, and was due yesterday (12/04). Leo's last update was on 12/01: PR #1482 is up and waiting on review from payments. Nobody has commented since, so the review looks stalled.\n\nI posted a comment on WEB-212 asking Leo for an ETA on the review. It also offers to help find a reviewer if payments hasn't picked it up. Leo isn't @-mentioned, so he may not get a notification. You might want to ping him directly."
+    },
+    {
+      "role": "customer",
+      "text": "Perfect, thanks. I'll ping Leo directly since he might not get the notification. Have a good weekend!"
+    }
+  ],
+  "cost_usd": 0.1067
+}

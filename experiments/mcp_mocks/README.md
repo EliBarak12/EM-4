@@ -112,3 +112,114 @@ In practice, per server:
 
 Limits: one run, small n, mocks, and Claude models act as users, assistant and judge. Treat the numbers as
 direction, not precision.
+
+---
+
+# Experiment 3: research formulas × 15 MCP servers
+
+**Goal:** take the published formulas for "what did the user want, and did they get it", run them on many real MCP
+server roles, and see which ones still work when all you have is the server's own log.
+
+## What was added
+- **11 more mocked servers** with the tool names and parameters of real MCP servers:
+  GitHub, Slack, Stripe, Postgres, Filesystem, Linear, Google Calendar, Sentry, Brave Search, Airbnb,
+  Atlassian (Jira + Confluence). See `specs/catalog.py`.
+- **An LLM backend** (`sim_server.py`). Each server answers from a fixed fake world (`specs/<server>.json`), and each
+  caller sees the effects of their own earlier writes. Capture is still the same one-line middleware.
+- **66 more hidden-goal users** (`scenarios_v2.py`), generated per server: 2 fully servable, 2 partly, 2 not at all.
+  That makes **97 users on 15 servers** in total, **664 tool calls**. Agent cost: $3.29 + $12.30.
+- **Honest split:**
+  - DEV = the 4 hand-built mocks (31 users with calls). Statistical models are trained here.
+  - TEST = the 11 new servers (64 users with calls). These servers were never seen during training.
+- **Timing:** gaps are now measured as idle time with server latency removed. The LLM backend takes about 10 s per call.
+
+## Formulas tested (`formulas.py`)
+
+| Id | Source | Idea, mapped to MCP logs |
+|---|---|---|
+| F1 | Hassan, Jones & Klinkner, WSDM 2010, "Beyond DCG" | Markov chain over actions, one chain for success and one for failure. Alphabet: S, Q=search, R=read, W=write, E=error, Z=empty, P=user wrote again, END. Predict by likelihood ratio. |
+| F2 | Hassan, White, Dumais & Wang, WSDM 2014, "Struggling or Exploring?" | Struggle features: reformulations (args added/removed/changed), errors, empty results, turns, writes, dead end. Logistic regression. |
+| F3 | Good vs bad abandonment (Microsoft Research line of work) | A session that ends without an action counts as "good" if the last turn was short, clean and returned an answer. |
+| M5 | Ramírez & Geffner, AAAI 2010, goal recognition | Per-user LLM. Lists candidate goals (including off-catalog ones), then scores P(calls \| G)·P(G). |
+| M6 | Anthropic Clio | All users of one server in one pass; clusters of unmet demand. |
+| M7 | Baker, Saxe & Tenenbaum, Cognition 2009, inverse planning, with a **population prior** | Candidates and P(G) come from M6's population pass. For each candidate, the LLM scores how likely a rational assistant pursuing G is to produce this exact trace. |
+
+## Results (`runs/results_all.md`)
+
+Intent recovery, scored by a blind judge against what really happened:
+
+| Method | DEV intent (0-2) | DEV specific need | TEST intent | TEST specific need | TEST unmet need named |
+|---|---|---|---|---|---|
+| M2 (args, no results) | 1.31 | 34% | 1.41 | 41% | 41% |
+| M4 (args + results) | 1.47 | 47% | 1.44 | 45% | 45% |
+| **M5 goal recognition** | **1.47** | **50%** | **1.57** | **57%** | **55%** |
+| M6 population (Clio) | 1.34 | 38% | 1.51 | 51% | 53% |
+| M7 inverse planning + population prior | 1.41 | 44% | 1.48 | 48% | 53% |
+
+Was the user fully served? (user level, 17 of 64 test users fully served, so balanced accuracy is the fair number):
+
+| Method | DEV balanced acc | TEST balanced acc |
+|---|---|---|
+| F1 Markov (Hassan 2010) | 70% | **51%** |
+| F2 struggle logit (Hassan 2014) | 65% | **51%** |
+| F3 abandonment rule | 50% | 52% |
+| F1 / F2 leave-one-server-out | 33% / 50% | 44% / 50% |
+| M4 | 61% | 61% |
+| **M5** | 66% | **71%** |
+| M6 | 70% | 59% |
+| M7 | 73% | 57% |
+| Majority vote M5+M6+M7 / M5+M7+F2 | 70% / 73% | 58% / 62% |
+
+## Findings
+
+1. **The classic behaviour formulas don't transfer across servers.**
+   - The Markov success model and the struggle classifier reach 65-70% on the servers they were trained on, and
+     **chance (51%) on new servers**.
+   - Abstract action patterns (search, read, write, error) mean different things on Stripe than on Slack.
+   - Web-search research could learn them because one product had millions of sessions. An MCP analytics product
+     would have to learn them **per server, with volume**.
+2. **The search-era signals flip sign for agents.**
+   - Many writes predict *failure*: W→W appears 0 times in served sessions and 9 times in failed ones. In
+     F2, more writes and more added or removed arguments also go with failure.
+   - A human who acts has usually succeeded. An agent writes again when it is **working around** a missing capability
+     (double bookings, label-then-trash, a second draft).
+   - Repeated searches (Q→Q, 2 vs 13) and a new user turn followed by a search (P→Q, 0 vs 6) also mean struggle, as in
+     the web-search papers.
+3. **Per-user goal recognition (M5) is the best and most robust method.** It came out first on new servers for both
+   intent (57% specific need, 55% unmet need named) and outcome (71% balanced accuracy). The gain comes from reading
+   arguments and results under a "which goals, including off-catalog ones, explain this trace?" frame.
+4. **A population prior only helps when there is a real population.**
+   - M7 and M6 beat M5 on outcome on DEV, which had 8 users per server.
+   - They lost on TEST, which had 6 users per server. The prior is built from a few noisy M6 guesses, and those errors
+     spread to every user.
+   - This matches the vendor tools, which need ≥100 traces before they cluster. **Use per-user M5 first; switch to
+     population priors once a server has hundreds of sessions.**
+5. **Arguments help, but free text matters less than I claimed in Experiment 2.**
+   - Arguments alone (M2) already reach 41% specific need on new servers.
+   - The share of free-text arguments per server correlates only weakly with recoverability (r = 0.31 for M2, 0.23 for
+     M5).
+   - Postgres (100% SQL) is not the easiest server. Airbnb and Stripe (structured arguments, many unservable needs
+     such as booking, reviews and disputes) are the hardest.
+6. **"Partly served" is the hard case and the common one.** 43 of 77 test goals really ended partial. Intent on those
+   is 1.44 (M5), against 1.85 when served. The assistant gets the user something close enough, so the gap only shows
+   in the details.
+7. **Invisible demand:** 2 of 66 test users made **zero** calls ("remind me Dec 26" on Brave; "leave a review and get my
+   deposit back" on Airbnb). The assistant knew from the catalog that it couldn't help. Across both experiments, 3 of
+   97 users were invisible to any server-side method.
+
+## Recommendation
+1. **Ship M5** (per-user goal recognition over arguments, results and signals) as the default.
+2. **Use statistical models only per server, once there is volume.** Use agent-aware features: many writes =
+   workaround; repeated search after a new user turn = struggle.
+3. **Turn on population priors (M6/M7) only above a few hundred sessions per server.**
+
+**Sources**
+- Hassan, Jones & Klinkner, ["Beyond DCG: User Behavior as a Predictor of a Successful Search"](https://www.microsoft.com/en-us/research/publication/beyond-dcg-user-behavior-predictor-successful-search/) (WSDM 2010)
+- Hassan, White, Dumais & Wang, ["Struggling or Exploring? Disambiguating Long Search Sessions"](https://microsoft.com/en-us/research/wp-content/uploads/2016/02/HassanWSDM14.pdf) (WSDM 2014)
+- Good abandonment: ["Detecting Good Abandonment in Mobile Search"](https://www.microsoft.com/en-us/research/?p=387131); ["Leaving So Soon?"](https://www.microsoft.com/en-us/research/?p=273555)
+- Baker, Saxe & Tenenbaum, ["Action understanding as inverse planning"](https://dspace.mit.edu/bitstream/1721.1/60852/1/Saxe_Action%20understanding.pdf) (Cognition 2009)
+- [Trajectory2Task](https://aclanthology.org/2026.acl-long.2037/) (ACL 2026): infeasible intents are the hardest category for tool agents
+- Clustering by intent and vendor minimums: [DEV guide 2026](https://dev.to/shubhampalriwala/how-to-cluster-ai-chatbot-conversations-by-user-intent-and-which-tools-do-it-2026-o41)
+
+**Limits:** one run, small n per server, an LLM-simulated backend, and Claude models as users, assistant, backend and
+judge. Treat the numbers as direction, not precision.

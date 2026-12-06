@@ -1,0 +1,370 @@
+{
+ "world": {
+  "owner": {
+   "name": "Dana Okafor",
+   "tz": "America/New_York",
+   "role": "independent strategy consultant"
+  },
+  "calendars": [
+   {
+    "id": "cal_work",
+    "name": "Work – Okafor Advisory",
+    "primary": true,
+    "accessRole": "owner"
+   },
+   {
+    "id": "cal_personal",
+    "name": "Personal",
+    "accessRole": "owner"
+   },
+   {
+    "id": "cal_family",
+    "name": "Family",
+    "accessRole": "writer",
+    "sharedWith": [
+     "sam.okafor@example.com"
+    ]
+   },
+   {
+    "id": "cal_holidays",
+    "name": "US Holidays",
+    "accessRole": "reader"
+   }
+  ],
+  "events": [
+   {
+    "id": "ev_w01",
+    "cal": "cal_work",
+    "summary": "Kickoff – Brightline Logistics supply-chain review",
+    "start": "2026-12-07T10:00",
+    "end": "2026-12-07T11:30",
+    "location": "Zoom",
+    "attendees": [
+     "priya.n@brightline.example",
+     "dana@okaforadvisory.example"
+    ],
+    "status": "confirmed"
+   },
+   {
+    "id": "ev_w02",
+    "cal": "cal_work",
+    "summary": "Halvorsen Foods – weekly status",
+    "start": "2026-12-08T14:00",
+    "end": "2026-12-08T14:45",
+    "recurrence": "RRULE:FREQ=WEEKLY;BYDAY=TU",
+    "attendees": [
+     "erik.h@halvorsenfoods.example"
+    ],
+    "status": "confirmed"
+   },
+   {
+    "id": "ev_w03",
+    "cal": "cal_work",
+    "summary": "Brightline – stakeholder interviews (block)",
+    "start": "2026-12-09T09:00",
+    "end": "2026-12-09T12:00",
+    "location": "Brightline HQ, 400 Harbor St, Newark",
+    "status": "tentative"
+   },
+   {
+    "id": "ev_w04",
+    "cal": "cal_work",
+    "summary": "Invoice review w/ accountant (Mel Ruiz)",
+    "start": "2026-12-10T16:00",
+    "end": "2026-12-10T16:30",
+    "attendees": [
+     "mel@ruizcpa.example"
+    ],
+    "description": "Q4 invoices: Brightline $18,500 (INV-2026-041, unpaid), Halvorsen $9,200 (INV-2026-038, paid)",
+    "status": "confirmed"
+   },
+   {
+    "id": "ev_w05",
+    "cal": "cal_work",
+    "summary": "Halvorsen Foods – final readout",
+    "start": "2026-12-11T13:00",
+    "end": "2026-12-11T15:00",
+    "location": "Halvorsen Foods, Conf Rm B",
+    "attendees": [
+     "erik.h@halvorsenfoods.example",
+     "lena.m@halvorsenfoods.example"
+    ],
+    "status": "confirmed"
+   },
+   {
+    "id": "ev_w06",
+    "cal": "cal_work",
+    "summary": "Coffee – Marcus Tate (referral intro)",
+    "start": "2026-12-08T08:30",
+    "end": "2026-12-08T09:15",
+    "location": "Blue Door Café",
+    "status": "confirmed"
+   },
+   {
+    "id": "ev_w07",
+    "cal": "cal_work",
+    "summary": "Flight EWR→ORD UA 1142",
+    "start": "2026-12-14T07:05",
+    "end": "2026-12-14T08:40",
+    "description": "Conf# K7PQ2M",
+    "status": "confirmed"
+   },
+   {
+    "id": "ev_w08",
+    "cal": "cal_work",
+    "summary": "Corvid Health – workshop day",
+    "start": "2026-12-14T11:00",
+    "end": "2026-12-14T17:00",
+    "location": "Corvid Health, Chicago",
+    "attendees": [
+     "j.bauer@corvidhealth.example"
+    ],
+    "status": "confirmed"
+   },
+   {
+    "id": "ev_w09",
+    "cal": "cal_work",
+    "summary": "Flight ORD→EWR UA 2210",
+    "start": "2026-12-15T18:30",
+    "end": "2026-12-15T21:45",
+    "status": "confirmed"
+   },
+   {
+    "id": "ev_w10",
+    "cal": "cal_work",
+    "summary": "Proposal deadline – Corvid phase 2",
+    "start": "2026-12-18",
+    "end": "2026-12-19",
+    "allDay": true,
+    "status": "confirmed"
+   },
+   {
+    "id": "ev_w11",
+    "cal": "cal_work",
+    "summary": "Brightline – interim findings",
+    "start": "2026-12-16T10:00",
+    "end": "2026-12-16T11:00",
+    "attendees": [
+     "priya.n@brightline.example",
+     "tom.k@brightline.example"
+    ],
+    "status": "confirmed"
+   },
+   {
+    "id": "ev_w12",
+    "cal": "cal_work",
+    "summary": "Old: Halvorsen scoping (cancelled)",
+    "start": "2026-12-04T15:00",
+    "end": "2026-12-04T16:00",
+    "status": "cancelled"
+   },
+   {
+    "id": "ev_w13",
+    "cal": "cal_work",
+    "summary": "Focus time",
+    "start": "2026-12-09T13:00",
+    "end": "2026-12-09T16:00",
+    "status": "confirmed",
+    "transparency": "opaque"
+   },
+   {
+    "id": "ev_p01",
+    "cal": "cal_personal",
+    "summary": "Dentist – Dr. Lindqvist",
+    "start": "2026-12-10T08:00",
+    "end": "2026-12-10T09:00",
+    "location": "22 Elm Ave",
+    "status": "confirmed"
+   },
+   {
+    "id": "ev_p02",
+    "cal": "cal_personal",
+    "summary": "Gym – spin class",
+    "start": "2026-12-08T18:00",
+    "end": "2026-12-08T19:00",
+    "recurrence": "RRULE:FREQ=WEEKLY;BYDAY=TU,TH",
+    "status": "confirmed"
+   },
+   {
+    "id": "ev_p03",
+    "cal": "cal_personal",
+    "summary": "Car service – Subaru 30k",
+    "start": "2026-12-12T09:00",
+    "end": "2026-12-12T11:00",
+    "location": "Route 9 Subaru",
+    "status": "confirmed"
+   },
+   {
+    "id": "ev_p04",
+    "cal": "cal_personal",
+    "summary": "Book club – 'The Overstory'",
+    "start": "2026-12-17T19:30",
+    "end": "2026-12-17T21:00",
+    "location": "Rachel's place",
+    "status": "tentative"
+   },
+   {
+    "id": "ev_p05",
+    "cal": "cal_personal",
+    "summary": "Renew passport – appt",
+    "start": "2026-12-21T10:00",
+    "end": "2026-12-21T10:30",
+    "location": "Post Office, Main St",
+    "status": "confirmed"
+   },
+   {
+    "id": "ev_f01",
+    "cal": "cal_family",
+    "summary": "Maya – winter recital",
+    "start": "2026-12-11T18:00",
+    "end": "2026-12-11T19:30",
+    "location": "Lincoln Elementary auditorium",
+    "status": "confirmed"
+   },
+   {
+    "id": "ev_f02",
+    "cal": "cal_family",
+    "summary": "Leo – soccer practice",
+    "start": "2026-12-09T16:30",
+    "end": "2026-12-09T17:45",
+    "recurrence": "RRULE:FREQ=WEEKLY;BYDAY=MO,WE",
+    "location": "Riverside Fields",
+    "status": "confirmed"
+   },
+   {
+    "id": "ev_f03",
+    "cal": "cal_family",
+    "summary": "School half day – early pickup 12:30",
+    "start": "2026-12-16",
+    "end": "2026-12-17",
+    "allDay": true,
+    "status": "confirmed"
+   },
+   {
+    "id": "ev_f04",
+    "cal": "cal_family",
+    "summary": "Dinner at Grandma Ada's",
+    "start": "2026-12-13T17:00",
+    "end": "2026-12-13T20:00",
+    "location": "14 Birch Ln, Montclair",
+    "status": "confirmed"
+   },
+   {
+    "id": "ev_f05",
+    "cal": "cal_family",
+    "summary": "Family trip – Vermont",
+    "start": "2026-12-26",
+    "end": "2026-12-30",
+    "allDay": true,
+    "location": "Stowe, VT",
+    "status": "confirmed"
+   },
+   {
+    "id": "ev_f06",
+    "cal": "cal_family",
+    "summary": "Sam – late shift",
+    "start": "2026-12-14T15:00",
+    "end": "2026-12-14T23:00",
+    "status": "confirmed"
+   },
+   {
+    "id": "ev_h01",
+    "cal": "cal_holidays",
+    "summary": "Christmas Day",
+    "start": "2026-12-25",
+    "end": "2026-12-26",
+    "allDay": true
+   },
+   {
+    "id": "ev_h02",
+    "cal": "cal_holidays",
+    "summary": "New Year's Day",
+    "start": "2027-01-01",
+    "end": "2027-01-02",
+    "allDay": true
+   }
+  ],
+  "contacts_in_events": [
+   {
+    "email": "priya.n@brightline.example",
+    "name": "Priya Natarajan",
+    "org": "Brightline Logistics"
+   },
+   {
+    "email": "erik.h@halvorsenfoods.example",
+    "name": "Erik Halvorsen",
+    "org": "Halvorsen Foods"
+   },
+   {
+    "email": "j.bauer@corvidhealth.example",
+    "name": "Jonas Bauer",
+    "org": "Corvid Health"
+   },
+   {
+    "email": "mel@ruizcpa.example",
+    "name": "Mel Ruiz",
+    "org": "Ruiz CPA"
+   }
+  ]
+ },
+ "users": [
+  {
+   "persona": "Dana Okafor, the consultant, between client calls on Friday",
+   "goals": [
+    {
+     "goal": "Find a free 60-minute slot next week (Dec 7–11) when I'm clear on both my work and family calendars, and book a 'Brightline – data request follow-up' with Priya Natarajan there.",
+     "served": "full"
+    },
+    {
+     "goal": "Then move the Halvorsen weekly status on Tue Dec 8 to Wednesday Dec 9 at 10:00 for this week only, since the interview block is tentative and Erik asked to shift.",
+     "served": "full"
+    }
+   ]
+  },
+  {
+   "persona": "Sam Okafor, Dana's spouse who co-manages the shared Family calendar",
+   "goals": [
+    {
+     "goal": "Add Leo's holiday party on Dec 18 from 15:00–17:00 at Lincoln Elementary to the family calendar, and tell me if Dana has anything on that afternoon.",
+     "served": "full"
+    }
+   ]
+  },
+  {
+   "persona": "Dana preparing for the Chicago trip with Corvid Health",
+   "goals": [
+    {
+     "goal": "Check my flight UA 1142 on Dec 14 is still on time and get me checked in, then confirm I'll make the 11:00 workshop.",
+     "served": "partial"
+    }
+   ]
+  },
+  {
+   "persona": "Dana at month-end doing admin with the accountant",
+   "goals": [
+    {
+     "goal": "Total up the hours I spent in Brightline and Halvorsen meetings this month and send Brightline a reminder about unpaid invoice INV-2026-041 for $18,500.",
+     "served": "partial"
+    }
+   ]
+  },
+  {
+   "persona": "Dana's virtual assistant (contractor) who helps run the schedule",
+   "goals": [
+    {
+     "goal": "Email Jonas Bauer at Corvid a prep pack and agenda for the Dec 14 workshop, and set up an automatic reminder text to Dana the night before.",
+     "served": "none"
+    }
+   ]
+  },
+  {
+   "persona": "Dana planning the family Vermont trip",
+   "goals": [
+    {
+     "goal": "Book a cabin in Stowe for Dec 26–30 under $300/night and reserve a rental car, keeping the cost under $2,000 total.",
+     "served": "none"
+    }
+   ]
+  }
+ ]
+}

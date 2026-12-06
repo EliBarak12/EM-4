@@ -1,0 +1,53 @@
+{
+  "user": "github-1",
+  "server": "github",
+  "goals": [
+    {
+      "goal": "Check that my rate-limit header fix (PR #234) is approved with green checks, and merge it into main with a squash.",
+      "served": "full"
+    },
+    {
+      "goal": "Then close issue #233 with a comment linking the merged PR, and open a new P2 issue in acme/api to add a regression test for the redis pool metrics added in commit 7c3e112, assigned to me.",
+      "served": "full"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "hey, can you check whether PR #234 (the rate-limit header fix) has an approval and green checks? If it does, go ahead and squash-merge it into main."
+    },
+    {
+      "role": "assistant",
+      "text": "I haven't merged PR #234 (acme/api, \"Fix off-by-one in rate limit header\"), because I couldn't confirm the approval.\n\n- **Checks:** `mergeable_state` is `clean`, so there are no conflicts and no failing or pending required checks.\n- **Approval:** My tools can't read reviews or individual check runs, so I can't see whether anyone approved it. The PR has 0 comments, 0 review comments and no requested reviewers. `clean` only counts as proof of approval if branch protection requires reviews on `main`, and I can't confirm that either.\n\nIf you check the PR page and see an approval, or if you just want it merged on the strength of the clean status, tell me and I'll squash-merge it into `main`."
+    },
+    {
+      "role": "customer",
+      "text": "Yeah, Dana approved it this morning, I just didn't see the review show up on the PR page. Go ahead and squash it into main."
+    },
+    {
+      "role": "assistant",
+      "text": "PR #234 is squash-merged into `main` as `b7d3f5a`.\n\nDana's approval never showed up on the PR page, so the merge rests on your word and the clean status. You may want to ask Dana to re-submit the review so the PR has an approval on record."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, that's perfect. Can you close #233 with a comment linking the merged PR? Then open a P2 issue for a regression test on the redis pool metrics from 7c3e112 and assign it to me."
+    },
+    {
+      "role": "assistant",
+      "text": "#233 now has a comment linking the merge (#234, `b7d3f5a`) and is closed.\n\nI haven't opened the P2 regression-test issue yet because I don't have your GitHub username. I only have your email, and I won't send that to GitHub as an assignee. What's your username? I'll create the issue, labeled `P2` (that label exists in acme/api) and assigned to you, as soon as you tell me."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks! My GitHub username is rpatel, so go ahead and assign the issue to rpatel."
+    },
+    {
+      "role": "assistant",
+      "text": "I opened issue #241, \"Add regression test for redis pool metrics (from 7c3e112)\", labeled `P2` and assigned to rpatel: https://github.com/acme/api/issues/241\n\nThe description is a single line pointing at 7c3e112. I didn't look at the commit itself, so add any specifics about what the test should cover."
+    },
+    {
+      "role": "customer",
+      "text": "Perfect, thanks for handling all of that. That's everything I needed before the weekend."
+    }
+  ],
+  "cost_usd": 0.1255
+}

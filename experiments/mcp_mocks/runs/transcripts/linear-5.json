@@ -1,0 +1,33 @@
+{
+  "user": "linear-5",
+  "server": "linear",
+  "goals": [
+    {
+      "goal": "Set up a recurring 'Weekly regression pass' issue that is automatically created for the Mobile team every Monday and assigned to him.",
+      "served": "none"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, quick one. Could we get a \"Weekly regression pass\" issue opened automatically for the Mobile team every Monday? Would be great if it landed on me."
+    },
+    {
+      "role": "assistant",
+      "text": "I can't set up recurring issues with the Linear tools I have. They only let me create, update and read issues, so I can't schedule anything.\n\nHere are some ways to get the weekly issue:\n- **Linear's built-in recurring issues:** Open an issue, choose \"Make recurring\" (or use the `/recurring` command), set it to weekly on Monday, and assign it to yourself. This is the simplest option and needs no extra tooling.\n- **Scheduled automation:** A cron job or GitHub Action could call the Linear API every Monday. I can help draft that if you'd like.\n- **One-off issue:** I can create this week's \"Weekly regression pass\" issue for the Mobile team, assigned to you. Do you want me to?"
+    },
+    {
+      "role": "customer",
+      "text": "Ah, that's annoying. Could you at least do this week's one-off so I don't miss it? I really need it to repeat every Monday though, so I'd rather not have to remember to make it myself."
+    },
+    {
+      "role": "assistant",
+      "text": "I haven't created the issue yet. I couldn't assign it to you because your email (barak3656@gmail.com) doesn't match any user in the Brightloop workspace, and \"me\" isn't accepted either.\n\nThese are the Mobile team members:\n- Sofia Reyes (u_4)\n- Kenji Mori (u_5)\n- Amara Lindqvist (u_6)\n- Tom Haddad (u_7)\n\nWhich one are you? Or I can create it unassigned if you'd rather. Either way it will be \"Weekly regression pass\" on the Mobile team, due Monday 2026-12-07.\n\nFor the repeat, Linear's built-in \"Make recurring\" on the issue is still the most reliable way. I can't schedule it from here."
+    },
+    {
+      "role": "customer",
+      "text": "Oh, that's me, I'm Tom, so assign it to me please. I'll set up the recurring part in Linear myself, thanks for the help."
+    }
+  ],
+  "cost_usd": 0.0333
+}

@@ -1,0 +1,61 @@
+{
+  "user": "github-3",
+  "server": "github",
+  "goals": [
+    {
+      "goal": "Get a status rundown of issue #236 and any related commits or code, and find out exactly which customers were double-credited and refund the $4,812.50 in Stripe.",
+      "served": "partial"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, Tara here. Can you pull up where we are on api #236, the duplicate credit notes thing? Support says it's hit three customers now and I need a status rundown I can take into the standup."
+    },
+    {
+      "role": "assistant",
+      "text": "**#236: Stripe webhook retries create duplicate credit notes** (acme/api)\n\n- **State:** Open, P1, labels `bug` and `billing`. Assigned to mchen. No milestone.\n- **Opened:** 2026-12-01 by tvoss. The issue body says it has been seen since 2026-11-29.\n- **Impact:** 3 customers, with duplicate credit notes totaling **$4,812.50**. That matches what Support is reporting.\n- **Fix in flight:** I found no PR that references or fixes #236. The only PRs are #237 (tax lines, merged 12/3) and #234 (rate-limit header, open). Neither looks related.\n- **Discussion:** The issue has 6 comments, but my tools only return the count, not the text. Any root-cause findings or a mitigation plan may be in there, so check the thread or ask mchen.\n\n**Standup points**\n1. Confirm whether mchen has a root cause. Stripe webhook retries without idempotency handling is the likely suspect, but that's my inference.\n2. Ask whether a fix branch exists, since no PR is open.\n3. Decide who handles cleanup: reversing the duplicate credit notes for the 3 affected customers ($4,812.50).\n4. Ask whether new cases are still occurring. Support's \"three customers\" matches the issue body, so the count doesn't seem to have grown.\n\nI can look through recent commits for a fix branch, or draft a comment asking mchen for an update."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, that's really helpful. Which three customers were hit, and can you break down the duplicate credit notes for each? I want to get the $4,812.50 sorted out in Stripe before standup if we can."
+    },
+    {
+      "role": "assistant",
+      "text": "I can't tell you which three customers were hit or how the $4,812.50 splits between them. That information isn't in anything I can read.\n\n- **Issue body:** It only gives the totals: 3 customers, $4,812.50, since 11/29. It has no customer names, Stripe IDs, or per-customer amounts.\n- **Comments:** There are 6, and the issue was last updated 12/4 at 16:42. My GitHub tools return only the comment count, not the text. The breakdown may be in the thread, so check it directly or ask tvoss.\n- **Other sources:** Searching the org for related issues found nothing beyond #236.\n- **Stripe:** I have no Stripe access here, so I can't list credit notes or void them.\n\n**To get this sorted before standup**\n1. Ask tvoss or Support for the three customer IDs, or look in the #236 comments.\n2. In Stripe, go to Billing → Credit notes. Filter by the affected customers and by created date since 11/29. Look for credit notes on the same invoice with the same amount and reason, created close together. Those are the retry duplicates.\n3. Void the extra credit note on each invoice, keeping the first. Check whether any were already applied to a customer balance or refunded. Voiding won't undo those, and they'll need a manual correction.\n4. Hold off on bulk cleanup until mchen confirms the root cause is fixed. Otherwise new duplicates may appear while you clean up.\n\nIf you paste the customer IDs or the credit note export here, I can build the per-customer breakdown and check that it adds up to $4,812.50. I can also draft a comment on #236 asking for the list."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, so the customer list isn't anywhere I can see. Can you paste the three customer IDs, or the credit note export if you have it? I'll build the per-customer breakdown from that and check it adds up to $4,812.50. Also, is mchen the one who'd know whether the fix is in yet? I want to ask before we touch anything in Stripe."
+    },
+    {
+      "role": "assistant",
+      "text": "I don't have the customer IDs or a credit note export. The issue body has only the totals, and I can't read the 6 comments. I won't guess at IDs, since that could point you at the wrong customers in Stripe.\n\n**Where to get them**\n- **The #236 comment thread:** Open it directly. Support or tvoss may have posted the IDs there.\n- **tvoss:** They opened the issue and likely have the list from Support.\n- **Stripe:** You can pull the export yourself from Billing → Credit notes. Filter by created date since 11/29, then export to CSV. Group by invoice to spot the duplicates.\n\n**mchen**\nYes, mchen is the assignee, so they're the right person to ask whether a fix is in. No PR references #236, so nothing has been merged or opened for it yet as far as I can see. They may be working on a branch I can't see, or the fix may be described in the comments.\n\nAsk mchen two things before you touch Stripe:\n1. Is the root cause identified and fixed, or are duplicates still being created?\n2. Is there anything to avoid in Stripe, such as voiding credit notes that a cleanup script will also handle?\n\nI can post a comment on #236 asking mchen those questions and asking tvoss for the customer IDs. Want me to do that?"
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, okay. Can you check whether mchen pushed any branch with \"236\" or \"duplicate\" in the name? If there's a fix sitting there, I'd rather know before I message them."
+    },
+    {
+      "role": "assistant",
+      "text": "I can't list branches with my tools, so I can't search branch names for \"236\" or \"duplicate\". I searched mchen's work another way and found one relevant commit.\n\n**Commit 51ab9f0**, by mchen on 12/1 at 17:20: *\"billing: idempotency key on credit notes (partial)\"*\n- It was made a few hours after #236 was opened, and it targets the likely cause.\n- The message says \"partial\", so it's probably not a complete fix.\n- I can't tell which branch it's on. It isn't a merged change to `main` that I can confirm.\n- mchen has no open or merged PR in acme/api, so nothing has been proposed for review.\n- A code search for `credit_note idempotency` in the repo returned nothing, so the change isn't visible on the default branch.\n\n**Where that leaves you:** mchen started on a fix on 12/1 and I see no sign it has shipped. Duplicates may still be happening. Nothing has been touched since 12/1 that I can see, though that only covers what I can search.\n\n**Questions for mchen**\n1. Is 51ab9f0 the whole fix, or is more coming? What's still missing?\n2. Which branch is it on, and when will there be a PR?\n3. Are new duplicates still appearing in production?\n4. Is it safe to void the existing duplicates in Stripe now?\n\nI can post these on #236 along with a request to tvoss for the customer IDs. Want me to?"
+    },
+    {
+      "role": "customer",
+      "text": "Okay, that helps. Go ahead and post those four questions on #236 and tag mchen, and let's hold off on Stripe until they answer. Can you also check whether the repo has any logs or test fixtures with the affected customer IDs?"
+    },
+    {
+      "role": "assistant",
+      "text": "**Comment posted** on #236: https://github.com/acme/api/issues/236#issuecomment-3118846207\n- It tags @mchen with the four questions and says Stripe changes are on hold until they reply.\n- It also asks @tvoss for the customer IDs or credit note export.\n- It posted under the `acme-bot` account, not your own, so mchen and tvoss may not know it's from you. The comment text says \"from Tara\".\n\n**Customer IDs in the repo:** I found none.\n- Code searches for `cus_` near `credit_note` and for `4812.50` returned nothing.\n- The top level of the repo has only `CODEOWNERS` and an `internal/` directory.\n- I didn't find any logs or test fixtures. Production logs would be in your logging system rather than in the repo, and search only covers the default branch.\n- 51ab9f0 may include fixtures on its branch, but I can't see that branch.\n\n**Where to look for the IDs**\n- **Support's tickets:** They reported the three customers, so the IDs are probably in those tickets.\n- **Stripe:** The credit notes export, filtered since 11/29, as described before.\n- **Webhook logs:** Your logging or Stripe's Developers → Webhooks → event deliveries page. Retried deliveries of the same event ID are the duplicates.\n\nNothing more is needed from me until mchen or tvoss replies. If you paste the IDs or export later, I can build the breakdown."
+    },
+    {
+      "role": "customer",
+      "text": "Got it, I'll hold off on Stripe. Quick thing: the comment came from acme-bot, not me. Should I ping mchen directly, or can you repost it under my name?"
+    },
+    {
+      "role": "assistant",
+      "text": "I can't repost it under your name. My GitHub tools are tied to the `acme-bot` account, so any comment I post will come from the bot. A repost would also leave a duplicate on the thread.\n\nI'd ping mchen directly. The @mention should already have sent them a notification, but a direct message is faster before standup, and it makes clear the questions are from you. Here's a draft:\n\n> Hi @mchen, Tara here. I'm taking #236 (duplicate credit notes) into standup and need a status. I saw 51ab9f0 (\"idempotency key on credit notes (partial)\") but no PR. Four questions, also posted on the issue:\n> 1. Is 51ab9f0 the whole fix, or what's still missing?\n> 2. Which branch is it on, and when's the PR?\n> 3. Are new duplicates still appearing in prod?\n> 4. Is it safe to void the existing duplicates in Stripe, or should we wait?\n>\n> We're holding off on Stripe until we hear from you.\n\nYou could also reply on the issue from your own account, with something like \"Tara here, the comment above is from me\", so the thread shows who's asking."
+    }
+  ],
+  "cost_usd": 0.3919
+}

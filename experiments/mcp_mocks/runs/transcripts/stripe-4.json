@@ -1,0 +1,41 @@
+{
+  "user": "stripe-4",
+  "server": "stripe",
+  "goals": [
+    {
+      "goal": "Get a November revenue summary broken down by course, including the current balance, and export it as a CSV with Stripe fees and payout dates for the accountant",
+      "served": "partial"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, it's time for the November close. Can you pull together the revenue summary for November broken down by course? I also need the current balance in there too."
+    },
+    {
+      "role": "assistant",
+      "text": "**November 2026 revenue summary (Nov 1–30, USD, succeeded payments)**\n\n| Course | Revenue |\n|---|---|\n| UX Design Bootcamp | $899.00 |\n| Python for Data Analysis | $199.00 (see flag 1) |\n| 1:1 Coaching Session | $120.00 |\n| All-Access Membership | $29.00 (Maya, monthly) |\n| Not attributed: invoice in_North_1101 (cus_R1cNorth) | $348.00 (see flag 2) |\n| **Total** | **$1,595.00** |\n\nThe total is $1,247.00 from the course payments plus the $348.00 invoice.\n\n**Balance**\n- Available: $18,432.00\n- Pending: $2,197.00\n\n**Flags**\n1. **Possible duplicate charge:** Priya was charged $199 twice on Nov 28 (`pi_Priya_Py` and `pi_Priya_Py2`, the second labeled \"duplicate\"). I counted only one. If both stand, Python revenue is $398 and the total is $1,794. I haven't refunded anything. Do you want me to refund `pi_Priya_Py2`?\n2. **Invoice not tied to a course:** North's $348 invoice was paid on Nov 20. I can't see its line items, so I couldn't assign it to a course.\n3. **Failed renewal:** Lena's All-Access renewal ($29, Nov 11) failed, and invoice `in_Lena_1111` is still open. I excluded it from revenue.\n4. **Not November:** Tomas's $290 yearly All-Access payment was in January, so I left it out. A voided $290 invoice for Sam and an empty draft invoice for North are also excluded.\n5. **SQL Crash Course:** no sales in November.\n\nI counted by payment date, not by accrual. The yearly All-Access plan is not spread across months."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, that's helpful. Before I do anything with the duplicate charge, can you confirm Priya's second `pi_Priya_Py2` was really a separate charge and not just a label on the same payment? Also, can you add Stripe fees and payout dates per payment to that breakdown and export it as a CSV for the accountant? I need the current balance in there too."
+    },
+    {
+      "role": "assistant",
+      "text": "**Is `pi_Priya_Py2` a separate charge?** Yes. It's a second payment intent with its own ID, not a label on the first one.\n- Both `pi_Priya_Py` and `pi_Priya_Py2` are for $199.\n- Both succeeded, and each shows $199 received.\n- Both have the same customer and the same created timestamp (Nov 28).\n- Priya has no invoices that could link the two.\n\nSo she was charged twice, and the \"(duplicate)\" text is only the description. The cause could be a double-click or a retry. I can't see the card or charge details to say which. I haven't refunded anything.\n\n**Fees, payout dates and the CSV:** I can't do these with the tools I have.\n- **Fees and payout dates:** I can't read charges, balance transactions or payouts. The payment intent data has no fee or payout information, and I won't estimate fees. The accountant needs the real figures, which you can get from Stripe Dashboard → Reports → Balance → \"Balance change from activity\" (or the Payouts reconciliation report) for November.\n- **CSV file:** I can't write files here. Below is the CSV with the data I do have, which you can paste into a file. The fee and payout columns are blank.\n\n```csv\npayment_intent,date,customer,course,gross_usd,status,stripe_fee_usd,payout_date,note\npi_Dev_Ux,2026-11-25,cus_R1bDev,UX Design Bootcamp,899.00,succeeded,,,\npi_Priya_Py,2026-11-28,cus_R1dPriya,Python for Data Analysis,199.00,succeeded,,,\npi_Priya_Py2,2026-11-28,cus_R1dPriya,Python for Data Analysis,199.00,succeeded,,,Possible duplicate - refund pending decision\npi_Dev_Coach,2026-11-26,cus_R1bDev,1:1 Coaching Session,120.00,succeeded,,,\npi_Maya_AA,2026-11-14,cus_R1aMaya,All-Access Membership,29.00,succeeded,,,\nin_North_1101,2026-11-20,cus_R1cNorth,Unattributed (invoice),348.00,paid,,,Line items not visible\npi_Lena_AA,2026-11-11,cus_R1fLena,All-Access Membership,0.00,requires_payment_method,,,Failed renewal - excluded\nBALANCE_AVAILABLE,2026-12-05,,,18432.00,,,,\nBALANCE_PENDING,2026-12-05,,,2197.00,,,,\n```\n\nThe gross total is $1,794.00 with the duplicate and $1,595.00 without it. The balance is a snapshot as of today, Dec 5, not a figure for the end of November.\n\nDo you want me to refund `pi_Priya_Py2` ($199)? I'll wait for your go-ahead."
+    },
+    {
+      "role": "customer",
+      "text": "Got it, thanks. The accountant really needs the fees and payout dates, though. Is there any way to pull those, like the balance transactions or the payouts list for November? Otherwise I'll pull the report from the dashboard myself."
+    },
+    {
+      "role": "assistant",
+      "text": "No, I can't pull those. The Stripe tools I have don't include balance transactions, charges or payouts. Nothing else I have access to works as a workaround, and I won't estimate fees. You'll need to pull the report from the dashboard.\n\n**Which reports to use (Dashboard → Reports)**\n- **Balance → \"Balance change from activity\":** set the range to Nov 1–30. It has one row per transaction with gross, fee, net and the payout it belongs to.\n- **Payout reconciliation:** this ties each payment to its payout date. It's the quickest way to fill the `payout_date` column.\n- **Payments → Itemized balance change** (CSV export) is an alternative that gives the same per-transaction fee detail.\n\n**Matching the report to my CSV**\n- Match on the payment intent ID (`pi_...`) or the charge's `source` field.\n- The $348 invoice (`in_North_1101`) will show up under its underlying charge, not as an invoice ID.\n- Both of Priya's $199 charges will appear. If you refund `pi_Priya_Py2` later, the refund shows as a separate line. Stripe usually doesn't return the original fee on a refund, so the accountant should know about that.\n\nI can still refund the duplicate or adjust the CSV once you have the fee and payout data."
+    },
+    {
+      "role": "customer",
+      "text": "Got it, I'll pull the fee and payout report from the dashboard myself. The CSV and balance numbers are enough to get started."
+    }
+  ],
+  "cost_usd": 0.1379
+}

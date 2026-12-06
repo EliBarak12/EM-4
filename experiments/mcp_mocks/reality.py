@@ -27,7 +27,8 @@ For each goal (by number) report what really happened. JSON only:
 
 async def main() -> None:
     sem = asyncio.Semaphore(8)
-    out = {}
+    path = HERE / "runs" / "reality.json"
+    out = json.loads(path.read_text()) if path.exists() else {}
 
     async def one(p: Path):
         t = json.loads(p.read_text())
@@ -38,7 +39,8 @@ async def main() -> None:
         out[t["user"]] = r.get("goals", [])
         print(t["user"], [g.get("real_outcome") for g in out[t["user"]]], flush=True)
 
-    await asyncio.gather(*(one(p) for p in sorted((HERE / "runs" / "transcripts").glob("*.json"))))
+    todo = [p for p in sorted((HERE / "runs" / "transcripts").glob("*.json")) if p.stem not in out]
+    await asyncio.gather(*(one(p) for p in todo))
     (HERE / "runs" / "reality.json").write_text(json.dumps(out, indent=2, ensure_ascii=False))
 
 

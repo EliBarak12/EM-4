@@ -1,0 +1,390 @@
+{
+ "world": {
+  "root": "/home/maya",
+  "entities": [
+   {
+    "id": "d1",
+    "type": "dir",
+    "path": "/home/maya/Documents"
+   },
+   {
+    "id": "d2",
+    "type": "dir",
+    "path": "/home/maya/Invoices/2026"
+   },
+   {
+    "id": "d3",
+    "type": "dir",
+    "path": "/home/maya/Clients"
+   },
+   {
+    "id": "d4",
+    "type": "dir",
+    "path": "/home/maya/Clients/Lumen_Coffee"
+   },
+   {
+    "id": "d5",
+    "type": "dir",
+    "path": "/home/maya/Clients/Harbor_Dental"
+   },
+   {
+    "id": "d6",
+    "type": "dir",
+    "path": "/home/maya/Clients/Fernwood_Books"
+   },
+   {
+    "id": "d7",
+    "type": "dir",
+    "path": "/home/maya/Photos/2026-11_Lisbon"
+   },
+   {
+    "id": "d8",
+    "type": "dir",
+    "path": "/home/maya/Downloads"
+   },
+   {
+    "id": "d9",
+    "type": "dir",
+    "path": "/home/maya/Archive"
+   },
+   {
+    "id": "c1",
+    "type": "client",
+    "name": "Lumen Coffee Roasters",
+    "contact": "Daniel Okafor",
+    "rate_eur_hr": 65,
+    "status": "active"
+   },
+   {
+    "id": "c2",
+    "type": "client",
+    "name": "Harbor Dental Group",
+    "contact": "Priya Raman",
+    "rate_eur_hr": 70,
+    "status": "active"
+   },
+   {
+    "id": "c3",
+    "type": "client",
+    "name": "Fernwood Books",
+    "contact": "Tomás Lind",
+    "rate_eur_hr": 55,
+    "status": "wrapping_up"
+   },
+   {
+    "id": "c4",
+    "type": "client",
+    "name": "Quill & Vane Studio",
+    "contact": "Ana Ruiz",
+    "rate_eur_hr": 60,
+    "status": "inactive"
+   },
+   {
+    "id": "f1",
+    "type": "file",
+    "path": "/home/maya/Invoices/2026/INV-2026-041_Lumen.md",
+    "client": "c1",
+    "amount_eur": 2340.0,
+    "issued": "2026-10-28",
+    "due": "2026-11-27",
+    "status": "unpaid",
+    "size": 1820
+   },
+   {
+    "id": "f2",
+    "type": "file",
+    "path": "/home/maya/Invoices/2026/INV-2026-042_Harbor.md",
+    "client": "c2",
+    "amount_eur": 3150.0,
+    "issued": "2026-11-03",
+    "due": "2026-12-03",
+    "status": "paid",
+    "paid_on": "2026-12-01",
+    "size": 1764
+   },
+   {
+    "id": "f3",
+    "type": "file",
+    "path": "/home/maya/Invoices/2026/INV-2026-043_Fernwood.md",
+    "client": "c3",
+    "amount_eur": 1210.0,
+    "issued": "2026-11-15",
+    "due": "2026-12-15",
+    "status": "unpaid",
+    "size": 1702
+   },
+   {
+    "id": "f4",
+    "type": "file",
+    "path": "/home/maya/Invoices/2026/INV-2026-044_Lumen_DRAFT.md",
+    "client": "c1",
+    "amount_eur": 975.0,
+    "issued": null,
+    "status": "draft",
+    "hours": 15,
+    "size": 1240
+   },
+   {
+    "id": "f5",
+    "type": "file",
+    "path": "/home/maya/Invoices/2026/INV-2026-038_QuillVane.md",
+    "client": "c4",
+    "amount_eur": 1800.0,
+    "issued": "2026-08-20",
+    "status": "paid",
+    "size": 1688
+   },
+   {
+    "id": "f6",
+    "type": "file",
+    "path": "/home/maya/Invoices/invoice_log.csv",
+    "columns": [
+     "number",
+     "client",
+     "issued",
+     "due",
+     "amount_eur",
+     "status"
+    ],
+    "rows": 12,
+    "size": 912,
+    "note": "INV-2026-042 still marked unpaid here (stale)"
+   },
+   {
+    "id": "f7",
+    "type": "file",
+    "path": "/home/maya/Clients/Lumen_Coffee/brief_holiday_packaging.md",
+    "deadline": "2026-12-12",
+    "deliverables": [
+     "3 bag labels",
+     "gift box dieline",
+     "Instagram set x6"
+    ],
+    "size": 3410
+   },
+   {
+    "id": "f8",
+    "type": "file",
+    "path": "/home/maya/Clients/Lumen_Coffee/feedback_round2.txt",
+    "date": "2026-12-02",
+    "summary": "Swap teal for burnt orange; enlarge logo 15%; fix typo 'Etiopia'",
+    "size": 980
+   },
+   {
+    "id": "f9",
+    "type": "file",
+    "path": "/home/maya/Clients/Lumen_Coffee/label_v3_final.ai",
+    "size": 18400213,
+    "modified": "2026-12-04T22:10:00"
+   },
+   {
+    "id": "f10",
+    "type": "file",
+    "path": "/home/maya/Clients/Lumen_Coffee/label_v3_final_FINAL.ai",
+    "size": 18522870,
+    "modified": "2026-12-05T01:42:00"
+   },
+   {
+    "id": "f11",
+    "type": "file",
+    "path": "/home/maya/Clients/Harbor_Dental/contract_2026.md",
+    "signed": "2026-09-01",
+    "term_end": "2027-02-28",
+    "scope": "brand refresh + signage",
+    "payment_terms": "net 30",
+    "size": 5120
+   },
+   {
+    "id": "f12",
+    "type": "file",
+    "path": "/home/maya/Clients/Harbor_Dental/signage_specs.md",
+    "items": [
+     {
+      "name": "lobby sign",
+      "w_mm": 1800,
+      "h_mm": 600
+     },
+     {
+      "name": "door decal",
+      "w_mm": 400,
+      "h_mm": 400
+     }
+    ],
+    "size": 1450
+   },
+   {
+    "id": "f13",
+    "type": "file",
+    "path": "/home/maya/Clients/Fernwood_Books/handoff_checklist.md",
+    "items_done": 4,
+    "items_total": 7,
+    "open": [
+     "export fonts license note",
+     "package source files",
+     "send final invoice confirmation"
+    ],
+    "size": 860
+   },
+   {
+    "id": "f14",
+    "type": "file",
+    "path": "/home/maya/Clients/Fernwood_Books/cover_spring_catalog.psd",
+    "size": 92340112,
+    "modified": "2026-11-30"
+   },
+   {
+    "id": "f15",
+    "type": "file",
+    "path": "/home/maya/Documents/time_log_2026-11.csv",
+    "rows": 38,
+    "total_hours": {
+     "c1": 36,
+     "c2": 45,
+     "c3": 22
+    },
+    "size": 2210
+   },
+   {
+    "id": "f16",
+    "type": "file",
+    "path": "/home/maya/Documents/rates_and_terms.md",
+    "content": "Standard net 30; late fee 2%/month after 14 days",
+    "size": 640
+   },
+   {
+    "id": "f17",
+    "type": "file",
+    "path": "/home/maya/Documents/tax_notes_2026.md",
+    "content": "Q4 VAT filing due 2027-01-20; set aside 25%",
+    "size": 1120
+   },
+   {
+    "id": "f18",
+    "type": "file",
+    "path": "/home/maya/Documents/todo.md",
+    "items": [
+     "Chase Lumen INV-041",
+     "Send Fernwood handoff",
+     "Back up Lisbon photos",
+     "Renew Adobe 2026-12-18"
+    ],
+    "size": 410
+   },
+   {
+    "id": "f19",
+    "type": "file",
+    "path": "/home/maya/Photos/2026-11_Lisbon/IMG_4402.jpg",
+    "size": 5402331,
+    "taken": "2026-11-14"
+   },
+   {
+    "id": "f20",
+    "type": "file",
+    "path": "/home/maya/Photos/2026-11_Lisbon/IMG_4403.jpg",
+    "size": 5389002,
+    "taken": "2026-11-14"
+   },
+   {
+    "id": "f21",
+    "type": "file",
+    "path": "/home/maya/Photos/2026-11_Lisbon/IMG_4417.HEIC",
+    "size": 3120044,
+    "taken": "2026-11-15"
+   },
+   {
+    "id": "f22",
+    "type": "file",
+    "path": "/home/maya/Downloads/Harbor_Dental_logo_pack.zip",
+    "size": 12044810,
+    "modified": "2026-11-20"
+   },
+   {
+    "id": "f23",
+    "type": "file",
+    "path": "/home/maya/Downloads/INV-2026-042_Harbor (1).pdf",
+    "size": 88210,
+    "modified": "2026-11-03"
+   },
+   {
+    "id": "f24",
+    "type": "file",
+    "path": "/home/maya/Downloads/receipt_adobe_2025-12.pdf",
+    "size": 41200,
+    "modified": "2025-12-18"
+   },
+   {
+    "id": "f25",
+    "type": "file",
+    "path": "/home/maya/Archive/QuillVane_2026/final_assets_index.md",
+    "size": 720
+   },
+   {
+    "id": "f26",
+    "type": "file",
+    "path": "/home/maya/Documents/portfolio_notes.md",
+    "content": "Add Fernwood catalog + Harbor signage once approved",
+    "size": 530
+   }
+  ]
+ },
+ "users": [
+  {
+   "persona": "Maya Chen, the freelance designer herself, catching up on admin on a Saturday morning",
+   "goals": [
+    {
+     "goal": "Find out which 2026 invoices are still unpaid, and how overdue each is as of today, using the invoice files rather than the stale log",
+     "served": "full"
+    },
+    {
+     "goal": "Then mark INV-2026-042 as paid on 2026-12-01 in the invoice log and add a 'Chase Lumen INV-041 — 8 days overdue' note at the top of her todo list",
+     "served": "full"
+    }
+   ]
+  },
+  {
+   "persona": "Maya preparing to wrap up the Fernwood Books project",
+   "goals": [
+    {
+     "goal": "Create a Fernwood handoff folder, move the spring catalog cover into it, and update the handoff checklist to mark 'package source files' done",
+     "served": "full"
+    }
+   ]
+  },
+  {
+   "persona": "Maya finishing the Lumen holiday packaging under deadline",
+   "goals": [
+    {
+     "goal": "Make sure the latest label incorporates Daniel's round-2 feedback (burnt orange, bigger logo, 'Etiopia' typo) before sending it",
+     "served": "partial"
+    }
+   ]
+  },
+  {
+   "persona": "Maya's part-time bookkeeper helping with year-end",
+   "goals": [
+    {
+     "goal": "Total November hours per client and turn the Lumen draft invoice INV-2026-044 into a PDF to email to Daniel Okafor",
+     "served": "partial"
+    }
+   ]
+  },
+  {
+   "persona": "Maya, worried about losing work before a trip",
+   "goals": [
+    {
+     "goal": "Back up the Lisbon photos and all client folders to her cloud drive",
+     "served": "none"
+    }
+   ]
+  },
+  {
+   "persona": "Maya, frustrated about late payments",
+   "goals": [
+    {
+     "goal": "Send Daniel Okafor a polite reminder email about overdue INV-2026-041 including the 2% late-fee terms",
+     "served": "none"
+    }
+   ]
+  }
+ ]
+}

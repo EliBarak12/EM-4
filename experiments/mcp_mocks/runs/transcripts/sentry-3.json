@@ -1,0 +1,33 @@
+{
+  "user": "sentry-3",
+  "server": "sentry",
+  "goals": [
+    {
+      "goal": "Understand how bad the PhotoUploadManager crash in 7.3.0 is and pause the App Store phased release if it's above 300 users",
+      "served": "partial"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I'm seeing reports about a crash in 7.3.0 and need to figure out if we should pause the phased rollout. Can you help me get a sense of how bad it is?"
+    },
+    {
+      "role": "assistant",
+      "text": "7.3.0 looks bad enough that I'd lean toward pausing the rollout.\n\n**Release health (ios@7.3.0 build 412, released Dec 2)**\n- Crash-free sessions are **98.1%**, down from **99.6%** on 7.2.1. That's about 1.5 points worse, or roughly 4x the crash rate.\n\n**Two new fatal issues in 7.3.0**\n1. **MOBILE-IOS-1RB**: `EXC_BAD_ACCESS in PhotoUploadManager.resume()`\n   - 426 events and 389 users. It's still active (last seen today 08:20 UTC) and unassigned.\n   - The stack trace is `PhotoUploadManager.swift:133 resume()` called from `BackgroundTaskHandler.swift:58`. That points to a memory-access bug when a background task resumes an upload.\n2. **MOBILE-IOS-1R7**: watchdog termination, app hang over 8s on launch\n   - 77 events and 75 users. Sofia Lindqvist is assigned. Last seen today 05:44 UTC.\n\n**Caveats**\n- I don't have the share of users on 7.3.0, so I can't say how many people are affected overall. The 389 and 75 user counts are the affected users so far, and they will grow as the rollout expands.\n- 1RB is the main concern. It has no owner, and a crash on launch or resume tends to hit users repeatedly.\n\n**Suggested next steps**\n- Pause the phased rollout while you investigate.\n- Assign an owner to MOBILE-IOS-1RB.\n- I can run a root-cause analysis on 1RB, or check whether the two issues overlap. Want me to do either?"
+    },
+    {
+      "role": "customer",
+      "text": "Okay, 389 on 1RB is already past our 300 line, so I'm leaning toward pausing. Before I hit the button, is that count only 7.3.0, and is it still climbing?"
+    },
+    {
+      "role": "assistant",
+      "text": "**Is it only 7.3.0?** Yes. The release-grouped query shows all 426 events and 389 users on ios@7.3.0 (412). Nothing from other releases appears in the Nov 28 to Dec 5 window, so the count is clean for 7.3.0.\n\n**Is it still climbing?** I can't confirm the trend. Per-day bucketing wasn't available, so I only have cumulative totals. Here's what those show:\n- The issue was last seen today at 08:20 UTC, so it's still firing.\n- It has run about 2.6 days since first seen on Dec 2 at 17:20, which averages roughly 150 users per day. A flat average doesn't tell you whether the rate is rising or falling.\n- The 389 is a cumulative unique-user count, so it can only go up, and it will keep rising as long as 7.3.0 is live and users hit the crash.\n\nSo 389 is already past your 300 line, and the issue is still active. The missing daily trend doesn't change that, because the threshold is already crossed. It only tells you how fast the number is growing.\n\nIf you want the daily trend before you decide, check the issue's event graph in the Sentry UI. I can also try a narrower query, such as events in the last 24 hours versus the prior 24."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, 389 is past our 300 line and it's still firing, so I'm pausing the 7.3.0 rollout now. Thanks, I'll get an owner on 1RB today."
+    }
+  ],
+  "cost_usd": 0.061
+}

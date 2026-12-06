@@ -1,0 +1,33 @@
+{
+  "user": "gcal-2",
+  "server": "gcal",
+  "goals": [
+    {
+      "goal": "Add Leo's holiday party on Dec 18 from 15:00–17:00 at Lincoln Elementary to the family calendar, and tell me if Dana has anything on that afternoon.",
+      "served": "full"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, can you add something to the family calendar? Leo's holiday party is on the 18th, and I want to make sure we don't double-book."
+    },
+    {
+      "role": "assistant",
+      "text": "Nothing on the Family calendar conflicts with the 18th (a Friday), but I need a time before I can add the party. These are the other things on that day:\n\n- **Work:** an all-day deadline, \"Proposal deadline – Corvid phase 2\".\n- **Personal:** nothing on the 18th. Book club is the evening before, on the 17th at 7:30 PM.\n\nWhat time does Leo's party start and end, and where is it? Your calendars are set to New York time, so tell me if the time you give is Jerusalem time. Once I have that, I'll add \"Leo's holiday party\" to the Family calendar."
+    },
+    {
+      "role": "customer",
+      "text": "Oh right, it's 3 to 5 PM at Lincoln Elementary, New York time. Can you add it? And does Dana have anything that afternoon?"
+    },
+    {
+      "role": "assistant",
+      "text": "I added \"Leo's holiday party\" to the Family calendar for Fri Dec 18, 3:00–5:00 PM ET at Lincoln Elementary.\n\nDana has no timed events during that window. Personal is clear. The only thing on Work is the all-day \"Proposal deadline – Corvid phase 2\", which shows as busy for the whole day, including the party. If the proposal is due that afternoon, it could squeeze the party, so you may want to plan around it."
+    },
+    {
+      "role": "customer",
+      "text": "Perfect, thanks! I'll check with Dana about the Corvid deadline so we're not caught off guard."
+    }
+  ],
+  "cost_usd": 0.056
+}

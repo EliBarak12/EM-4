@@ -15,12 +15,18 @@ import sys
 import uuid
 from pathlib import Path
 
-from scenarios import SCENARIOS, SYSTEM
+import os
+
+if os.environ.get("SCEN") == "v2":
+    from scenarios_v2 import PORTS, SCENARIOS, SYSTEM
+else:
+    from scenarios import SCENARIOS, SYSTEM
 
 HERE = Path(__file__).parent
 RUN_DIR = HERE / "runs"
 WORK = RUN_DIR / "work"  # empty cwd: no CLAUDE.md / project settings leak in
-PORTS = {"gmail": 8781, "shop": 8782, "notion": 8783, "salary": 8784}
+if os.environ.get("SCEN") != "v2":
+    PORTS = {"gmail": 8781, "shop": 8782, "notion": 8783, "salary": 8784}
 ASSISTANT_MODEL = "claude-sonnet-5-5"
 CUSTOMER_MODEL = "claude-haiku-5-5"
 MAX_USER_TURNS = 6
@@ -87,7 +93,7 @@ async def main() -> None:
     WORK.mkdir(parents=True, exist_ok=True)
     only = set(sys.argv[1].split(",")) if len(sys.argv) > 1 else None
     todo = [s for s in SCENARIOS if not only or s["user"] in only]
-    sem = asyncio.Semaphore(6)
+    sem = asyncio.Semaphore(int(os.environ.get("PAR", "6")))
     res = await asyncio.gather(*(play(s, sem) for s in todo))
     print(f"total ${sum(r['cost_usd'] for r in res):.2f}")
 

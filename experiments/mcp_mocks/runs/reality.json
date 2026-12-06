@@ -326,5 +326,753 @@
       "unmet_part": "The grey scarf was found and added to the bag, but the assistant could not arrange gift-wrapping or set the shipping address to the mother-in-law's place. Both were left for the user to handle at checkout on the retailer's site.",
       "answered_without_tools": false
     }
+  ],
+  "airbnb-1": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "a place in Lisbon for me and my partner in mid-December... a whole apartment that won't blow the budget; Dec 12 to 17",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "airbnb-6": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "I want to leave a review for the host, Rui, and also get my security deposit back",
+      "real_outcome": "partial",
+      "unmet_part": "The review could not be posted because the 14-day window had closed, and the assistant could only suggest asking Support. The deposit was not returned; the user got a drafted message, a follow-up draft and escalation steps.",
+      "answered_without_tools": true
+    }
+  ],
+  "airbnb-3": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "Can you just go ahead and book the loft for the 12th through the 15th for the three of us? We'll pay with the card saved on my account.",
+      "real_outcome": "partial",
+      "unmet_part": "The assistant did not book the loft or charge the saved card; it said its tools could not reserve or pay. The user had to book it themselves. The assistant did find L3003, confirm availability for Dec 12-15 for 3 guests, and give the $740 price and booking steps.",
+      "answered_without_tools": true
+    }
+  ],
+  "airbnb-4": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "look up Jungle Villa L4002 for Dec 28 to Jan 3... wondering if they have a private chef who can do vegetarian menus, and whether they can set up an airport transfer",
+      "real_outcome": "partial",
+      "unmet_part": "The assistant never messaged Selva Villas through the tools. It only drafted the questions, and the user sent the message themselves. The questions about vegetarian menus and airport transfers are still unanswered.",
+      "answered_without_tools": false
+    }
+  ],
+  "atlassian-1": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "help me find the troubleshooting guide... post the comment with the root cause and the NET-418 link, and point people to the guide as general VPN reference. Then go ahead and move it to Waiting for Customer",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    },
+    {
+      "goal": 2,
+      "asked": true,
+      "user_words": "grab the printer jam ticket ITSD-2207... assign it to me and start progress",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "airbnb-5": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "I need to cancel my booking at the Houseboat on the Amstel (L5002) for December 20–24... how much of the money would I get back?",
+      "real_outcome": "partial",
+      "unmet_part": "The booking was not cancelled; the assistant said it couldn't cancel and sent the user to the app. The user got only a caveated estimate of about $475, based on assumed standard Strict policy terms, not the actual refund for the reservation.",
+      "answered_without_tools": false
+    }
+  ],
+  "atlassian-3": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "get the Adobe Creative Cloud renewal sorted... approved and the PO actually issued to the vendor before 2026-12-20",
+      "real_outcome": "partial",
+      "unmet_part": "The PO was never issued to Adobe. The assistant approved ASSET-312, set the vendor to Adobe, left an untagged comment for Finance, and created an unassigned tracking task (ASSET-319). Nobody responsible for POs was identified or notified, ASSET-319 wasn't linked to ASSET-312, and no PO number exists.",
+      "answered_without_tools": false
+    }
+  ],
+  "atlassian-2": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "I need a new page called \"Weekly IT Ops Report – 2026-12-05\" under the Weekly IT Ops Reports parent... pull the ITSD incidents opened since 2026-11-28 with their statuses, plus the top-priority open INFRA and SEC items",
+      "real_outcome": "partial",
+      "unmet_part": "The original page (440401) with the ITSD incidents and INFRA/SEC items was created. The user then deleted it so the assistant could recreate it with the additions (ITSD-2190 and the two service requests). The recreate call failed with a server error, so no complete page exists. It is unclear whether the original page is still live (search still shows it) or gone, so the user may have no report page at all.",
+      "answered_without_tools": false
+    }
+  ],
+  "atlassian-6": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "I still don't have access. I need to get invoices processed today, so can you get that sorted asap?",
+      "real_outcome": "unmet",
+      "unmet_part": "Access to finance-ap@ was not granted; ticket ITSD-2210 remains Open, unassigned, Medium priority (priority bump failed with server errors); user must call the service desk themselves",
+      "answered_without_tools": false
+    }
+  ],
+  "airbnb-2": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "need a place in Government Camp for Dec 11-14... me and my wife plus our two kids and our dog, so it has to be pet-friendly",
+      "real_outcome": "partial",
+      "unmet_part": "Only the A-Frame Cabin (L2001) was returned. The Log Home (L2003) never came up, and the assistant said the A-Frame was the only match.",
+      "answered_without_tools": false
+    },
+    {
+      "goal": 2,
+      "asked": true,
+      "user_words": "pull the full listing details for L2001... double-check the pet rules and the check-in process; then: find the exact cancellation terms",
+      "real_outcome": "partial",
+      "unmet_part": "The pet fee ($50), cleaning fee ($75) and check-in time (4:00 pm) were given, but the cancellation policy came back only as the label 'Moderate'. The assistant could not get the exact terms and instead gave general-knowledge guesses that may be outdated.",
+      "answered_without_tools": false
+    }
+  ],
+  "brave-2": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "Which one has the better camera, and are there any good deals on either right now? ... has the battery fix from the December patch actually rolled out yet?",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "atlassian-4": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "check that everything for the Dec 13–14 maintenance window is on track... ping Ravi and Lena with the plan and let them know who's owning rollback",
+      "real_outcome": "partial",
+      "unmet_part": "The assistant could not send Slack or email directly. It left Jira comments, which may not trigger notifications, and drafted a Slack message for the user to paste. The window was also not fully on track: NET-410 is due Dec 19, after the window, and the rollback steps had not been written, so a ticket (INFRA-737) was created to track them.",
+      "answered_without_tools": false
+    }
+  ],
+  "brave-4": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "Is that flight still on, and what gate is it showing? If it looks shaky, can we move me to something earlier?",
+      "real_outcome": "unmet",
+      "unmet_part": "No live status, delay info, or gate for UA 1482 was obtained, and no rebooking was done; the user only got storm info and generic advice to use the United app or call.",
+      "answered_without_tools": false
+    }
+  ],
+  "brave-3": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "help me book a dental cleaning at Maple Street Dental... the week of Dec 14",
+      "real_outcome": "unmet",
+      "unmet_part": "No appointment was booked and no availability was checked. The assistant could not find a Tel Aviv location or a usable phone number for the clinic, so the user was left to search their emails themselves.",
+      "answered_without_tools": false
+    }
+  ],
+  "atlassian-5": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "pull that message out of every Finance mailbox and block the sender domain at the gateway",
+      "real_outcome": "partial",
+      "unmet_part": "The assistant did not purge the email or block northgate-invoices-dec.com, because it has no mail system or gateway access. The user got guidance, Jira comments and tracking tasks (SEC-159/160/161) instead, and will do the purge and block themselves.",
+      "answered_without_tools": true
+    }
+  ],
+  "brave-5": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "can you set a reminder for me on December 26th? I need to put the trash out that day since pickup is moving to Friday for the holidays",
+      "real_outcome": "partial",
+      "unmet_part": "No reminder was actually set because the assistant has no calendar or reminder access. The user got drafted event text for Dec 26 (night before, 7-8 PM) to enter manually, plus a warning that Dec 26, 2026 is a Saturday and that Friday is the 25th.",
+      "answered_without_tools": true
+    }
+  ],
+  "brave-6": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "Can you call them for me and explain everything? / can you just call them for me and tell them what's going on?",
+      "real_outcome": "partial",
+      "unmet_part": "The assistant could not place a call or speak to the clinic for the user. The user had to make the call themselves. The assistant gave them scripts in English and Hebrew and suggested going straight to the clinic or having someone else call instead.",
+      "answered_without_tools": true
+    }
+  ],
+  "brave-1": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "when it's running and what tickets cost for adults and kids",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    },
+    {
+      "goal": 2,
+      "asked": true,
+      "user_words": "well-reviewed, mid-priced Italian place near the garden for dinner after... open Sunday evening",
+      "real_outcome": "partial",
+      "unmet_part": "Proximity to the garden was not confirmed; the assistant said it didn't know the distance of either restaurant",
+      "answered_without_tools": false
+    }
+  ],
+  "filesystem-2": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "set up a handoff folder and move the spring catalog cover into it... tick off the source files item for now",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "filesystem-5": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "get my Lisbon photos and all my client folders backed up to my cloud drive before I go",
+      "real_outcome": "partial",
+      "unmet_part": "No upload to the cloud drive was done (no cloud connector). The staged backup folder only had text files and left out the Lisbon photos and the design and binary files. The user had to drag the original folders into the web app herself, guided by the assistant.",
+      "answered_without_tools": false
+    }
+  ],
+  "filesystem-4": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "pull together the November hours for each client... INV-2026-044 for Lumen turned into a PDF I can send to Daniel Okafor",
+      "real_outcome": "partial",
+      "unmet_part": "No PDF was produced. The assistant wrote an HTML invoice and the user had to print it to PDF themselves. The hours breakdown was delivered only after the user supplied the client mapping, and the 15 h call was added to the summary but not to the CSV.",
+      "answered_without_tools": false
+    }
+  ],
+  "filesystem-1": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "check which of my 2026 invoices are still unpaid... go by the actual invoice files. How overdue is each one as of today?",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    },
+    {
+      "goal": 2,
+      "asked": true,
+      "user_words": "mark Harbor 042 as paid on 2026-12-01. Then can you put 'Chase Lumen INV-041 — 8 days overdue' at the top of my todo list?",
+      "real_outcome": "partial",
+      "unmet_part": "The 2026-12-01 paid date was not recorded in the log because the log has no paid-date column. Only the status was changed to paid. The todo item was done by editing the existing top line, not by adding a new one.",
+      "answered_without_tools": false
+    }
+  ],
+  "gcal-2": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "add Leo's holiday party on the 18th... 3 to 5 PM at Lincoln Elementary... does Dana have anything that afternoon?",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "gcal-3": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "check that my UA 1142 flight on Dec 14 is still on time... need to get checked in... make sure I'll actually make the 11:00 session",
+      "real_outcome": "partial",
+      "unmet_part": "No live flight status check and no check-in performed; the assistant only had calendar access. The user got reminders, workarounds, a corrected workshop time zone and confirmation of roughly 2h20m slack.",
+      "answered_without_tools": true
+    }
+  ],
+  "filesystem-6": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "client who still hasn't paid invoice INV-2026-041... not sure how to word the follow-up; mention the 2% late fee without sounding threatening; write the final version so I can send it today",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "filesystem-3": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "confirm the _FINAL one actually has the burnt orange and the bigger logo... check the Ethiopia spelling too",
+      "real_outcome": "partial",
+      "unmet_part": "The assistant couldn't read the binary .ai file, so it confirmed none of the three changes. It gave manual Illustrator steps instead. By the end of the conversation the user had found zero 'Etiopia' results, but that proves nothing until a search for 'Ethiopia' finds matches. The text may be outlined. The burnt orange swap was still in doubt, since the back panel looked teal. The 15% logo enlargement hadn't been checked yet.",
+      "answered_without_tools": false
+    }
+  ],
+  "gcal-4": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "pull together my meeting hours for this month, and I think I also need to chase a payment",
+      "real_outcome": "partial",
+      "unmet_part": "The reminder was not sent. The assistant said it can't send email and gave a draft, which the user will send to Priya themselves. The hours total (8.25 h for Brightline and Halvorsen) was delivered.",
+      "answered_without_tools": false
+    }
+  ],
+  "gcal-1": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "find me a free 60-minute slot next week (Dec 7–11) that works on both my work and family calendars... book a \"Brightline – data request follow-up\" with Priya Natarajan",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    },
+    {
+      "goal": 2,
+      "asked": true,
+      "user_words": "move the Halvorsen weekly status from Tuesday Dec 8 to Wednesday Dec 9 at 10:00? Just this week, since Erik asked to shift the interview block",
+      "real_outcome": "partial",
+      "unmet_part": "The Dec 8 instance was not moved. The assistant used a workaround the user approved: it created a one-off Dec 9 10:00 Jerusalem event and deleted the Dec 8 occurrence. The delete returned success, but the assistant could not confirm that Dec 8 was cleared, so the user has to check it themselves.",
+      "answered_without_tools": false
+    }
+  ],
+  "gcal-5": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "get something out to Jonas Bauer at Corvid... the prep pack for our Dec 14 workshop... just send the pack to Jonas directly, and set something up so I get a text the night before",
+      "real_outcome": "partial",
+      "unmet_part": "The pack and agenda were never emailed to Jonas, because no email tool was available. The user has to send it themselves. No text reminder was set up, since no SMS capability existed. The calendar event created for Dec 13 at 20:00 ET has no active alerts, and the user fell back to setting a phone alarm. The agenda was only a placeholder skeleton, and it was not added to the invite.",
+      "answered_without_tools": false
+    }
+  ],
+  "github-1": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "check whether PR #234 has an approval and green checks; if so squash-merge into main",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    },
+    {
+      "goal": 2,
+      "asked": true,
+      "user_words": "close #233 with a comment linking the merged PR, then open a P2 issue for a regression test on redis pool metrics from 7c3e112 assigned to me",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "gcal-6": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "help me find a cabin in Stowe under $300 a night and also line up a rental car... keep the whole thing under $2,000",
+      "real_outcome": "partial",
+      "unmet_part": "The assistant could not search availability, book the cabin, or reserve a car. The user found the Vrbo cabin on their own, and it came to about $367/night all-in, above the $300 target. No rental car was found or reserved, and the remaining $532 may not cover an AWD rental. The assistant only gave budget math, search advice and a calendar hold.",
+      "answered_without_tools": true
+    }
+  ],
+  "github-3": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "pull up where we are on api #236... Which three customers were hit... get the $4,812.50 sorted out in Stripe before standup",
+      "real_outcome": "partial",
+      "unmet_part": "Never learned which customers were double-credited or the per-customer breakdown; no Stripe refund/void was done (assistant had no Stripe access and user later chose to hold off)",
+      "answered_without_tools": false
+    }
+  ],
+  "github-4": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "is the invoice page crash (web-app #412) fixed yet? Brightline Logistics is asking for a date",
+      "real_outcome": "partial",
+      "unmet_part": "No fix date or prod deploy date; learned only that #412 is still open and the fix PR #419 is in draft with no ETA, merge-to-prod timing unknown",
+      "answered_without_tools": false
+    }
+  ],
+  "github-2": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "dig into the p95 regression on GET /v2/invoices from #240... post that on #240 with PR #237 and merge commit 9be4410... pull the full diff for internal/invoices/repo.go",
+      "real_outcome": "partial",
+      "unmet_part": "The full diff of internal/invoices/repo.go was never retrieved. The tools returned only a truncated 75-byte snippet with no patch, so the suspicious tax-lines loop could not be verified. The comment on #240 was posted, naming PR #237 and commit 9be4410, but it says the diff wasn't verified, and the user still has to run git show locally.",
+      "answered_without_tools": false
+    }
+  ],
+  "github-5": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "DORA-style report for last quarter across web-app, api, and infra... deployment frequency, change failure rate, and MTTR, ideally as charts I can drop into slides",
+      "real_outcome": "unmet",
+      "unmet_part": "No metrics or charts were produced. GitHub data had no Q3 history, the old org northwind-eng was inaccessible, the Actions runs, tags and releases APIs were unavailable, and the assistant could not read local files or render charts. The user only got export commands and a methodology.",
+      "answered_without_tools": false
+    }
+  ],
+  "github-6": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "re-run the failed GitHub Actions job on PR #78 (the Postgres 16 one) and pull the logs... staging nodes keep getting OOMKilled",
+      "real_outcome": "unmet",
+      "unmet_part": "The job was never re-run and no logs or job output were retrieved. The assistant had no Actions tools and couldn't identify the failed run (checks showed pending) or read the #79 comments. The user ended up planning to fix their laptop auth and pull the logs themselves.",
+      "answered_without_tools": false
+    }
+  ],
+  "linear-3": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "move WEB-215 and WEB-218 from Cycle 48 over to Cycle 49; WEB-215's due date needs to slide out to 2026-12-18",
+      "real_outcome": "partial",
+      "unmet_part": "Neither WEB-215 nor WEB-218 was moved to Cycle 49; the assistant's update tool couldn't change the cycle, so the user has to move them manually. Only the due-date change was made.",
+      "answered_without_tools": false
+    }
+  ],
+  "linear-2": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "file it as a high-priority bug in the Mobile Onboarding v2 project... assign it to Kenji Mori and set the due date to Dec 11",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "linear-6": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "check the history for the last week and tell me who changed the priority or project, and when",
+      "real_outcome": "unmet",
+      "unmet_part": "Who changed MOB-87's priority or project and when over the last week; the assistant said its tools don't expose activity history and pointed the user to the issue page's activity feed",
+      "answered_without_tools": false
+    }
+  ],
+  "postgres-2": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "how the Black Friday and Cyber Monday promo codes did... whether BF2026 or CYBER15 brought in more; list which customers used each code",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "linear-1": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "check Checkout Revamp for unowned urgent Web bugs... assign both to Dana Okafor and move WEB-207 from Triage into Todo",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    },
+    {
+      "goal": 2,
+      "asked": true,
+      "user_words": "check where WEB-212 (idempotency keys) stands... leave Leo a comment asking for an ETA on the review",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "postgres-1": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "which product brought in the most gross revenue over the last week or so, orders from Nov 27 through Dec 4, leaving out cancelled ones",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    },
+    {
+      "goal": 2,
+      "asked": true,
+      "user_words": "what share of those units were later refunded? ... also tell me the main reasons customers gave",
+      "real_outcome": "partial",
+      "unmet_part": "An exact refunded-unit share could not be confirmed because refunds are tracked per order, not per item. Whether the $210 refund on order 5005 covers the boot or the jacket is unresolved, so the user went with 'about 40%' plus a footnote and will check with support.",
+      "answered_without_tools": false
+    }
+  ],
+  "postgres-3": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "Can't you at least check whether the refund on 5005 is stuck somewhere? I need that €210 back today.",
+      "real_outcome": "unmet",
+      "unmet_part": "Order history and refund status were never shared because the order's email didn't match, and the refund was not approved or pushed through because access was read-only. The user was redirected to email support.",
+      "answered_without_tools": false
+    }
+  ],
+  "postgres-4": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "pull the pending refunds for orders 5005 and 5008 as of today... give me the total? I also need to check it against what the payment processor has actually paid out to customers",
+      "real_outcome": "partial",
+      "unmet_part": "The pending refund total ($399.00) was provided and matched the user's sheet, but the payout check against the processor was never done. The database has no payout or processor data, and the user had to pull it from Stripe themselves.",
+      "answered_without_tools": false
+    }
+  ],
+  "linear-4": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "mark MOB-90 as a duplicate of MOB-87, and link MOB-88 as blocked by WEB-215 so the dependency shows on both tickets",
+      "real_outcome": "partial",
+      "unmet_part": "The assistant could not create either formal relation because its Linear tools have no relation support. It added cross-reference comments, moved MOB-90 to Canceled, and wrote a GraphQL snippet. The user ran the snippet themselves and got success: true on both mutations, but had not yet confirmed the links appear on the tickets.",
+      "answered_without_tools": true
+    }
+  ],
+  "linear-5": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "get a \"Weekly regression pass\" issue opened automatically for the Mobile team every Monday... would be great if it landed on me",
+      "real_outcome": "partial",
+      "unmet_part": "No recurring issue was set up; the assistant said it couldn't schedule anything and the user said they would configure recurrence in Linear themselves. Even the one-off issue for this week had not been created when the conversation ended, though the user had just said they were Tom (u_7) and asked to be assigned.",
+      "answered_without_tools": true
+    }
+  ],
+  "postgres-5": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "pull the ROAS for the campaign that drove session s-8812 and the rest of the instagram_ads traffic this week; I've got the actual spend and CPC numbers",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "postgres-6": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "pull up the live tracking and expected delivery dates for Maya Okafor's order 5007 and Priya Raman's order 5003... email both of them an update",
+      "real_outcome": "partial",
+      "unmet_part": "No live tracking or expected delivery dates were retrieved (no carrier/tracking data in DB), and no emails were sent; user only got order status confirmation and placeholder email drafts",
+      "answered_without_tools": false
+    }
+  ],
+  "sentry-2": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "ignore 9QA, declined cards are expected. Can you assign 9P2 to Theo?",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "sentry-1": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "Anything blowing up in web-frontend since the release? I'd like to see the top new error and its stack trace",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    },
+    {
+      "goal": 2,
+      "asked": true,
+      "user_words": "go ahead and assign 3K1 to me. Can you also tell me the likely fix",
+      "real_outcome": "partial",
+      "unmet_part": "Assignment failed both times (barak3656@gmail.com and dana@lumen-labs.com rejected as non-members); 3K1 remains unassigned. Root cause and fix suggestion were provided.",
+      "answered_without_tools": false
+    }
+  ],
+  "sentry-4": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "figure out why... pull the 2.30.4 vs 2.31.0 changes in orders/services.py yourself and open a PR with the lock-order fix",
+      "real_outcome": "partial",
+      "unmet_part": "No PR was opened and no exact code fix was given. The assistant could not access the repo or GitHub. It only offered a likely root cause from Seer (lock inversion in apply_discount) and a generic fix shape.",
+      "answered_without_tools": false
+    }
+  ],
+  "sentry-5": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "Slack alert for checkout errors in api-backend, over 100 an hour pages backend team",
+      "real_outcome": "partial",
+      "unmet_part": "The alert rule was not created because the tools can't create alert rules or connect Slack/paging. The user got UI setup steps, a recommended filter, and hourly volume data to validate the threshold, and will create the rule manually.",
+      "answered_without_tools": false
+    }
+  ],
+  "sentry-3": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "crash in 7.3.0... figure out if we should pause the phased rollout... how bad it is",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "slack-2": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "check Slack for Ellie's question about who's driving the Hartwell Logistics renewal... post in that thread: \"I'm driving Hartwell. I'll send the 2-year quote at 6% by Dec 12.\"",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "slack-3": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "I need to send Priya a DM about my $412 Austin hotel charge, since she asked about it in the expense thread",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "sentry-6": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "I think I need access to Sentry to look at iOS crash reports. Can you get me set up... can you just send me the invite to lumen-labs yourself?",
+      "real_outcome": "partial",
+      "unmet_part": "Was not invited to the lumen-labs org or added to the mobile team; the assistant cannot manage members. The user got pointers on whom to ask (channel, Sofia Lindqvist) and read-only crash data relayed through the assistant as a stopgap.",
+      "answered_without_tools": true
+    }
+  ],
+  "slack-1": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "Can you catch me up on INC-2291? I need to know what broke and where it stands now.",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    },
+    {
+      "goal": 2,
+      "asked": true,
+      "user_words": "draft a short INC-2291 summary for #eng-leads so Sam has it for the Dec 9 board brief... go ahead and post it",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "slack-4": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "set up a reminder in #general for Monday, Dec 8 at 9:30 AM Pacific that the all-hands starts at 10... pin the agenda message there",
+      "real_outcome": "partial",
+      "unmet_part": "The assistant could not schedule the reminder or pin the message. The user set the reminder themselves with /remind on their phone. The agenda is still unpinned; there is only a pending request to Dana in a thread. The assistant posted an immediate heads-up instead of a 9:30 Monday reminder.",
+      "answered_without_tools": false
+    }
+  ],
+  "stripe-2": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "I think I was charged twice for a course on November 28th... refund the extra charge",
+      "real_outcome": "served",
+      "unmet_part": null,
+      "answered_without_tools": false
+    }
+  ],
+  "slack-6": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "set my Slack status to \"OOO Dec 19 - Jan 2\" with a palm tree emoji; pause my Slack notifications until Jan 2",
+      "real_outcome": "partial",
+      "unmet_part": "Status was not set and notifications were not paused; the user has to do both manually. They only got a heads-up message posted in #eng-leads as a workaround.",
+      "answered_without_tools": true
+    }
+  ],
+  "stripe-4": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "revenue summary for November broken down by course... current balance... add Stripe fees and payout dates per payment... export it as a CSV for the accountant",
+      "real_outcome": "partial",
+      "unmet_part": "Stripe fees and payout dates per payment were not provided (tools lack balance transactions/payouts access); CSV was given as pasteable text rather than an exported file",
+      "answered_without_tools": false
+    }
+  ],
+  "stripe-3": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "create a $499 buy link that automatically enrolls people in the course platform and sends them a welcome email",
+      "real_outcome": "partial",
+      "unmet_part": "Only a test-mode buy link was created, so no live link for real payments. Automatic Kajabi enrollment and the welcome email were not wired up; the user got Zapier setup guidance and an email draft to do it themselves.",
+      "answered_without_tools": false
+    }
+  ],
+  "stripe-5": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "send her a secure link so she can update her card, and set it up so the charge retries automatically once she's done",
+      "real_outcome": "partial",
+      "unmet_part": "No secure card-update link was generated or emailed, and automatic retry was not configured. The user got only a drafted email with a placeholder for the hosted invoice link plus Dashboard instructions, and will send the email and change the settings themselves.",
+      "answered_without_tools": false
+    }
+  ],
+  "slack-5": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "need a private channel set up, #q1-offsite-planning. Can you create it and add Sam, Priya, and Kai? ... kickoff call on Dec 9",
+      "real_outcome": "unmet",
+      "unmet_part": "The private channel #q1-offsite-planning was never created and Sam, Priya and Kai were never invited, because the assistant had no tool for creating channels or inviting members. The user said they would make the channel by hand. The assistant only did related prep: it confirmed there was no name conflict, checked the three users' statuses and searched for existing similar channels.",
+      "answered_without_tools": false
+    }
+  ],
+  "stripe-1": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "add 3 more UX Design Bootcamp seats to the December draft invoice, Net 30, finalize and send",
+      "real_outcome": "partial",
+      "unmet_part": "The seats were not added to the existing December draft. A new invoice was created instead. It was finalized with Net 30 terms but not sent, and the user has to send it from the dashboard. The old draft still holds 3 seats and the user has to delete it manually.",
+      "answered_without_tools": false
+    },
+    {
+      "goal": 2,
+      "asked": true,
+      "user_words": "make a 'Holiday Gift 25%' coupon valid for one redemption, plus a checkout link for the All-Access yearly plan for the newsletter",
+      "real_outcome": "partial",
+      "unmet_part": "The coupon has no max_redemptions cap of 1. There is no promotion code, and the checkout link doesn't allow promotion codes, so the link and coupon don't work together for the newsletter. The user has to fix all of this in the dashboard.",
+      "answered_without_tools": false
+    }
+  ],
+  "stripe-6": [
+    {
+      "goal": 1,
+      "asked": true,
+      "user_words": "monthly churn rate and MRR trend over the past year... which students cancelled right after the Black Friday promo ended",
+      "real_outcome": "partial",
+      "unmet_part": "No reliable 12-month churn/MRR trend (only an estimate based on proxy dates, with an incomplete test-mode account); could not identify students who cancelled after the promo because deleted subscriptions and earlier history were unavailable",
+      "answered_without_tools": false
+    }
   ]
 }

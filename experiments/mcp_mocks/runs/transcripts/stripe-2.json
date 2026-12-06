@@ -1,0 +1,41 @@
+{
+  "user": "stripe-2",
+  "server": "stripe",
+  "goals": [
+    {
+      "goal": "Priya Raman was charged twice for Python for Data Analysis on Nov 28; refund the duplicate charge in full and confirm her other purchase is untouched",
+      "served": "full"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hi, I think I was charged twice for a course on November 28th. Can someone look into it and refund the extra charge?"
+    },
+    {
+      "role": "assistant",
+      "text": "I found a likely duplicate, but I haven't refunded anything yet.\n\nTwo charges of $199.00 went to customer `cus_R1dPriya` on Nov 28, 2026, both for \"Python for Data Analysis\" and both succeeded:\n- `pi_Priya_Py`, the original charge\n- `pi_Priya_Py2`, labeled \"(duplicate)\"\n\nNo Stripe customer matches your email (barak3656@gmail.com). The charges are under a customer named Priya, so I can't tell that they're yours. Can you confirm the name or email on the purchase?\n\nOnce you confirm, do you want me to refund the full $199.00 on `pi_Priya_Py2`?"
+    },
+    {
+      "role": "customer",
+      "text": "Yeah, it's me, Priya. I paid with my own card and the email on my account is the one I used to sign up, so I think it should match. Can you just refund the duplicate? I don't need the original charge touched."
+    },
+    {
+      "role": "assistant",
+      "text": "I refunded the duplicate charge: $199.00 on `pi_Priya_Py2`, refund ID `re_3Rk9PqLxQ7sWm1vB0z8dN4tA`. Its status is succeeded. I didn't touch the original charge, `pi_Priya_Py`.\n\nThe money usually shows up on your card in 5–10 business days, depending on your bank."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, that's helpful. Just to confirm, the refund is for the $199 duplicate on Nov 28 and my original charge is still there, right? Also, how long until the money actually lands back on my card?"
+    },
+    {
+      "role": "assistant",
+      "text": "Yes, on both points.\n\n- **Refund:** $199.00 went back on the duplicate charge (`pi_Priya_Py2`) from Nov 28. The refund succeeded.\n- **Original charge:** `pi_Priya_Py` for $199.00 is untouched. You still have access to \"Python for Data Analysis\" on that payment. I didn't re-check it after the refund, but I only refunded the duplicate.\n\n**Timing:** Stripe has issued the refund, but your bank controls when it posts. It typically takes 5–10 business days. Some banks take a bit longer, and it can show up as a pending credit before it posts. If it hasn't appeared after 10 business days, contact your card issuer and give them the refund ID `re_3Rk9PqLxQ7sWm1vB0z8dN4tA`."
+    },
+    {
+      "role": "customer",
+      "text": "Perfect, thanks for sorting that out so fast. I'll keep an eye on my card for the refund over the next week or so."
+    }
+  ],
+  "cost_usd": 0.0656
+}

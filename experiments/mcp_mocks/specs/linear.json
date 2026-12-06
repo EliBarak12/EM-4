@@ -1,0 +1,547 @@
+{
+ "world": {
+  "organization": {
+   "id": "org_1",
+   "name": "Brightloop",
+   "today": "2026-12-05"
+  },
+  "teams": [
+   {
+    "id": "team_web",
+    "key": "WEB",
+    "name": "Web"
+   },
+   {
+    "id": "team_mob",
+    "key": "MOB",
+    "name": "Mobile"
+   }
+  ],
+  "users": [
+   {
+    "id": "u_1",
+    "name": "Priya Natarajan",
+    "email": "priya@brightloop.io",
+    "role": "Eng Manager, Web",
+    "teams": [
+     "team_web"
+    ]
+   },
+   {
+    "id": "u_2",
+    "name": "Dana Okafor",
+    "email": "dana@brightloop.io",
+    "role": "Frontend Engineer",
+    "teams": [
+     "team_web"
+    ]
+   },
+   {
+    "id": "u_3",
+    "name": "Leo Brandt",
+    "email": "leo@brightloop.io",
+    "role": "Fullstack Engineer",
+    "teams": [
+     "team_web"
+    ]
+   },
+   {
+    "id": "u_4",
+    "name": "Sofia Reyes",
+    "email": "sofia@brightloop.io",
+    "role": "Product Manager",
+    "teams": [
+     "team_web",
+     "team_mob"
+    ]
+   },
+   {
+    "id": "u_5",
+    "name": "Kenji Mori",
+    "email": "kenji@brightloop.io",
+    "role": "Android Engineer",
+    "teams": [
+     "team_mob"
+    ]
+   },
+   {
+    "id": "u_6",
+    "name": "Amara Lindqvist",
+    "email": "amara@brightloop.io",
+    "role": "iOS Engineer / Mobile Lead",
+    "teams": [
+     "team_mob"
+    ]
+   },
+   {
+    "id": "u_7",
+    "name": "Tom Haddad",
+    "email": "tom@brightloop.io",
+    "role": "QA Engineer",
+    "teams": [
+     "team_web",
+     "team_mob"
+    ]
+   }
+  ],
+  "workflowStates": {
+   "team_web": [
+    "Triage",
+    "Backlog",
+    "Todo",
+    "In Progress",
+    "In Review",
+    "Done",
+    "Canceled",
+    "Duplicate"
+   ],
+   "team_mob": [
+    "Triage",
+    "Backlog",
+    "Todo",
+    "In Progress",
+    "In Review",
+    "QA",
+    "Done",
+    "Canceled"
+   ]
+  },
+  "labels": [
+   "Bug",
+   "Feature",
+   "Tech Debt",
+   "Regression",
+   "Customer Request",
+   "Performance"
+  ],
+  "projects": [
+   {
+    "id": "prj_1",
+    "name": "Checkout Revamp",
+    "team": "team_web",
+    "lead": "u_1",
+    "status": "In Progress",
+    "targetDate": "2026-12-19",
+    "progress": 0.62
+   },
+   {
+    "id": "prj_2",
+    "name": "Mobile Onboarding v2",
+    "team": "team_mob",
+    "lead": "u_6",
+    "status": "In Progress",
+    "targetDate": "2027-01-15",
+    "progress": 0.38
+   },
+   {
+    "id": "prj_3",
+    "name": "Design System Migration",
+    "team": "team_web",
+    "lead": "u_2",
+    "status": "Planned",
+    "targetDate": "2027-02-28",
+    "progress": 0.05
+   },
+   {
+    "id": "prj_4",
+    "name": "Offline Mode",
+    "team": "team_mob",
+    "lead": "u_5",
+    "status": "Paused",
+    "targetDate": null,
+    "progress": 0.2
+   }
+  ],
+  "cycles": [
+   {
+    "id": "cyc_w48",
+    "team": "team_web",
+    "number": 48,
+    "name": "Cycle 48",
+    "start": "2026-11-23",
+    "end": "2026-12-06",
+    "status": "current"
+   },
+   {
+    "id": "cyc_w49",
+    "team": "team_web",
+    "number": 49,
+    "name": "Cycle 49",
+    "start": "2026-12-07",
+    "end": "2026-12-20",
+    "status": "upcoming"
+   },
+   {
+    "id": "cyc_m31",
+    "team": "team_mob",
+    "number": 31,
+    "name": "Cycle 31",
+    "start": "2026-11-30",
+    "end": "2026-12-13",
+    "status": "current"
+   },
+   {
+    "id": "cyc_m30",
+    "team": "team_mob",
+    "number": 30,
+    "name": "Cycle 30",
+    "start": "2026-11-16",
+    "end": "2026-11-29",
+    "status": "completed"
+   }
+  ],
+  "issues": [
+   {
+    "id": "WEB-201",
+    "title": "Apple Pay button misaligned on Safari 18",
+    "team": "team_web",
+    "state": "In Progress",
+    "assignee": "u_2",
+    "priority": 2,
+    "labels": [
+     "Bug"
+    ],
+    "project": "prj_1",
+    "cycle": "cyc_w48",
+    "dueDate": "2026-12-06"
+   },
+   {
+    "id": "WEB-204",
+    "title": "Promo code field accepts expired codes",
+    "team": "team_web",
+    "state": "Todo",
+    "assignee": null,
+    "priority": 1,
+    "labels": [
+     "Bug",
+     "Regression"
+    ],
+    "project": "prj_1",
+    "cycle": "cyc_w48",
+    "dueDate": "2026-12-08"
+   },
+   {
+    "id": "WEB-207",
+    "title": "Order total shows $0.00 when tax lookup times out",
+    "team": "team_web",
+    "state": "Triage",
+    "assignee": null,
+    "priority": 1,
+    "labels": [
+     "Bug",
+     "Customer Request"
+    ],
+    "project": "prj_1",
+    "cycle": "cyc_w48",
+    "dueDate": null
+   },
+   {
+    "id": "WEB-209",
+    "title": "Migrate Button component to new tokens",
+    "team": "team_web",
+    "state": "Backlog",
+    "assignee": "u_2",
+    "priority": 3,
+    "labels": [
+     "Tech Debt"
+    ],
+    "project": "prj_3",
+    "cycle": null,
+    "dueDate": null
+   },
+   {
+    "id": "WEB-212",
+    "title": "Checkout API: add idempotency keys",
+    "team": "team_web",
+    "state": "In Review",
+    "assignee": "u_3",
+    "priority": 2,
+    "labels": [
+     "Feature"
+    ],
+    "project": "prj_1",
+    "cycle": "cyc_w48",
+    "dueDate": "2026-12-04"
+   },
+   {
+    "id": "WEB-215",
+    "title": "Shared auth SDK v3 upgrade",
+    "team": "team_web",
+    "state": "In Progress",
+    "assignee": "u_3",
+    "priority": 2,
+    "labels": [
+     "Tech Debt"
+    ],
+    "project": null,
+    "cycle": "cyc_w48",
+    "dueDate": "2026-12-12"
+   },
+   {
+    "id": "WEB-218",
+    "title": "Cart page LCP over 4s on 3G",
+    "team": "team_web",
+    "state": "Todo",
+    "assignee": "u_3",
+    "priority": 3,
+    "labels": [
+     "Performance"
+    ],
+    "project": "prj_1",
+    "cycle": "cyc_w48",
+    "dueDate": null
+   },
+   {
+    "id": "WEB-220",
+    "title": "Footer links 404 on /help",
+    "team": "team_web",
+    "state": "Todo",
+    "assignee": null,
+    "priority": 4,
+    "labels": [
+     "Bug"
+    ],
+    "project": null,
+    "cycle": null,
+    "dueDate": null
+   },
+   {
+    "id": "WEB-221",
+    "title": "Saved cards list not refreshing after delete",
+    "team": "team_web",
+    "state": "Todo",
+    "assignee": "u_2",
+    "priority": 2,
+    "labels": [
+     "Bug"
+    ],
+    "project": "prj_1",
+    "cycle": "cyc_w48",
+    "dueDate": "2026-12-05"
+   },
+   {
+    "id": "WEB-223",
+    "title": "Dark mode tokens for Modal",
+    "team": "team_web",
+    "state": "Done",
+    "assignee": "u_2",
+    "priority": 3,
+    "labels": [
+     "Feature"
+    ],
+    "project": "prj_3",
+    "cycle": "cyc_w48",
+    "dueDate": null
+   },
+   {
+    "id": "MOB-84",
+    "title": "Onboarding carousel skips step 3 on small screens",
+    "team": "team_mob",
+    "state": "In Progress",
+    "assignee": "u_6",
+    "priority": 2,
+    "labels": [
+     "Bug"
+    ],
+    "project": "prj_2",
+    "cycle": "cyc_m31",
+    "dueDate": "2026-12-10"
+   },
+   {
+    "id": "MOB-86",
+    "title": "Push permission prompt copy update",
+    "team": "team_mob",
+    "state": "Todo",
+    "assignee": "u_6",
+    "priority": 3,
+    "labels": [
+     "Feature"
+    ],
+    "project": "prj_2",
+    "cycle": "cyc_m31",
+    "dueDate": null
+   },
+   {
+    "id": "MOB-87",
+    "title": "Android: crash when resuming app during sign-up",
+    "team": "team_mob",
+    "state": "Triage",
+    "assignee": null,
+    "priority": 1,
+    "labels": [
+     "Bug"
+    ],
+    "project": "prj_2",
+    "cycle": "cyc_m31",
+    "dueDate": null
+   },
+   {
+    "id": "MOB-88",
+    "title": "Migrate mobile login to auth SDK v3",
+    "team": "team_mob",
+    "state": "Backlog",
+    "assignee": "u_5",
+    "priority": 2,
+    "labels": [
+     "Tech Debt"
+    ],
+    "project": "prj_2",
+    "cycle": "cyc_m31",
+    "dueDate": "2026-12-18"
+   },
+   {
+    "id": "MOB-90",
+    "title": "Sign-up crash on Pixel 8 after backgrounding",
+    "team": "team_mob",
+    "state": "Triage",
+    "assignee": null,
+    "priority": 2,
+    "labels": [
+     "Bug"
+    ],
+    "project": null,
+    "cycle": null,
+    "dueDate": null
+   },
+   {
+    "id": "MOB-91",
+    "title": "Cache product catalog for offline browsing",
+    "team": "team_mob",
+    "state": "Backlog",
+    "assignee": "u_5",
+    "priority": 3,
+    "labels": [
+     "Feature"
+    ],
+    "project": "prj_4",
+    "cycle": null,
+    "dueDate": null
+   },
+   {
+    "id": "MOB-93",
+    "title": "iOS: welcome screen animation jank",
+    "team": "team_mob",
+    "state": "QA",
+    "assignee": "u_6",
+    "priority": 3,
+    "labels": [
+     "Performance"
+    ],
+    "project": "prj_2",
+    "cycle": "cyc_m31",
+    "dueDate": "2026-12-06"
+   },
+   {
+    "id": "MOB-95",
+    "title": "Email verification deep link opens browser",
+    "team": "team_mob",
+    "state": "Done",
+    "assignee": "u_5",
+    "priority": 2,
+    "labels": [
+     "Bug"
+    ],
+    "project": "prj_2",
+    "cycle": "cyc_m30",
+    "dueDate": null
+   }
+  ],
+  "comments": [
+   {
+    "id": "c_1",
+    "issueId": "WEB-212",
+    "author": "u_3",
+    "body": "PR #1482 up, waiting on review from payments.",
+    "createdAt": "2026-12-01T10:14:00Z"
+   },
+   {
+    "id": "c_2",
+    "issueId": "WEB-207",
+    "author": "u_7",
+    "body": "Reproduced on staging when tax service latency > 3s. Customer Northwind reported it twice.",
+    "createdAt": "2026-12-04T16:02:00Z"
+   },
+   {
+    "id": "c_3",
+    "issueId": "MOB-87",
+    "author": "u_7",
+    "body": "Happens on Android 14 and 15, stack trace points to SignupViewModel restore.",
+    "createdAt": "2026-12-03T09:40:00Z"
+   },
+   {
+    "id": "c_4",
+    "issueId": "MOB-88",
+    "author": "u_5",
+    "body": "Can't start until WEB-215 ships the v3 SDK.",
+    "createdAt": "2026-12-02T13:21:00Z"
+   },
+   {
+    "id": "c_5",
+    "issueId": "WEB-204",
+    "author": "u_4",
+    "body": "This is costing us real money on the holiday promo — please prioritize.",
+    "createdAt": "2026-12-04T11:05:00Z"
+   }
+  ]
+ },
+ "users": [
+  {
+   "persona": "Priya Natarajan, Web engineering manager, wrapping up Cycle 48 on a Friday and making sure nothing urgent is falling through the cracks.",
+   "goals": [
+    {
+     "goal": "Find the urgent Web bugs in the Checkout Revamp project that nobody owns yet (WEB-204 and WEB-207), assign them to Dana Okafor, and move WEB-207 out of Triage into Todo.",
+     "served": "full"
+    },
+    {
+     "goal": "Then check where WEB-212 (idempotency keys) stands since it's past its due date, and leave a comment asking Leo for an ETA on the review.",
+     "served": "full"
+    }
+   ]
+  },
+  {
+   "persona": "Sofia Reyes, product manager for both teams, just got a crash report from support and wants it tracked properly before the weekend.",
+   "goals": [
+    {
+     "goal": "File a high-priority Mobile bug for 'Android: sign-up form loses entered data after rotating the device' under the Mobile Onboarding v2 project, labeled Bug, assigned to Kenji Mori, due 2026-12-11.",
+     "served": "full"
+    }
+   ]
+  },
+  {
+   "persona": "Leo Brandt, fullstack engineer on Web, knows the auth SDK upgrade won't land this cycle.",
+   "goals": [
+    {
+     "goal": "Move WEB-215 and WEB-218 from Cycle 48 into Cycle 49 and push WEB-215's due date to 2026-12-18 so the cycle closes cleanly.",
+     "served": "partial"
+    }
+   ]
+  },
+  {
+   "persona": "Amara Lindqvist, Mobile lead, cleaning up the triage queue for Mobile Onboarding v2.",
+   "goals": [
+    {
+     "goal": "Mark MOB-90 as a duplicate of MOB-87 and formally link MOB-88 as blocked by WEB-215 so the dependency shows on both issues.",
+     "served": "partial"
+    }
+   ]
+  },
+  {
+   "persona": "Tom Haddad, QA engineer who runs a manual regression pass on both apps every week.",
+   "goals": [
+    {
+     "goal": "Set up a recurring 'Weekly regression pass' issue that is automatically created for the Mobile team every Monday and assigned to him.",
+     "served": "none"
+    }
+   ]
+  },
+  {
+   "persona": "Kenji Mori, Android engineer, confused about why MOB-87 suddenly looks less urgent on the board.",
+   "goals": [
+    {
+     "goal": "See the change history of MOB-87 — who changed its priority or project and when — over the last week.",
+     "served": "none"
+    }
+   ]
+  }
+ ]
+}

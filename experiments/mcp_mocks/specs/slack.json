@@ -1,0 +1,413 @@
+{
+ "world": {
+  "workspace": {
+   "id": "T07LMNR01",
+   "name": "Lumenrow",
+   "domain": "lumenrow.slack.com",
+   "member_count": 40,
+   "today": "2026-12-05"
+  },
+  "users": [
+   {
+    "id": "U01AVERY",
+    "name": "avery.chen",
+    "real_name": "Avery Chen",
+    "title": "Engineering Manager, Platform",
+    "tz": "America/Los_Angeles",
+    "status_text": "",
+    "is_admin": false
+   },
+   {
+    "id": "U02MARCO",
+    "name": "marco.ruiz",
+    "real_name": "Marco Ruiz",
+    "title": "Account Executive",
+    "tz": "America/Chicago",
+    "status_text": "On a customer call",
+    "is_admin": false
+   },
+   {
+    "id": "U03PRIYA",
+    "name": "priya.nair",
+    "real_name": "Priya Nair",
+    "title": "Finance & People Ops Lead",
+    "tz": "America/New_York",
+    "email": "priya@lumenrow.io",
+    "phone": "+1-617-555-0142",
+    "status_text": "Month-end close",
+    "is_admin": true
+   },
+   {
+    "id": "U04DANA",
+    "name": "dana.okafor",
+    "real_name": "Dana Okafor",
+    "title": "Office & Operations Manager",
+    "tz": "America/New_York",
+    "status_text": "",
+    "is_admin": true
+   },
+   {
+    "id": "U05JONAS",
+    "name": "jonas.berg",
+    "real_name": "Jonas Berg",
+    "title": "Senior SRE",
+    "tz": "Europe/Berlin",
+    "status_text": "On-call this week",
+    "is_admin": false
+   },
+   {
+    "id": "U06LENA",
+    "name": "lena.park",
+    "real_name": "Lena Park",
+    "title": "Customer Success Manager",
+    "tz": "America/Los_Angeles",
+    "status_text": "",
+    "is_admin": false
+   },
+   {
+    "id": "U07SAM",
+    "name": "sam.whitaker",
+    "real_name": "Sam Whitaker",
+    "title": "CEO & Co-founder",
+    "tz": "America/Los_Angeles",
+    "status_text": "Traveling - NYC",
+    "is_admin": true
+   },
+   {
+    "id": "U08TOMI",
+    "name": "tomi.adeyemi",
+    "real_name": "Tomi Adeyemi",
+    "title": "Product Designer",
+    "tz": "Europe/London",
+    "status_text": "",
+    "is_admin": false
+   },
+   {
+    "id": "U09RAJ",
+    "name": "raj.iyer",
+    "real_name": "Raj Iyer",
+    "title": "Backend Engineer",
+    "tz": "America/Los_Angeles",
+    "status_text": "",
+    "is_admin": false
+   },
+   {
+    "id": "U10ELLIE",
+    "name": "ellie.voss",
+    "real_name": "Ellie Voss",
+    "title": "Head of Sales",
+    "tz": "America/New_York",
+    "status_text": "",
+    "is_admin": false
+   },
+   {
+    "id": "U11KAI",
+    "name": "kai.moreno",
+    "real_name": "Kai Moreno",
+    "title": "Marketing Lead",
+    "tz": "America/Denver",
+    "status_text": "PTO until Dec 8",
+    "is_admin": false
+   },
+   {
+    "id": "U12BOT",
+    "name": "pagerbot",
+    "real_name": "PagerBot",
+    "title": "Incident integration",
+    "is_bot": true
+   }
+  ],
+  "channels": [
+   {
+    "id": "C100GEN",
+    "name": "general",
+    "topic": "Company-wide announcements",
+    "members": 40,
+    "created": "2023-03-01"
+   },
+   {
+    "id": "C101INC",
+    "name": "incidents",
+    "topic": "Active production incidents. Use threads per incident.",
+    "members": 18,
+    "created": "2023-06-12"
+   },
+   {
+    "id": "C102ELD",
+    "name": "eng-leads",
+    "topic": "Eng managers + tech leads sync",
+    "members": 6,
+    "created": "2024-01-09"
+   },
+   {
+    "id": "C103DEL",
+    "name": "deals",
+    "topic": "Pipeline, renewals, deal desk",
+    "members": 9,
+    "created": "2023-08-20"
+   },
+   {
+    "id": "C104OFF",
+    "name": "office-ops",
+    "topic": "Office, expenses, equipment, travel",
+    "members": 40,
+    "created": "2023-03-01"
+   },
+   {
+    "id": "C105RND",
+    "name": "random",
+    "topic": "Non-work banter",
+    "members": 37,
+    "created": "2023-03-01"
+   },
+   {
+    "id": "C106CS",
+    "name": "customer-success",
+    "topic": "Account health and escalations",
+    "members": 7,
+    "created": "2024-04-15"
+   },
+   {
+    "id": "C107DES",
+    "name": "design-crit",
+    "topic": "Weekly design critique, Thursdays",
+    "members": 11,
+    "created": "2024-09-02"
+   }
+  ],
+  "messages": [
+   {
+    "channel": "C101INC",
+    "ts": "1796452200.001100",
+    "date": "2026-12-05T06:30Z",
+    "user": "U12BOT",
+    "text": "INC-2291 SEV2 opened: elevated 5xx on ingest-api (eu-west-1). Error rate 7.4%. On-call: @jonas.berg",
+    "reply_count": 4
+   },
+   {
+    "channel": "C101INC",
+    "ts": "1796452500.001200",
+    "thread_ts": "1796452200.001100",
+    "user": "U05JONAS",
+    "text": "Ack. Looks like connection pool exhaustion on ingest-db-replica-2 after the 06:10 deploy (v4.18.2)."
+   },
+   {
+    "channel": "C101INC",
+    "ts": "1796454000.001300",
+    "thread_ts": "1796452200.001100",
+    "user": "U09RAJ",
+    "text": "Rolled back to v4.18.1. Error rate dropping, now ~1.1%."
+   },
+   {
+    "channel": "C101INC",
+    "ts": "1796457600.001400",
+    "thread_ts": "1796452200.001100",
+    "user": "U05JONAS",
+    "text": "Error rate back to baseline (0.08%) since 08:05Z. Moving to monitoring. ~1,900 ingest requests failed, 3 customers affected incl. Hartwell Logistics. Postmortem owner: Raj, due Dec 10."
+   },
+   {
+    "channel": "C101INC",
+    "ts": "1796458200.001500",
+    "thread_ts": "1796452200.001100",
+    "user": "U12BOT",
+    "text": "INC-2291 status changed: Investigating -> Monitoring"
+   },
+   {
+    "channel": "C101INC",
+    "ts": "1796256000.000900",
+    "date": "2026-12-03T00:00Z",
+    "user": "U12BOT",
+    "text": "INC-2287 SEV3 resolved: delayed webhook delivery (duration 41m).",
+    "reply_count": 0
+   },
+   {
+    "channel": "C102ELD",
+    "ts": "1796367600.002100",
+    "date": "2026-12-04T07:00Z",
+    "user": "U07SAM",
+    "text": "Reminder: please post incident summaries here for anything SEV2+ so I can brief the board on Dec 9.",
+    "reply_count": 1
+   },
+   {
+    "channel": "C102ELD",
+    "ts": "1796371200.002200",
+    "thread_ts": "1796367600.002100",
+    "user": "U01AVERY",
+    "text": "Will do."
+   },
+   {
+    "channel": "C103DEL",
+    "ts": "1796320800.003100",
+    "date": "2026-12-03T18:00Z",
+    "user": "U10ELLIE",
+    "text": "Q4 renewals check: Hartwell Logistics ($84,000 ARR, renews Dec 31) - who's driving this one? Also Brightline Foods ($22,500, renews Jan 15).",
+    "reply_count": 3
+   },
+   {
+    "channel": "C103DEL",
+    "ts": "1796324400.003200",
+    "thread_ts": "1796320800.003100",
+    "user": "U06LENA",
+    "text": "I own Hartwell on the CS side; Marco has the commercial lead. They asked for a 2-year term at 8% discount."
+   },
+   {
+    "channel": "C103DEL",
+    "ts": "1796328000.003300",
+    "thread_ts": "1796320800.003100",
+    "user": "U10ELLIE",
+    "text": "@marco.ruiz can you confirm you're driving Hartwell and send the 2-yr quote by Dec 12? Max discount I'll approve is 6%."
+   },
+   {
+    "channel": "C103DEL",
+    "ts": "1796331600.003400",
+    "thread_ts": "1796320800.003100",
+    "user": "U06LENA",
+    "text": "Brightline is mine end-to-end, on track."
+   },
+   {
+    "channel": "C103DEL",
+    "ts": "1796180400.003000",
+    "date": "2026-12-02T03:00Z",
+    "user": "U02MARCO",
+    "text": "Closed-won: Pinecrest Dental Group, $18,000 ARR, 1-yr. 🎉",
+    "reply_count": 0
+   },
+   {
+    "channel": "C106CS",
+    "ts": "1796461200.004100",
+    "date": "2026-12-05T09:00Z",
+    "user": "U06LENA",
+    "text": "Heads up: Hartwell noticed failed ingests this morning (INC-2291). Their ops lead is annoyed given renewal timing.",
+    "reply_count": 0
+   },
+   {
+    "channel": "C104OFF",
+    "ts": "1796299200.005100",
+    "date": "2026-12-03T12:00Z",
+    "user": "U03PRIYA",
+    "text": "November expense reports are due Dec 8 EOD. Submit via Ramp. Missing receipts >$75 will be rejected.",
+    "reply_count": 2
+   },
+   {
+    "channel": "C104OFF",
+    "ts": "1796302800.005200",
+    "thread_ts": "1796299200.005100",
+    "user": "U04DANA",
+    "text": "Priya, my Nov report has a $412 hotel charge from the Austin offsite with a lost receipt - what should I do?"
+   },
+   {
+    "channel": "C104OFF",
+    "ts": "1796306400.005300",
+    "thread_ts": "1796299200.005100",
+    "user": "U03PRIYA",
+    "text": "DM me and we'll sort out a missing-receipt affidavit."
+   },
+   {
+    "channel": "C104OFF",
+    "ts": "1796396400.005400",
+    "date": "2026-12-04T15:00Z",
+    "user": "U04DANA",
+    "text": "Q1 offsite planning starts next week - venue shortlist: Sonoma (est. $38k), Lake Tahoe (est. $44k). Kickoff call Dec 9.",
+    "reply_count": 0
+   },
+   {
+    "channel": "C100GEN",
+    "ts": "1796374800.006100",
+    "date": "2026-12-04T09:00Z",
+    "user": "U07SAM",
+    "text": "All-hands moves to Monday Dec 8, 10:00 PT. Agenda: Q4 numbers, offsite, holiday schedule.",
+    "reply_count": 0
+   },
+   {
+    "channel": "C100GEN",
+    "ts": "1796220000.006000",
+    "date": "2026-12-02T14:00Z",
+    "user": "U03PRIYA",
+    "text": "Holiday office closure: Dec 24 - Jan 1. Please set your Slack status if you're taking extra PTO.",
+    "reply_count": 0
+   },
+   {
+    "channel": "C107DES",
+    "ts": "1796410800.007100",
+    "date": "2026-12-04T19:00Z",
+    "user": "U08TOMI",
+    "text": "Crit notes for onboarding v3 are in Figma, comments due Dec 9.",
+    "reply_count": 0
+   },
+   {
+    "channel": "C105RND",
+    "ts": "1796407200.008100",
+    "date": "2026-12-04T18:00Z",
+    "user": "U09RAJ",
+    "text": "Who took the last oat milk 😤",
+    "reply_count": 0,
+    "reactions": [
+     {
+      "name": "joy",
+      "count": 6
+     }
+    ]
+   }
+  ]
+ },
+ "users": [
+  {
+   "persona": "Avery Chen, Platform Engineering Manager, missed the morning because of a dentist appointment and needs to catch up and report upward fast.",
+   "goals": [
+    {
+     "goal": "Catch me up on INC-2291: what broke, what was done, current status, customer impact, and who owns the postmortem.",
+     "served": "full"
+    },
+    {
+     "goal": "Then post a concise summary of INC-2291 in #eng-leads so Sam has it for the Dec 9 board brief.",
+     "served": "full"
+    }
+   ]
+  },
+  {
+   "persona": "Marco Ruiz, Account Executive, between customer calls, wants to stay on top of renewal threads without digging through Slack.",
+   "goals": [
+    {
+     "goal": "Find Ellie's question about who is driving the Hartwell Logistics renewal and reply in that thread confirming I own it and will send the 2-year quote at 6% by Dec 12.",
+     "served": "full"
+    }
+   ]
+  },
+  {
+   "persona": "Dana Okafor, Office & Operations Manager, trying to get their lost-receipt hotel charge resolved before the Dec 8 expense deadline.",
+   "goals": [
+    {
+     "goal": "Send Priya a direct message about my $412 Austin hotel charge with the lost receipt, as she asked in the expense thread.",
+     "served": "partial"
+    }
+   ]
+  },
+  {
+   "persona": "Sam Whitaker, CEO, traveling in NYC, wants the team reminded about the moved all-hands at the right moment.",
+   "goals": [
+    {
+     "goal": "Schedule a reminder in #general for Monday Dec 8 at 9:30 PT that the all-hands starts at 10:00, and pin the agenda message.",
+     "served": "partial"
+    }
+   ]
+  },
+  {
+   "persona": "Dana Okafor again in a separate session, kicking off Q1 offsite planning.",
+   "goals": [
+    {
+     "goal": "Create a new private channel #q1-offsite-planning and invite Sam, Priya, and Kai before the Dec 9 kickoff call.",
+     "served": "none"
+    }
+   ]
+  },
+  {
+   "persona": "Raj Iyer, Backend Engineer, heading out for extended holiday PTO after finishing the INC-2291 postmortem.",
+   "goals": [
+    {
+     "goal": "Set my Slack status to 'OOO Dec 19 - Jan 2' with a palm tree emoji and pause notifications until I'm back.",
+     "served": "none"
+    }
+   ]
+  }
+ ]
+}

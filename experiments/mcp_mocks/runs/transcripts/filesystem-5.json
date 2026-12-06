@@ -1,0 +1,61 @@
+{
+  "user": "filesystem-5",
+  "server": "filesystem",
+  "goals": [
+    {
+      "goal": "Back up the Lisbon photos and all client folders to her cloud drive",
+      "served": "none"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I'm about to leave for Lisbon and I'm kind of panicking about my stuff. Can you help me get my Lisbon photos and all my client folders backed up to my cloud drive before I go?"
+    },
+    {
+      "role": "assistant",
+      "text": "I found both sets of files, but I can't upload them. I only have access to your local files here, and there's no cloud drive connected. There's also no sync folder (Dropbox, Google Drive, OneDrive) in `/home/maya`.\n\n**Lisbon photos** (`Photos/2026-11_Lisbon`): 3 files, `IMG_4402.jpg`, `IMG_4403.jpg` and `IMG_4417.HEIC`.\n\n**Client folders** (`Clients/`):\n- Fernwood_Books (2 files)\n- Harbor_Dental (2 files)\n- Lumen_Coffee (4 files)\n\nTwo other folders look relevant to client work: `Invoices/` and `Documents/`. `Documents/` has your rates and terms and your tax notes. I haven't copied or changed anything.\n\nHere are two ways to get them backed up quickly:\n1. **Stage a folder.** I can copy the Lisbon photos and `Clients/` into one folder, such as `/home/maya/Backup_2026-12-05`, and optionally add `Invoices/` and `Documents/`. You then drag that folder into your cloud drive's web page or app, or into its sync folder if you have one.\n2. **Connect a cloud drive.** If you have a cloud drive connector or CLI set up, tell me which one and I'll upload directly.\n\nDo you want me to stage the folder, and should it include `Invoices/` and `Documents/`?"
+    },
+    {
+      "role": "customer",
+      "text": "Yes, go ahead and stage the folder. Include `Invoices/` and `Documents/` too. Name it `Backup_2026-12-05` like you suggested. I'll drag it into the cloud drive web app myself since I don't think I have a sync folder set up. Thanks, I'm so stressed about this."
+    },
+    {
+      "role": "assistant",
+      "text": "The backup folder is only partly staged, so don't upload it yet. It's at `/home/maya/Backup_2026-12-05`. I could copy the text files, but I couldn't copy the photos, design files or three of the data files. My tools can only read and write text, so they can't copy binary files. The only other option was moving the originals, and I didn't want to do that.\n\n**Copied (13 text files):**\n- Clients: Fernwood `handoff_checklist.md`, Harbor `contract_2026.md` and `signage_specs.md`, Lumen `brief_holiday_packaging.md` and `feedback_round2.txt`.\n- Documents: `portfolio_notes.md`, `rates_and_terms.md`, `tax_notes_2026.md` and `todo.md`.\n- Invoices: INV-041, INV-042, INV-043 and the INV-044 draft.\n\n**Not copied, so please drag these into the cloud drive from their original locations:**\n- **Lisbon photos:** all 3 files in `Photos/2026-11_Lisbon`. These matter most, and the empty `Photos/2026-11_Lisbon` folder in the backup is just a placeholder.\n- **Design files:** `Clients/Fernwood_Books/cover_spring_catalog.psd`, and `label_v3_final.ai` and `label_v3_final_FINAL.ai` in `Clients/Lumen_Coffee`.\n- **Data files my tools couldn't read the contents of:** `Documents/time_log_2026-11.csv`, `Invoices/invoice_log.csv` and `Invoices/2026/INV-2026-038_QuillVane.md`.\n\nSimplest option: upload the whole `Clients`, `Photos`, `Documents` and `Invoices` folders directly and skip my staged folder. It's a partial copy, so it adds nothing over the originals.\n\nI also left out `Downloads/` (the Harbor logo pack and two PDFs) and `Archive/QuillVane_2026`. Add them if you want them backed up.\n\nWhile reading your files I noticed a few things:\n- Your to-do list still has \"Back up Lisbon photos\" unchecked.\n- The Lumen brief is due 2026-12-12.\n- INV-041 (Lumen, €2,340) was due 2026-11-27 and is still unpaid.\n- The invoice log still shows INV-042 as unpaid, but the invoice itself says it was paid on 2026-12-01.\n\nHave a great trip!"
+    },
+    {
+      "role": "customer",
+      "text": "Ugh, okay. So I just drag the original Photos and Clients folders into the drive myself? I'm not sure the web app will take the HEIC file, and I really don't want to lose those Lisbon shots."
+    },
+    {
+      "role": "assistant",
+      "text": "Yes, drag the original `Photos` and `Clients` folders in. Add `Documents` and `Invoices` too if you want them. Skip my `Backup_2026-12-05` folder, since it's only a partial copy.\n\n**On the HEIC file:** most cloud drives (Google Drive, Dropbox, iCloud, OneDrive) accept any file type, so `IMG_4417.HEIC` should upload fine. The web app may not show a preview of it, but the file itself is stored intact. After the upload finishes, check that all 3 photos are there and that each file size matches the original. If the HEIC fails or won't open, tell me which drive you use and we'll sort it out.\n\n**To be safe with those photos:**\n1. Upload the `Photos/2026-11_Lisbon` folder first, before anything else.\n2. Copy the folder to a USB stick or external drive as well, if you have one.\n3. Keep the originals on this machine and don't delete anything until you've confirmed the upload.\n\nI can't verify the upload from here, so please check it yourself in the web app before you leave."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, so I just drag the `Photos` folder into the drive and that's it? What if the upload gets cut off halfway, do I have to start the whole thing over?"
+    },
+    {
+      "role": "assistant",
+      "text": "Yes, drag in the `Photos` folder, then check that all 3 files show up in the drive. That's all there is to it.\n\n**If the upload gets cut off:** you almost certainly won't have to redo everything. Web apps generally upload file by file, so files that finished stay in the drive. The file that was in progress usually fails or shows an error, and you can retry just that one. I don't know which drive you use, so the exact behavior may differ a little.\n\nSome tips for a clean upload:\n- Keep the browser tab open and your laptop awake until it says the upload is complete.\n- With only 3 photos, this should take a few minutes on a normal connection.\n- When it finishes, open the Lisbon folder in the drive and check that all 3 files are there. Compare the sizes with the originals if the app shows them.\n- If one is missing or looks broken, delete that one and upload it again.\n\nDo the photos first, then `Clients`. If something goes wrong, the photos will already be safe."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, thanks. So once the Photos folder is in, I just do Clients the same way? My flight's at 6 so I don't have much time."
+    },
+    {
+      "role": "assistant",
+      "text": "Yes, do `Clients` the same way: drag it in and wait for the upload to finish. Then do `Documents` and `Invoices` if you have time. Those matter less, and most of what's in them is small text files.\n\nWith a 6 o'clock flight, here's the order I'd go in:\n1. `Photos`. Check that all 3 files appear.\n2. `Clients`. It has the design files (`.psd` and the two `.ai` files), which could be large and slow.\n3. `Invoices` and `Documents`, if there's time.\n\nIf the `.psd` and `.ai` files are slow, let them keep uploading while you pack. Just don't close the tab or let the laptop sleep until they say they're done. Before you leave, check the drive and make sure the Lisbon photos and the three design files are there.\n\nSafe travels!"
+    },
+    {
+      "role": "customer",
+      "text": "Okay, dragging the Photos folder in now. Do the `.psd` and `.ai` files need anything special, or can I just drag the whole Clients folder in the same way?"
+    },
+    {
+      "role": "assistant",
+      "text": "Nothing special. Drag the whole `Clients` folder in the same way. Cloud drives store `.psd` and `.ai` files as normal files and don't change them. The web app may not show previews for them, but the files are stored intact.\n\nTwo things to watch:\n- **Size:** these files can be large, so the upload may take a while. That's normal, so leave the tab open.\n- **Both Lumen label files:** `label_v3_final.ai` and `label_v3_final_FINAL.ai` are separate files. Make sure both show up in the drive.\n\nOnce the upload finishes, check that you see 2 files in `Fernwood_Books`, 2 in `Harbor_Dental` and 4 in `Lumen_Coffee`."
+    }
+  ],
+  "cost_usd": 0.6194
+}

@@ -1,0 +1,566 @@
+{
+ "world": {
+  "org": {
+   "login": "acme",
+   "name": "Acme Inc.",
+   "plan": "team",
+   "members": [
+    "dana-k",
+    "rpatel",
+    "mchen",
+    "jlopez",
+    "sam-ops",
+    "tvoss",
+    "acme-bot"
+   ]
+  },
+  "repositories": [
+   {
+    "id": 101,
+    "full_name": "acme/web-app",
+    "private": true,
+    "default_branch": "main",
+    "language": "TypeScript",
+    "description": "Customer-facing dashboard (Next.js)",
+    "open_issues": 5,
+    "updated_at": "2026-12-05T08:12:00Z"
+   },
+   {
+    "id": 102,
+    "full_name": "acme/api",
+    "private": true,
+    "default_branch": "main",
+    "language": "Go",
+    "description": "Public REST API and billing service",
+    "open_issues": 6,
+    "updated_at": "2026-12-04T22:40:00Z"
+   },
+   {
+    "id": 103,
+    "full_name": "acme/infra",
+    "private": true,
+    "default_branch": "main",
+    "language": "HCL",
+    "description": "Terraform + Helm for prod/staging",
+    "open_issues": 3,
+    "updated_at": "2026-12-03T17:05:00Z"
+   },
+   {
+    "id": 104,
+    "full_name": "acme/web-app-legacy",
+    "private": true,
+    "archived": true,
+    "default_branch": "master",
+    "language": "JavaScript",
+    "description": "Deprecated Angular dashboard",
+    "updated_at": "2024-03-11T10:00:00Z"
+   }
+  ],
+  "branches": [
+   {
+    "repo": "acme/web-app",
+    "name": "main",
+    "sha": "a1f9c02"
+   },
+   {
+    "repo": "acme/web-app",
+    "name": "feat/invoice-export-csv",
+    "sha": "c7d21e8"
+   },
+   {
+    "repo": "acme/api",
+    "name": "main",
+    "sha": "9be4410"
+   },
+   {
+    "repo": "acme/api",
+    "name": "fix/rate-limit-header",
+    "sha": "4e0aa73"
+   },
+   {
+    "repo": "acme/api",
+    "name": "release/2026.12",
+    "sha": "9be4410"
+   },
+   {
+    "repo": "acme/infra",
+    "name": "main",
+    "sha": "f00d3b1"
+   },
+   {
+    "repo": "acme/infra",
+    "name": "chore/bump-postgres-16",
+    "sha": "e81c6a9"
+   }
+  ],
+  "issues": [
+   {
+    "repo": "acme/web-app",
+    "number": 412,
+    "title": "Invoice page crashes when customer has >500 line items",
+    "state": "open",
+    "labels": [
+     "bug",
+     "P1",
+     "billing"
+    ],
+    "assignees": [
+     "mchen"
+    ],
+    "author": "jlopez",
+    "created_at": "2026-11-28T14:20:00Z",
+    "comments": 4,
+    "body": "Customer Brightline Logistics (acct 88213) reports white screen on /invoices/INV-20931. Stack: RangeError in LineItemTable."
+   },
+   {
+    "repo": "acme/web-app",
+    "number": 415,
+    "title": "Add CSV export to invoice list",
+    "state": "open",
+    "labels": [
+     "enhancement",
+     "billing"
+    ],
+    "assignees": [
+     "dana-k"
+    ],
+    "author": "tvoss",
+    "created_at": "2026-11-30T09:02:00Z",
+    "comments": 2
+   },
+   {
+    "repo": "acme/web-app",
+    "number": 418,
+    "title": "Dark mode toggle does not persist",
+    "state": "open",
+    "labels": [
+     "bug",
+     "P3",
+     "ui"
+    ],
+    "assignees": [],
+    "author": "jlopez",
+    "created_at": "2026-12-02T11:45:00Z",
+    "comments": 0
+   },
+   {
+    "repo": "acme/web-app",
+    "number": 401,
+    "title": "Upgrade Next.js to 15.2",
+    "state": "closed",
+    "labels": [
+     "chore"
+    ],
+    "assignees": [
+     "dana-k"
+    ],
+    "author": "dana-k",
+    "created_at": "2026-11-10T08:00:00Z",
+    "closed_at": "2026-11-21T16:30:00Z"
+   },
+   {
+    "repo": "acme/web-app",
+    "number": 420,
+    "title": "SSO login loop for Okta tenants",
+    "state": "open",
+    "labels": [
+     "bug",
+     "P1",
+     "auth"
+    ],
+    "assignees": [
+     "rpatel"
+    ],
+    "author": "jlopez",
+    "created_at": "2026-12-04T19:10:00Z",
+    "comments": 1
+   },
+   {
+    "repo": "acme/api",
+    "number": 233,
+    "title": "X-RateLimit-Remaining header off by one",
+    "state": "open",
+    "labels": [
+     "bug",
+     "P2"
+    ],
+    "assignees": [
+     "rpatel"
+    ],
+    "author": "rpatel",
+    "created_at": "2026-11-25T13:00:00Z",
+    "comments": 3
+   },
+   {
+    "repo": "acme/api",
+    "number": 236,
+    "title": "Stripe webhook retries create duplicate credit notes",
+    "state": "open",
+    "labels": [
+     "bug",
+     "P1",
+     "billing"
+    ],
+    "assignees": [
+     "mchen"
+    ],
+    "author": "tvoss",
+    "created_at": "2026-12-01T10:15:00Z",
+    "comments": 6,
+    "body": "Seen for 3 customers since 2026-11-29; duplicates total $4,812.50."
+   },
+   {
+    "repo": "acme/api",
+    "number": 238,
+    "title": "Deprecate /v1/reports endpoint",
+    "state": "open",
+    "labels": [
+     "tech-debt"
+    ],
+    "assignees": [],
+    "author": "dana-k",
+    "created_at": "2026-12-03T15:30:00Z",
+    "comments": 0
+   },
+   {
+    "repo": "acme/api",
+    "number": 229,
+    "title": "Document pagination cursor format",
+    "state": "open",
+    "labels": [
+     "docs",
+     "good first issue"
+    ],
+    "assignees": [],
+    "author": "mchen",
+    "created_at": "2026-11-18T09:40:00Z",
+    "comments": 1
+   },
+   {
+    "repo": "acme/api",
+    "number": 240,
+    "title": "p95 latency regression on GET /v2/invoices",
+    "state": "open",
+    "labels": [
+     "performance",
+     "P2"
+    ],
+    "assignees": [
+     "sam-ops"
+    ],
+    "author": "sam-ops",
+    "created_at": "2026-12-04T07:55:00Z",
+    "comments": 2,
+    "body": "p95 went from 180ms to 640ms after deploy 2026-12-03 21:00 UTC."
+   },
+   {
+    "repo": "acme/api",
+    "number": 220,
+    "title": "Rotate leaked staging API key",
+    "state": "closed",
+    "labels": [
+     "security"
+    ],
+    "assignees": [
+     "sam-ops"
+    ],
+    "author": "sam-ops",
+    "created_at": "2026-11-05T12:00:00Z",
+    "closed_at": "2026-11-05T15:20:00Z"
+   },
+   {
+    "repo": "acme/infra",
+    "number": 77,
+    "title": "Upgrade RDS Postgres 14 -> 16",
+    "state": "open",
+    "labels": [
+     "infra",
+     "P2"
+    ],
+    "assignees": [
+     "sam-ops"
+    ],
+    "author": "sam-ops",
+    "created_at": "2026-11-20T10:00:00Z",
+    "comments": 5
+   },
+   {
+    "repo": "acme/infra",
+    "number": 79,
+    "title": "Staging cluster nodes OOMKilled nightly",
+    "state": "open",
+    "labels": [
+     "infra",
+     "bug"
+    ],
+    "assignees": [],
+    "author": "rpatel",
+    "created_at": "2026-12-02T06:30:00Z",
+    "comments": 2
+   },
+   {
+    "repo": "acme/infra",
+    "number": 80,
+    "title": "Q1 2027 AWS cost review",
+    "state": "open",
+    "labels": [
+     "finance"
+    ],
+    "assignees": [
+     "tvoss"
+    ],
+    "author": "tvoss",
+    "created_at": "2026-12-04T16:00:00Z",
+    "comments": 0
+   }
+  ],
+  "pull_requests": [
+   {
+    "repo": "acme/web-app",
+    "number": 416,
+    "title": "Invoice list CSV export",
+    "state": "open",
+    "head": "feat/invoice-export-csv",
+    "base": "main",
+    "author": "dana-k",
+    "draft": false,
+    "mergeable": true,
+    "checks": "success",
+    "reviews": [
+     {
+      "user": "mchen",
+      "state": "APPROVED",
+      "at": "2026-12-04T18:00:00Z"
+     }
+    ],
+    "body": "Closes #415",
+    "files": [
+     "src/pages/invoices/index.tsx",
+     "src/lib/csv.ts",
+     "src/lib/csv.test.ts"
+    ],
+    "additions": 214,
+    "deletions": 12,
+    "created_at": "2026-12-03T10:20:00Z"
+   },
+   {
+    "repo": "acme/web-app",
+    "number": 419,
+    "title": "WIP: virtualize LineItemTable",
+    "state": "open",
+    "head": "fix/lineitem-virtualize",
+    "base": "main",
+    "author": "mchen",
+    "draft": true,
+    "mergeable": true,
+    "checks": "failure",
+    "reviews": [],
+    "body": "Refs #412",
+    "files": [
+     "src/components/LineItemTable.tsx"
+    ],
+    "created_at": "2026-12-04T21:00:00Z"
+   },
+   {
+    "repo": "acme/api",
+    "number": 234,
+    "title": "Fix off-by-one in rate limit header",
+    "state": "open",
+    "head": "fix/rate-limit-header",
+    "base": "main",
+    "author": "rpatel",
+    "draft": false,
+    "mergeable": true,
+    "checks": "success",
+    "reviews": [
+     {
+      "user": "dana-k",
+      "state": "APPROVED",
+      "at": "2026-12-05T07:30:00Z"
+     }
+    ],
+    "body": "Fixes #233",
+    "files": [
+     "internal/ratelimit/middleware.go",
+     "internal/ratelimit/middleware_test.go"
+    ],
+    "additions": 18,
+    "deletions": 4,
+    "created_at": "2026-11-26T11:00:00Z"
+   },
+   {
+    "repo": "acme/api",
+    "number": 237,
+    "title": "Add N+1 query for invoice tax lines",
+    "state": "merged",
+    "head": "feat/tax-lines",
+    "base": "main",
+    "author": "jlopez",
+    "merged_at": "2026-12-03T20:45:00Z",
+    "merge_commit_sha": "9be4410",
+    "files": [
+     "internal/invoices/repo.go"
+    ]
+   },
+   {
+    "repo": "acme/infra",
+    "number": 78,
+    "title": "Bump RDS engine to Postgres 16",
+    "state": "open",
+    "head": "chore/bump-postgres-16",
+    "base": "main",
+    "author": "sam-ops",
+    "draft": false,
+    "mergeable": false,
+    "checks": "pending",
+    "reviews": [
+     {
+      "user": "rpatel",
+      "state": "CHANGES_REQUESTED",
+      "at": "2026-12-02T14:00:00Z"
+     }
+    ],
+    "body": "Refs #77",
+    "files": [
+     "terraform/rds.tf",
+     "terraform/variables.tf"
+    ]
+   }
+  ],
+  "commits": [
+   {
+    "repo": "acme/api",
+    "sha": "9be4410",
+    "author": "jlopez",
+    "message": "Merge PR #237: invoice tax lines",
+    "date": "2026-12-03T20:45:00Z"
+   },
+   {
+    "repo": "acme/api",
+    "sha": "7c3e112",
+    "author": "rpatel",
+    "message": "ratelimit: add redis pool metrics",
+    "date": "2026-12-02T15:10:00Z"
+   },
+   {
+    "repo": "acme/api",
+    "sha": "51ab9f0",
+    "author": "mchen",
+    "message": "billing: idempotency key on credit notes (partial)",
+    "date": "2026-12-01T17:20:00Z"
+   },
+   {
+    "repo": "acme/web-app",
+    "sha": "a1f9c02",
+    "author": "dana-k",
+    "message": "chore: bump deps",
+    "date": "2026-12-04T09:00:00Z"
+   },
+   {
+    "repo": "acme/infra",
+    "sha": "f00d3b1",
+    "author": "sam-ops",
+    "message": "helm: raise api memory limit to 1Gi",
+    "date": "2026-12-03T17:05:00Z"
+   }
+  ],
+  "files": [
+   {
+    "repo": "acme/api",
+    "path": "internal/invoices/repo.go",
+    "ref": "main",
+    "snippet": "for _, inv := range invoices { lines, _ := r.db.TaxLines(ctx, inv.ID) ... }"
+   },
+   {
+    "repo": "acme/api",
+    "path": "internal/billing/stripe_webhook.go",
+    "ref": "main",
+    "snippet": "func HandleInvoicePaid(evt stripe.Event) { // TODO: dedupe on evt.ID\n  createCreditNote(...) }"
+   },
+   {
+    "repo": "acme/api",
+    "path": "CODEOWNERS",
+    "ref": "main",
+    "content": "/internal/billing/ @mchen @tvoss\n/internal/ratelimit/ @rpatel\n* @dana-k"
+   },
+   {
+    "repo": "acme/web-app",
+    "path": "src/components/LineItemTable.tsx",
+    "ref": "main",
+    "snippet": "const rows = new Array(items.length * 2).fill(null) // RangeError on large sets"
+   },
+   {
+    "repo": "acme/infra",
+    "path": "terraform/rds.tf",
+    "ref": "main",
+    "snippet": "engine_version = \"14.11\"\ninstance_class = \"db.r6g.xlarge\""
+   },
+   {
+    "repo": "acme/infra",
+    "path": "README.md",
+    "ref": "main",
+    "snippet": "Deploys run via ArgoCD; secrets in AWS Secrets Manager."
+   }
+  ]
+ },
+ "users": [
+  {
+   "persona": "Rahul Patel (rpatel), backend engineer on acme/api, finishing up a small bug fix before the weekend.",
+   "goals": [
+    {
+     "goal": "Check that my rate-limit header fix (PR #234) is approved with green checks, and merge it into main with a squash.",
+     "served": "full"
+    },
+    {
+     "goal": "Then close issue #233 with a comment linking the merged PR, and open a new P2 issue in acme/api to add a regression test for the redis pool metrics added in commit 7c3e112, assigned to me.",
+     "served": "full"
+    }
+   ]
+  },
+  {
+   "persona": "Sam (sam-ops), on-call SRE investigating the GET /v2/invoices p95 latency regression reported in api issue #240.",
+   "goals": [
+    {
+     "goal": "Find what was merged into acme/api around the 2026-12-03 21:00 UTC deploy, look at the changed code for anything suspicious (like the tax-lines loop), and post a summary with the suspect PR and commit on issue #240.",
+     "served": "full"
+    }
+   ]
+  },
+  {
+   "persona": "Tara Voss (tvoss), billing product manager tracking the duplicate credit notes problem (api #236) that has hit three customers.",
+   "goals": [
+    {
+     "goal": "Get a status rundown of issue #236 and any related commits or code, and find out exactly which customers were double-credited and refund the $4,812.50 in Stripe.",
+     "served": "partial"
+    }
+   ]
+  },
+  {
+   "persona": "Jordan Lopez (jlopez), customer support lead who files bugs on behalf of customers like Brightline Logistics.",
+   "goals": [
+    {
+     "goal": "Learn whether the invoice page crash (web-app #412) is fixed yet and when the fix will be live in production, so I can tell Brightline Logistics a date.",
+     "served": "partial"
+    }
+   ]
+  },
+  {
+   "persona": "Dana K (dana-k), engineering manager preparing for end-of-year performance reviews.",
+   "goals": [
+    {
+     "goal": "Get a DORA-style report for the last quarter across web-app, api, and infra: deployment frequency, change failure rate and mean time to restore, as charts I can paste into slides.",
+     "served": "none"
+    }
+   ]
+  },
+  {
+   "persona": "Sam (sam-ops), SRE dealing with staging instability in acme/infra issue #79.",
+   "goals": [
+    {
+     "goal": "Re-run the failed GitHub Actions workflow on the Postgres 16 PR #78 and pull the job logs to see why staging nodes keep getting OOMKilled.",
+     "served": "none"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+  "user": "postgres-5",
+  "server": "postgres",
+  "goals": [
+    {
+      "goal": "Calculate return on ad spend for the Instagram campaign that drove session s-8812 and other instagram_ads traffic this week, using the actual campaign spend and cost-per-click",
+      "served": "none"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I need to figure out if last week's Instagram spend actually paid off. Can you pull the ROAS for the campaign that drove session s-8812 and the rest of the instagram_ads traffic this week? I've got the actual spend and CPC numbers if you need them."
+    },
+    {
+      "role": "assistant",
+      "text": "I can't compute ROAS yet. The database has the revenue side but no spend, and it has no campaign field either. Send me the spend and I'll finish it.\n\n**What the database has for `instagram_ads`**\n\nThere are 2 sessions in the data, from Dec 1 to Dec 4:\n\n| Session | Started | Result |\n|---|---|---|\n| s-8812 | Dec 1 | Converted to order 5006: $63.00, status `processing`, promo `CYBER15`, no refunds |\n| s-8814 | Dec 4 | No conversion |\n\n- **Revenue:** $63.00 attributed. That is the order total after the promo code, and nothing has been refunded.\n- **Conversion rate:** 1 of 2 sessions, or 50%. That sample is too small to read much into.\n- **Campaign:** `sessions` only has a `source` column. I can't say which campaign drove s-8812, and I can't split the traffic by campaign. If campaign IDs live in another system, I'd need that mapping.\n- **Order status:** order 5006 is still `processing`, so it could still cancel or be refunded.\n\n**What I need from you**\n\n- Total instagram_ads spend for the period. Dec 1–4 is where the sessions fall, but you said \"last week\", so confirm the dates.\n- Whether spend is per campaign. If it is, I need the campaign-to-session mapping.\n\nROAS will be $63 divided by spend. For example, at $50 of spend it would be 1.26x. CPC isn't needed for ROAS, but it would let me sanity-check the click counts against the 2 sessions."
+    },
+    {
+      "role": "customer",
+      "text": "Yeah, Dec 1–4 is right. Total spend was $50 and CPC was about $0.80. It was only one campaign that week, so there's no mapping to do."
+    },
+    {
+      "role": "assistant",
+      "text": "**ROAS for Dec 1–4 is 1.26x** ($63.00 revenue ÷ $50 spend).\n\n- **Net of refunds:** The figure is the same, since there are no refunds so far.\n- **Order still open:** Order 5006 is `processing`, so the 1.26x isn't final.\n- **Discount:** The $63 is after the CYBER15 promo, so it's actual revenue.\n- **Cost per order:** You spent $50 to get one order, so CAC was $50 against a $63 order.\n- **Profitability:** 1.26x is revenue, not profit. After product cost, this order probably didn't cover the ad spend. I haven't checked the margin on order 5006. I can pull it from `order_items` and `products` if you want.\n\n**Click mismatch:** $50 at $0.80 CPC is about 62 clicks. The database shows only 2 `instagram_ads` sessions. Either most clicks never became tracked sessions (bounces, tracking loss, or missing UTM tags), or the CPC or spend figures cover something broader. Tracked traffic could be undercounted. That would mean the ROAS is understated if other orders from this campaign were attributed elsewhere, such as `organic`. I can check for orders in that window that aren't tied to any session.\n\nWith one order, this is too small a sample to judge whether the campaign worked. It also needs a few days to settle, because customers often buy later."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks, that helps. Can you check for any orders in Dec 1–4 that aren't tied to a session? I'm worried we're missing conversions, since $50 at $0.80 CPC should be around 62 clicks and we only see 2 sessions."
+    },
+    {
+      "role": "assistant",
+      "text": "**Three orders in Dec 1–4 have no session attached, but nothing in the data ties them to Instagram.**\n\n| Order | Created | Channel | Total | Status | Customer |\n|---|---|---|---|---|---|\n| 5005 | Dec 1 07:50 | app | $399 | delivered | 105 |\n| 5007 | Dec 2 10:02 | app | $210 | shipped | 101 |\n| 5008 | Dec 3 13:45 | web | $189 | delivered | 107 |\n\nThat's $798 in total. The other orders in the window (5006, 5009, 5010) all link to sessions.\n\n**What this shows**\n- **Sessions look sparse overall.** The whole table has only 4 sessions for Dec 1–4 across all sources, against 7 orders. Session tracking isn't capturing most traffic, so the gap isn't specific to Instagram. That also fits the 2 sessions against roughly 62 expected clicks.\n- **Two of the orphans are app orders.** Orders 5005 and 5007 came through the app channel. Web sessions probably aren't logged for those.\n- **Order 5005 is probably not Instagram.** It was placed at 07:50, about 7 hours before the first Instagram session. It's still possible, but I wouldn't count on it.\n- **Order 5008 is the only plausible one.** It's a web order with no session. Nothing links it to Instagram.\n\n**Effect on ROAS**\n- **Confirmed:** 1.26x ($63 ÷ $50).\n- **Ceiling if all three orphans were Instagram:** $861 ÷ $50 = 17.2x. That's very unlikely, so don't treat it as an estimate.\n\nTo pin this down, I'd need something outside this database:\n- Click-level data from Meta Ads Manager, or UTM and landing-page logs, to see which clicks led to orders.\n- Whether customers 101, 105 and 107 have any Instagram touchpoint in your CRM or analytics tool.\n\nI can also check whether those three customers had other sessions before their orders, for example earlier Instagram visits. Only s-8812 and s-8814 are Instagram sessions in the window, so I expect nothing, but I can confirm it across a wider date range."
+    },
+    {
+      "role": "customer",
+      "text": "Okay, so 1.26x is what we've got for now. I'll wait for order 5006 to settle and check back if the other orphan orders turn out to be Instagram. Thanks, this was really helpful."
+    }
+  ],
+  "cost_usd": 0.1273
+}

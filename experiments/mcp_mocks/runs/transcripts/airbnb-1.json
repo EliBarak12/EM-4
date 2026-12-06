@@ -1,0 +1,33 @@
+{
+  "user": "airbnb-1",
+  "server": "airbnb",
+  "goals": [
+    {
+      "goal": "Find an entire place in Lisbon for 2 adults from 2026-12-12 to 2026-12-17 under $150/night with good reviews (expects L1001 Sunny Alfama Loft).",
+      "served": "full"
+    }
+  ],
+  "turns": [
+    {
+      "role": "customer",
+      "text": "Hey, I'm looking for a place in Lisbon for me and my partner in mid-December. Any ideas for a whole apartment that won't blow the budget?"
+    },
+    {
+      "role": "assistant",
+      "text": "I searched Lisbon for Dec 14–18 (4 nights, 2 adults). Two whole-place options fit a modest budget:\n\n| Listing | Type | Per night | Cleaning fee | 4-night total | Rating | Cancellation |\n|---|---|---|---|---|---|---|\n| **Sunny Alfama Loft with River View** (L1001) | Entire apartment, 1 bedroom | $118 | $35 | **$507** | 4.92 (214 reviews) | Moderate |\n| **Bairro Alto Studio Near Nightlife** (L1002) | Entire studio | $79 | $25 | **$341** | 4.61 (98 reviews) | Strict |\n\nTotals are nightly rate × 4 plus the cleaning fee. They don't include any Airbnb service fees or taxes.\n\n- **Best value:** The Alfama Loft costs about $166 more than the studio. It has a full kitchen, a washer, air conditioning, a river view, and much better reviews. It's a quiet, scenic neighborhood and a good fit for a couple.\n- **Cheapest whole place:** The Bairro Alto Studio only has a kitchenette. It's in the nightlife district, so it may be noisy at night. Its cancellation policy is strict, so you'd have little flexibility if plans change.\n\nI left out two other results. The Chiado Penthouse is $395 a night. The Graça Guesthouse is a private room, not a whole apartment.\n\nI can check other dates or pull full details on either listing if you'd like."
+    },
+    {
+      "role": "customer",
+      "text": "Thanks! My partner and I are actually going Dec 12 to 17, not the 14th to 18th. Can you check those dates? The Alfama Loft sounds good, and I want to make sure it's still available for those nights."
+    },
+    {
+      "role": "assistant",
+      "text": "The Sunny Alfama Loft is available for Dec 12–17, which is 5 nights for 2 guests.\n\n- **Price:** $118 a night × 5 = $590, plus a $35 cleaning fee, for **$625** total. That doesn't include taxes or any Airbnb service fees.\n- **Host:** Inês, a Superhost with a 100% response rate.\n- **Check-in and check-out:** Check-in is at 15:00 and check-out is at 11:00.\n- **Cancellation:** The policy is Moderate.\n\nThe Bairro Alto Studio is also free for those dates, at $420 total. I can't book for you, so you'd need to reserve through Airbnb. Do you want me to look at anything else?"
+    },
+    {
+      "role": "customer",
+      "text": "Perfect, the Alfama Loft works for us. I'll book it on Airbnb tonight. Thanks for checking the dates!"
+    }
+  ],
+  "cost_usd": 0.058
+}
