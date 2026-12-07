@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Intent Architecture</title>
+<meta name="claude:search" content="High-level architecture of a system that captures MCP tool calls and reverse-engineers user intent. One diagram shows the lab, where real MCP servers run against mock data and AI agents play users, and production, where the same capture sits in front of a real server, both feeding one intent pipeline. Tables below cover how servers are mocked, what is captured, pipeline stages and the build plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: engineering design review, calm and exact.
+   IDEA: a weather-chart style system map: one capture layer that both worlds pass through.
+   PICTURE: the full architecture as one large SVG, lab on top, production below, pipeline at the bottom.
+   COLOUR and TYPE: navy ground in both themes; teal = lab, blue = production, yellow = the shared capture, red = the release gate. Red Hat Display + Text.
+   LAYOUT: title band, the diagram full width, then tables and phases in one column up to 1100px. */
+:root{color-scheme:dark;--bg:#0b1433;--panel:#121d45;--ink:#eef1fb;--mute:#aab3d6;--line:#2a3870;--blue:#3b4fd8;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font:800 clamp(30px,4.4vw,48px)/1.05 "Red Hat Display",sans-serif;margin:0 0 14px;text-wrap:balance}
+h2{font:700 26px/1.15 "Red Hat Display",sans-serif;margin:0 0 12px;text-wrap:balance}
+p{max-width:70ch;margin:0 0 12px}
+.lede{color:var(--mute);font-size:17px}
+.nav{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);border-block:1px solid var(--line);font-size:14px}
+.nav a{color:var(--teal);text-decoration:none;flex:none}.nav a:focus-visible{outline:2px solid var(--yel)}
+figure{margin:0}
+.diagram{max-width:1240px;margin:0 auto}
+.diagram svg{width:100%;height:auto;display:block}
+figcaption{color:var(--mute);font-size:14px;max-width:80ch;margin:12px auto 0;text-align:center}
+.keys{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin-top:12px;font-size:14px;color:var(--mute)}
+.keys i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:14px}
+td b{color:var(--yel);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h3{font:700 18px/1.2 "Red Hat Display",sans-serif;margin:0 0 8px}
+.card p,.card li{color:var(--mute);font-size:15px}
+.card ul{margin:0;padding-left:18px}
+.num{font:800 34px/1 "Red Hat Display",sans-serif;color:var(--yel)}
+.phase{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.phase b{font-family:"Red Hat Display";color:var(--teal)}
+code{font-size:14px;background:#1a2659;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}.phase{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.flow{stroke-dasharray:6 6;animation:dash 1.6s linear infinite}@keyframes dash{to{stroke-dashoffset:-24}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band wrap">
+  <h1>One capture layer, tested in a lab of twin MCP servers, shipped to production unchanged</h1>
+  <p class="lede">Real MCP server code runs against mock data, and AI agents play users with hidden goals. Every call passes through the same capture that production uses. Because the lab knows what each user really wanted, every version of the intent pipeline is scored there before it reaches customers.</p>
+</header>
+<nav class="nav" aria-label="Sections"><a href="#map">Architecture</a><a href="#twins">How servers are mocked</a><a href="#capture">What is captured</a><a href="#pipeline">Intent pipeline</a><a href="#prod">Production requirements</a><a href="#plan">Build plan</a></nav>
+
+<section class="band" id="map">
+<figure class="diagram">
+<svg viewBox="0 0 1200 720" role="img" aria-label="Lab and production both send tool calls through the same capture layer into one intent pipeline; the lab's ground truth gates pipeline releases.">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#eef1fb"/></marker>
+<marker id="ary" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f7e463"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e8452c"/></marker>
+</defs>
+<g font-family="Red Hat Text, sans-serif" font-size="13" fill="#eef1fb">
+<!-- lanes -->
+<rect x="10" y="14" width="1180" height="230" rx="12" fill="#0f1a3f" stroke="#2a3870"/>
+<text x="28" y="38" font-weight="700" fill="#4fc1c6">Lab: twin of a real MCP server, mock data, AI users</text>
+<rect x="10" y="262" width="1180" height="150" rx="12" fill="#0f1a3f" stroke="#2a3870"/>
+<text x="28" y="286" font-weight="700" fill="#8f9cff">Production: the customer's real server and real users</text>
+<rect x="10" y="430" width="1180" height="276" rx="12" fill="#0f1a3f" stroke="#2a3870"/>
+<text x="28" y="454" font-weight="700">Intent pipeline: our cloud or self-hosted</text>
+
+<!-- lab row -->
+<rect x="40" y="58" width="200" height="66" rx="8" fill="none" stroke="#4fc1c6" stroke-width="1.6"/>
+<text x="140" y="84" text-anchor="middle" font-weight="700">Agent runner</text>
+<text x="140" y="104" text-anchor="middle" fill="#aab3d6" font-size="12">user agent + assistant agent</text>
+<rect x="40" y="166" width="200" height="60" rx="8" fill="none" stroke="#4fc1c6" stroke-width="1.6"/>
+<text x="140" y="190" text-anchor="middle" font-weight="700">World + goal generator</text>
+<text x="140" y="209" text-anchor="middle" fill="#aab3d6" font-size="12">fake data, personas, hidden goals</text>
+<line x1="140" y1="166" x2="140" y2="128" stroke="#eef1fb" marker-end="url(#ar)"/>
+<text x="148" y="150" font-size="12" fill="#aab3d6">hidden goals</text>
+
+<rect x="560" y="58" width="200" height="66" rx="8" fill="none" stroke="#4fc1c6" stroke-width="1.6"/>
+<text x="660" y="84" text-anchor="middle" font-weight="700">Real MCP server code</text>
+<text x="660" y="104" text-anchor="middle" fill="#aab3d6" font-size="12">unmodified, in a sandbox</text>
+<rect x="560" y="166" width="200" height="60" rx="8" fill="none" stroke="#4fc1c6" stroke-width="1.6"/>
+<text x="660" y="190" text-anchor="middle" font-weight="700">Registry fetch</text>
+<text x="660" y="209" text-anchor="middle" fill="#aab3d6" font-size="12">GitHub · npm · PyPI · Docker</text>
+<line x1="660" y1="166" x2="660" y2="128" stroke="#eef1fb" marker-end="url(#ar)"/>
+<text x="668" y="150" font-size="12" fill="#aab3d6">pull + build</text>
+
+<rect x="830" y="58" width="220" height="66" rx="8" fill="none" stroke="#4fc1c6" stroke-width="1.6"/>
+<text x="940" y="84" text-anchor="middle" font-weight="700">Mock backend</text>
+<text x="940" y="104" text-anchor="middle" fill="#aab3d6" font-size="12">seeded DB · API twin · LLM</text>
+<line x1="760" y1="91" x2="826" y2="91" stroke="#eef1fb" marker-end="url(#ar)"/>
+<text x="793" y="84" text-anchor="middle" font-size="12" fill="#aab3d6">API calls</text>
+<path d="M240 206 H300 V236 H1070 V100 H1054" fill="none" stroke="#aab3d6" stroke-dasharray="3 4" marker-end="url(#ar)"/>
+<text x="1078" y="170" font-size="12" fill="#aab3d6">fake world</text>
+
+<!-- production row -->
+<rect x="40" y="310" width="200" height="66" rx="8" fill="#3b4fd8"/>
+<text x="140" y="336" text-anchor="middle" font-weight="700">Real AI clients</text>
+<text x="140" y="356" text-anchor="middle" font-size="12">Claude · ChatGPT · Cursor</text>
+<rect x="560" y="310" width="200" height="66" rx="8" fill="#3b4fd8"/>
+<text x="660" y="336" text-anchor="middle" font-weight="700">Customer's MCP server</text>
+<text x="660" y="356" text-anchor="middle" font-size="12">any language, HTTP or stdio</text>
+<rect x="830" y="310" width="220" height="66" rx="8" fill="#3b4fd8"/>
+<text x="940" y="336" text-anchor="middle" font-weight="700">Real APIs and data</text>
+<text x="940" y="356" text-anchor="middle" font-size="12">untouched</text>
+<line x1="760" y1="343" x2="826" y2="343" stroke="#eef1fb" marker-end="url(#ar)"/>
+
+<!-- shared capture -->
+<rect x="300" y="52" width="200" height="330" rx="10" fill="#f7e463"/>
+<text x="400" y="190" text-anchor="middle" font-weight="800" font-size="16" fill="#0b1433" font-family="Red Hat Display, sans-serif">Capture layer</text>
+<text x="400" y="212" text-anchor="middle" font-size="12" fill="#0b1433">same code in lab and prod</text>
+<text x="400" y="236" text-anchor="middle" font-size="12" fill="#0b1433">gateway proxy or SDK middleware</text>
+<text x="400" y="256" text-anchor="middle" font-size="12" fill="#0b1433">redact · batch · fail-open</text>
+<line x1="240" y1="91" x2="296" y2="91" stroke="#eef1fb" marker-end="url(#ar)"/>
+<line x1="500" y1="91" x2="556" y2="91" stroke="#eef1fb" marker-end="url(#ar)"/>
+<text x="528" y="84" text-anchor="middle" font-size="12" fill="#aab3d6">tools/call</text>
+<line x1="240" y1="343" x2="296" y2="343" stroke="#eef1fb" marker-end="url(#ar)"/>
+<line x1="500" y1="343" x2="556" y2="343" stroke="#eef1fb" marker-end="url(#ar)"/>
+<text x="528" y="336" text-anchor="middle" font-size="12" fill="#aab3d6">tools/call</text>
+
+<!-- pipeline row -->
+<path class="flow" d="M400 382 V496" fill="none" stroke="#f7e463" stroke-width="2" marker-end="url(#ary)"/>
+<text x="410" y="470" font-size="12" fill="#f7e463">call events, async</text>
+<rect x="320" y="500" width="160" height="60" rx="8" fill="none" stroke="#eef1fb" stroke-width="1.4"/>
+<text x="400" y="525" text-anchor="middle" font-weight="700">Collector</text>
+<text x="400" y="544" text-anchor="middle" fill="#aab3d6" font-size="12">OTLP / HTTPS, per tenant</text>
+<rect x="510" y="500" width="150" height="60" rx="8" fill="none" stroke="#eef1fb" stroke-width="1.4"/>
+<text x="585" y="525" text-anchor="middle" font-weight="700">Event store</text>
+<text x="585" y="544" text-anchor="middle" fill="#aab3d6" font-size="12">queue → columnar DB</text>
+<rect x="690" y="500" width="150" height="60" rx="8" fill="none" stroke="#eef1fb" stroke-width="1.4"/>
+<text x="765" y="525" text-anchor="middle" font-weight="700">Sessionize + signals</text>
+<text x="765" y="544" text-anchor="middle" fill="#aab3d6" font-size="12">turns, dead ends, retries</text>
+<rect x="870" y="500" width="140" height="60" rx="8" fill="none" stroke="#eef1fb" stroke-width="1.4"/>
+<text x="940" y="525" text-anchor="middle" font-weight="700">Intent per user</text>
+<text x="940" y="544" text-anchor="middle" fill="#aab3d6" font-size="12">goal recognition (M5)</text>
+<rect x="1040" y="500" width="130" height="60" rx="8" fill="none" stroke="#eef1fb" stroke-width="1.4"/>
+<text x="1105" y="525" text-anchor="middle" font-weight="700">Population</text>
+<text x="1105" y="544" text-anchor="middle" fill="#aab3d6" font-size="12">unmet-need clusters</text>
+<line x1="480" y1="530" x2="506" y2="530" stroke="#eef1fb" marker-end="url(#ar)"/>
+<line x1="660" y1="530" x2="686" y2="530" stroke="#eef1fb" marker-end="url(#ar)"/>
+<line x1="840" y1="530" x2="866" y2="530" stroke="#eef1fb" marker-end="url(#ar)"/>
+<line x1="1010" y1="530" x2="1036" y2="530" stroke="#eef1fb" marker-end="url(#ar)"/>
+
+<rect x="870" y="620" width="300" height="60" rx="8" fill="#4fc1c6"/>
+<text x="1020" y="645" text-anchor="middle" font-weight="700" fill="#0b1433">Owner dashboard · API · alerts</text>
+<text x="1020" y="664" text-anchor="middle" font-size="12" fill="#0b1433">what users wanted, what the MCP failed</text>
+<line x1="1105" y1="560" x2="1105" y2="616" stroke="#eef1fb" marker-end="url(#ar)"/>
+<line x1="940" y1="560" x2="940" y2="616" stroke="#eef1fb" marker-end="url(#ar)"/>
+
+<!-- ground truth + gate -->
+<path d="M40 100 H22 V650 H36" fill="none" stroke="#aab3d6" stroke-dasharray="3 4" marker-end="url(#ar)"/>
+<text x="30" y="600" font-size="12" fill="#aab3d6" transform="rotate(-90 30 600)">transcripts (truth)</text>
+<rect x="40" y="620" width="250" height="60" rx="8" fill="none" stroke="#e8452c" stroke-width="1.8"/>
+<text x="165" y="645" text-anchor="middle" font-weight="700">Benchmark</text>
+<text x="165" y="664" text-anchor="middle" fill="#aab3d6" font-size="12">judge: pipeline guess vs reality</text>
+<path d="M290 650 H780 V564" fill="none" stroke="#e8452c" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="540" y="642" text-anchor="middle" font-size="12" fill="#e8452c">release gate: new version must beat old</text>
+</g>
+</svg>
+<figcaption>Lab and production send every tool call through the same capture layer into one pipeline. Only the lab knows each user's real goal, so its transcripts score the pipeline, and no new version reaches customers unless it scores better.</figcaption>
+<div class="keys"><span><i style="background:#4fc1c6"></i>lab</span><span><i style="background:#3b4fd8"></i>production</span><span><i style="background:#f7e463"></i>shared capture</span><span><i style="background:#e8452c"></i>quality gate</span></div>
+</figure>
+</section>
+
+<section class="band wrap" id="twins">
+<h2>Every server keeps its real code, tools and schemas; only the data behind it is fake</h2>
+<p>We download the published server and run it unmodified, so tool names, descriptions, parameters and logic are exactly what users see. What we swap is where it reads and writes data.</p>
+<table class="stack">
+<thead><tr><th>Server kind</th><th>Examples</th><th>How the twin works</th><th>What stays real</th></tr></thead>
+<tbody>
+<tr><td>Local backend</td><td>Filesystem, Postgres, SQLite, Git</td><td>Run as is. Seed generated files or a generated database dump.</td><td><b>Everything</b>, including real errors</td></tr>
+<tr><td>SaaS API with a public spec</td><td>GitHub, Stripe, Slack, Jira</td><td>Run as is. Point its API base URL (or the sandbox's HTTPS proxy) at an API twin that answers in the spec's shapes from the generated world, with writes kept per user.</td><td>Server code, tools, schemas, response shapes</td></tr>
+<tr><td>Hosted or closed server</td><td>Notion, Linear, Sentry (remote)</td><td>Read <code>tools/list</code> from the live server once. An LLM backend answers from the generated world (as in Experiment 3).</td><td>Tool names, descriptions, schemas</td></tr>
+</tbody>
+</table>
+<p class="note">Today's repo has the third kind working for 15 servers. The first two give more realistic errors and edge cases, and are the next step.</p>
+</section>
+
+<section class="band wrap" id="capture">
+<h2>The capture records only what the server already sees, with nothing added to the tools</h2>
+<div class="grid">
+<div class="card"><h3>Two ways to plug in</h3><ul>
+<li><b style="color:var(--ink)">Gateway proxy</b>: sits in front of any server, in any language, over HTTP or wrapping a stdio process. No code change.</li>
+<li><b style="color:var(--ink)">SDK middleware</b>: one line in Python SDK 2.x, <code>server.middleware.append(IntentCapture(...))</code>. TypeScript gets a thin transport wrapper.</li></ul></div>
+<div class="card"><h3>One event per tool call</h3><p>Time, user key (hash of the auth token or OAuth subject), client name, tool, arguments, result, error, latency, protocol version. Usable with OpenTelemetry (<code>gen_ai.tool.name</code>).</p></div>
+<div class="card"><h3>Privacy levels per field</h3><ul>
+<li>L0: metadata only</li><li>L1: arguments with PII redacted or hashed at the edge</li><li>L2: full arguments</li><li>L3: + results, truncated</li></ul></div>
+</div>
+</section>
+
+<section class="band wrap" id="pipeline">
+<h2>The pipeline turns calls into intents and unmet needs; the numbers come from our 97-user lab run</h2>
+<table class="stack">
+<thead><tr><th>Stage</th><th>What it does</th><th>Measured on servers it never saw</th></tr></thead>
+<tbody>
+<tr><td>Sessionize</td><td>Groups calls by user. Idle gap over 4 s (server latency removed) = the user wrote again. A new task starts when the object changes.</td><td>Deterministic</td></tr>
+<tr><td>Signals</td><td>Dead ends, empty results, errors, retries with changed arguments, workaround writes, dropped filters.</td><td>Repeated writes signal a workaround, not success</td></tr>
+<tr><td>Intent per user (M5)</td><td>LLM goal recognition, including goals no tool serves.</td><td><b>57%</b> specific need · <b>71%</b> served-or-not (balanced)</td></tr>
+<tr><td>Population</td><td>Clusters across users into unmet-need groups with counts, privacy-thresholded.</td><td>Needs volume: worse than M5 with 6 users per server</td></tr>
+<tr><td>Per-server models</td><td>Markov or logistic models over actions, trained per server.</td><td>Chance (51%) on servers they weren't trained on, so only per server, with data</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="band wrap" id="prod">
+<h2>What makes it production-safe</h2>
+<div class="grid">
+<div class="card"><h3>Never hurts the server</h3><p>Fail-open: if capture or the collector breaks, tool calls still succeed. Events are queued and sent in the background, never in the call's path.</p></div>
+<div class="card"><h3>Who is who</h3><p>The new stateless protocol has no session ID, so users are keyed by a hash of their token, and sessions are rebuilt from timing.</p></div>
+<div class="card"><h3>Tenant and data safety</h3><p>Separate storage per customer, redaction rules at the edge, retention limits, a self-hosted option, and no cluster shown below a minimum number of users.</p></div>
+<div class="card"><h3>Cost control</h3><p>Deterministic stages run on everything. The LLM runs once per session, cached, with a cheap model for summaries and a strong one for clusters.</p></div>
+<div class="card"><h3>Proof of quality</h3><p>Each pipeline release is scored in the lab against ground truth, per server type. A release that scores lower is blocked.</p></div>
+<div class="card"><h3>Same code everywhere</h3><p>The capture and pipeline the lab tests are the ones customers run. Only the backend behind the server differs.</p></div>
+</div>
+</section>
+
+<section class="band wrap" id="plan">
+<h2>Build plan</h2>
+<div class="phase"><b>Phase 1</b><div>Twin lab for local-backend servers (Filesystem, Postgres, SQLite, Git): download, sandbox, seed, gateway capture. Rerun the agents. The truth is exact here.</div></div>
+<div class="phase"><b>Phase 2</b><div>API twins from public specs for GitHub, Stripe and Slack. Point the real servers at them. Scale to hundreds of simulated users per server to test the population stage properly.</div></div>
+<div class="phase"><b>Phase 3</b><div>Production capture: gateway and SDK packages, collector, event store, dashboard v1 with per-user intents and unmet-need lists. Release gate wired into CI.</div></div>
+<div class="phase"><b>Phase 4</b><div>Pilot with one real MCP owner at privacy level L1. Compare the lab's numbers with their feedback, then train per-server models on their volume.</div></div>
+<p class="note" style="margin-top:14px">Lab numbers come from one run, using Claude models as users, assistant and judge. Treat them as direction, not precision.</p>
+</section>
+</body>
+</html>
