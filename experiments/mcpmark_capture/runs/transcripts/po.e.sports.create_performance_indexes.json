@@ -1,0 +1,15 @@
+{
+ "id": "po.e.sports.create_performance_indexes",
+ "svc": "postgres",
+ "level": "easy",
+ "cat": "sports",
+ "dir": "/tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/ext/mcpmark/tasks/postgres/easy/sports/create_performance_indexes",
+ "prompt": "Create indexes to optimize participant and statistics queries in the sports database.\n\n## Your Task:\n\nCreate two indexes to improve query performance:\n\n1. **Index on participants_events table**: Create an index on the `participant_id` column of the `participants_events` table\n2. **Composite index on stats table**: Create a composite index on the `stats` table using columns `stat_holder_type` and `stat_holder_id` (in that order)\n\n## Requirements:\n\n- Create an index on `participants_events(participant_id)`\n- Create a composite index on `stats(stat_holder_type, stat_holder_id)`\n- Index names can be anything you choose (e.g., `idx_participants_events_participant_id`, `idx_stats_holder`)\n- Use the standard CREATE INDEX syntax\n\n## Expected Outcome:\n\nAfter creating these indexes, queries that involve participant filtering and statistics lookups will run significantly faster.\n",
+ "answer": "I created both indexes and confirmed they exist in `pg_indexes`:\n\n- `idx_participants_events_participant_id` is a btree index on `participants_events(participant_id)`.\n- `idx_stats_holder` is a btree index on `stats(stat_holder_type, stat_holder_id)`, with the columns in that order.\n\nI didn't run any queries before and after, so I haven't measured the speedup.",
+ "cost_usd": 0.0132561,
+ "num_turns": 3,
+ "is_error": false,
+ "wall_s": 7.0,
+ "verify_pass": true,
+ "verify_out": "==================================================\nVerifying Sports Task 3: Query Performance Optimization\n==================================================\n\n\ud83d\udd0d Checking for critical performance indexes...\n\u2705 Found participant filtering index on participants_events.participant_id\n\u2705 Found subquery optimization index on stats table\n\n\u2705 Performance optimization: PASS (2/2 critical indexes found)\n\n\ud83c\udf89 Task verification: PASS\n"
+}

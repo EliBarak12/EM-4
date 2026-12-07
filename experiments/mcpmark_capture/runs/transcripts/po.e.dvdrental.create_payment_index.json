@@ -1,0 +1,15 @@
+{
+ "id": "po.e.dvdrental.create_payment_index",
+ "svc": "postgres",
+ "level": "easy",
+ "cat": "dvdrental",
+ "dir": "/tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/ext/mcpmark/tasks/postgres/easy/dvdrental/create_payment_index",
+ "prompt": "Create an index to optimize customer payment queries in the DVD rental database.\n\n## Your Task:\n\nCreate an index on the `customer_id` column of the `payment` table to improve query performance.\n\n## Requirements:\n\n- Create an index on the `payment` table's `customer_id` column\n- The index name can be anything you choose (e.g., `idx_payment_customer_id`)\n- Use the standard CREATE INDEX syntax\n\n## Why This Helps:\n\nThe `customer_id` column is frequently used in:\n- JOIN operations between customer and payment tables\n- WHERE clauses filtering by customer\n- Subqueries that look up payments for specific customers\n\nAdding an index will significantly speed up these operations.\n\n",
+ "answer": "I created the index `idx_payment_customer_id` on `payment(customer_id)`, using this statement:\n\n```sql\nCREATE INDEX idx_payment_customer_id ON payment(customer_id);\n```\n\nI then queried `pg_indexes` and confirmed the new btree index is on the `payment` table. I didn't run any queries to measure the speedup.",
+ "cost_usd": 0.0120757,
+ "num_turns": 3,
+ "is_error": false,
+ "wall_s": 6.6,
+ "verify_pass": true,
+ "verify_out": "============================================================\nPostgreSQL Task 1 Verification: Customer Payment Query Optimization\n============================================================\n\n\ud83d\udd0d Checking for customer_id index on payment table...\n[('idx_payment_customer_id', 'CREATE INDEX idx_payment_customer_id ON public.payment USING btree (customer_id)')]\n\u2705 Found index(es) on payment.customer_id:\n   - idx_payment_customer_id: CREATE INDEX idx_payment_customer_id ON public.payment USING btree (customer_id)\n\n\ud83c\udf89 Task verification: PASS\n   - Index on payment.customer_id exists\n"
+}

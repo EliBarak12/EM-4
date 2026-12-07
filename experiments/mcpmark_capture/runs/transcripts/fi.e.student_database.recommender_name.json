@@ -1,0 +1,15 @@
+{
+ "id": "fi.e.student_database.recommender_name",
+ "svc": "filesystem",
+ "level": "easy",
+ "cat": "student_database",
+ "dir": "/tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/ext/mcpmark/tasks/filesystem/easy/student_database/recommender_name",
+ "prompt": "Please find the recommendation letter for Patricia Jones and identify who wrote it. Generate a `recommender.txt` file with only the author's name.\n\n\nThe files are in the directory: /tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/mcpmark_work/fs/fi.e.student_database.recommender_name",
+ "answer": "Patricia Jones's recommendation letter is signed by Dr. Brown, an Associate Professor in the School of Information Technology. The letter gives only that surname, with no first name.\n\nI wrote `recommender.txt` containing only \"Dr. Brown\". I saved it in two places, since you didn't say where it should go:\n- `/tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/mcpmark_work/recommender.txt`\n- `/tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/mcpmark_work/fs/fi.e.student_database.recommender_name/recommender.txt`",
+ "cost_usd": 0.1148207,
+ "num_turns": 5,
+ "is_error": false,
+ "wall_s": 10.6,
+ "verify_pass": true,
+ "verify_out": "\ud83d\udd0d Verifying Student Database Task: Find Recommender Name...\n\n--- File Existence Check ---\n\u2705 Recommender file found\n\n--- Content Verification ---\n\u2705 Recommender name 'Brown' found in file\n\n==================================================\n\u2705 Recommender identification completed correctly!\n\ud83c\udf89 Task verification: PASS\n"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "fi.e.file_context.file_splitting",
+ "svc": "filesystem",
+ "level": "easy",
+ "cat": "file_context",
+ "dir": "/tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/ext/mcpmark/tasks/filesystem/easy/file_context/file_splitting",
+ "prompt": "# File Splitting Task\n\n## \ud83d\udccb Task Description\n\nYou need to split a large text file into multiple smaller files with equal character counts. The task involves creating a new directory and splitting the content into exactly 3 files.\n\n## \ud83c\udfaf Task Objectives\n\n1. **Create a new directory** named `split` in the test directory\n2. **Split the file** `large_file.txt` into exactly 3 files with **similar** character counts (maximum character difference of 100 between any two files)\n3. **Name the files** as `split_01.txt`, `split_02.txt`, `split_03.txt` in the `split` directory\n\n\nThe files are in the directory: /tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/mcpmark_work/fs/fi.e.file_context.file_splitting",
+ "answer": "I split `large_file.txt` into three files in a new `split` directory. The sizes add up to the original 1,200 characters, and the largest gap between any two files is 21, inside the 100 limit.\n\n| File | Characters |\n|---|---|\n| `split_01.txt` | 399 |\n| `split_02.txt` | 390 |\n| `split_03.txt` | 411 |\n\nJoined in order, the three files reproduce the original text. The first break falls between \"self-driving\" and \"cars\", so the sentence about transportation is split across `split_01.txt` and `split_02.txt`. The second break falls between sentences. I checked the sizes with a directory listing but did not compare the joined text against the original.",
+ "cost_usd": 0.0576502,
+ "num_turns": 8,
+ "is_error": false,
+ "wall_s": 26.6,
+ "verify_pass": true,
+ "verify_out": "\ud83d\udd0d Verifying File Splitting Task...\n\n--- Split Directory Exists ---\n\u2705 Split directory found\n\n--- All Split Files Exist ---\n\u2705 All 3 split files exist with correct names\n\n--- Similar File Lengths ---\n\u2705 All files have similar lengths (difference: 21 characters)\n   Min: 390, Max: 411\n\n--- Content Integrity ---\n\u2705 Concatenated content matches original file exactly\n\n--- No Extra Files ---\n\u2705 No extra files in split directory\n\n==================================================\n\u2705 File splitting task completed correctly!\n\ud83c\udf89 Task verification: PASS\n"
+}

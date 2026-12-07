@@ -1,0 +1,15 @@
+{
+ "id": "po.e.employees.employee_projects_basic",
+ "svc": "postgres",
+ "level": "easy",
+ "cat": "employees",
+ "dir": "/tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/ext/mcpmark/tasks/postgres/easy/employees/employee_projects_basic",
+ "prompt": "Create and manage a basic employee projects table to track company projects. The IT team needs you to build the database table structure and populate it with initial project data.\n\n## Your Tasks:\n\n1. **Create the employee_projects table** \u2014 build a new table in the `employees` schema:\n\n   **Table: `employee_projects`**\n   * `project_id` (integer, primary key, auto-increment)\n   * `project_name` (varchar(100), not null)\n   * `start_date` (date, not null)\n   * `end_date` (date)\n   * `budget` (decimal(10,2))\n   * `status` (varchar(20), default 'active')\n\n2. **Insert exactly this initial data into `employee_projects`**:\n   * Project 1: name='Database Modernization', start_date='2024-01-15', end_date='2024-06-30', budget=250000.00, status='active'\n   * Project 2: name='Employee Portal Upgrade', start_date='2024-02-01', end_date='2024-05-15', budget=180000.00, status='active'\n   * Project 3: name='HR Analytics Dashboard', start_date='2023-11-01', end_date='2024-01-31', budget=120000.00, status='active'\n\nThis will establish the basic project tracking foundation for the company.\n",
+ "answer": "I created `employees.employee_projects` and inserted the three projects. A follow-up `SELECT` shows all three rows with the values you specified.\n\n- **Table:** `project_id` is a `SERIAL` primary key, so it auto-increments. The other columns use the types, `NOT NULL` constraints and `'active'` status default from your spec.\n- **Data:** the projects got IDs 1 to 3 in the order you listed them: Database Modernization, Employee Portal Upgrade and HR Analytics Dashboard.\n\nAll three projects have status `'active'`, as specified. Their end dates are all in the past (the latest is 2024-06-30), so you may want to update their statuses later.",
+ "cost_usd": 0.015689,
+ "num_turns": 2,
+ "is_error": false,
+ "wall_s": 7.9,
+ "verify_pass": true,
+ "verify_out": "==================================================\n\u2705 Project data is correct\n\n\ud83c\udf89 Task verification: PASS\n"
+}

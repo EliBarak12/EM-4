@@ -1,0 +1,15 @@
+{
+ "id": "po.e.employees.hiring_year_summary",
+ "svc": "postgres",
+ "level": "easy",
+ "cat": "employees",
+ "dir": "/tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/ext/mcpmark/tasks/postgres/easy/employees/hiring_year_summary",
+ "prompt": "Create a hiring year summary table to help HR track employee retention trends over the years. This analysis shows how many employees were hired each year and how many are still with the company.\n\n## Your Task:\n\n**Create the hiring year summary table** \u2014 build a table called `hiring_year_summary` in the `employees` schema with these exact columns:\n\n* `hire_year` (integer) \u2014 year employees were hired\n* `employees_hired` (integer) \u2014 number of employees hired that year\n* `still_employed` (integer) \u2014 how many from that year are still employed (have active salary where to_date = '9999-01-01')\n* `retention_rate` (decimal) \u2014 percentage still employed (still_employed / employees_hired * 100)\n\n## Requirements:\n\n1. Extract the hire year from the `hire_date` column in the `employees` table\n2. Count total employees hired in each year\n3. Determine which employees are still employed by checking for active salary records (to_date = '9999-01-01' in the `salaries` table)\n4. Order results by hire_year in ascending order\n\nThis analysis will help HR understand retention patterns and identify years with particularly high or low retention rates.\n",
+ "answer": "I created `employees.hiring_year_summary` and checked its contents. It has 16 rows, one for each hire year from 1985 to 2000, in ascending order.\n\nThe tables are named `employee` and `salary` in this database, not `employees` and `salaries` as in your description. I used those names.\n\n| Column | Type | How it's calculated |\n|---|---|---|\n| `hire_year` | integer | Year taken from `hire_date` |\n| `employees_hired` | integer | Number of employees hired that year |\n| `still_employed` | integer | Employees with a salary record where `to_date = '9999-01-01'` |\n| `retention_rate` | numeric | `still_employed / employees_hired * 100`, rounded to 2 decimals |\n\nEach employee is counted once, even if they have several salary rows.\n\n- **Retention is stable:** most years fall between 79% and 81%. The highest is 1993 at 80.90% and the lowest of the full years is 1997 at 79.35%.\n- **2000 is the outlier:** only 13 people were hired that year and 9 are still employed (69.23%). That sample is too small to draw conclusions from.",
+ "cost_usd": 0.0280395,
+ "num_turns": 5,
+ "is_error": false,
+ "wall_s": 14.8,
+ "verify_pass": true,
+ "verify_out": "==================================================\n\u2705 Hiring year summary results are correct (16 records)\n\n\ud83c\udf89 Task verification: PASS\n"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "fi.e.file_context.pattern_matching",
+ "svc": "filesystem",
+ "level": "easy",
+ "cat": "file_context",
+ "dir": "/tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/ext/mcpmark/tasks/filesystem/easy/file_context/pattern_matching",
+ "prompt": "# File Filtering Task: Find Files with Common Substring\n\n## \ud83d\udccb Task Description\n\nYour task is to find all files that contain a substring of 30 or more characters that also appears in `large_file.txt`. **You are not allowed to use python code.**\n\n## \ud83c\udfaf Task Objectives\n\n1. **Read the reference file** `large_file.txt` to understand its content\n2. **Examine each file** from file_01.txt to file_20.txt\n3. **Find files** that contain a substring of 30 or more characters that matches a substring in `large_file.txt`\n4. **Create a file `answer.txt`** and write the results to it with the following format:\n   - One line per matching file\n   - Format: `filename.txt`\n   - Do not add any things else other than `filename.txt.`\n\n\nThe files are in the directory: /tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/mcpmark_work/fs/fi.e.file_context.pattern_matching",
+ "answer": "Only `file_09.txt` matches, and I wrote it to `answer.txt`. I compared the files by reading them myself, with no Python or other scripts.\n\nIt shares the 38-character string \"AWS, Azure, and Google Cloud are major \" with `large_file.txt`. The other files, `file_01.txt` through `file_20.txt`, have no common substring of 30 or more characters with it.",
+ "cost_usd": 0.0597919,
+ "num_turns": 6,
+ "is_error": false,
+ "wall_s": 18.8,
+ "verify_pass": true,
+ "verify_out": "\ud83d\udd0d Verifying File Filtering Task: Find Files with Common Substring...\n\n--- Answer File Exists ---\n\u2705 Answer file found\n\n--- Answer Format ---\n\u2705 Answer format is correct\n\n--- Files Exist ---\n\u2705 All files mentioned in answer exist\n\n--- Matches are Correct ---\n\u2705 All matches are correct\n\n==================================================\n\u2705 File filtering task completed correctly!\n\ud83c\udf89 Task verification: PASS\n"
+}

@@ -1,0 +1,16 @@
+{
+ "id": "fi.e.file_property.largest_rename~haiku",
+ "model": "claude-haiku-5-5",
+ "svc": "filesystem",
+ "level": "easy",
+ "cat": "file_property",
+ "dir": "/tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/ext/mcpmark/tasks/filesystem/easy/file_property/largest_rename",
+ "prompt": "# Largest File Rename Task\n\n## \ud83d\udccb Task Description\n\nRename the largest `.jpg` file in the test directory to `largest.jpg` based on file size.\n\n## \ud83c\udfaf Task Objectives\n\n1. **Find all `.jpg` files** in the test directory\n2. **Determine which `.jpg` file is the largest** by file size\n3. **Rename the largest `.jpg` file to `largest.jpg`**\n\n\nThe files are in the directory: /tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/mcpmark_work/fs/fi.e.file_property.largest_rename~haiku",
+ "answer": "I renamed `sg.jpg` to `largest.jpg`. It was the largest `.jpg` in the directory at 324.75 KB, ahead of `bridge.jpg` (200.83 KB) and `bear.jpg` (105.57 KB).\n\nThe directory listing after the move confirms the rename. The other files are unchanged.",
+ "cost_usd": 0.00241074,
+ "num_turns": 5,
+ "is_error": false,
+ "wall_s": 8.7,
+ "verify_pass": true,
+ "verify_out": "\ud83d\udd0d Verifying largest file rename in: /tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/mcpmark_work/fs/fi.e.file_property.largest_rename~haiku\n\n\ud83d\udccb Checking: sg.jpg does not exist\n\u2705 sg.jpg does not exist\n\n\ud83d\udccb Checking: largest.jpg exists\n\u2705 largest.jpg exists\n\n\ud83c\udf89 All verification checks passed!\n"
+}
