@@ -1,0 +1,16 @@
+{
+ "id": "po.e.employees.employee_gender_statistics~haiku",
+ "model": "claude-haiku-5-5",
+ "svc": "postgres",
+ "level": "easy",
+ "cat": "employees",
+ "dir": "/tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/ext/mcpmark/tasks/postgres/easy/employees/employee_gender_statistics",
+ "prompt": "Create a gender statistics summary table for the HR team's annual workforce composition report. This is a simple analysis to understand the gender distribution in our employee database.\n\n## Your Task:\n\n**Create the gender statistics table** \u2014 build a table called `gender_statistics` in the `employees` schema with these exact columns:\n\n* `gender` (varchar) \u2014 gender ('M' or 'F')\n* `total_employees` (integer) \u2014 total number of employees of this gender\n* `current_employees` (integer) \u2014 current employees of this gender (have active salary where to_date = '9999-01-01')\n* `percentage_of_workforce` (decimal) \u2014 percentage of current workforce (current_employees / total current employees * 100)\n\n## Requirements:\n\n1. Calculate total employees by counting all employees of each gender from the `employees` table\n2. Calculate current employees by counting employees with active salary records (to_date = '9999-01-01' in the `salaries` table)\n3. Calculate the percentage based on current workforce only\n4. The table should contain exactly 2 rows (one for 'M' and one for 'F')\n\nThis analysis will help HR understand the basic gender composition of our workforce for diversity reporting.\n",
+ "answer": "I created `employees.gender_statistics` and populated it with two rows (F and M).\n\n| gender | total_employees | current_employees | percentage_of_workforce |\n|---|---|---|---|\n| F | 120,051 | 96,010 | 39.98 |\n| M | 179,973 | 144,114 | 60.02 |\n\nCurrent workforce is 240,124 employees, and the two percentages sum to 100.00.\n\nNotes on the implementation:\n- **Table and column names:** The source tables are `employees.employee` and `employees.salary`, not `employees` and `salaries` as the brief said. I used the actual names.\n- **Current employees:** Counted as distinct employees with a salary row where `to_date = '9999-01-01'`, so an employee with multiple active rows is counted once.\n- **Types:** `gender` is `varchar(1)`, the counts are `integer`, and `percentage_of_workforce` is `decimal(5,2)`, rounded to two decimal places.\n- **Snapshot:** The table is a static snapshot. It won't update when the employee data changes, so it needs to be rebuilt for a new reporting period.",
+ "cost_usd": 0.00202415,
+ "num_turns": 6,
+ "is_error": false,
+ "wall_s": 12.9,
+ "verify_pass": true,
+ "verify_out": "==================================================\n\u2705 Gender statistics results are correct (2 records)\n\n\ud83c\udf89 Task verification: PASS\n"
+}

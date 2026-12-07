@@ -1,0 +1,16 @@
+{
+ "id": "po.e.employees.employee_projects_basic~haiku",
+ "model": "claude-haiku-5-5",
+ "svc": "postgres",
+ "level": "easy",
+ "cat": "employees",
+ "dir": "/tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/ext/mcpmark/tasks/postgres/easy/employees/employee_projects_basic",
+ "prompt": "Create and manage a basic employee projects table to track company projects. The IT team needs you to build the database table structure and populate it with initial project data.\n\n## Your Tasks:\n\n1. **Create the employee_projects table** \u2014 build a new table in the `employees` schema:\n\n   **Table: `employee_projects`**\n   * `project_id` (integer, primary key, auto-increment)\n   * `project_name` (varchar(100), not null)\n   * `start_date` (date, not null)\n   * `end_date` (date)\n   * `budget` (decimal(10,2))\n   * `status` (varchar(20), default 'active')\n\n2. **Insert exactly this initial data into `employee_projects`**:\n   * Project 1: name='Database Modernization', start_date='2024-01-15', end_date='2024-06-30', budget=250000.00, status='active'\n   * Project 2: name='Employee Portal Upgrade', start_date='2024-02-01', end_date='2024-05-15', budget=180000.00, status='active'\n   * Project 3: name='HR Analytics Dashboard', start_date='2023-11-01', end_date='2024-01-31', budget=120000.00, status='active'\n\nThis will establish the basic project tracking foundation for the company.\n",
+ "answer": "I created `employees.employee_projects` and loaded the three starting projects. A read-back shows all three rows with the values you specified.\n\n**Table structure:**\n- `project_id`: integer, primary key, identity column (`GENERATED ALWAYS AS IDENTITY`), so IDs are assigned automatically\n- `project_name`: varchar(100), not null\n- `start_date`: date, not null\n- `end_date`: date, nullable\n- `budget`: numeric(10,2), nullable\n- `status`: varchar(20), default `'active'`\n\n**Rows inserted:**\n\n| project_id | project_name | start_date | end_date | budget | status |\n|---|---|---|---|---|---|\n| 1 | Database Modernization | 2024-01-15 | 2024-06-30 | 250000.00 | active |\n| 2 | Employee Portal Upgrade | 2024-02-01 | 2024-05-15 | 180000.00 | active |\n| 3 | HR Analytics Dashboard | 2023-11-01 | 2024-01-31 | 120000.00 | active |\n\nTwo choices I made: I used an identity column rather than `serial` for auto-increment, since it is the current PostgreSQL recommendation. I used `numeric(10,2)` for budget, which is the same type as `decimal(10,2)` in PostgreSQL.",
+ "cost_usd": 0.00151113,
+ "num_turns": 5,
+ "is_error": false,
+ "wall_s": 8.9,
+ "verify_pass": true,
+ "verify_out": "==================================================\n\u2705 Project data is correct\n\n\ud83c\udf89 Task verification: PASS\n"
+}

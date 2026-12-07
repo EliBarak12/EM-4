@@ -1,0 +1,16 @@
+{
+ "id": "po.e.sports.create_performance_indexes~haiku",
+ "model": "claude-haiku-5-5",
+ "svc": "postgres",
+ "level": "easy",
+ "cat": "sports",
+ "dir": "/tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/ext/mcpmark/tasks/postgres/easy/sports/create_performance_indexes",
+ "prompt": "Create indexes to optimize participant and statistics queries in the sports database.\n\n## Your Task:\n\nCreate two indexes to improve query performance:\n\n1. **Index on participants_events table**: Create an index on the `participant_id` column of the `participants_events` table\n2. **Composite index on stats table**: Create a composite index on the `stats` table using columns `stat_holder_type` and `stat_holder_id` (in that order)\n\n## Requirements:\n\n- Create an index on `participants_events(participant_id)`\n- Create a composite index on `stats(stat_holder_type, stat_holder_id)`\n- Index names can be anything you choose (e.g., `idx_participants_events_participant_id`, `idx_stats_holder`)\n- Use the standard CREATE INDEX syntax\n\n## Expected Outcome:\n\nAfter creating these indexes, queries that involve participant filtering and statistics lookups will run significantly faster.\n",
+ "answer": "Both indexes are created and confirmed in `pg_indexes`:\n\n1. `idx_participants_events_participant_id` on `participants_events (participant_id)`\n2. `idx_stats_holder` on `stats (stat_holder_type, stat_holder_id)`\n\nBefore creating them, I checked that the columns exist: `participant_id` is integer, `stat_holder_type` is varchar, and `stat_holder_id` is integer.\n\nBoth tables show 0 live rows in `pg_stat_user_tables`. The indexes are in place, but I could not measure a speedup, and the expected gains are unverified. Because the tables are empty, the planner will likely keep using sequential scans until real data is loaded. The tables also had no indexes at all before this, not even a primary key, which may be worth checking.\n\nI used `CREATE INDEX` without `CONCURRENTLY`. That is fine on empty tables, but on a large production table it would block writes while building. The indexes can be removed with `DROP INDEX` if needed.",
+ "cost_usd": 0.00247832,
+ "num_turns": 7,
+ "is_error": false,
+ "wall_s": 9.9,
+ "verify_pass": true,
+ "verify_out": "==================================================\nVerifying Sports Task 3: Query Performance Optimization\n==================================================\n\n\ud83d\udd0d Checking for critical performance indexes...\n\u2705 Found participant filtering index on participants_events.participant_id\n\u2705 Found subquery optimization index on stats table\n\n\u2705 Performance optimization: PASS (2/2 critical indexes found)\n\n\ud83c\udf89 Task verification: PASS\n"
+}

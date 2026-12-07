@@ -1,0 +1,16 @@
+{
+ "id": "po.e.dvdrental.create_payment_index~haiku",
+ "model": "claude-haiku-5-5",
+ "svc": "postgres",
+ "level": "easy",
+ "cat": "dvdrental",
+ "dir": "/tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/ext/mcpmark/tasks/postgres/easy/dvdrental/create_payment_index",
+ "prompt": "Create an index to optimize customer payment queries in the DVD rental database.\n\n## Your Task:\n\nCreate an index on the `customer_id` column of the `payment` table to improve query performance.\n\n## Requirements:\n\n- Create an index on the `payment` table's `customer_id` column\n- The index name can be anything you choose (e.g., `idx_payment_customer_id`)\n- Use the standard CREATE INDEX syntax\n\n## Why This Helps:\n\nThe `customer_id` column is frequently used in:\n- JOIN operations between customer and payment tables\n- WHERE clauses filtering by customer\n- Subqueries that look up payments for specific customers\n\nAdding an index will significantly speed up these operations.\n\n",
+ "answer": "I created the index `idx_payment_customer_id` on `public.payment (customer_id)`. It's a standard B-tree index, and I confirmed it exists in `pg_indexes`.\n\n- **Before:** `payment` had only `payment_pkey`, `idx_fk_rental_id`, and `idx_fk_staff_id`, so `customer_id` lookups had no index.\n- **Check:** `EXPLAIN` on `SELECT * FROM payment WHERE customer_id = 42` now uses a Bitmap Index Scan on the new index, with an estimated cost of about 70.6 for 29 rows.\n- **Stats:** I ran `ANALYZE public.payment` so the planner has fresh statistics.\n\nI used a plain `CREATE INDEX`, which takes a write lock on `payment` while it builds. The table is small here, so that's fine. On a busy production table, `CREATE INDEX CONCURRENTLY` would avoid blocking writes, but that can't run inside a transaction block.",
+ "cost_usd": 0.00135327,
+ "num_turns": 7,
+ "is_error": false,
+ "wall_s": 8.7,
+ "verify_pass": true,
+ "verify_out": "============================================================\nPostgreSQL Task 1 Verification: Customer Payment Query Optimization\n============================================================\n\n\ud83d\udd0d Checking for customer_id index on payment table...\n[('idx_payment_customer_id', 'CREATE INDEX idx_payment_customer_id ON public.payment USING btree (customer_id)')]\n\u2705 Found index(es) on payment.customer_id:\n   - idx_payment_customer_id: CREATE INDEX idx_payment_customer_id ON public.payment USING btree (customer_id)\n\n\ud83c\udf89 Task verification: PASS\n   - Index on payment.customer_id exists\n"
+}

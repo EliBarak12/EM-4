@@ -1,0 +1,16 @@
+{
+ "id": "po.e.chinook.update_employee_info~haiku",
+ "model": "claude-haiku-5-5",
+ "svc": "postgres",
+ "level": "easy",
+ "cat": "chinook",
+ "dir": "/tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/ext/mcpmark/tasks/postgres/easy/chinook/update_employee_info",
+ "prompt": "Update employee information and reorganize the reporting structure in the Chinook database to reflect organizational changes.\n\n## Your Tasks:\n\n### **UPDATE: Modify Existing Employee Information**\n- Change Andrew Adams (EmployeeId = 1) title from 'General Manager' to 'CEO'\n- Update Nancy Edwards (EmployeeId = 2) phone number to '+1 (403) 555-9999'\n- Change all employees with Title = 'IT Staff' to have Title = 'IT Specialist'\n\n\n## Requirements:\n\n- Use UPDATE statements to modify the existing records\n- The title update for 'IT Staff' should affect all matching employees\n\n## Expected Results:\n\nAfter completing the updates:\n- Andrew Adams should have Title = 'CEO'\n- Nancy Edwards should have Phone = '+1 (403) 555-9999'\n- All employees previously with Title = 'IT Staff' should now have Title = 'IT Specialist'\n\nThis task practices UPDATE operations for both employee information and organizational hierarchy management.\n",
+ "answer": "All three updates are applied and verified in the `Employee` table.\n\n- **Andrew Adams (EmployeeId 1):** Title changed from 'General Manager' to 'CEO'.\n- **Nancy Edwards (EmployeeId 2):** Phone changed to '+1 (403) 555-9999'.\n- **IT Staff \u2192 IT Specialist:** Robert King (7) and Laura Callahan (8) were the only employees with that title, and both are now 'IT Specialist'.\n\nI ran the updates in a single transaction, and the re-query shows the new values.\n\nThe title says \"reorganize the reporting structure,\" but the task listed only these three changes. I left `ReportsTo` untouched, so Nancy Edwards still reports to Andrew Adams and the IT staff still report to Michael Mitchell (IT Manager). If you want a reporting change, tell me the new manager assignments.",
+ "cost_usd": 0.0015419700000000001,
+ "num_turns": 4,
+ "is_error": false,
+ "wall_s": 8.6,
+ "verify_pass": true,
+ "verify_out": "==================================================\nVerifying Task 3: Employee Hierarchy Management\n==================================================\n\u2705 Employee count and title verification passed\n\u2705 Specific employee verification passed - all fields match exactly\n\n\ud83c\udf89 Task verification: PASS\nAll employee hierarchy management operations completed correctly!\n"
+}
