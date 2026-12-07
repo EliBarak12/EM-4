@@ -1,0 +1,181 @@
+"""Async, bounded, fail-open writer. The proxy never waits on storage: put() is non-blocking and drops (and counts)
+when the queue is full; a background task writes batches and retries with backoff on storage errors."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import logging
+import sqlite3
+from pathlib import Path
+from typing import Any
+
+from .schema import CATALOG_COLUMNS, EVENT_COLUMNS, SESSION_COLUMNS, postgres_ddl, sqlite_ddl
+
+log = logging.getLogger("mcp_capture.sink")
+JSON_COLS = {"tool_arguments", "tool_result", "content_types", "client_capabilities", "tools"}
+TABLES = {"event": ("mcp_events", [c[0] for c in EVENT_COLUMNS]),
+          "session": ("mcp_sessions", [c[0] for c in SESSION_COLUMNS]),
+          "catalog": ("mcp_tool_catalogs", [c[0] for c in CATALOG_COLUMNS])}
+
+
+class Backend:
+    async def open(self): ...
+    async def write(self, kind: str, rows: list[dict]): ...
+    async def close(self): ...
+
+
+class SQLiteBackend(Backend):
+    def __init__(self, path: str):
+        self.path = path
+
+    async def open(self):
+        Path(self.path).parent.mkdir(parents=True, exist_ok=True)
+        self.db = sqlite3.connect(self.path, check_same_thread=False, isolation_level=None)
+        self.db.execute("PRAGMA journal_mode=WAL")
+        self.db.executescript(sqlite_ddl())
+
+    def _write(self, kind, rows):
+        table, cols = TABLES[kind]
+        verb = "INSERT OR IGNORE" if kind != "event" else "INSERT"
+        sql = f"{verb} INTO {table} ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})"
+        vals = [[json.dumps(r.get(c), ensure_ascii=False, default=str) if c in JSON_COLS and r.get(c) is not None
+                 else (int(r[c]) if isinstance(r.get(c), bool) else r.get(c)) for c in cols] for r in rows]
+        self.db.execute("BEGIN")
+        self.db.executemany(sql, vals)
+        self.db.execute("COMMIT")
+
+    async def write(self, kind, rows):
+        await asyncio.to_thread(self._write, kind, rows)
+
+    async def close(self):
+        self.db.close()
+
+
+class PostgresBackend(Backend):
+    def __init__(self, dsn: str):
+        self.dsn = dsn
+
+    async def open(self):
+        import psycopg
+        self.conn = await psycopg.AsyncConnection.connect(self.dsn, autocommit=True)
+        async with self.conn.cursor() as cur:
+            await cur.execute(postgres_ddl())
+
+    async def write(self, kind, rows):
+        from psycopg.types.json import Jsonb
+        table, cols = TABLES[kind]
+        conflict = " ON CONFLICT DO NOTHING" if kind != "event" else ""
+        sql = f"INSERT INTO {table} ({','.join(cols)}) VALUES ({','.join(['%s'] * len(cols))}){conflict}"
+        vals = [[Jsonb(r.get(c)) if c in JSON_COLS and r.get(c) is not None else r.get(c) for c in cols] for r in rows]
+        async with self.conn.cursor() as cur:
+            await cur.executemany(sql, vals)
+
+    async def close(self):
+        await self.conn.close()
+
+
+class JsonlBackend(Backend):
+    def __init__(self, path: str):
+        self.path = Path(path)
+
+    async def open(self):
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+
+    async def write(self, kind, rows):
+        def w():
+            with self.path.open("a") as f:
+                for r in rows:
+                    f.write(json.dumps({"kind": kind, **r}, ensure_ascii=False, default=str) + "\n")
+        await asyncio.to_thread(w)
+
+
+def backend_for(url: str) -> Backend | None:
+    if not url:
+        return None
+    if url.startswith(("postgresql://", "postgres://")):
+        return PostgresBackend(url)
+    if url.startswith("sqlite:///"):
+        return SQLiteBackend(url[len("sqlite:///"):])
+    if url.startswith("jsonl:///"):
+        return JsonlBackend(url[len("jsonl:///"):])
+    raise ValueError(f"unsupported sink {url}")
+
+
+class Sink:
+    def __init__(self, url: str, queue_size=10000, batch_size=200, flush_interval_s=1.0):
+        self.backend = backend_for(url)
+        self.q: asyncio.Queue[tuple[str, dict]] = asyncio.Queue(maxsize=queue_size)
+        self.batch_size, self.flush_interval_s = batch_size, flush_interval_s
+        self.stats = {"queued": 0, "dropped": 0, "written": 0, "write_errors": 0}
+        self._task: asyncio.Task | None = None
+
+    async def start(self):
+        if self.backend is None:
+            return
+        for attempt in range(5):
+            try:
+                await self.backend.open()
+                break
+            except Exception as e:  # storage down at startup: keep proxying, retry in the loop
+                log.warning("sink open failed (%s), attempt %d", e, attempt + 1)
+                await asyncio.sleep(min(2 ** attempt, 10))
+        self._task = asyncio.create_task(self._run())
+
+    def put(self, kind: str, row: dict[str, Any]) -> None:
+        """Never blocks, never raises."""
+        if self.backend is None:
+            return
+        try:
+            self.q.put_nowait((kind, row))
+            self.stats["queued"] += 1
+        except asyncio.QueueFull:
+            self.stats["dropped"] += 1
+
+    async def _drain(self, first: tuple[str, dict] | None) -> dict[str, list]:
+        batch: dict[str, list] = {}
+        if first:
+            batch.setdefault(first[0], []).append(first[1])
+        while sum(len(v) for v in batch.values()) < self.batch_size:
+            try:
+                k, r = self.q.get_nowait()
+            except asyncio.QueueEmpty:
+                break
+            batch.setdefault(k, []).append(r)
+        return batch
+
+    async def _flush(self, batch: dict[str, list]):
+        for kind in ("session", "catalog", "event"):  # parents first
+            rows = batch.get(kind)
+            if not rows:
+                continue
+            for attempt in range(3):
+                try:
+                    await self.backend.write(kind, rows)
+                    self.stats["written"] += len(rows)
+                    break
+                except Exception as e:
+                    self.stats["write_errors"] += 1
+                    log.warning("sink write failed (%s)", e)
+                    await asyncio.sleep(0.5 * 2 ** attempt)
+                    if attempt == 2:
+                        self.stats["dropped"] += len(rows)
+
+    async def _run(self):
+        while True:
+            try:
+                first = await asyncio.wait_for(self.q.get(), timeout=self.flush_interval_s)
+            except asyncio.TimeoutError:
+                continue
+            except asyncio.CancelledError:
+                return
+            await self._flush(await self._drain(first))
+
+    async def close(self):
+        if self.backend is None:
+            return
+        if self._task:
+            self._task.cancel()
+        while not self.q.empty():
+            await self._flush(await self._drain(None))
+        await self.backend.close()
