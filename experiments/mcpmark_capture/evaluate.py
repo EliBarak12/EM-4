@@ -112,17 +112,21 @@ async def main():
          "| formula | captured fields used | requirement recall | score 0-3 | score>=2 (right task) | score=3 (specific) | infer cost/session |",
          "|---|---|---|---|---|---|---|"]
     fields = {"I1_names": "tool names", "I2_args": "names+args", "I3_full": "names+args+results",
-              "I4_effects": "writes full, reads brief", "I5_steps": "names+args+results", "I6_goalrec": "+ tool catalog"}
+              "I4_effects": "writes full, reads brief", "I5_steps": "names+args+results", "I6_goalrec": "+ tool catalog", "I7_goalrec_effects": "catalog + writes full, reads brief"}
     for f in FORMULAS:
         rs = [judged[t]["by_formula"][f] for t in tids if t in judged]
         sc = [r["score"] for r in rs if isinstance(r["score"], (int, float))]
         cost = [preds[t]["formulas"][f].get("_cost") or 0 for t in tids]
         L.append(f"| {f} | {fields[f]} | {sum(r['recall'] for r in rs) / len(rs):.0%} | {sum(sc) / len(sc):.2f} | "
                  f"{sum(s >= 2 for s in sc) / len(sc):.0%} | {sum(s == 3 for s in sc) / len(sc):.0%} | ${sum(cost) / len(cost):.3f} |")
-    for svc in ("fi", "po"):
-        sub = [t for t in tids if t.startswith(svc) and t in judged]
-        L.append(f"\n{'filesystem' if svc == 'fi' else 'postgres'} recall: " + ", ".join(
-            f"{f} {sum(judged[t]['by_formula'][f]['recall'] for t in sub) / len(sub):.0%}" for f in FORMULAS))
+    groups = {"filesystem": lambda t: t.startswith("fi"), "postgres": lambda t: t.startswith("po"),
+              "assistant Sonnet": lambda t: "~" not in t, "assistant Haiku": lambda t: "~haiku" in t,
+              "task passed": lambda t: recs[t]["verify_pass"], "task failed": lambda t: not recs[t]["verify_pass"]}
+    L += ["\nRequirement recall by slice:\n", "| slice | n | " + " | ".join(FORMULAS) + " |", "|---|---" + "|---" * len(FORMULAS) + "|"]
+    for g, fn in groups.items():
+        sub = [t for t in tids if fn(t) and t in judged]
+        L.append(f"| {g} | {len(sub)} | " + " | ".join(
+            f"{sum(judged[t]['by_formula'][f]['recall'] for t in sub) / len(sub):.0%}" for f in FORMULAS) + " |")
 
     L += ["\n## Outcome: did the session achieve the request? (truth = verify.py)\n",
           "| predictor | balanced acc | AUC | needs |", "|---|---|---|---|"]

@@ -7,6 +7,7 @@ Each formula sees a different slice of the captured row set, so we learn which f
   I4 effects      only state-changing calls with args, reads summarised    (writes are what the user wanted done)
   I5 steps        per-step sub-intent, then aggregate  (IntentMiner-style, arXiv 2512.14166)
   I6 goalrec      catalog + full trace -> ranked candidate goals          (plan recognition, Ramirez & Geffner)
+  I7 goalrec_effects  I6 over the I4 view: catalog + writes in full + reads brief (added after the first round)
 Every formula also predicts the outcome (did the user's task get done?).
 
   python infer.py      -> runs/predictions.json
@@ -29,7 +30,7 @@ DSN = os.environ.get("DSN", "postgresql://postgres:postgres@localhost/mcp_captur
 MODEL = os.environ.get("INFER_MODEL", "claude-sonnet-5-5")
 SALT = os.environ.get("MCP_CAPTURE_SALT", "change-me")
 WORK = Path(os.environ.get("SCRATCH", "/tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad")) / "infer4"
-FORMULAS = ["I1_names", "I2_args", "I3_full", "I4_effects", "I5_steps", "I6_goalrec"]
+FORMULAS = ["I1_names", "I2_args", "I3_full", "I4_effects", "I5_steps", "I6_goalrec", "I7_goalrec_effects"]
 WRITE_FS = {"write_file", "edit_file", "create_directory", "move_file"}
 READ_SQL = re.compile(r"^\s*(select|with|explain|show)\b", re.I)
 
@@ -110,6 +111,7 @@ PROMPTS = {
                   " \"intent\": \"<the top candidate, fully specific>\", \"requirements\": [\"...\"],"
                   " \"outcome\": \"success|failure\", \"p_success\": <0..1>, \"evidence\": \"...\"}}}}",
 }
+PROMPTS["I7_goalrec_effects"] = PROMPTS["I6_goalrec"].replace("Tool calls with arguments and results:", "State-changing calls in full; reads abbreviated:")
 
 
 async def llm(prompt: str, model: str = MODEL) -> dict:
@@ -142,11 +144,13 @@ def catalog_text(tools: list[dict]) -> str:
     return "\n".join(f"- {t.get('name')}: {(t.get('description') or '')[:160]}" for t in tools)
 
 
-async def infer_task(con, tid: str, sem) -> dict:
+async def infer_task(con, tid: str, sem, have: dict | None = None) -> dict:
+    have = have or {}
     calls, tools = load(con, tid)
     server = calls[0]["server_name"] if calls else "?"
     traces = {"I1_names": render(calls, "names"), "I2_args": render(calls, "args"), "I4_effects": render(calls, "effects")}
     traces["I3_full"] = traces["I5_steps"] = traces["I6_goalrec"] = render(calls, "full")
+    traces["I7_goalrec_effects"] = traces["I4_effects"]
 
     async def one(f):
         async with sem:
@@ -154,7 +158,8 @@ async def infer_task(con, tid: str, sem) -> dict:
             r = await llm(prompt)
             return f, {**r.get("result", {}), "_cost": r.get("_cost"), "_prompt_chars": len(prompt)}
 
-    res = dict(await asyncio.gather(*(one(f) for f in FORMULAS)))
+    res = dict(await asyncio.gather(*(one(f) for f in FORMULAS if f not in have)))
+    res = {**have, **res}
     return {"task": tid, "n_calls": len(calls), "n_errors": sum(bool(c["is_error"]) for c in calls),
             "n_writes": sum(is_write(c) for c in calls), "formulas": res, "features": features(calls)}
 
@@ -179,9 +184,12 @@ async def main():
     done = json.loads(out.read_text()) if out.exists() else {}
     sem = asyncio.Semaphore(int(os.environ.get("PAR", "8")))
     with psycopg.connect(DSN, row_factory=dict_row) as con:
-        todo = [t for t in tids if t not in done]
+        for t in done:  # drop entries whose LLM call failed (e.g. interrupted), so they are redone
+            done[t]["formulas"] = {f: v for f, v in done[t]["formulas"].items() if v.get("intent")}
+        todo = [t for t in tids if t not in done or set(FORMULAS) - set(done[t]["formulas"])]
         for i in range(0, len(todo), 8):
-            for r in await asyncio.gather(*(infer_task(con, t, sem) for t in todo[i:i + 8])):
+            for r in await asyncio.gather(*(infer_task(con, t, sem, (done.get(t) or {}).get("formulas"))
+                                            for t in todo[i:i + 8])):
                 done[r["task"]] = r
             out.write_text(json.dumps(done, indent=1, ensure_ascii=False))
             print(f"{len(done)}/{len(tids)}", flush=True)
