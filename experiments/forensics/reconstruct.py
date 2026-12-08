@@ -33,7 +33,8 @@ S = segment.S
 RAW = segment.attach_results()
 MODEL = os.environ.get("RECON_MODEL", "claude-sonnet-5-5")
 JUDGE = os.environ.get("JUDGE_MODEL", "claude-opus-5-5")
-VARIANTS = ["R1", "R2", "R3", "R2s", "R3s"]
+VARIANTS = ["R1", "R2", "R3", "R2s", "R3s", "R4", "R4s"]
+TH = {}  # unsupervised burst-aware mixture thresholds, filled in main()
 
 
 def clip(v, n):
@@ -75,6 +76,10 @@ def render(stream, variant: str) -> str:
                 p = calls[i - 2]
                 gap = times[i - 1] - times[i - 2] - (p["latency_ms"] or 0) / 1000
                 head = (f"[+{gap:.1f}s idle, parallel with previous]" if gap < 0.5 else f"[+{gap:.1f}s idle]") + " " + head
+        if variant.startswith("R4"):
+            gap = None if i == 1 else times[i - 1] - times[i - 2] - (calls[i - 2]["latency_ms"] or 0) / 1000
+            if i == 1 or gap > TH[variant]:
+                lines.append("=== NEW USER MESSAGE (detected) ===")
         lines.append(head)
         if variant in ("R3", "R3s"):
             tags = []
@@ -108,13 +113,18 @@ Return ONLY JSON: {{"result": {{"messages": [{{"starts_at_call": <call number>, 
 EXTRA = {
     "R1": "",
     "R2": "Idle time = time between the end of the previous call and the start of this one (assistant thinking, or the user reading and typing).",
+    "R4": "A segmentation formula has already marked where each user message began (=== NEW USER MESSAGE ===). Use exactly these boundaries: one message per marked block.",
     "R3": "Idle time = time between the end of the previous call and the start of this one. Provenance marks each entity value: NEW = it appears here for the first time in the whole log, so the assistant most likely got it from the user; 'from #k' = it was already in call k's arguments or result.",
 }
 
 
-async def reconstruct(stream, sem):
+async def reconstruct(stream, sem, have=None):
+    have = have or {}
     out = {}
     for v in VARIANTS:
+        if v in have:
+            out[v] = have[v]
+            continue
         base = v.rstrip("s")
         async with sem:
             r = await llm(PROMPT.format(server=stream["server"], timing="" if v == "R1" else ", with timing",
@@ -157,10 +167,20 @@ async def main():
     path = HERE / "runs/reconstruct.json"
     done = json.loads(path.read_text()) if path.exists() else {}
     sem = asyncio.Semaphore(int(os.environ.get("PAR", "8")))
-    todo = [s for s in S if s["stream"] not in done]
+    def gaps(times_fn):
+        g = []
+        for s in S:
+            ts = times_fn(s)
+            for i in range(1, len(s["calls"])):
+                g.append(ts[i] - ts[i - 1] - (s["calls"][i - 1]["latency_ms"] or 0) / 1000)
+        return [x for x in g if x >= 0.5]
+    TH["R4"] = segment.gmm_threshold(gaps(lambda s: [c["t"] for c in s["calls"]]))
+    TH["R4s"] = segment.gmm_threshold(gaps(slow_times))
+    print("thresholds", TH, flush=True)
+    todo = [s for s in S if s["stream"] not in done or set(VARIANTS) - set(done[s["stream"]]["scores"])]
 
     async def one(s):
-        recs = await reconstruct(s, sem)
+        recs = await reconstruct(s, sem, (done.get(s["stream"]) or {}).get("recs"))
         scores, n_true = await judge(s, recs, sem)
         return s["stream"], {"recs": recs, "scores": scores, "n_true": n_true}
 
@@ -188,7 +208,8 @@ async def main():
         rows.append((v, m, exact / len(pairs), sum(msg_scores) / len(msg_scores), sum(x >= 2 for x in msg_scores) / len(msg_scores),
                      sum(x == 3 for x in msg_scores) / len(msg_scores)))
     names = {"R1": "calls + results", "R2": "+ timing", "R3": "+ timing + provenance",
-             "R2s": "+ timing (slow agent)", "R3s": "+ timing + provenance (slow agent)"}
+             "R2s": "+ timing (slow agent)", "R3s": "+ timing + provenance (slow agent)",
+             "R4": "boundaries from the time formula, model writes the messages", "R4s": "same, slow agent"}
     L = ["# Reconstructing the user's conversation from MCP server logs\n",
          f"{len(done)} conversations, {sum(d['n_true'] for d in done.values())} real user messages that led to tool calls.\n",
          "| variant | shown to the model | boundary F1 | Pk | exact #messages | message score 0-3 | message recovered (>=2) | specific (3) |",
