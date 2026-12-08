@@ -1,0 +1,11 @@
+{
+ "id": "playwright.09",
+ "svc": "playwright",
+ "prompt": "Does the FAQ say anything about international shipping or price matching? Quote the relevant answers.",
+ "note": "\n\n(The store website is http://127.0.0.1:8899)",
+ "answer": "The FAQ answers the price matching question. It doesn't mention international shipping.\n\n**Price matching**\n- Q: \"Do you price match?\"\n- A: \"Yes, within 14 days of purchase, authorised retailers only.\"\n\n**International shipping**\n\nNone of the four FAQ entries covers it. The others are about cleaning the Summit Jacket, the student discount, and where the company is based. The \"Where are you based?\" answer says \"Warehouse in Rotterdam; office in Portland.\" That hints at where orders ship from, but it doesn't say whether they ship internationally.\n\nThe site also has a separate Shipping page at `/shipping.html`. I didn't open it, so I can't say what it covers. I can check it if you'd like.",
+ "cost_usd": 0.0198574,
+ "num_turns": 5,
+ "wall_s": 10.1,
+ "verify_pass": null
+}

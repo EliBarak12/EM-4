@@ -1,0 +1,11 @@
+{
+ "id": "fetch.02",
+ "svc": "fetch",
+ "prompt": "Can you check http://127.0.0.1:8899/p/7.html and tell me the product name, price, and whether it's in stock?",
+ "note": "\n\n(The store website is http://127.0.0.1:8899)",
+ "answer": "I checked http://127.0.0.1:8899/p/7.html, and it doesn't say whether the product is in stock.\n\n- **Product name:** Rain Shell Lite (Northwind Outdoor)\n- **Price:** $159\n- **In stock:** The page has no stock or availability information. It has a quantity field and an \"Add to cart\" button, but nothing says whether the item is available or out of stock. The button only shows \"Added to cart\" on the page and doesn't check inventory.\n\nThe page also lists the category (jackets), weight (1483 g), warranty (5 years) and two reviews (3/5 and 1/5).\n\nTo confirm availability, you could check the FAQ or Contact page, or ask the store.",
+ "cost_usd": 0.013888,
+ "num_turns": 3,
+ "wall_s": 10.9,
+ "verify_pass": null
+}

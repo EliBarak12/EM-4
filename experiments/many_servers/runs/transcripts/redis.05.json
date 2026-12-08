@@ -1,0 +1,11 @@
+{
+ "id": "redis.05",
+ "svc": "redis",
+ "prompt": "I need a stock health check: go through stock:1 to stock:10 and list every product with fewer than 5 units left, sorted from lowest to highest. Call the output 'Low Stock Report' and flag anything at 0 as OUT OF STOCK.",
+ "note": "",
+ "answer": "# Low Stock Report\n\n**Threshold:** fewer than 5 units. **Keys checked:** `stock:1` to `stock:10`.\n\n**No products are low on stock, and none are out of stock.** No key is below 5 units, and none is at 0.\n\n| Key | Units |\n|---|---|\n| stock:7 | 6 |\n| stock:1 | 18 |\n| stock:3 | 24 |\n| stock:6 | 31 |\n| stock:5 | 54 |\n| stock:10 | 58 |\n| stock:4 | 59 |\n| stock:2 | 60 |\n| stock:9 | 60 |\n| stock:8 | 75 |\n\nThe lowest is `stock:7` with 6 units. It's just above the cutoff, so it may be worth watching.\n\nThe values are plain numbers with no product names, so I can only identify items by key.",
+ "cost_usd": 0.0319444,
+ "num_turns": 21,
+ "wall_s": 11.2,
+ "verify_pass": null
+}

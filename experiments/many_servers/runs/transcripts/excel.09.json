@@ -1,0 +1,11 @@
+{
+ "id": "excel.09",
+ "svc": "excel",
+ "prompt": "I want a cost-per-employee view in finance.xlsx. Create a sheet called 'Cost per Head' with one row per department: total H1 Actual spend from 'Budget 2026', Employees from 'Headcount', and actual spend per employee rounded to whole dollars. Freeze the header row and bold it.",
+ "note": "\n\n(The workbook is /tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/many_work/excel.09/finance.xlsx)",
+ "answer": "I've finished the check. The new 'Cost per Head' sheet is in finance.xlsx, and the values calculate correctly.\n\n| Department | H1 Actual | Employees | Actual per Employee |\n|---|---|---|---|\n| Engineering | $500,008 | 40 | $12,500 |\n| Marketing | $288,979 | 35 | $8,257 |\n| Sales | $403,656 | 9 | $44,851 |\n| Support | $439,219 | 8 | $54,902 |\n| Operations | $330,305 | 10 | $33,031 |\n\n- **Formulas:** H1 Actual sums the Actual column in 'Budget 2026' by department. Employees looks up the department in 'Headcount'. Per-employee cost is `ROUND(H1 Actual / Employees, 0)`. They are live formulas, so they update if the source sheets change.\n- **Formatting:** The header row is bold and frozen. The two dollar columns use `$#,##0`, and I set the column widths.\n\nThe department names on the new sheet are typed in, not pulled from the other sheets. A new department in 'Budget 2026' or 'Headcount' would need its own row added by hand.",
+ "cost_usd": 0.06494849999999999,
+ "num_turns": 11,
+ "wall_s": 20.9,
+ "verify_pass": null
+}

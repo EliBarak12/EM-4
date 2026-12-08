@@ -1,0 +1,11 @@
+{
+ "id": "redis.02",
+ "svc": "redis",
+ "prompt": "Can you show me the top 10 users on leaderboard:december with their scores, highest first, as a markdown table with columns Rank, User, Score?",
+ "note": "",
+ "answer": "The list is in ascending order, so the top 10 are the last 10 entries, reversed.\n\n| Rank | User | Score |\n|------|------|-------|\n| 1 | user:20 | 4879 |\n| 2 | user:11 | 4804 |\n| 3 | user:14 | 4682 |\n| 4 | user:25 | 4598 |\n| 5 | user:30 | 4532 |\n| 6 | user:12 | 4447 |\n| 7 | user:23 | 4313 |\n| 8 | user:29 | 4140 |\n| 9 | user:17 | 4136 |\n| 10 | user:24 | 4024 |",
+ "cost_usd": 0.014570200000000002,
+ "num_turns": 3,
+ "wall_s": 6.5,
+ "verify_pass": null
+}

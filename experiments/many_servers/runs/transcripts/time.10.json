@@ -1,0 +1,11 @@
+{
+ "id": "time.10",
+ "svc": "time",
+ "prompt": "My flight lands in Singapore (Asia/Singapore) at 23:15 local time on December 10, 2026. What time will it be back home in Israel when I land, and was that the same calendar day? Answer in one sentence named 'Landing summary'.",
+ "note": "",
+ "answer": "**Landing summary:** When you land in Singapore at 23:15 on December 10, 2026, it will be 17:15 on December 10 in Israel, so it is the same calendar day (Israel is 6 hours behind Singapore in December).",
+ "cost_usd": 0.0101101,
+ "num_turns": 2,
+ "wall_s": 5.4,
+ "verify_pass": null
+}

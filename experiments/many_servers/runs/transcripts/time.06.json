@@ -1,0 +1,11 @@
+{
+ "id": "time.06",
+ "svc": "time",
+ "prompt": "Is it currently daytime in Sydney (Australia/Sydney)? Also tell me how many hours ahead of Israel they are right now.",
+ "note": "",
+ "answer": "Yes, it's daytime in Sydney. The local time is 08:18 on Wednesday, December 9, so it's morning.\n\nSydney is 9 hours ahead of Israel right now. Sydney is on daylight saving time (UTC+11), and Israel is on standard time (UTC+2). Israel's local time is 23:18 on Tuesday, December 8.",
+ "cost_usd": 0.0093486,
+ "num_turns": 3,
+ "wall_s": 9.0,
+ "verify_pass": null
+}

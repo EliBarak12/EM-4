@@ -1,0 +1,11 @@
+{
+ "id": "time.02",
+ "svc": "time",
+ "prompt": "I have a call with a client in New York at 4:30 PM my time (Israel) tomorrow. What time will that be for them in America/New_York? Please give the answer in 12-hour format and mention whether they're ahead of or behind me and by how many hours.",
+ "note": "",
+ "answer": "Your 4:30 PM call in Israel will be **9:30 AM** in New York.\n\nNew York is **7 hours behind** you.\n\nThe conversion used today's date. Neither zone changes its clocks between today and tomorrow, so the 7-hour gap holds for tomorrow too.",
+ "cost_usd": 0.0093961,
+ "num_turns": 2,
+ "wall_s": 5.6,
+ "verify_pass": null
+}

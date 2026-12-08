@@ -1,0 +1,11 @@
+{
+ "id": "fetch.03",
+ "svc": "fetch",
+ "prompt": "Go through all 20 product pages on the Northwind Outdoor site (http://127.0.0.1:8899/p/1.html through /p/20.html) and build me a markdown table with columns Product ID, Name, Price, and Category, sorted by price from highest to lowest. Flag any product priced over $150 with a ⚠️ marker.",
+ "note": "\n\n(The store website is http://127.0.0.1:8899)",
+ "answer": "Here are all 20 products, sorted by price from highest to lowest. Four are over $150 and carry the ⚠️ marker.\n\n| Product ID | Name | Price | Category |\n|---|---|---|---|\n| 4 | Alpine Tent 2P ⚠️ | $389 | camping |\n| 5 | Down Sleeping Bag ⚠️ | $279 | camping |\n| 2 | Summit Jacket ⚠️ | $249 | jackets |\n| 7 | Rain Shell Lite ⚠️ | $159 | jackets |\n| 13 | Approach Shoe | $149 | shoes |\n| 18 | Puffy Vest | $139 | jackets |\n| 1 | Trail Runner 2 | $129 | shoes |\n| 3 | Ridge Pack 30L | $119 | bags |\n| 14 | Fleece Midlayer | $99 | apparel |\n| 19 | Camp Chair | $89 | camping |\n| 6 | Merino Base Layer | $79 | apparel |\n| 15 | Daypack 18L | $79 | bags |\n| 8 | Trek Poles | $69 | gear |\n| 9 | Camp Stove Mini | $59 | camping |\n| 12 | Headlamp 400 | $39 | gear |\n| 17 | Trail Gaiters | $35 | gear |\n| 16 | Insulated Bottle | $34 | gear |\n| 10 | Hydration Bladder 2L | $29 | gear |\n| 20 | Map Compass | $25 | gear |\n| 11 | Wool Socks 3-pack | $24 | apparel |\n\nMerino Base Layer and Daypack 18L are both $79, so their order is arbitrary. The Approach Shoe is $149, just under the $150 cutoff, so it has no marker.",
+ "cost_usd": 0.0485468,
+ "num_turns": 21,
+ "wall_s": 14.8,
+ "verify_pass": null
+}

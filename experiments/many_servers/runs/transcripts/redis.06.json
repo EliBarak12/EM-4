@@ -1,0 +1,11 @@
+{
+ "id": "redis.06",
+ "svc": "redis",
+ "prompt": "Compare sessions session:1001 and session:1040 — which user, device, cart size and last_seen does each have, and which one was active more recently?",
+ "note": "",
+ "answer": "| | session:1001 | session:1040 |\n|---|---|---|\n| User | 27 | 9 |\n| Device | web | ios |\n| Cart size | 1 item | 1 item |\n| last_seen | 2025-12-02T17:00:00 | 2025-12-05T13:00:00 |\n\n**session:1040 was active more recently.** Its last_seen is about 2 days 20 hours after session:1001's. The cart sizes are the same, with 1 item each.",
+ "cost_usd": 0.015571100000000001,
+ "num_turns": 5,
+ "wall_s": 6.2,
+ "verify_pass": null
+}

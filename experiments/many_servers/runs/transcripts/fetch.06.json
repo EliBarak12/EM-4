@@ -1,0 +1,11 @@
+{
+ "id": "fetch.06",
+ "svc": "fetch",
+ "prompt": "I'm thinking of applying to Northwind Outdoor. What roles are open on their careers page, and where are they located?",
+ "note": "\n\n(The store website is http://127.0.0.1:8899)",
+ "answer": "Northwind Outdoor's careers page lists three open roles:\n\n| Role | Location | Notes |\n|---|---|---|\n| Senior Backend Engineer (Python) | Remote (EU) | Closes Jan 31 |\n| Warehouse Lead | Rotterdam | No closing date listed |\n| Customer Support (Hebrew/English) | Remote | No closing date listed. The page doesn't say whether the remote role is limited to a region. |\n\nThe page doesn't include job descriptions, requirements or application instructions. The Contact page may say how to apply, but I haven't checked it.",
+ "cost_usd": 0.0112011,
+ "num_turns": 3,
+ "wall_s": 13.1,
+ "verify_pass": null
+}

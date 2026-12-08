@@ -1,0 +1,11 @@
+{
+ "id": "excel.07",
+ "svc": "excel",
+ "prompt": "quick one - who manages Support in the headcount sheet of finance.xlsx?",
+ "note": "\n\n(The workbook is /tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/many_work/excel.07/finance.xlsx)",
+ "answer": "Noa Biton manages Support, according to the Headcount sheet. Support has 8 employees and 5 open roles.",
+ "cost_usd": 0.0190729,
+ "num_turns": 3,
+ "wall_s": 6.9,
+ "verify_pass": null
+}

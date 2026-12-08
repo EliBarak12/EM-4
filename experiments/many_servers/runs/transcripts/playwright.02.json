@@ -1,0 +1,11 @@
+{
+ "id": "playwright.02",
+ "svc": "playwright",
+ "prompt": "Go through the products table on the Northwind Outdoor site and list every item that's currently out of stock, with its price. Sort them from most to least expensive.",
+ "note": "\n\n(The store website is http://127.0.0.1:8899)",
+ "answer": "Two items on the Northwind Outdoor products table are currently out of stock. Here they are, most to least expensive:\n\n| Product | Category | Price |\n|---|---|---|\n| Daypack 18L | bags | $79 |\n| Insulated Bottle | gear | $34 |\n\nI checked all 20 rows on the products page. The other 18 are listed as \"In stock\".",
+ "cost_usd": 0.0205397,
+ "num_turns": 5,
+ "wall_s": 10.2,
+ "verify_pass": null
+}

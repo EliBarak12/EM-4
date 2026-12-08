@@ -1,0 +1,11 @@
+{
+ "id": "redis.03",
+ "svc": "redis",
+ "prompt": "Is the new checkout feature turned on right now? If it's off, switch feature:new_checkout to on.",
+ "note": "",
+ "answer": "The new checkout feature was off, so I switched it on. `feature:new_checkout` was `off`, and I set it to `on`. I read the key back and it now returns `on`. The key has no expiry, so the change will persist.",
+ "cost_usd": 0.016403,
+ "num_turns": 5,
+ "wall_s": 8.1,
+ "verify_pass": null
+}

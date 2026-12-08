@@ -1,0 +1,11 @@
+{
+ "id": "duckdb.10",
+ "svc": "duckdb",
+ "prompt": "Quick sanity check on the data: are there any users in the subscriptions table who don't exist in users, or any subscriptions where cancelled is earlier than started? Also list any mrr values other than 19 or 99 if they show up.",
+ "note": "",
+ "answer": "I couldn't run any of the checks. The DuckDB server can't open `analytics.duckdb`, and every call fails with the same error:\n\n```\nIO Error: Trying to read a database file with version number 69, but we can only read versions between 64 and 68.\nThe database file was created with a newer version of DuckDB.\n```\n\nThe file was written by a newer DuckDB than the one the MCP server runs, so I haven't looked at `subscriptions` or `users`. I don't want to guess at the results.\n\n**Ways to fix it:**\n1. **Upgrade DuckDB** for the MCP server to a version that reads storage format 69. This is the cleanest fix.\n2. **Export from a newer DuckDB.** Run `EXPORT DATABASE 'some_dir' (FORMAT parquet);` on a machine with the newer version. Then point me at the Parquet files, which I can query directly.\n3. **Give me shell access** to a newer `duckdb` binary, if one exists, and I'll run the checks there.\n\nOnce I can read the data, I'll run these three checks:\n- **Orphaned subscriptions:** subscriptions whose user ID has no match in `users` (anti-join).\n- **Bad dates:** subscriptions where `cancelled < started`.\n- **Unexpected MRR:** the distinct `mrr` values not in (19, 99), with counts.\n\nI'll need the real column names. I'm assuming `user_id`, `started`, `cancelled` and `mrr`, but I couldn't confirm them.",
+ "cost_usd": 0.023723,
+ "num_turns": 4,
+ "wall_s": 14.1,
+ "verify_pass": null
+}

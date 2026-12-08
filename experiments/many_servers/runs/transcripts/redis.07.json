@@ -1,0 +1,11 @@
+{
+ "id": "redis.07",
+ "svc": "redis",
+ "prompt": "How long until the rate limit on user 7 expires? If it has more than 60 seconds left, reset it so it expires in 10 seconds instead.",
+ "note": "",
+ "answer": "The rate limit on user 7 (`ratelimit:api:user:7`) had 3596 seconds left, which is about 1 hour. That is more than 60 seconds, so I reset its expiry to 10 seconds. Redis confirmed the change, but I didn't read the TTL back afterward.",
+ "cost_usd": 0.0166367,
+ "num_turns": 4,
+ "wall_s": 7.3,
+ "verify_pass": null
+}

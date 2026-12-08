@@ -1,0 +1,11 @@
+{
+ "id": "excel.05",
+ "svc": "excel",
+ "prompt": "באקסל finance.xlsx, כמה משרות פתוחות יש בסך הכול בכל המחלקות, ולאיזו מחלקה יש הכי הרבה משרות פתוחות ביחס למספר העובדים?",
+ "note": "\n\n(The workbook is /tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/many_work/excel.05/finance.xlsx)",
+ "answer": "סך המשרות הפתוחות: 5+1+4+5+2 = **17**.\n\nהיחס בין משרות פתוחות לעובדים לפי מחלקה:\n- Support: 5/8 = 0.625\n- Sales: 4/9 ≈ 0.444\n- Operations: 2/10 = 0.2\n- Engineering: 5/40 = 0.125\n- Marketing: 1/35 ≈ 0.029\n\n**Support** היא המחלקה עם הכי הרבה משרות פתוחות ביחס למספר העובדים: 5 משרות פתוחות מול 8 עובדים, כלומר 62.5%.",
+ "cost_usd": 0.0210797,
+ "num_turns": 3,
+ "wall_s": 7.3,
+ "verify_pass": null
+}

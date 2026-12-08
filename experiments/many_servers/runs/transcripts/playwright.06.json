@@ -1,0 +1,11 @@
+{
+ "id": "playwright.06",
+ "svc": "playwright",
+ "prompt": "Add 2 units of the cheapest in-stock item to the cart, then tell me what the cart shows as the total.",
+ "note": "\n\n(The store website is http://127.0.0.1:8899)",
+ "answer": "I couldn't get a cart total, because the store doesn't have a cart to read one from.\n\nI picked the Wool Socks 3-pack, which is the cheapest in-stock item at $24. I set the quantity to 2 and clicked \"Add to cart\" on its product page (`/p/11.html`).\n\nThe site doesn't seem to track a cart:\n- **No cart page:** `/cart.html` returns a 404, and the navigation has no cart link.\n- **No stored cart:** Nothing was saved in local storage, session storage or cookies.\n- **No-op button:** The button's code only sets the message text \"Added to cart\". It doesn't save the item or quantity anywhere.\n\nFor reference, 2 × $24 comes to $48 before any shipping or discounts, but that's my own arithmetic. The site doesn't show it.",
+ "cost_usd": 0.0601323,
+ "num_turns": 14,
+ "wall_s": 19.8,
+ "verify_pass": null
+}

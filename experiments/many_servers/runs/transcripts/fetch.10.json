@@ -1,0 +1,11 @@
+{
+ "id": "fetch.10",
+ "svc": "fetch",
+ "prompt": "Quick sanity check on the Northwind site: does the product list on /products.html match the individual pages /p/1.html to /p/20.html? Report any mismatches in name or price between the listing and the product page, and also tell me if the shipping policy on /shipping.html contradicts anything said about shipping in the FAQ.",
+ "note": "\n\n(The store website is http://127.0.0.1:8899)",
+ "answer": "**Listing vs. product pages:** I found no mismatches. I compared all 20 products on `/products.html` with `/p/1.html` through `/p/20.html`. Every name, price and category is identical.\n\n- The product pages don't show availability, so I couldn't check the listing's \"Out of stock\" labels for Daypack 18L (#15) and Insulated Bottle (#16).\n- The product pages show a \"Qty\" label with no stock status.\n\n**Shipping policy vs. FAQ:** There is no contradiction. The FAQ has four entries: price matching, cleaning the Summit Jacket, the student discount, and where the company is based. None of them covers shipping costs, delivery times, free-shipping thresholds or returns.\n\n- The only related detail is that the warehouse is in Rotterdam. That doesn't conflict with anything on `/shipping.html`.\n- `/shipping.html` lists these rates:\n  - US: free over $100.\n  - EU: free over €100.\n  - Israel: free over $200.\n  - Canada: free over $150.\n\nI only checked `/faq.html`. If shipping is mentioned elsewhere, such as the blog or the contact page, I haven't covered it.",
+ "cost_usd": 0.0555816,
+ "num_turns": 24,
+ "wall_s": 17.9,
+ "verify_pass": null
+}

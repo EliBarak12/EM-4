@@ -1,0 +1,11 @@
+{
+ "id": "excel.03",
+ "svc": "excel",
+ "prompt": "Add a Variance column next to Actual on the 'Budget 2026' sheet of finance.xlsx that calculates Actual minus Planned for every row, format it as currency with negatives in red, and highlight any row where Actual exceeds Planned by more than 10% with a light orange fill.",
+ "note": "\n\n(The workbook is /tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/many_work/excel.03/finance.xlsx)",
+ "answer": "I added a Variance column in E on 'Budget 2026'. I haven't opened the file in Excel to check how it looks.\n\n- **Variance:** E2:E31 each hold `=D2-C2` and so on, which is Actual minus Planned. The header in E1 reads \"Variance\".\n- **Format:** The numbers use `$#,##0;[Red]-$#,##0`, so negative variances show in red with a minus sign. I didn't copy the styling of the existing header cells to E1.\n- **Highlight:** A conditional format on A2:E31 fills the whole row light orange (#FCE4D6) when Actual is more than 110% of Planned (`=$D2>$C2*1.1`). Rows at exactly 10% over are not highlighted.",
+ "cost_usd": 0.0374929,
+ "num_turns": 6,
+ "wall_s": 13.4,
+ "verify_pass": null
+}

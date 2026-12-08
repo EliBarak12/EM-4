@@ -1,0 +1,11 @@
+{
+ "id": "playwright.03",
+ "svc": "playwright",
+ "prompt": "I'm looking for the lightest product on the store that has a warranty of at least 2 years. Check the product pages and give me the name, weight, warranty length and average review rating.",
+ "note": "\n\n(The store website is http://127.0.0.1:8899)",
+ "answer": "I checked all 20 product pages, and the lightest one with a warranty of at least 2 years is the **Approach Shoe**.\n\n- **Name:** Approach Shoe (shoes, $149)\n- **Weight:** 257 g\n- **Warranty:** 2 years\n- **Average review rating:** 3.5/5, from two reviews (5/5 and 2/5)\n\nThe next lightest with a qualifying warranty is the Fleece Midlayer at 273 g with a 5-year warranty. The only lighter product is the Headlamp 400 at 354 g, which isn't lighter than either of these, so it doesn't change the answer.",
+ "cost_usd": 0.0374255,
+ "num_turns": 6,
+ "wall_s": 14.2,
+ "verify_pass": null
+}

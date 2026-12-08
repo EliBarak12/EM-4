@@ -1,0 +1,11 @@
+{
+ "id": "time.04",
+ "svc": "time",
+ "prompt": "Quick one: what was the date and time in Jerusalem exactly 3 days, 5 hours and 20 minutes ago?",
+ "note": "",
+ "answer": "Three days, 5 hours and 20 minutes ago in Jerusalem was **Saturday, December 5, 2026, at 17:58 (5:58 PM)**, IST, UTC+2.",
+ "cost_usd": 0.0084882,
+ "num_turns": 2,
+ "wall_s": 9.2,
+ "verify_pass": null
+}

@@ -1,0 +1,11 @@
+{
+ "id": "excel.06",
+ "svc": "excel",
+ "prompt": "Make a clustered column chart on a new sheet called 'Budget Chart' in finance.xlsx showing Planned vs Actual totals per department for the first half of 2026. Title it 'H1 2026 Planned vs Actual'.",
+ "note": "\n\n(The workbook is /tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/many_work/excel.06/finance.xlsx)",
+ "answer": "I added a 'Budget Chart' sheet to finance.xlsx with a clustered column chart titled \"H1 2026 Planned vs Actual\". I haven't opened the file in Excel to check how the chart looks.\n\nThe chart has one pair of columns, Planned and Actual, for each of the five departments: Engineering, Marketing, Sales, Support and Operations. It's placed at E2, with the legend at the bottom and axis titles on both axes.\n\nThe chart reads from a small summary table in A1:C6 on the same sheet. Each total is a SUMIF formula over the 'Budget 2026' sheet, so the chart updates if that data changes. The source data only covers January to June, so every row counts toward H1 and I didn't need to filter by month.",
+ "cost_usd": 0.0525674,
+ "num_turns": 8,
+ "wall_s": 17.2,
+ "verify_pass": null
+}

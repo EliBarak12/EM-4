@@ -1,0 +1,11 @@
+{
+ "id": "playwright.10",
+ "svc": "playwright",
+ "prompt": "בדוק בעמוד הקריירה אילו משרות פתוחות יש כרגע ב-Northwind Outdoor, באיזה מיקום כל אחת, ואם יש משרות שמאפשרות עבודה מרחוק. תציג את התשובה כרשימה.",
+ "note": "\n\n(The store website is http://127.0.0.1:8899)",
+ "answer": "בעמוד הקריירה של Northwind Outdoor יש כרגע שלוש משרות פתוחות:\n\n- **Senior Backend Engineer (Python)**\n  - מיקום: מרחוק, באיחוד האירופי (Remote EU)\n  - עבודה מרחוק: כן\n  - המשרה נסגרת ב-31 בינואר.\n- **Warehouse Lead (ראש צוות מחסן)**\n  - מיקום: רוטרדם\n  - עבודה מרחוק: לא צוין. המיקום הוא פיזי.\n- **Customer Support (עברית/אנגלית)**\n  - מיקום: מרחוק (Remote)\n  - עבודה מרחוק: כן\n  - העמוד לא מציין הגבלה גיאוגרפית.\n\n**סיכום:** שתיים מתוך שלוש המשרות מאפשרות עבודה מרחוק. אלה Senior Backend Engineer, עם הגבלה לאיחוד האירופי, ו-Customer Support. רק ל-Senior Backend Engineer מצוין תאריך סגירה.",
+ "cost_usd": 0.0223217,
+ "num_turns": 5,
+ "wall_s": 12.4,
+ "verify_pass": null
+}

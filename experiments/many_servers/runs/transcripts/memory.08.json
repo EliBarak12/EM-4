@@ -1,0 +1,11 @@
+{
+ "id": "memory.08",
+ "svc": "memory",
+ "prompt": "תעדכן בבקשה שפרויקט Atlas כבר לא בסיכון — הצוות סגר את הפערים והוא חזר למסלול. תמחק את ההערה הישנה שאומרת שהוא בסיכון ותוסיף הערה חדשה עם התאריך של היום.",
+ "note": "",
+ "answer": "עדכנתי את Project Atlas:\n\n- **נמחק:** \"Status: at risk\"\n- **נוסף:** \"Status: on track (updated 2026-12-08) — the team closed the gaps and the project is no longer at risk\"\n\nשאר הפרטים (Billing rewrite, דדליין 2026-02-15) והקשרים ל-Omer Levi ול-Acme Retail לא השתנו.",
+ "cost_usd": 0.0133752,
+ "num_turns": 4,
+ "wall_s": 7.5,
+ "verify_pass": null
+}

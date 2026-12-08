@@ -1,0 +1,11 @@
+{
+ "id": "playwright.07",
+ "svc": "playwright",
+ "prompt": "Fill out the contact form on the Northwind Outdoor site: name 'Dana Levi', email 'dana.levi@example.com', topic about an order or returns question, and message 'Hi, I'd like to know if I can exchange a tent bought during the winter sale.' Submit it and tell me exactly what confirmation message appears.",
+ "note": "\n\n(The store website is http://127.0.0.1:8899)",
+ "answer": "I submitted the contact form, and the confirmation that appeared was:\n\n**\"Thanks Dana Levi, ticket #1076 created\"**\n\nI filled in the name as Dana Levi, the email as dana.levi@example.com, and the message exactly as you gave it. The form's Topic dropdown only offers Order, Returns and Wholesale. I picked **Returns** because the message is about exchanging a tent.",
+ "cost_usd": 0.029584399999999997,
+ "num_turns": 8,
+ "wall_s": 11.7,
+ "verify_pass": null
+}

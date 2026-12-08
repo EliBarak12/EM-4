@@ -1,0 +1,11 @@
+{
+ "id": "excel.02",
+ "svc": "excel",
+ "prompt": "Can you go through the Budget 2026 sheet in finance.xlsx and tell me which department had the biggest total overspend (Actual minus Planned) across Jan-Jun? Give me the top three with the dollar and percentage variance.",
+ "note": "\n\n(The workbook is /tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/many_work/excel.02/finance.xlsx)",
+ "answer": "Engineering had the biggest total overspend for Jan–Jun 2026. I summed Planned and Actual by department from the Budget 2026 sheet.\n\n| Rank | Department | Planned | Actual | Variance ($) | Variance (%) |\n|---|---|---|---|---|---|\n| 1 | Engineering | $461,000 | $500,008 | **+$39,008** | **+8.5%** |\n| 2 | Support | $412,000 | $439,219 | **+$27,219** | **+6.6%** |\n| 3 | Sales | $393,000 | $403,656 | **+$10,656** | **+2.7%** |\n\n- **Engineering:** Most of the overspend came from June (+$28,544) and February (+$13,904).\n- **Support:** May was the main driver (+$24,644).\n- **Other departments:** Operations was slightly over (+$5,305, +1.6%). Marketing came in under budget (−$30,021, −9.4%).\n\nI didn't change the workbook.",
+ "cost_usd": 0.0284049,
+ "num_turns": 3,
+ "wall_s": 10.1,
+ "verify_pass": null
+}

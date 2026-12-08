@@ -1,0 +1,11 @@
+{
+ "id": "memory.06",
+ "svc": "memory",
+ "prompt": "Log that Lior Weiss from Globex confirmed on our call today that SSO via Okta is a hard requirement for converting the pilot into a paid contract.",
+ "note": "",
+ "answer": "I logged it on both the Globex and Lior Weiss entries, dated 2026-12-08. The note says Lior confirmed on the call that SSO via Okta is a hard requirement for converting the pilot into a paid contract.\n\nGlobex already had a \"Wants SSO\" note. The new entry adds the Okta detail and the fact that it's required for the paid contract.",
+ "cost_usd": 0.0144642,
+ "num_turns": 4,
+ "wall_s": 6.9,
+ "verify_pass": null
+}

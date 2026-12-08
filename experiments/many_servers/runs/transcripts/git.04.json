@@ -1,0 +1,11 @@
+{
+ "id": "git.04",
+ "svc": "git",
+ "prompt": "Compare tags v1.1.0 and v1.2.0 — list every commit that went in between them, grouped by author, and flag any that look like bug fixes or security changes.",
+ "note": "\n\n(The repository is at /tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/many_work/git.04/repo)",
+ "answer": "`v1.1.0` is \"Add refund support\" (2607a0a, 2025-09-23). `v1.2.0` is \"Release 1.2.0 notes\" (21dbb60, 2025-10-10). Eight commits fall between them, and `v1.1.0` itself is excluded.\n\n## Commits by author\n\n**Dana Katz (3)**\n- `6dfe267` 2025-10-04: Security: hash passwords 🔒 **security**\n- `938003f` 2025-10-02: Add currency field\n- `a9e8523` 2025-09-25: Revert tax rate change\n\n**Yael Stern (2)**\n- `b803986` 2025-10-08: Fix timezone bug in order dates 🐛 **bug fix**\n- `18049a8` 2025-09-30: Fix flaky billing test 🐛 **bug fix** (test-only)\n\n**Omer Levi (2)**\n- `ac76875` 2025-10-06: Add CSV export of orders\n- `4a5492c` 2025-09-27: Add audit log for refunds. This is audit and compliance related, but it isn't a fix.\n\n**Ben Novak (1)**\n- `21dbb60` 2025-10-10: Release 1.2.0 notes\n\n## Flagged commits\n\n- **Security:** `6dfe267` \"Security: hash passwords\" is the clear one. Review it first, and check whether existing stored passwords need migrating.\n- **Bug fixes:**\n  - `b803986` fixes the timezone bug in order dates. It affects behavior.\n  - `18049a8` fixes a flaky test. It changes only the test, not production code.\n- **Worth a look, but not fixes:**\n  - `a9e8523` reverts the tax rate change. That change is the earlier \"Bump tax rate to 18%\", which came before `v1.1.0`. This is a behavioral change to billing, and it undoes the 18% rate.\n  - `4a5492c` adds an audit log for refunds. It is security-adjacent.\n\nI judged these from commit messages and the diff. The diff only has placeholder comment lines like `# change 16: ...`, so I couldn't check what the code actually does. Open the individual commits if you need to confirm.",
+ "cost_usd": 0.041303400000000004,
+ "num_turns": 5,
+ "wall_s": 17.7,
+ "verify_pass": null
+}

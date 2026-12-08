@@ -1,0 +1,11 @@
+{
+ "id": "excel.08",
+ "svc": "excel",
+ "prompt": "Build a PivotTable in finance.xlsx on a new sheet named 'Vendor Summary' that sums Annual cost by Category, sorted largest first, and add a slicer for Owner so I can filter by who owns each vendor.",
+ "note": "\n\n(The workbook is /tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/many_work/excel.08/finance.xlsx)",
+ "answer": "I added a new **Vendor Summary** sheet to `finance.xlsx` with a PivotTable and an Owner slicer. I haven't opened it in Excel. I checked the PivotTable's contents and the slicer's link to it by reading the sheet back.\n\n- **PivotTable (`VendorPivot`, A3:B10):** It sums Annual cost by Category from `Vendors!A1:E7`, sorted largest first:\n\n| Category | Annual cost |\n|---|---|\n| Hosting | 87,000 |\n| Monitoring | 45,000 |\n| Email | 42,000 |\n| Payments | 19,000 |\n| Ads | 11,000 |\n| HR | 10,000 |\n| **Grand Total** | **214,000** |\n\n- **Owner slicer (D3:F16):** It's connected to the PivotTable, so clicking an owner (Tal Adler, Dana Katz or Gil Peretz) filters the totals to that person's vendors.\n\nThe PivotTable reads a fixed range, `Vendors!A1:E7`. If you add vendors below row 7, extend the source range or they won't be counted.",
+ "cost_usd": 0.051992500000000004,
+ "num_turns": 8,
+ "wall_s": 16.9,
+ "verify_pass": null
+}

@@ -1,0 +1,11 @@
+{
+ "id": "memory.09",
+ "svc": "memory",
+ "prompt": "Which people in memory are connected to Globex in any way — working there, leading a project for them, or working on such a project? Only include names that have at least one direct or one-hop relation to Globex, and group them by how they're connected.",
+ "note": "",
+ "answer": "People in memory connected to Globex, grouped by how they're connected:\n\n**Works at Globex (direct)**\n- **Lior Weiss** is the CTO and Globex's main contact.\n\n**Leads a Globex project (one hop, through Project Beacon)**\n- **Yael Stern** owns Project Beacon, the SSO integration for Globex.\n\n**Works on a Globex project (one hop, through Project Beacon)**\n- **Ben Novak** works on Project Beacon.\n\nProject Beacon is the only project linked to Globex. Its status is \"on track\".",
+ "cost_usd": 0.0119057,
+ "num_turns": 3,
+ "wall_s": 6.8,
+ "verify_pass": null
+}

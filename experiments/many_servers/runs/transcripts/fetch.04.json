@@ -1,0 +1,11 @@
+{
+ "id": "fetch.04",
+ "svc": "fetch",
+ "prompt": "Compare products 3 and 12 on the Northwind site — which one is the better value? Look at price, specs, and anything the description says about durability.",
+ "note": "\n\n(The store website is http://127.0.0.1:8899)",
+ "answer": "**Short answer:** The Headlamp 400 looks like the better value on the numbers the site gives. The two products are in different categories, though, so this isn't a like-for-like comparison.\n\n| | Ridge Pack 30L (#3) | Headlamp 400 (#12) |\n|---|---|---|\n| Category | Bags | Gear |\n| Price | $119 | $39 |\n| Weight | 817 g | 354 g |\n| Warranty | 1 year | 5 years |\n| Reviews | 3/5, 3/5 | 3/5, 3/5 |\n| Stock | In stock | In stock |\n\n- **Price:** The headlamp costs $80 less, about a third of the pack's price.\n- **Durability:** Neither page has a written description, so I couldn't check any durability claims. The only durability signal is the warranty. The headlamp has 5 years and the pack has 1, which suggests the maker has more confidence in the headlamp.\n- **Specs:** Weight is the only spec listed. The headlamp weighs less, but that matters less for a headlamp than for a pack. The pages give no capacity, lumen, or battery details beyond what the names suggest.\n- **Reviews:** Both have identical reviews (3/5 \"Solid build\" and 3/5 \"Sizing is off\"). That is odd for a headlamp, so the review text may be placeholder content. I wouldn't count it for either product.\n\nIf you need a 30L pack, the headlamp can't replace it. If you're choosing where to spend money, the headlamp gives you more warranty coverage for much less.",
+ "cost_usd": 0.0239391,
+ "num_turns": 7,
+ "wall_s": 16.9,
+ "verify_pass": null
+}

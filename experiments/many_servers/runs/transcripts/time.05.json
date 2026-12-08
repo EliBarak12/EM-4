@@ -1,0 +1,11 @@
+{
+ "id": "time.05",
+ "svc": "time",
+ "prompt": "My team is spread across Asia/Jerusalem, Europe/Berlin, Asia/Kolkata and America/Los_Angeles. I want to propose a 10:00 AM Israel-time standup. Convert that to each of the other three zones, put the results in a small table with columns 'City', 'Local time', 'Day offset', and flag any city where the meeting falls outside 8:00–19:00 local time as 'outside working hours'.",
+ "note": "",
+ "answer": "Here are the conversions for 10:00 AM Israel time, using today's date (Tue, 8 Dec 2026):\n\n| City | Local time | Day offset | Flag |\n|---|---|---|---|\n| Jerusalem (reference) | 10:00 | Same day | |\n| Berlin | 09:00 | Same day | |\n| Kolkata | 13:30 | Same day | |\n| Los Angeles | 00:00 (midnight) | Same day | **outside working hours** |\n\n- **Los Angeles** is the only conflict. A 10:00 Israel standup lands at midnight Pacific, so it's the start of the same calendar day for them.\n- **Daylight saving:** Israel and Berlin are on winter time and LA is on PST. The gaps are 1 hour to Berlin, 3.5 hours to Kolkata and 10 hours to LA. Israel and Europe change clocks on different dates in spring (the US changes earlier too), so the offsets will shift briefly. Check again around March.\n- **Alternative slots:** No single time puts LA inside 8:00–19:00 without pushing someone else out. LA's 8:00 is 18:00 in Israel, 17:00 in Berlin and 21:30 in Kolkata. That slot is late for Kolkata and the others. You could rotate the time or give LA an async option.",
+ "cost_usd": 0.018804300000000003,
+ "num_turns": 4,
+ "wall_s": 13.0,
+ "verify_pass": null
+}

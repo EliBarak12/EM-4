@@ -1,0 +1,11 @@
+{
+ "id": "memory.05",
+ "svc": "memory",
+ "prompt": "Ben Novak is joining the Beacon project starting next week. Please record that he works on Beacon and add a note to his profile that his onboarding buddy is Yael Stern.",
+ "note": "",
+ "answer": "I added the note to Ben Novak's profile: \"Onboarding buddy is Yael Stern (joining Beacon project starting next week)\".\n\nThe graph already had a `works_on` relation from Ben Novak to Project Beacon, so I didn't add a duplicate.\n\nYael Stern's profile also lists her as Ben's mentor. I left that as it is.",
+ "cost_usd": 0.014583200000000001,
+ "num_turns": 5,
+ "wall_s": 7.2,
+ "verify_pass": null
+}

@@ -1,0 +1,11 @@
+{
+ "id": "redis.04",
+ "svc": "redis",
+ "prompt": "How many email jobs are waiting in queue:emails? Show me the first three so I can see what they look like.",
+ "note": "",
+ "answer": "There are **12** email jobs waiting in `queue:emails`. These are the first three:\n\n| # | to | template |\n|---|----|----------|\n| 1 | user0@example.com | welcome |\n| 2 | user1@example.com | reset |\n| 3 | user2@example.com | reset |\n\nEach job is a JSON string with two fields, `to` and `template`. For example: `{\"to\": \"user0@example.com\", \"template\": \"welcome\"}`.",
+ "cost_usd": 0.0125488,
+ "num_turns": 3,
+ "wall_s": 5.4,
+ "verify_pass": null
+}

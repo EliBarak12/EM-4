@@ -1,0 +1,11 @@
+{
+ "id": "time.09",
+ "svc": "time",
+ "prompt": "Compare the current time in Asia/Jerusalem, Asia/Dubai and Europe/Moscow and tell me which of the three is furthest ahead, and by how much relative to Israel.",
+ "note": "",
+ "answer": "Current times:\n\n| Timezone | Local time | Offset from Israel |\n|---|---|---|\n| Asia/Jerusalem (UTC+2) | Tue, Dec 8, 23:18 | n/a |\n| Europe/Moscow (UTC+3) | Wed, Dec 9, 00:18 | +1 hour |\n| Asia/Dubai (UTC+4) | Wed, Dec 9, 01:18 | +2 hours |\n\n**Asia/Dubai is furthest ahead, by 2 hours relative to Israel.** It is already Wednesday there, while Israel is still on Tuesday night. Moscow is 1 hour ahead of Israel.",
+ "cost_usd": 0.0116863,
+ "num_turns": 4,
+ "wall_s": 7.0,
+ "verify_pass": null
+}

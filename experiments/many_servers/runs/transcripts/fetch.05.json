@@ -1,0 +1,11 @@
+{
+ "id": "fetch.05",
+ "svc": "fetch",
+ "prompt": "Pull up the shipping page at http://127.0.0.1:8899/shipping.html and summarize the shipping options, costs, and the threshold for free shipping in under 100 words.",
+ "note": "\n\n(The store website is http://127.0.0.1:8899)",
+ "answer": "**Shipping options (standard / express, free-shipping threshold):**\n\n- **US:** 5–7 days for $7, or 2 days for $19. Free over $100.\n- **EU:** 6–9 days for €8, or 3 days for €22. Free over €100.\n- **Israel:** 10–14 days for $15, or 5 days for $35. Free over $200.\n- **Canada:** 7–10 days for $12, or 3 days for $29. Free over $150.\n\n**Returns:** You have 30 days to return unused items. Sale items get store credit only.",
+ "cost_usd": 0.009621600000000001,
+ "num_turns": 2,
+ "wall_s": 11.2,
+ "verify_pass": null
+}

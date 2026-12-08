@@ -1,0 +1,11 @@
+{
+ "id": "memory.04",
+ "svc": "memory",
+ "prompt": "Acme Retail's renewal is coming up on 2026-03-31 and they're already unhappy about invoice delays. Trace everything connecting Acme to the Atlas billing rewrite — who works on it, who owns billing, who manages them — and tell me whether the Atlas deadline of 2026-02-15 leaves less than 60 days of buffer before the renewal. Put the result in a short note titled 'Acme renewal risk'.",
+ "note": "",
+ "answer": "I saved the note \"Acme renewal risk\" to the memory graph, linked to Acme Retail and Project Atlas. I didn't write it as a file.\n\n**Yes, the buffer is under 60 days.** From the Atlas deadline (2026-02-15) to the renewal (2026-03-31) is 44 days, so it falls 16 days short.\n\n**Who is connected to what**\n- **Acme Retail:** the contract is worth $120k a year, renews 2026-03-31, and they are unhappy about invoice delays.\n- **Project Atlas:** the billing rewrite is for Acme. The deadline is 2026-02-15 and its status is \"at risk\".\n- **Who works on it:** Omer Levi, a backend engineer, leads Atlas. The graph lists no one else on the project.\n- **Who owns billing:** Omer Levi owns the billing service, so the same person leads the rewrite and owns the system it replaces.\n- **Who manages them:** Dana Katz, the engineering manager, manages Omer. She is based in Tel Aviv, prefers async updates, and is on vacation Dec 22 – Jan 2. That leave falls in the run-up to the Atlas deadline.\n\n**Things to check**\n- Today is 2026-12-08, which is after both the Atlas deadline and the renewal date. The \"at risk\" status and the dates may be stale, so confirm what actually happened with Atlas and the renewal.\n- Atlas depends on one person, Omer, as both lead and billing owner.",
+ "cost_usd": 0.030030599999999998,
+ "num_turns": 8,
+ "wall_s": 13.9,
+ "verify_pass": null
+}

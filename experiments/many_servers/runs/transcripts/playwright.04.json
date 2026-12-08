@@ -1,0 +1,11 @@
+{
+ "id": "playwright.04",
+ "svc": "playwright",
+ "prompt": "Compare shipping costs and delivery times for all regions on the shipping & returns page, and tell me which region has the longest return window. Put it in a markdown table with columns Region, Shipping Cost, Delivery Time, Return Window.",
+ "note": "\n\n(The store website is http://127.0.0.1:8899)",
+ "answer": "Here's what the Shipping & returns page lists:\n\n| Region | Shipping Cost | Delivery Time | Return Window |\n|---|---|---|---|\n| US | Standard $7; Express $19; free over $100 | Standard 5–7 days; Express 2 days | 30 days |\n| EU | Standard €8; Express €22; free over €100 | Standard 6–9 days; Express 3 days | 30 days |\n| Israel | Standard $15; Express $35; free over $200 | Standard 10–14 days; Express 5 days | 30 days |\n| Canada | Standard $12; Express $29; free over $150 | Standard 7–10 days; Express 3 days | 30 days |\n\n**Longest return window:** No region has one. The page gives a single return policy for every region: 30 days, unused items only. Sale items are store credit only.\n\n**Shipping comparison:**\n- **Cheapest and fastest:** The US has the lowest standard cost ($7) and the fastest express (2 days).\n- **Slowest and most expensive:** Israel has the highest costs and the longest delivery times, and it has the highest free-shipping threshold ($200).",
+ "cost_usd": 0.021886,
+ "num_turns": 5,
+ "wall_s": 10.9,
+ "verify_pass": null
+}
