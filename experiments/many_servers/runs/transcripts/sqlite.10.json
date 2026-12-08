@@ -1,0 +1,11 @@
+{
+ "id": "sqlite.10",
+ "svc": "sqlite",
+ "prompt": "Which city has the most customers, and how does its average order value compare to the overall average across all cities? Keep it short.",
+ "note": "",
+ "answer": "**Berlin** has the most customers, with 9. Haifa is next with 8.\n\n- Berlin's average order value is about **$641.60**.\n- The overall average across all cities is about **$560.72**.\n\nBerlin is about **$80.88 (14.4%) above** the overall average.\n\nI used each customer's home city from the `customers` table, not the order's `shipping_city`. I also counted every order regardless of status. Order value is the sum of qty × unit_price across an order's items.",
+ "cost_usd": 0.025312599999999998,
+ "num_turns": 7,
+ "wall_s": 10.3,
+ "verify_pass": null
+}

@@ -1,0 +1,11 @@
+{
+ "id": "sqlite.08",
+ "svc": "sqlite",
+ "prompt": "Do higher-tier customers leave better reviews? Break down average rating and review count by customer tier.",
+ "note": "",
+ "answer": "No. Higher tiers rate only slightly higher, and the ordering isn't consistent.\n\n| Tier | Reviews | Reviewers | Avg rating |\n|---|---|---|---|\n| Silver | 19 | 5 | 4.16 |\n| Gold | 32 | 12 | 4.03 |\n| Basic | 109 | 36 | 3.94 |\n\n- **Ordering:** Silver rates highest, then gold, then basic. If higher tiers were happier, gold would beat silver, so there's no clean upward trend.\n- **Size of the gap:** The spread from basic to silver is about 0.22 stars. That is small, and silver rests on only 19 reviews from 5 customers. A few customers could easily account for the difference, so I wouldn't treat it as a real effect.\n- **Volume:** Basic customers write most of the reviews (109 of 160, or 68%). That matches basic being the largest tier. I didn't check per-customer review rates against tier size.\n\nThe query inner-joins reviews to customers. Reviews whose customer isn't in the table would be dropped, and so would tiers with no reviews. The three tiers above add up to 160 reviews. I didn't check whether any tier, such as a platinum one, has no reviews.",
+ "cost_usd": 0.0190181,
+ "num_turns": 5,
+ "wall_s": 11.4,
+ "verify_pass": null
+}

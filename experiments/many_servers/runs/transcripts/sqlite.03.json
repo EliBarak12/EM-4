@@ -1,0 +1,11 @@
+{
+ "id": "sqlite.03",
+ "svc": "sqlite",
+ "prompt": "Compare monthly revenue for 2025 across delivered and shipped orders only (exclude cancelled and returned). Give me a table with month, order count, and total revenue, then tell me which quarter was strongest.",
+ "note": "",
+ "answer": "Revenue is quantity × unit price, summed over order line items. It covers delivered and shipped orders placed in 2025.\n\n| Month | Orders | Revenue |\n|---|---|---|\n| 2025-01 | 15 | $6,488 |\n| 2025-02 | 19 | $8,513 |\n| 2025-03 | 16 | $8,274 |\n| 2025-04 | 9 | $3,155 |\n| 2025-05 | 22 | $10,433 |\n| 2025-06 | 23 | $12,568 |\n| 2025-07 | 19 | $13,783 |\n| 2025-08 | 23 | $11,171 |\n| 2025-09 | 22 | $12,599 |\n| 2025-10 | 32 | $20,983 |\n| 2025-11 | 25 | $13,789 |\n| **Total** | **225** | **$131,756** |\n\nThe 225 orders match the 183 delivered plus 42 shipped in the database.\n\n**Quarterly totals**\n\n| Quarter | Orders | Revenue |\n|---|---|---|\n| Q1 | 50 | $23,275 |\n| Q2 | 54 | $26,156 |\n| Q3 | 64 | $37,553 |\n| Q4 (Oct–Nov only) | 57 | $34,772 |\n\n**Q3 was the strongest quarter** on both revenue ($37,553) and order count (64).\n\n- **Q4 is incomplete.** The data has no December orders, and the latest order is from late November. Q4 is only about $2,800 behind Q3 with a month missing, so it could have passed Q3 once December is in.\n- **October was the best month.** It had 32 orders and $20,983 in revenue, well above any other month.\n- **April was the weakest month.** It had only 9 orders and $3,155 in revenue.\n\nI left out processing orders (31) because you asked for delivered and shipped only.",
+ "cost_usd": 0.0268075,
+ "num_turns": 6,
+ "wall_s": 13.0,
+ "verify_pass": null
+}

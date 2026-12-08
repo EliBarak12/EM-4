@@ -1,0 +1,11 @@
+{
+ "id": "sqlite.07",
+ "svc": "sqlite",
+ "prompt": "What's the return rate by product category? Calculate it as returned orders over all non-cancelled orders containing that category, sort highest first, and save the top finding as a business insight in the memo.",
+ "note": "",
+ "answer": "I've finished the query and saved the top finding to the memo. Here are the results.\n\nReturn rate is returned orders divided by non-cancelled orders containing that category:\n\n| Category | Orders | Returned | Return rate |\n|---|---|---|---|\n| Jackets | 92 | 15 | 16.3% |\n| Camping | 113 | 13 | 11.5% |\n| Gear | 166 | 19 | 11.45% |\n| Apparel | 109 | 11 | 10.09% |\n| Bags | 85 | 8 | 9.41% |\n| Shoes | 59 | 4 | 6.78% |\n\n- **Top finding:** Jackets have the highest return rate at 16.3%, well above camping and gear at about 11.5%. Shoes are lowest at 6.8%. This is the insight I saved to the memo.\n- **Multi-category orders:** An order with items from several categories counts toward each of them. The category rows therefore overlap and don't add up to the total order count.\n- **Cancelled orders:** I excluded them from both the numerator and the denominator. A returned order is one with status `returned`.",
+ "cost_usd": 0.026478,
+ "num_turns": 8,
+ "wall_s": 12.5,
+ "verify_pass": null
+}

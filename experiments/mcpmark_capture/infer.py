@@ -25,7 +25,8 @@ import psycopg
 from psycopg.rows import dict_row
 
 HERE = Path(__file__).parent
-RUNS = HERE / "runs"
+RUNS = Path(os.environ["RUNS_DIR"]) if os.environ.get("RUNS_DIR") else HERE / "runs"
+TENANT = os.environ.get("TENANT", "mcpmark")
 DSN = os.environ.get("DSN", "postgresql://postgres:postgres@localhost/mcp_capture")
 MODEL = os.environ.get("INFER_MODEL", "claude-sonnet-5-5")
 SALT = os.environ.get("MCP_CAPTURE_SALT", "change-me")
@@ -43,25 +44,41 @@ def load(con, task_id: str) -> tuple[list[dict], list[dict]]:
     calls = con.execute(
         """select gen_ai_tool_name tool, tool_arguments args, tool_result result, is_error, duration_ms,
                   arguments_tokens, result_tokens, server_name from mcp_events
-           where tenant='mcpmark' and actor_id=%s and mcp_method_name='tools/call' order by ts_start""",
-        (actor_of(task_id),)).fetchall()
+           where tenant=%s and actor_id=%s and mcp_method_name='tools/call' order by ts_start""",
+        (TENANT, actor_of(task_id))).fetchall()
     server = calls[0]["server_name"] if calls else ""
-    cat = con.execute("select tools from mcp_tool_catalogs where tenant='mcpmark' and server_name=%s"
-                      " order by first_seen desc limit 1", (server,)).fetchone()
-    return calls, (cat or {}).get("tools") or []
+    cat = con.execute("select tools from mcp_tool_catalogs where tenant=%s and server_name=%s"
+                      " order by first_seen desc limit 1", (TENANT, server)).fetchone()
+    tools = (cat or {}).get("tools") or []
+    ro = {t.get("name"): (t.get("annotations") or {}).get("readOnlyHint") for t in tools}
+    for c in calls:
+        c["_ro"] = ro.get(c["tool"])
+    return calls, tools
+
+
+WRITE_NAME = re.compile(r"(^|_)(write|edit|create|update|delete|del|set|add|append|insert|remove|move|rename|commit|checkout|merge|reset|"
+                        r"push|pop|hset|hdel|lpush|rpush|zadd|zrem|sadd|srem|expire|rename|click|type|fill|select|navigate|press|drag|upload|"
+                        r"format|copy|apply|merge|unmerge|import)", re.I)
 
 
 def is_write(c: dict) -> bool:
+    """State-changing call? SQL text first, then the server's own readOnlyHint annotation, then the tool name."""
+    args = c["args"] or {}
+    sql = args.get("sql") or args.get("query") if isinstance(args, dict) else None
+    if c["tool"] in ("execute_sql", "execute_query", "write_query", "read_query") and isinstance(sql, str):
+        return not READ_SQL.match(sql)
     if c["tool"] in WRITE_FS:
         return True
-    if c["tool"] == "execute_sql":
-        return not READ_SQL.match(str((c["args"] or {}).get("sql", "")))
-    return False
+    if c.get("_ro") is True:
+        return False
+    if c.get("_ro") is False:
+        return True
+    return bool(WRITE_NAME.search(c["tool"]))
 
 
 def clip(v, n: int) -> str:
     s = v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)
-    s = re.sub(r"/tmp/claude-0/[^\"'\s]*/mcpmark_work/fs/[^/\"'\s]+", "<root>", s)  # hide sandbox path (it contains the task id)
+    s = re.sub(r"/tmp/claude-0/[^\"'\s]*/(mcpmark_work/fs|many_work)/[^/\"'\s]+", "<root>", s)  # hide sandbox path (it contains the task id)
     return s if len(s) <= n else s[: n // 2] + f" …[{len(s)} chars]… " + s[-n // 2:]
 
 

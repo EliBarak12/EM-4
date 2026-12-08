@@ -1,0 +1,11 @@
+{
+ "id": "sqlite.04",
+ "svc": "sqlite",
+ "prompt": "Anything low on stock? Show me products with fewer than 10 units left.",
+ "note": "",
+ "answer": "No products have fewer than 10 units in stock. The `products` table has 20 items. The lowest stock level is exactly 10, and none of the stock values are missing.\n\nProducts at exactly 10 units are the closest to running low. I can list them, or raise the threshold (for example, to 20) if you'd like a wider watch list.",
+ "cost_usd": 0.0140511,
+ "num_turns": 5,
+ "wall_s": 12.3,
+ "verify_pass": null
+}

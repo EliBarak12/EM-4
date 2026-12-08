@@ -1,0 +1,11 @@
+{
+ "id": "memory.01",
+ "svc": "memory",
+ "prompt": "Who owns billing on our team again?",
+ "note": "",
+ "answer": "According to my memory, **Omer Levi** owns billing. They're a backend engineer who owns the billing service and leads Project Atlas, the billing rewrite. Dana Katz manages them.\n\nProject Atlas is marked \"at risk\" and has a deadline of 2026-02-15. That information may be out of date.",
+ "cost_usd": 0.0028187000000000004,
+ "num_turns": 2,
+ "wall_s": 10.9,
+ "verify_pass": null
+}

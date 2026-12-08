@@ -1,0 +1,11 @@
+{
+ "id": "fetch.01",
+ "svc": "fetch",
+ "prompt": "What's the return window listed on the Northwind Outdoor FAQ page at http://127.0.0.1:8899/faq.html?",
+ "note": "\n\n(The store website is http://127.0.0.1:8899)",
+ "answer": "The FAQ page doesn't list a return window. Its questions cover price matching, cleaning the Summit Jacket, the student discount, and where the company is based.\n\nThe only time period on the page is for price matching: \"within 14 days of purchase, authorised retailers only.\" That is a price-match window, not a return window.\n\nThe Shipping page might cover returns. I can check it if you want.",
+ "cost_usd": 0.0026616,
+ "num_turns": 2,
+ "wall_s": 11.7,
+ "verify_pass": null
+}

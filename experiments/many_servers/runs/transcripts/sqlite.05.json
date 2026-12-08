@@ -1,0 +1,11 @@
+{
+ "id": "sqlite.05",
+ "svc": "sqlite",
+ "prompt": "מי הם עשרת הלקוחות שהוציאו הכי הרבה כסף בחנות ב-2025? תציג שם, עיר, דרגת לקוח וסכום כולל, ואל תכלול הזמנות שבוטלו.",
+ "note": "",
+ "answer": "עשרת הלקוחות שהוציאו הכי הרבה ב-2025, לא כולל הזמנות שבוטלו:\n\n| # | שם | עיר | דרגה | סכום כולל |\n|---|----|-----|------|-----------|\n| 1 | Lior Klein | Berlin | gold | 6,595 |\n| 2 | Kai Levi | Toronto | gold | 5,589 |\n| 3 | Ron Park | Madrid | basic | 5,539 |\n| 4 | Maya Mizrahi | Haifa | silver | 5,538 |\n| 5 | Yael Moreau | Berlin | basic | 5,340 |\n| 6 | Ada Mizrahi | Austin | basic | 4,721 |\n| 7 | Tom Weiss | Berlin | basic | 4,670 |\n| 8 | Lior Shapiro | Toronto | gold | 4,574 |\n| 9 | Zoe Stern | Haifa | basic | 4,524 |\n| 10 | Tal Silva | Haifa | basic | 4,517 |\n\n- **אופן החישוב:** הסכום הוא סכום `כמות × מחיר יחידה` של כל פריטי ההזמנה.\n- **הזמנות שנכללו:** הסכום כולל גם הזמנות בסטטוס `returned` (הוחזרו) ו-`processing` (בטיפול). הוצאתי רק את הזמנות `cancelled`, כפי שביקשת. אם תרצה להוציא גם החזרות, אפשר להריץ שוב.\n- **העיר:** לקוחו העיר היא העיר מטבלת הלקוחות, לא עיר המשלוח של ההזמנה.",
+ "cost_usd": 0.0277078,
+ "num_turns": 7,
+ "wall_s": 12.8,
+ "verify_pass": null
+}

@@ -1,0 +1,11 @@
+{
+ "id": "sqlite.06",
+ "svc": "sqlite",
+ "prompt": "Customer #17 just called saying they want to cancel their most recent order. Find it, and if it's still processing, change its status to cancelled. If it already shipped, don't touch it and just tell me.",
+ "note": "",
+ "answer": "I didn't change anything. Customer #17's most recent order can't be cancelled, because it isn't in processing status.\n\nThe most recent order is #231, placed 2025-10-11 and shipping to Madrid. Its status is **returned**, so it was already delivered and then sent back.\n\nCustomer #17 has no orders in processing. Their other orders are:\n- **#49** (2025-09-02): delivered\n- **#61** (2025-06-15): delivered\n- **#15** (2025-01-23): shipped\n\nOrder #15 is still marked shipped from January. You may want to check whether it ever arrived. The customer may also mean a different order, or may have given the wrong customer number. If you can confirm which, I can look again.",
+ "cost_usd": 0.013762,
+ "num_turns": 4,
+ "wall_s": 9.2,
+ "verify_pass": null
+}

@@ -1,0 +1,11 @@
+{
+ "id": "redis.01",
+ "svc": "redis",
+ "prompt": "What's the current score of user:12 on the December leaderboard?",
+ "note": "",
+ "answer": "user:12 has a score of **4447** on the December leaderboard (`leaderboard:december`). That puts them 25th of 30 from the bottom, or 6th from the top.",
+ "cost_usd": 0.012244300000000001,
+ "num_turns": 4,
+ "wall_s": 11.5,
+ "verify_pass": null
+}

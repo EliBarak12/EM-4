@@ -1,0 +1,11 @@
+{
+ "id": "git.07",
+ "svc": "git",
+ "prompt": "Create a new branch called hotfix/tax-rounding off the v1.2.0 tag and switch to it. Don't touch main.",
+ "note": "\n\n(The repository is at /tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/many_work/git.07/repo)",
+ "answer": "I created `hotfix/tax-rounding` from the `v1.2.0` tag and switched to it. I didn't touch `main`.",
+ "cost_usd": 0.0129154,
+ "num_turns": 3,
+ "wall_s": 6.6,
+ "verify_pass": null
+}

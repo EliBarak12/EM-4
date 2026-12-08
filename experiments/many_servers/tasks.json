@@ -1,0 +1,452 @@
+[
+ {
+  "id": "sqlite.01",
+  "server": "sqlite",
+  "text": "How many orders are currently still in processing status?"
+ },
+ {
+  "id": "sqlite.02",
+  "server": "sqlite",
+  "text": "Which 5 products have the highest average review rating? Only count products with at least 5 reviews, and show the product name, category, average rating rounded to 2 decimals, and number of reviews."
+ },
+ {
+  "id": "sqlite.03",
+  "server": "sqlite",
+  "text": "Compare monthly revenue for 2025 across delivered and shipped orders only (exclude cancelled and returned). Give me a table with month, order count, and total revenue, then tell me which quarter was strongest."
+ },
+ {
+  "id": "sqlite.04",
+  "server": "sqlite",
+  "text": "Anything low on stock? Show me products with fewer than 10 units left."
+ },
+ {
+  "id": "sqlite.05",
+  "server": "sqlite",
+  "text": "מי הם עשרת הלקוחות שהוציאו הכי הרבה כסף בחנות ב-2025? תציג שם, עיר, דרגת לקוח וסכום כולל, ואל תכלול הזמנות שבוטלו."
+ },
+ {
+  "id": "sqlite.06",
+  "server": "sqlite",
+  "text": "Customer #17 just called saying they want to cancel their most recent order. Find it, and if it's still processing, change its status to cancelled. If it already shipped, don't touch it and just tell me."
+ },
+ {
+  "id": "sqlite.07",
+  "server": "sqlite",
+  "text": "What's the return rate by product category? Calculate it as returned orders over all non-cancelled orders containing that category, sort highest first, and save the top finding as a business insight in the memo."
+ },
+ {
+  "id": "sqlite.08",
+  "server": "sqlite",
+  "text": "Do higher-tier customers leave better reviews? Break down average rating and review count by customer tier."
+ },
+ {
+  "id": "sqlite.09",
+  "server": "sqlite",
+  "text": "צור טבלה חדשה בשם vip_customers עם מזהה לקוח, שם, עיר ותאריך הצטרפות, ומלא אותה בכל הלקוחות שביצעו לפחות 8 הזמנות שנמסרו."
+ },
+ {
+  "id": "sqlite.10",
+  "server": "sqlite",
+  "text": "Which city has the most customers, and how does its average order value compare to the overall average across all cities? Keep it short."
+ },
+ {
+  "id": "git.01",
+  "server": "git",
+  "text": "Who made the most recent commit on main, and what did it change?"
+ },
+ {
+  "id": "git.02",
+  "server": "git",
+  "text": "What's currently uncommitted in app/api.py? Just give me a short summary of the diff, no need to paste the whole thing."
+ },
+ {
+  "id": "git.03",
+  "server": "git",
+  "text": "I need to understand the tax rate saga. Find the commit that bumped the tax rate to 18% and the one that reverted it, tell me who authored each, the dates, and whether the revert fully undid the original change or left anything behind. Put it in a small table with columns: commit hash (short), author, date, message."
+ },
+ {
+  "id": "git.04",
+  "server": "git",
+  "text": "Compare tags v1.1.0 and v1.2.0 — list every commit that went in between them, grouped by author, and flag any that look like bug fixes or security changes."
+ },
+ {
+  "id": "git.05",
+  "server": "git",
+  "text": "What's on feature/discount-codes that isn't on main yet? Show me the WIP commit and tell me which files it touches."
+ },
+ {
+  "id": "git.06",
+  "server": "git",
+  "text": "Stage the uncommitted change in app/api.py and commit it with the message 'API: tidy request validation'. Before committing, show me the diff so I can double check nothing unexpected is included."
+ },
+ {
+  "id": "git.07",
+  "server": "git",
+  "text": "Create a new branch called hotfix/tax-rounding off the v1.2.0 tag and switch to it. Don't touch main."
+ },
+ {
+  "id": "git.08",
+  "server": "git",
+  "text": "Pull up the 'Security: hash passwords' commit. Which hashing approach did they use, which files changed, and is there anything in that diff that looks risky (like plaintext passwords still being logged or compared)?"
+ },
+ {
+  "id": "git.09",
+  "server": "git",
+  "text": "תן לי סיכום של כל הקומיטים שיעל שטרן עשתה באוקטובר 2025 — תאריך, הודעת הקומיט ומה השתנה בקצרה."
+ },
+ {
+  "id": "git.10",
+  "server": "git",
+  "text": "מה ההבדל בין הענף feature/discount-codes לבין main? האם אפשר למזג אותו ב-fast-forward, ואם כן תמזג אותו ל-main ותגיד לי מה נכנס."
+ },
+ {
+  "id": "memory.01",
+  "server": "memory",
+  "text": "Who owns billing on our team again?"
+ },
+ {
+  "id": "memory.02",
+  "server": "memory",
+  "text": "Is Dana around over the holidays? I need to know exactly which dates she's out before I schedule the Atlas review."
+ },
+ {
+  "id": "memory.03",
+  "server": "memory",
+  "text": "Give me a quick status rundown of Atlas and Beacon side by side: project lead, client it's for, deadline, and whether it's on track or at risk. Format it as a two-row table."
+ },
+ {
+  "id": "memory.04",
+  "server": "memory",
+  "text": "Acme Retail's renewal is coming up on 2026-03-31 and they're already unhappy about invoice delays. Trace everything connecting Acme to the Atlas billing rewrite — who works on it, who owns billing, who manages them — and tell me whether the Atlas deadline of 2026-02-15 leaves less than 60 days of buffer before the renewal. Put the result in a short note titled 'Acme renewal risk'."
+ },
+ {
+  "id": "memory.05",
+  "server": "memory",
+  "text": "Ben Novak is joining the Beacon project starting next week. Please record that he works on Beacon and add a note to his profile that his onboarding buddy is Yael Stern."
+ },
+ {
+  "id": "memory.06",
+  "server": "memory",
+  "text": "Log that Lior Weiss from Globex confirmed on our call today that SSO via Okta is a hard requirement for converting the pilot into a paid contract."
+ },
+ {
+  "id": "memory.07",
+  "server": "memory",
+  "text": "מי מנהל את דנה כץ ומי עובד תחת הניהול שלה? תן לי רשימה קצרה עם התפקיד של כל אחד."
+ },
+ {
+  "id": "memory.08",
+  "server": "memory",
+  "text": "תעדכן בבקשה שפרויקט Atlas כבר לא בסיכון — הצוות סגר את הפערים והוא חזר למסלול. תמחק את ההערה הישנה שאומרת שהוא בסיכון ותוסיף הערה חדשה עם התאריך של היום."
+ },
+ {
+  "id": "memory.09",
+  "server": "memory",
+  "text": "Which people in memory are connected to Globex in any way — working there, leading a project for them, or working on such a project? Only include names that have at least one direct or one-hop relation to Globex, and group them by how they're connected."
+ },
+ {
+  "id": "memory.10",
+  "server": "memory",
+  "text": "We just signed a new client called Initech, a logistics company interested in our billing work. Add them as a client, note that their main contact is still TBD, and link them to the Atlas project. Then show me the full Atlas entry so I can confirm everything looks right."
+ },
+ {
+  "id": "playwright.01",
+  "server": "playwright",
+  "text": "What's the winter sale code on the Northwind Outdoor homepage at http://127.0.0.1:8899?"
+ },
+ {
+  "id": "playwright.02",
+  "server": "playwright",
+  "text": "Go through the products table on the Northwind Outdoor site and list every item that's currently out of stock, with its price. Sort them from most to least expensive."
+ },
+ {
+  "id": "playwright.03",
+  "server": "playwright",
+  "text": "I'm looking for the lightest product on the store that has a warranty of at least 2 years. Check the product pages and give me the name, weight, warranty length and average review rating."
+ },
+ {
+  "id": "playwright.04",
+  "server": "playwright",
+  "text": "Compare shipping costs and delivery times for all regions on the shipping & returns page, and tell me which region has the longest return window. Put it in a markdown table with columns Region, Shipping Cost, Delivery Time, Return Window."
+ },
+ {
+  "id": "playwright.05",
+  "server": "playwright",
+  "text": "מה מדיניות ההחזרות לאירופה לפי עמוד המשלוחים וההחזרות באתר של Northwind Outdoor? תן לי סיכום קצר בעברית."
+ },
+ {
+  "id": "playwright.06",
+  "server": "playwright",
+  "text": "Add 2 units of the cheapest in-stock item to the cart, then tell me what the cart shows as the total."
+ },
+ {
+  "id": "playwright.07",
+  "server": "playwright",
+  "text": "Fill out the contact form on the Northwind Outdoor site: name 'Dana Levi', email 'dana.levi@example.com', topic about an order or returns question, and message 'Hi, I'd like to know if I can exchange a tent bought during the winter sale.' Submit it and tell me exactly what confirmation message appears."
+ },
+ {
+  "id": "playwright.08",
+  "server": "playwright",
+  "text": "Read all 4 blog posts and give me a one-sentence summary of each, plus the publish date and author if listed. Then tell me which post is most relevant to someone planning a winter hiking trip."
+ },
+ {
+  "id": "playwright.09",
+  "server": "playwright",
+  "text": "Does the FAQ say anything about international shipping or price matching? Quote the relevant answers."
+ },
+ {
+  "id": "playwright.10",
+  "server": "playwright",
+  "text": "בדוק בעמוד הקריירה אילו משרות פתוחות יש כרגע ב-Northwind Outdoor, באיזה מיקום כל אחת, ואם יש משרות שמאפשרות עבודה מרחוק. תציג את התשובה כרשימה."
+ },
+ {
+  "id": "fetch.01",
+  "server": "fetch",
+  "text": "What's the return window listed on the Northwind Outdoor FAQ page at http://127.0.0.1:8899/faq.html?"
+ },
+ {
+  "id": "fetch.02",
+  "server": "fetch",
+  "text": "Can you check http://127.0.0.1:8899/p/7.html and tell me the product name, price, and whether it's in stock?"
+ },
+ {
+  "id": "fetch.03",
+  "server": "fetch",
+  "text": "Go through all 20 product pages on the Northwind Outdoor site (http://127.0.0.1:8899/p/1.html through /p/20.html) and build me a markdown table with columns Product ID, Name, Price, and Category, sorted by price from highest to lowest. Flag any product priced over $150 with a ⚠️ marker."
+ },
+ {
+  "id": "fetch.04",
+  "server": "fetch",
+  "text": "Compare products 3 and 12 on the Northwind site — which one is the better value? Look at price, specs, and anything the description says about durability."
+ },
+ {
+  "id": "fetch.05",
+  "server": "fetch",
+  "text": "Pull up the shipping page at http://127.0.0.1:8899/shipping.html and summarize the shipping options, costs, and the threshold for free shipping in under 100 words."
+ },
+ {
+  "id": "fetch.06",
+  "server": "fetch",
+  "text": "I'm thinking of applying to Northwind Outdoor. What roles are open on their careers page, and where are they located?"
+ },
+ {
+  "id": "fetch.07",
+  "server": "fetch",
+  "text": "Read the blog index at http://127.0.0.1:8899/blog/index.html, then open each of the 4 posts. For each post give me the title, publication date, and a one-sentence takeaway. Finally, tell me which products from the catalog (if any) are mentioned or linked in the posts, with their /p/ ids."
+ },
+ {
+  "id": "fetch.08",
+  "server": "fetch",
+  "text": "מה פרטי יצירת הקשר של Northwind Outdoor? תבדוק בבקשה את העמוד http://127.0.0.1:8899/contact.html ותן לי טלפון, אימייל ושעות פעילות."
+ },
+ {
+  "id": "fetch.09",
+  "server": "fetch",
+  "text": "תעבור על דף המוצרים http://127.0.0.1:8899/products.html ותגיד לי מהם שלושת המוצרים הזולים ביותר באתר, כולל המחיר והקישור לכל אחד מהם. תענה בעברית."
+ },
+ {
+  "id": "fetch.10",
+  "server": "fetch",
+  "text": "Quick sanity check on the Northwind site: does the product list on /products.html match the individual pages /p/1.html to /p/20.html? Report any mismatches in name or price between the listing and the product page, and also tell me if the shipping policy on /shipping.html contradicts anything said about shipping in the FAQ."
+ },
+ {
+  "id": "time.01",
+  "server": "time",
+  "text": "What time is it right now in Tel Aviv?"
+ },
+ {
+  "id": "time.02",
+  "server": "time",
+  "text": "I have a call with a client in New York at 4:30 PM my time (Israel) tomorrow. What time will that be for them in America/New_York? Please give the answer in 12-hour format and mention whether they're ahead of or behind me and by how many hours."
+ },
+ {
+  "id": "time.03",
+  "server": "time",
+  "text": "מה השעה עכשיו בטוקיו ובלונדון? תן לי את שתיהן בפורמט 24 שעות."
+ },
+ {
+  "id": "time.04",
+  "server": "time",
+  "text": "Quick one: what was the date and time in Jerusalem exactly 3 days, 5 hours and 20 minutes ago?"
+ },
+ {
+  "id": "time.05",
+  "server": "time",
+  "text": "My team is spread across Asia/Jerusalem, Europe/Berlin, Asia/Kolkata and America/Los_Angeles. I want to propose a 10:00 AM Israel-time standup. Convert that to each of the other three zones, put the results in a small table with columns 'City', 'Local time', 'Day offset', and flag any city where the meeting falls outside 8:00–19:00 local time as 'outside working hours'."
+ },
+ {
+  "id": "time.06",
+  "server": "time",
+  "text": "Is it currently daytime in Sydney (Australia/Sydney)? Also tell me how many hours ahead of Israel they are right now."
+ },
+ {
+  "id": "time.07",
+  "server": "time",
+  "text": "I deployed something to production 36 hours ago, Israel time. What exact timestamp was that, and what was it in UTC? Format both as ISO 8601."
+ },
+ {
+  "id": "time.08",
+  "server": "time",
+  "text": "אני צריך לדעת מה הייתה השעה בישראל לפני שבוע ושעתיים בדיוק, ואיזו שעה זה היה באותו רגע בניו יורק."
+ },
+ {
+  "id": "time.09",
+  "server": "time",
+  "text": "Compare the current time in Asia/Jerusalem, Asia/Dubai and Europe/Moscow and tell me which of the three is furthest ahead, and by how much relative to Israel."
+ },
+ {
+  "id": "time.10",
+  "server": "time",
+  "text": "My flight lands in Singapore (Asia/Singapore) at 23:15 local time on December 10, 2026. What time will it be back home in Israel when I land, and was that the same calendar day? Answer in one sentence named 'Landing summary'."
+ },
+ {
+  "id": "excel.01",
+  "server": "excel",
+  "text": "In finance.xlsx, what was Marketing's actual spend in March compared to what was planned?"
+ },
+ {
+  "id": "excel.02",
+  "server": "excel",
+  "text": "Can you go through the Budget 2026 sheet in finance.xlsx and tell me which department had the biggest total overspend (Actual minus Planned) across Jan-Jun? Give me the top three with the dollar and percentage variance."
+ },
+ {
+  "id": "excel.03",
+  "server": "excel",
+  "text": "Add a Variance column next to Actual on the 'Budget 2026' sheet of finance.xlsx that calculates Actual minus Planned for every row, format it as currency with negatives in red, and highlight any row where Actual exceeds Planned by more than 10% with a light orange fill."
+ },
+ {
+  "id": "excel.04",
+  "server": "excel",
+  "text": "Which vendor contracts in finance.xlsx renew before the end of March 2027? List vendor, owner, annual cost and renewal date, soonest first."
+ },
+ {
+  "id": "excel.05",
+  "server": "excel",
+  "text": "באקסל finance.xlsx, כמה משרות פתוחות יש בסך הכול בכל המחלקות, ולאיזו מחלקה יש הכי הרבה משרות פתוחות ביחס למספר העובדים?"
+ },
+ {
+  "id": "excel.06",
+  "server": "excel",
+  "text": "Make a clustered column chart on a new sheet called 'Budget Chart' in finance.xlsx showing Planned vs Actual totals per department for the first half of 2026. Title it 'H1 2026 Planned vs Actual'."
+ },
+ {
+  "id": "excel.07",
+  "server": "excel",
+  "text": "quick one - who manages Support in the headcount sheet of finance.xlsx?"
+ },
+ {
+  "id": "excel.08",
+  "server": "excel",
+  "text": "Build a PivotTable in finance.xlsx on a new sheet named 'Vendor Summary' that sums Annual cost by Category, sorted largest first, and add a slicer for Owner so I can filter by who owns each vendor."
+ },
+ {
+  "id": "excel.09",
+  "server": "excel",
+  "text": "I want a cost-per-employee view in finance.xlsx. Create a sheet called 'Cost per Head' with one row per department: total H1 Actual spend from 'Budget 2026', Employees from 'Headcount', and actual spend per employee rounded to whole dollars. Freeze the header row and bold it."
+ },
+ {
+  "id": "excel.10",
+  "server": "excel",
+  "text": "בגיליון Vendors בקובץ finance.xlsx, תמיין את הספקים לפי עלות שנתית מהגבוהה לנמוכה, ותוסיף רשימה נפתחת בעמודת הקטגוריה כך שאפשר יהיה לבחור רק מהקטגוריות שכבר קיימות."
+ },
+ {
+  "id": "duckdb.01",
+  "server": "duckdb",
+  "text": "How many users do we have on the team plan right now?"
+ },
+ {
+  "id": "duckdb.02",
+  "server": "duckdb",
+  "text": "Can you break down our current MRR by plan and country? Only count subscriptions that haven't been cancelled, and sort countries by total MRR descending."
+ },
+ {
+  "id": "duckdb.03",
+  "server": "duckdb",
+  "text": "I need a funnel report for Q1: for users who signed up between 2024-01-01 and 2024-03-31, show how many had at least one page_view, search, add_to_cart, and checkout event, with conversion rates between each step as percentages rounded to one decimal. Split it by acquisition channel (organic, ads, referral, partner)."
+ },
+ {
+  "id": "duckdb.04",
+  "server": "duckdb",
+  "text": "which device type has the most checkout events?"
+ },
+ {
+  "id": "duckdb.05",
+  "server": "duckdb",
+  "text": "Compare churn between pro and team subscriptions: what share of subscriptions on each plan has a cancelled date, and what's the average number of days from started to cancelled for the ones that churned?"
+ },
+ {
+  "id": "duckdb.06",
+  "server": "duckdb",
+  "text": "כמה משתמשים מישראל נרשמו בכל חודש? תציג לי טבלה לפי חודש עם מספר ההרשמות, ותגיד לי איזה חודש היה הכי חזק."
+ },
+ {
+  "id": "duckdb.07",
+  "server": "duckdb",
+  "text": "Create a view called active_paid_users that lists every user with a non-cancelled subscription, including their country, plan, acquisition channel, signup_date and mrr. Then tell me how many rows it has."
+ },
+ {
+  "id": "duckdb.08",
+  "server": "duckdb",
+  "text": "Is referral traffic actually better than ads? For each acquisition channel, give me the number of users, the percent who ended up on a paid plan (pro or team), and the average number of export events per user. Flag any channel where paid conversion is below 20%."
+ },
+ {
+  "id": "duckdb.09",
+  "server": "duckdb",
+  "text": "מה עשרת העמודים הכי נצפים באירועי page_view, ומה הפילוג שלהם בין סוגי המכשירים? אני רוצה את זה כטבלה עם אחוזים לכל מכשיר."
+ },
+ {
+  "id": "duckdb.10",
+  "server": "duckdb",
+  "text": "Quick sanity check on the data: are there any users in the subscriptions table who don't exist in users, or any subscriptions where cancelled is earlier than started? Also list any mrr values other than 19 or 99 if they show up."
+ },
+ {
+  "id": "redis.01",
+  "server": "redis",
+  "text": "What's the current score of user:12 on the December leaderboard?"
+ },
+ {
+  "id": "redis.02",
+  "server": "redis",
+  "text": "Can you show me the top 10 users on leaderboard:december with their scores, highest first, as a markdown table with columns Rank, User, Score?"
+ },
+ {
+  "id": "redis.03",
+  "server": "redis",
+  "text": "Is the new checkout feature turned on right now? If it's off, switch feature:new_checkout to on."
+ },
+ {
+  "id": "redis.04",
+  "server": "redis",
+  "text": "How many email jobs are waiting in queue:emails? Show me the first three so I can see what they look like."
+ },
+ {
+  "id": "redis.05",
+  "server": "redis",
+  "text": "I need a stock health check: go through stock:1 to stock:10 and list every product with fewer than 5 units left, sorted from lowest to highest. Call the output 'Low Stock Report' and flag anything at 0 as OUT OF STOCK."
+ },
+ {
+  "id": "redis.06",
+  "server": "redis",
+  "text": "Compare sessions session:1001 and session:1040 — which user, device, cart size and last_seen does each have, and which one was active more recently?"
+ },
+ {
+  "id": "redis.07",
+  "server": "redis",
+  "text": "How long until the rate limit on user 7 expires? If it has more than 60 seconds left, reset it so it expires in 10 seconds instead."
+ },
+ {
+  "id": "redis.08",
+  "server": "redis",
+  "text": "Look across all sessions from session:1001 to session:1040 and give me a breakdown by device type: how many sessions per device and the average number of cart items for each. Only include devices with at least 3 sessions, and finish with one sentence on which device seems to drive the biggest carts."
+ },
+ {
+  "id": "redis.09",
+  "server": "redis",
+  "text": "תוכל לבדוק כמה מפתחות יש כרגע בבסיס הנתונים ולתת לי רשימה של כל המפתחות שמתחילים ב-session?"
+ },
+ {
+  "id": "redis.10",
+  "server": "redis",
+  "text": "תעביר את user:5 ל-1500 נקודות בטבלת המובילים של דצמבר, ואז תגיד לי באיזה מקום הוא נמצא עכשיו ומי נמצא מעליו ומתחתיו."
+ }
+]

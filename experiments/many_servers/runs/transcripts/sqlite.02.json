@@ -1,0 +1,11 @@
+{
+ "id": "sqlite.02",
+ "svc": "sqlite",
+ "prompt": "Which 5 products have the highest average review rating? Only count products with at least 5 reviews, and show the product name, category, average rating rounded to 2 decimals, and number of reviews.",
+ "note": "",
+ "answer": "These are the 5 highest-rated products among those with at least 5 reviews:\n\n| Product | Category | Avg rating | Reviews |\n|---|---|---|---|\n| Down Sleeping Bag | camping | 4.88 | 8 |\n| Ridge Pack 30L | bags | 4.70 | 10 |\n| Headlamp 400 | gear | 4.43 | 7 |\n| Daypack 18L | bags | 4.40 | 5 |\n| Camp Stove Mini | camping | 4.25 | 8 |\n\nI ranked them by the unrounded average, so rounding to 2 decimals doesn't change the order.",
+ "cost_usd": 0.0172129,
+ "num_turns": 5,
+ "wall_s": 11.8,
+ "verify_pass": null
+}

@@ -1,0 +1,11 @@
+{
+ "id": "sqlite.01",
+ "svc": "sqlite",
+ "prompt": "How many orders are currently still in processing status?",
+ "note": "",
+ "answer": "**31 orders** are currently in `processing` status.\n\nFor context, here is the full breakdown by status:\n\n| Status | Orders |\n|---|---|\n| delivered | 183 |\n| shipped | 42 |\n| processing | 31 |\n| returned | 31 |\n| cancelled | 13 |",
+ "cost_usd": 0.0043225,
+ "num_turns": 4,
+ "wall_s": 10.9,
+ "verify_pass": null
+}

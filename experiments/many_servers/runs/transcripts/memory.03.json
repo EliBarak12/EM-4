@@ -1,0 +1,11 @@
+{
+ "id": "memory.03",
+ "svc": "memory",
+ "prompt": "Give me a quick status rundown of Atlas and Beacon side by side: project lead, client it's for, deadline, and whether it's on track or at risk. Format it as a two-row table.",
+ "note": "",
+ "answer": "| Project | Lead | Client | Deadline | Status |\n|---|---|---|---|---|\n| **Atlas** (billing rewrite) | Omer Levi | Acme Retail | 2026-02-15 | At risk |\n| **Beacon** (SSO integration) | Yael Stern (listed as owner) | Globex | Not recorded | On track |\n\n- **Atlas deadline:** 2026-02-15 is already past, since today is 2026-12-08. The record may be stale, or the project may be overdue. Its status still says \"at risk\".\n- **Beacon lead:** The record lists Yael Stern as owner and Ben Novak as working on it. I treated the owner as the lead.\n- **Beacon deadline:** No deadline is stored for it.",
+ "cost_usd": 0.012277300000000001,
+ "num_turns": 3,
+ "wall_s": 6.3,
+ "verify_pass": null
+}

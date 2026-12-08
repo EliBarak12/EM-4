@@ -1,0 +1,11 @@
+{
+ "id": "git.08",
+ "svc": "git",
+ "prompt": "Pull up the 'Security: hash passwords' commit. Which hashing approach did they use, which files changed, and is there anything in that diff that looks risky (like plaintext passwords still being logged or compared)?",
+ "note": "\n\n(The repository is at /tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/many_work/git.08/repo)",
+ "answer": "I found the commit (`6dfe267`, Dana Katz, 2025-10-04), but it doesn't hash anything.\n\n**Hashing approach:** None. There's no bcrypt, argon2, scrypt, PBKDF2 or SHA code in the diff, and no import of a hashing library.\n\n**Files changed:** Only `app/billing.py`. The commit adds one line, a comment:\n```\n+# change 16: Security: hash passwords\n```\nThat's a billing file, not an auth or login one.\n\n**Risks:**\n- **No hashing was implemented.** The commit message says passwords are hashed, but the diff doesn't do it. If the login code stores or compares plaintext passwords, it still does. Don't treat this as a security fix.\n- **Plaintext logging or comparison:** This diff adds no such code, so nothing new in it is a risk. It also doesn't remove any, so existing plaintext handling is untouched. I only looked at this one commit. I haven't checked the login code from \"Add login stub\" (`1b36c60`) or \"Add rate limiting to login\" (`08bf6c9`).\n\nThe real change may have been left out of this commit, committed elsewhere, or never made. I can inspect those login commits or the current login code to see how passwords are stored and compared.",
+ "cost_usd": 0.0233433,
+ "num_turns": 3,
+ "wall_s": 10.7,
+ "verify_pass": null
+}

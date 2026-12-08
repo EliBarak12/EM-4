@@ -1,0 +1,11 @@
+{
+ "id": "git.02",
+ "svc": "git",
+ "prompt": "What's currently uncommitted in app/api.py? Just give me a short summary of the diff, no need to paste the whole thing.",
+ "note": "\n\n(The repository is at /tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/many_work/git.02/repo)",
+ "answer": "`app/api.py` has one uncommitted change. It adds a single line at the end of the file: `# TODO: uncommitted experiment`. That's a comment only, with no code changes.\n\nThe diff is against HEAD and covers staged and unstaged changes together. It showed no other files.",
+ "cost_usd": 0.010400099999999999,
+ "num_turns": 2,
+ "wall_s": 5.5,
+ "verify_pass": null
+}

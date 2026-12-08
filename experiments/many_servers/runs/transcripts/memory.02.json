@@ -1,0 +1,11 @@
+{
+ "id": "memory.02",
+ "svc": "memory",
+ "prompt": "Is Dana around over the holidays? I need to know exactly which dates she's out before I schedule the Atlas review.",
+ "note": "",
+ "answer": "Dana Katz is on vacation **Dec 22 to Jan 2**, according to my notes. She's available before Dec 22 and from Jan 5 onward. Jan 3–4 is a weekend, and her Tel Aviv work week may differ from that.\n\nMy notes don't say which year the dates refer to. Since today is Dec 8, 2026, I'm assuming they mean this coming holiday.\n\nFor the Atlas review:\n- **Deadline:** Atlas is marked at risk and is due **Feb 15, 2027**. A date in early January or earlier leaves time to act on what the review finds.\n- **Attendees:** Omer Levi leads Atlas and reports to Dana. Ben Novak also reports to her.\n- **Format:** Dana prefers async updates. If you can't hold the review before Dec 22, a written review might work while she's out.\n\nMy notes don't show whether she's reachable during the vacation or whether other holidays affect her. If the exact dates matter, confirm them with her directly.",
+ "cost_usd": 0.0124091,
+ "num_turns": 3,
+ "wall_s": 7.1,
+ "verify_pass": null
+}

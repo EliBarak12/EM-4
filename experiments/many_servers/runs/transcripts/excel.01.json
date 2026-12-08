@@ -1,0 +1,11 @@
+{
+ "id": "excel.01",
+ "svc": "excel",
+ "prompt": "In finance.xlsx, what was Marketing's actual spend in March compared to what was planned?",
+ "note": "\n\n(The workbook is /tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/many_work/excel.01/finance.xlsx)",
+ "answer": "Marketing's actual spend in March was **$34,285**, against a plan of **$34,000**. That is **$285 over budget**, or about 0.8%.",
+ "cost_usd": 0.011558700000000002,
+ "num_turns": 3,
+ "wall_s": 12.3,
+ "verify_pass": null
+}

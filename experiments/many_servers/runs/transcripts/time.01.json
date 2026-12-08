@@ -1,0 +1,11 @@
+{
+ "id": "time.01",
+ "svc": "time",
+ "prompt": "What time is it right now in Tel Aviv?",
+ "note": "",
+ "answer": "It's 23:17 (11:17 PM) on Tuesday, December 8, 2026 in Tel Aviv. The time zone is Asia/Jerusalem (UTC+2), and daylight saving time isn't in effect.",
+ "cost_usd": 0.002765,
+ "num_turns": 2,
+ "wall_s": 10.9,
+ "verify_pass": null
+}

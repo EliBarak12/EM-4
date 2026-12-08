@@ -1,0 +1,11 @@
+{
+ "id": "git.05",
+ "svc": "git",
+ "prompt": "What's on feature/discount-codes that isn't on main yet? Show me the WIP commit and tell me which files it touches.",
+ "note": "\n\n(The repository is at /tmp/claude-0/-home-user-EM-4/691930b2-af34-541d-a2a4-0c530952d559/scratchpad/many_work/git.05/repo)",
+ "answer": "`feature/discount-codes` has one commit that isn't on `main`, and it's the WIP commit.\n\n**Commit `6ced813cdd43162d39522047c46d2486cb5262ad`**\n- Author: Omer Levi\n- Date: 2026-12-08 21:13 UTC\n- Message: \"WIP discount codes\"\n\n**Files it touches:** one file, `app/discounts.py`, which is new.\n\n```python\nCODES = {'WELCOME10': 0.10}\n\ndef apply(code, amount):\n    return amount * (1 - CODES.get(code, 0))\n```\n\nIt defines a single code, `WELCOME10`, worth 10% off. `apply` returns the discounted amount, and an unknown code leaves the amount unchanged.\n\nThe `main..feature/discount-codes` diff matches this commit exactly, so nothing else is pending. The branch doesn't appear to be wired into anything yet, because no other files change.",
+ "cost_usd": 0.0276193,
+ "num_turns": 5,
+ "wall_s": 10.3,
+ "verify_pass": null
+}

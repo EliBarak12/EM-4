@@ -1,0 +1,11 @@
+{
+ "id": "playwright.01",
+ "svc": "playwright",
+ "prompt": "What's the winter sale code on the Northwind Outdoor homepage at http://127.0.0.1:8899?",
+ "note": "\n\n(The store website is http://127.0.0.1:8899)",
+ "answer": "The homepage's winter sale code is **SNOW20**. The banner says: \"Winter sale: 20% off jackets until Jan 15 with code SNOW20.\"",
+ "cost_usd": 0.007154000000000001,
+ "num_turns": 3,
+ "wall_s": 13.9,
+ "verify_pass": null
+}
