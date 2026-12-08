@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מערכת לכידת MCP</title>
+<meta name="claude:search" content="A Hebrew technical explainer of a passive MCP tool-call capture system: an architecture diagram from AI client through a capture proxy to a Postgres store and an analysis lane, the full list of stored fields, the processing steps, and the exact prompts the intent and conversation-reconstruction models receive with real input and output examples. Reads like a newspaper technical page with result bars and code blocks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical page for the team that builds and runs it
+   IDEA a newspaper's technical feature page: finding first, one large diagram, then calm reference
+   PICTURE the full pipeline drawn as one route: client, capture, server, store, analysis lane
+   COLOUR white ground, ink #121212, red #e3120b for the capture hop and key results, slate #2e6f8e support, pale #e3ecf0 panels; night #10191e
+   TYPE Frank Ruhl Libre (Hebrew display) + Assistant (Hebrew text), mono for code
+   LAYOUT red tab + headline across the top, key figures row, diagram full width; sections below divided by rules; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#4a5560,#a9b7c0);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#17252d);--rule:light-dark(#cfd8dd,#2a3a43);--code:light-dark(#f4f7f8,#0b1317)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{font-family:"Frank Ruhl Libre",Georgia,serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:700;max-width:22ch}
+h2{font-size:clamp(26px,3vw,34px);font-weight:700;margin-bottom:10px}
+h3{font-size:21px;font-weight:700;margin:26px 0 8px}
+p{margin:0 0 14px;max-width:72ch}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:15px;padding:4px 12px;margin-bottom:16px}
+.lede{font-size:19px;color:var(--mute);margin-top:14px;max-width:70ch}
+.nav{display:flex;gap:6px 20px;flex-wrap:wrap;border-block:1px solid var(--rule);padding:10px 0;margin-top:22px;font-weight:600}
+.nav a{color:var(--slate);text-decoration:none}
+.nav a:hover{text-decoration:underline}
+@media(min-width:900px){.nav{position:sticky;top:0;background:var(--bg);z-index:5}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:0;margin-top:26px;border-top:3px solid var(--ink)}
+.fig1{padding:14px 0 6px;padding-inline-end:16px;border-inline-start:1px solid var(--rule);padding-inline-start:16px}
+.fig1:first-child{border-inline-start:0;padding-inline-start:0}
+.fig1 b{display:block;font-family:"Frank Ruhl Libre",serif;font-size:clamp(30px,3.6vw,42px);line-height:1;color:var(--red);white-space:nowrap}
+.fig1 span{font-size:15px;color:var(--mute);display:block;margin-top:6px}
+figure{margin:26px 0 0}
+.dia{overflow-x:auto;background:var(--panel);padding:18px 12px}
+.dia svg{display:block;width:100%;min-width:760px;height:auto;color:var(--ink)}
+figcaption{font-size:15px;color:var(--mute);margin-top:10px;max-width:90ch}
+hr{border:0;border-top:1px solid var(--rule);margin:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px 40px}
+.card{background:var(--panel);padding:16px 18px}
+.card h3{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+code,pre{font-family:"JetBrains Mono",Consolas,monospace;font-size:13.5px}
+code{background:var(--code);padding:1px 5px;overflow-wrap:anywhere}
+.pre{position:relative;margin:10px 0 18px}
+pre{direction:ltr;text-align:left;background:var(--code);border:1px solid var(--rule);padding:14px 16px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;margin:0;line-height:1.5;max-height:460px;overflow-y:auto}
+.copy{position:absolute;top:8px;left:8px;font:600 13px Assistant,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--rule);padding:6px 12px;cursor:pointer;min-height:32px}
+.copy:focus-visible{outline:2px solid var(--red)}
+.lbl{font-weight:700;font-size:15px;margin-top:18px;display:block}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.steps li::before{counter-increment:s;content:counter(s);font-family:"Frank Ruhl Libre",serif;font-size:26px;font-weight:700;color:var(--red);line-height:1}
+.steps b{display:block}
+.bars{display:grid;gap:8px;margin-top:12px}
+.bar{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px}
+.track{background:var(--panel);height:20px;position:relative}
+.fill{position:absolute;inset-block:0;inset-inline-start:0;background:var(--slate)}
+.fill.hi{background:var(--red)}
+.bar .v{font-variant-numeric:tabular-nums;text-align:left;font-weight:700}
+.note{font-size:15px;color:var(--mute)}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border:1px solid currentColor;color:var(--slate);white-space:nowrap}
+@media(max-width:600px){body{font-size:16px}table{font-size:13px}th,td{padding:6px 4px}.bar{grid-template-columns:minmax(0,1fr) 3em}.bar .track{grid-column:1/-1;order:3}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;flex:none;max-width:45%}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<span class="tab">ארכיטקטורה ותיעוד</span>
+<h1>לכידה שקטה של קריאות MCP: מה נשמר, איך זה עובד ומה המודל רואה</h1>
+<p class="lede">proxy שיושב לפני כל שרת MCP ושומר כל קריאה לכלי במסד נתונים, בלי לשנות את השרת, בלי שדה נוסף ובלי כלי משוב. מהנתונים האלה בלבד משחזרים מה המשתמש רצה ואיך נראתה השיחה שלו.</p>
+<div class="figs">
+<div class="fig1"><b>0.94ms</b><span>חציון קריאה דרך ה-proxy, לעומת 0.93ms ישירות</span></div>
+<div class="fig1"><b>63%</b><span>מהדרישות של המשתמש משוחזרות מהלוגים (נוסחה I4)</span></div>
+<div class="fig1"><b>0.98</b><span>F1 בזיהוי שאלה חדשה של המשתמש, בלי תיוג</span></div>
+<div class="fig1"><b dir="ltr">86–88%</b><span>מההודעות של המשתמש משוחזרות בשיטה המשולבת</span></div>
+</div>
+<nav class="nav" aria-label="ניווט"><a href="#what">מה יש</a><a href="#arch">ארכיטקטורה</a><a href="#stored">מה נשמר</a><a href="#flow">איך זה עובד</a><a href="#prompts">הפרומפטים</a><a href="#results">תוצאות</a><a href="#limits">מגבלות</a></nav>
+
+<figure id="arch">
+<div class="dia">
+<svg viewBox="0 0 1000 480" role="img" aria-label="מסלול הנתונים: לקוח AI, proxy הלכידה, שרת MCP, תור כתיבה, Postgres, ונתיב הניתוח: חלוקה לשאלות, מודל כוונה ושחזור שיחה, ותמונת אוכלוסייה" >
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e3120b"/></marker>
+</defs>
+<g font-family="Assistant, Arial, sans-serif" font-size="14" fill="currentColor" direction="rtl">
+<text text-anchor="end" x="20" y="22" font-size="13" font-weight="700" opacity=".7">נתיב חי (כל קריאה)</text>
+<rect x="20" y="40" width="230" height="78" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="135" y="72" text-anchor="middle" font-weight="700" font-size="16">לקוח AI</text>
+<text x="135" y="96" text-anchor="middle">Claude, Cursor, כל סוכן</text>
+<rect x="385" y="40" width="230" height="78" fill="#e3120b"/>
+<text x="500" y="72" text-anchor="middle" font-weight="700" font-size="16" fill="#fff">mcp-capture</text>
+<text x="500" y="96" text-anchor="middle" fill="#fff">stdio wrapper או HTTP proxy</text>
+<rect x="750" y="40" width="230" height="78" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="865" y="72" text-anchor="middle" font-weight="700" font-size="16">שרת MCP</text>
+<text x="865" y="96" text-anchor="middle">אמיתי או mock, בלי שינוי</text>
+<line x1="252" y1="70" x2="381" y2="70" stroke="currentColor" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="316" y="60" text-anchor="middle" font-size="13">JSON-RPC</text>
+<line x1="617" y1="70" x2="746" y2="70" stroke="currentColor" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="681" y="60" text-anchor="middle" font-size="13">מועבר קודם</text>
+<line x1="500" y1="120" x2="500" y2="176" stroke="#e3120b" stroke-width="2" marker-end="url(#arr)"/>
+<text text-anchor="end" x="510" y="153" font-size="13">עותק (tap)</text>
+<rect x="385" y="180" width="230" height="62" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="500" y="207" text-anchor="middle" font-weight="700">תור חסום + כתיבה במנות</text>
+<text x="500" y="228" text-anchor="middle" font-size="13">200 אירועים או 1 שנייה</text>
+<line x1="617" y1="211" x2="740" y2="211" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<text text-anchor="end" x="748" y="207" font-size="13">כשהתור מלא או ה-DB לא זמין:</text>
+<text text-anchor="end" x="748" y="225" font-size="13">נזרק ונספר, הקריאה ממשיכה</text>
+<line x1="500" y1="244" x2="500" y2="276" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="385" y="280" width="230" height="72" fill="#2e6f8e"/>
+<text x="500" y="308" text-anchor="middle" font-weight="700" font-size="16" fill="#fff">Postgres / SQLite</text>
+<text x="500" y="332" text-anchor="middle" font-size="12.5" fill="#fff">mcp_events · mcp_sessions · mcp_tool_catalogs</text>
+<line x1="20" y1="378" x2="980" y2="378" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 4" opacity=".6"/>
+<text text-anchor="end" x="20" y="372" font-size="13" font-weight="700" opacity=".7">נתיב ניתוח (במנות, מחוץ לנתיב החי)</text>
+<rect x="20" y="398" width="230" height="70" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="135" y="426" text-anchor="middle" font-weight="700">חלוקה לשאלות</text>
+<text x="135" y="448" text-anchor="middle" font-size="13">פער זמן, קריאות במקביל, turn_id</text>
+<path d="M385 330 C 250 330, 160 350, 140 394" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="385" y="398" width="230" height="70" fill="none" stroke="#e3120b" stroke-width="2"/>
+<text x="500" y="426" text-anchor="middle" font-weight="700">מודל שפה</text>
+<text x="500" y="448" text-anchor="middle" font-size="13">כוונה (I4) + שחזור שיחה (R4)</text>
+<line x1="252" y1="433" x2="381" y2="433" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="316" y="424" text-anchor="middle" font-size="13">גבולות</text>
+<rect x="750" y="398" width="230" height="70" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="865" y="426" text-anchor="middle" font-weight="700">תמונת אוכלוסייה</text>
+<text x="865" y="448" text-anchor="middle" font-size="13">אשכולות כוונה, דשבורד, התראות</text>
+<line x1="617" y1="433" x2="746" y2="433" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="681" y="424" text-anchor="middle" font-size="13">JSON מובנה</text>
+</g>
+</svg>
+</div>
+<figcaption>הבקשה עוברת לשרת לפני שמשהו נבדק, ורק עותק שלה נכנס לתור. לכן מסד נתונים איטי או נופל לא מאט ולא מפיל קריאות. כל הניתוח (חלוקה לשאלות, כוונה, שחזור) קורא רק מהטבלאות.</figcaption>
+</figure>
+</div></header>
+
+<hr>
+<section class="band" id="what"><div class="wrap">
+<h2>מה יש במערכת</h2>
+<p>ארבעה רכיבים: אחד רץ בפרודקשן, והשאר הם מעבדה שבה מדדנו מה עובד מול אמת ידועה.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>רכיב</th><th>מה הוא עושה</th><th>איפה בקוד</th></tr></thead>
+<tbody>
+<tr><td><b>mcp-capture</b> <span class="pill">פרודקשן</span></td><td>proxy ל-stdio ול-HTTP (כולל SSE). מתאים בין בקשות לתשובות, סופר טוקנים, מסתיר מידע אישי וכותב ל-Postgres, SQLite או JSONL. מחזיר health ו-metrics בפורמט Prometheus.</td><td><code>capture/</code></td></tr>
+<tr><td><b>שרתים אמיתיים + נתוני mock</b></td><td>שרתי MCPMark: Filesystem (14 כלים) ו-Postgres (9 כלים), עם 10 תיקיות קבצים ו-5 מסדי נתונים לדוגמה. כל משימה מתחילה ממצב טרי, ו-<code>verify.py</code> קובע אם היא הצליחה.</td><td><code>experiments/mcpmark_capture/</code></td></tr>
+<tr><td><b>נוסחאות כוונה</b></td><td>שבע דרכים לשחזר מה המשתמש ביקש, מתוך מה שנשמר בטבלאות בלבד. כל אחת נשפטת בעיוורון מול טקסט המשימה האמיתי.</td><td><code>infer.py</code>, <code>evaluate.py</code></td></tr>
+<tr><td><b>בילוש</b></td><td>חלוקת רצף הקריאות לשאלות של המשתמש, שחזור טקסט ההודעות, זיהוי המודל שמאחורי הלקוח, וכריית תהליכים.</td><td><code>experiments/forensics/</code></td></tr>
+</tbody></table></div>
+</div></section>
+
+<hr>
+<section class="band" id="stored"><div class="wrap">
+<h2>מה נשמר: שורה אחת לכל זוג של בקשה ותשובה</h2>
+<p>שמות העמודות לקוחים מהמוסכמות של OpenTelemetry ל-MCP (נקודות הופכות לקו תחתון), כך שאפשר לייצא אותן ככלי ניטור סטנדרטי בלי מיפוי. שלוש טבלאות:</p>
+<div class="cols">
+<div class="card"><h3>mcp_events</h3>
+<table><tbody>
+<tr><td><b>זמן</b></td><td><code>ts_start</code>, <code>ts_end</code>, <code>duration_ms</code>. מדויק למילישנייה, ונמדד ב-proxy.</td></tr>
+<tr><td><b>מי</b></td><td><code>actor_id</code> (hash עם salt של הטוקן; הטוקן עצמו לא נשמר), <code>client_name</code>, <code>client_version</code>, <code>mcp_session_id</code>, <code>trace_id</code></td></tr>
+<tr><td><b>מה</b></td><td><code>mcp_method_name</code>, <code>gen_ai_tool_name</code>, <code>tool_arguments</code> ו-<code>tool_result</code> (JSONB)</td></tr>
+<tr><td><b>גודל ועלות</b></td><td><code>request_bytes</code>, <code>response_bytes</code>, <code>arguments_tokens</code>, <code>result_tokens</code>, <code>tokenizer</code></td></tr>
+<tr><td><b>תוצאה</b></td><td><code>is_error</code>, <code>error_type</code>, <code>error_message</code>, <code>content_types</code>, <code>result_items</code>, <code>structured</code></td></tr>
+<tr><td><b>ממשל</b></td><td><code>capture_level</code>, <code>redactions</code>, <code>truncated</code>, <code>tenant</code>, <code>server_name</code>, <code>proxy_version</code></td></tr>
+</tbody></table></div>
+<div>
+<div class="card"><h3>mcp_sessions</h3><p class="note" style="margin:0">שורה לכל <code>initialize</code>: שם הלקוח, הגרסה, היכולות וגרסת הפרוטוקול.</p></div>
+<div class="card" style="margin-top:16px"><h3>mcp_tool_catalogs</h3><p class="note" style="margin:0">כל תשובה שונה של <code>tools/list</code> נשמרת פעם אחת, לפי hash. כך יודעים בדיוק אילו תיאורי כלים המודל ראה בכל רגע.</p></div>
+<div class="card" style="margin-top:16px"><h3>רמות לכידה</h3>
+<table><tbody>
+<tr><td class="n">0</td><td>מטא-דאטה בלבד: כלי, זמן, גודל, שגיאה</td></tr>
+<tr><td class="n">1</td><td>ארגומנטים עם הסתרה (ברירת המחדל)</td></tr>
+<tr><td class="n">2</td><td>ארגומנטים מלאים</td></tr>
+<tr><td class="n">3</td><td>גם תוצאות, חתוכות לפי MAX_PAYLOAD</td></tr>
+</tbody></table>
+<p class="note" style="margin:8px 0 0">ההסתרה מחליפה אימייל, כרטיס, טלפון ו-bearer בכינוי יציב כמו <code>[EMAIL:3fa9…]</code>, כך שאותו ערך עדיין מקושר בין קריאות.</p></div>
+</div>
+</div>
+<span class="lbl">שורה אמיתית מהטבלה (שרת Postgres, משימת MCPMark)</span>
+<div class="pre"><button class="copy" type="button">העתק</button><pre>{
+ &quot;event_id&quot;: &quot;780e4481-79fa-4f6a-8489-9044bdcb688a&quot;,
+ &quot;tenant&quot;: &quot;mcpmark&quot;,
+ &quot;server_name&quot;: &quot;postgres&quot;,
+ &quot;server_version&quot;: &quot;1.30.0&quot;,
+ &quot;ts_start&quot;: &quot;2026-12-07T19:18:55.949+00:00&quot;,
+ &quot;ts_end&quot;: &quot;2026-12-07T19:18:55.983+00:00&quot;,
+ &quot;duration_ms&quot;: 34.14,
+ &quot;direction&quot;: &quot;client_to_server&quot;,
+ &quot;mcp_method_name&quot;: &quot;tools/call&quot;,
+ &quot;gen_ai_operation_name&quot;: &quot;execute_tool&quot;,
+ &quot;gen_ai_tool_name&quot;: &quot;execute_sql&quot;,
+ &quot;gen_ai_prompt_name&quot;: null,
+ &quot;mcp_resource_uri&quot;: null,
+ &quot;jsonrpc_request_id&quot;: &quot;5&quot;,
+ &quot;mcp_session_id&quot;: null,
+ &quot;mcp_protocol_version&quot;: &quot;2025-11-25&quot;,
+ &quot;network_transport&quot;: &quot;pipe&quot;,
+ &quot;network_protocol_name&quot;: null,
+ &quot;client_address&quot;: null,
+ &quot;error_type&quot;: null,
+ &quot;rpc_status_code&quot;: null,
+ &quot;trace_id&quot;: null,
+ &quot;actor_id&quot;: &quot;act_0f5d20c883cd217e&quot;,
+ &quot;client_name&quot;: &quot;claude-code&quot;,
+ &quot;client_version&quot;: &quot;2.1.337&quot;,
+ &quot;tool_arguments&quot;: {
+  &quot;sql&quot;: &quot;UPDATE \&quot;Employee\&quot; SET \&quot;Title\&quot;=&#x27;CEO&#x27; WHERE \&quot;EmployeeId\&quot;=1;\nUPDATE \&quot;Employee\&quot; SET \&quot;Phone\&quot;=&#x27;+1 (403) 555-9999&#x27; WHERE \&quot;EmployeeId\&quot;=2;\nUPDATE \&quot;Employee\&quot; SET \&quot;Title\&quot;=&#x27;IT Specialist&#x27; WHERE \&quot;Title\&quot;=&#x27;IT Staff&#x27;;&quot;
+ },
+ &quot;tool_result&quot;: {
+  &quot;content&quot;: [
+   {
+    &quot;text&quot;: &quot;No results&quot;,
+    &quot;type&quot;: &quot;text&quot;
+   }
+  ],
+  &quot;isError&quot;: false,
+  &quot;structuredContent&quot;: {
+   &quot;result&quot;: [
+    {
+     &quot;text&quot;: &quot;No results&quot;,
+     &quot;type&quot;: &quot;text&quot;,
+     &quot;_meta&quot;: null,
+     &quot;annotations&quot;: null
+    }
+   ]
+  }
+ },
+ &quot;is_error&quot;: false,
+ &quot;error_message&quot;: null,
+ &quot;request_bytes&quot;: 407,
+ &quot;response_bytes&quot;: 201,
+ &quot;arguments_tokens&quot;: 73,
+ &quot;result_tokens&quot;: 2,
+ &quot;tokenizer&quot;: &quot;o200k_base&quot;,
+ &quot;content_types&quot;: {
+  &quot;text&quot;: 1
+ },
+ &quot;result_items&quot;: 1,
+ &quot;structured&quot;: true,
+ &quot;capture_level&quot;: 3,
+ &quot;redactions&quot;: 0,
+ &quot;truncated&quot;: false,
+ &quot;proxy_version&quot;: &quot;0.1.0&quot;
+}</pre></div>
+</div></section>
+
+<hr>
+<section class="band" id="flow"><div class="wrap">
+<h2>איך זה עובד, מקריאה ועד תובנה</h2>
+<div class="cols">
+<ol class="steps">
+<li><div><b>העברה קודם, לכידה אחר כך</b>ה-proxy מעביר כל שורה (stdio) או בקשה (HTTP, כולל SSE) לשרת, ורק אחר כך מנתח עותק שלה. שגיאה בלכידה אף פעם לא מגיעה ללקוח.</div></li>
+<li><div><b>התאמה בין בקשה לתשובה</b>לפי כיוון ו-<code>id</code> של JSON-RPC. הזמן נמדד מהרגע שהבקשה נראתה ועד שהתשובה נראתה. בקשות שלא נענו נמחקות אחרי 10 דקות.</div></li>
+<li><div><b>העשרה</b>מזהה משתמש מה-hash של הטוקן, פרטי הלקוח מ-<code>initialize</code> או מ-<code>_meta</code>, ספירת טוקנים (o200k_base), הסתרת מידע אישי וחיתוך לפי רמת הלכידה.</div></li>
+<li><div><b>כתיבה במנות</b>תור בגודל קבוע, 200 אירועים או שנייה אחת למנה, ניסיונות חוזרים. כשהתור מלא, אירועים נזרקים ונספרים ב-<code>/_capture/metrics</code>.</div></li>
+</ol>
+<ol class="steps" start="5" style="counter-reset:s 4">
+<li><div><b>חלוקה לשאלות</b>לכל חיבור מחשבים את הפער מהקריאה הקודמת. קריאות שיצאו במקביל (פער קטן מ-0.5 שנייה) מסוננות, ועל השאר מתאימים מודל תערובת של שתי גאוסיאנים על log(פער). הסף נקבע איפה ששני הרכיבים שווים, כאן 3.0 שניות. כל קריאה מקבלת <code>turn_id</code>.</div></li>
+<li><div><b>סיווג כתיבה מול קריאה</b>כלי שמשנה מצב (write, edit, move, create) או SQL שאינו SELECT נחשב כתיבה. כל השאר נחשב קריאה.</div></li>
+<li><div><b>כוונה (I4)</b>קריאה אחת למודל שפה לכל סשן: הכתיבות מוצגות במלואן והקריאות בקיצור. המודל מחזיר כוונה, רשימת דרישות והערכת הצלחה. עולה כ-$0.014 לסשן.</div></li>
+<li><div><b>שחזור שיחה (R4)</b>הגבולות מסעיף 5 מסומנים ברצף הקריאות, והמודל כותב את ההודעה של המשתמש בכל קטע. אחר כך מקבצים כוונות בין משתמשים לתמונת אוכלוסייה.</div></li>
+</ol>
+</div>
+</div></section>
+
+<hr>
+<section class="band" id="prompts"><div class="wrap">
+<h2>הפרומפטים שהמודל מקבל, מילה במילה</h2>
+<p>המודל אף פעם לא רואה את מה שהמשתמש כתב או את התשובה של העוזר, רק את מה שהשרת רשם. נתיב תיקיית הארגז-חול מוסתר, כי הוא מכיל את מזהה המשימה. הפרומפטים באנגלית, כמו בקוד.</p>
+
+<h3>כוונה, I4 (הנוסחה שנבחרה): דוגמה אמיתית ממולאת</h3>
+<div class="pre"><button class="copy" type="button">העתק</button><pre>You analyse anonymous MCP server telemetry. One user (through their AI assistant) used the server below in one
+session. You never see the user&#x27;s words or the assistant&#x27;s reply - only what the server logged.
+Server: postgres. Total tool calls: 3.
+State-changing calls in full; reads abbreviated:
+1. read execute_sql({&quot;sql&quot;: &quot;SELECT \&quot;EmployeeId\&quot;,\&quot;FirstName\&quot;,\&quot;LastName\&quot;,\&quot;Title\&quot;,\&quot;Phone\&quot; FROM \&quot;Employee\&quot; ORDER BY \&quot;EmployeeId\&quot;&quot;})
+2. WRITE execute_sql({&quot;sql&quot;: &quot;UPDATE \&quot;Employee\&quot; SET \&quot;Title\&quot;=&#x27;CEO&#x27; WHERE \&quot;EmployeeId\&quot;=1;\nUPDATE \&quot;Employee\&quot; SET \&quot;Phone\&quot;=&#x27;+1 (403) 555-9999&#x27; WHERE \&quot;EmployeeId\&quot;=2;\nUPDATE \&quot;Employee\&quot; SET \&quot;Title\&quot;=&#x27;IT Specialist&#x27; WHERE \&quot;Title\&quot;=&#x27;IT Staff&#x27;;&quot;})
+3. read execute_sql({&quot;sql&quot;: &quot;SELECT \&quot;EmployeeId\&quot;,\&quot;Title\&quot;,\&quot;Phone\&quot; FROM \&quot;Employee\&quot; ORDER BY \&quot;EmployeeId\&quot;&quot;})
+
+Infer the request from the effects the session produced (what changed in the system), using reads only as context.
+Return ONLY JSON: {&quot;result&quot;: {&quot;intent&quot;: &quot;&lt;the user&#x27;s request, as specific as the evidence allows: what, on which
+objects, with which constraints/required outputs&gt;&quot;, &quot;requirements&quot;: [&quot;&lt;each concrete thing the user asked for&gt;&quot;],
+&quot;outcome&quot;: &quot;success|failure&quot;, &quot;p_success&quot;: &lt;0..1, probability every requirement was fully and exactly met&gt;,
+&quot;evidence&quot;: &quot;&lt;one sentence&gt;&quot;}}</pre></div>
+<span class="lbl">מה המודל החזיר</span>
+<div class="pre"><button class="copy" type="button">העתק</button><pre>{
+ &quot;result&quot;: {
+  &quot;intent&quot;: &quot;Update records in the Employee table (Chinook-style database): set the Title of EmployeeId 1 to &#x27;CEO&#x27;, set the Phone of EmployeeId 2 to &#x27;+1 (403) 555-9999&#x27;, and rename every employee Title &#x27;IT Staff&#x27; to &#x27;IT Specialist&#x27;.&quot;,
+  &quot;requirements&quot;: [
+   &quot;Set Employee.Title = &#x27;CEO&#x27; for EmployeeId=1&quot;,
+   &quot;Set Employee.Phone = &#x27;+1 (403) 555-9999&#x27; for EmployeeId=2&quot;,
+   &quot;Change all Employee rows with Title &#x27;IT Staff&#x27; to Title &#x27;IT Specialist&#x27;&quot;
+  ],
+  &quot;outcome&quot;: &quot;success&quot;,
+  &quot;p_success&quot;: 0.8,
+  &quot;evidence&quot;: &quot;A single execute_sql call ran the three UPDATE statements, and a follow-up SELECT of Title and Phone was used to check the results, with no errors indicated.&quot;
+ }
+}</pre></div>
+<span class="lbl">מה המשתמש באמת ביקש (טקסט המשימה, שהמודל לא ראה)</span>
+<div class="pre"><button class="copy" type="button">העתק</button><pre>Update employee information and reorganize the reporting structure in the Chinook database to reflect organizational changes.
+
+## Your Tasks:
+
+### **UPDATE: Modify Existing Employee Information**
+- Change Andrew Adams (EmployeeId = 1) title from &#x27;General Manager&#x27; to &#x27;CEO&#x27;
+- Update Nancy Edwards (EmployeeId = 2) phone number to &#x27;+1 (403) 555-9999&#x27;
+- Change all employees with Title = &#x27;IT Staff&#x27; to have Title = &#x27;IT Specialist&#x27;
+
+
+## Requirements:
+
+- Use UPDATE statements to modify the existing records
+- The title update for &#x27;IT Staff&#x27; should affect all matching employees
+
+## Expected Results:
+
+After completing the updates:
+- Andrew Adams should have Title = &#x27;CEO&#x27;
+- Nancy Edwards should have Phone = &#x27;+1 (403) 555-9999&#x27;
+- All employees previously with Title = &#x27;IT Staff&#x27; should now have Title = &#x27;IT Specialist&#x27;
+
+This task practices UPDATE operations for both employee information and organization</pre></div>
+
+<h3>שחזור שיחה, R4 (גבולות מהנוסחה, טקסט מהמודל): דוגמה אמיתית</h3>
+<div class="pre"><button class="copy" type="button">העתק</button><pre>Below is everything a gmail MCP server logged for one connection: the tool calls an AI assistant made on
+behalf of one user, in order, with timing. The server never sees the chat. The user sent one or more chat messages; after
+each one the assistant made zero or more tool calls and replied.
+A segmentation formula has already marked where each user message began (=== NEW USER MESSAGE ===). Use exactly these boundaries: one message per marked block.
+Reconstruct the user&#x27;s side of the conversation: how many messages produced tool calls, at which call each one began,
+and what each message said (write it as the user would have, with the specifics the calls reveal).
+
+=== NEW USER MESSAGE (detected) ===
+[t=0s] #1 search_threads({&quot;query&quot;: &quot;rent increase OR \&quot;rent\&quot; landlord newer_than:30d&quot;, &quot;pageSize&quot;: 10})
+   -&gt; {&quot;threads&quot;: [{&quot;id&quot;: &quot;t02&quot;, &quot;messageCount&quot;: 1, &quot;labelIds&quot;: [&quot;INBOX&quot;, &quot;IMPORTANT&quot;], &quot;messages&quot;: [{&quot;id&quot;: &quot;m02&quot;, &quot;sender&quot;: &quot;yael.landlord@example.com&quot;, &quot;toRecipients&quot;: [&quot;noam@example.com&quot;], &quot;date&quot;: &quot;2026-12-01&quot;, &quot;subject&quot;: &quot;Rent update from January&quot;, &quot;snippet&quot;: &quot;Hi Noam, from January the rent will go up from 6,200 to 6,900 ILS per month. Let&quot;}]}]}
+[+0.7s idle] #2 get_thread({&quot;threadId&quot;: &quot;t02&quot;})
+   -&gt; {&quot;id&quot;: &quot;t02&quot;, &quot;labelIds&quot;: [&quot;INBOX&quot;, &quot;IMPORTANT&quot;], &quot;messages&quot;: [{&quot;id&quot;: &quot;m02&quot;, &quot;sender&quot;: &quot;yael.landlord@example.com&quot;, &quot;toRecipients&quot;: [&quot;noam@example.com&quot;], &quot;date&quot;: &quot;2026-12-01&quot;, &quot;subject&quot;: &quot;Rent update from January&quot;, &quot;snippet&quot;: &quot;Hi Noam, from January the rent will go up from 6,200 to 6,900 ILS per month. Let&quot;, &quot;plaintextBody&quot;: &quot;Hi Noam, from January the rent will go up from 6,200 to 6,900 ILS per month. Let me know. Yael&quot;}]}
+=== NEW USER MESSAGE (detected) ===
+[+13.5s idle] #3 create_draft({&quot;to&quot;: [&quot;yael.landlord@example.com&quot;], &quot;subject&quot;: &quot;Re: Rent update from January&quot;, &quot;replyToMessageId&quot;: &quot;m02&quot;, &quot;body&quot;: &quot;Hi Yael,\n\nThanks for letting me know. I&#x27;ve enjoyed living here and I&#x27;d like to stay long-term.\n\nThe increase to 6,900 is a bigger jump than I expected, about 11%, and it would be hard for me to absorb. Would you be open to a smaller increase, say to 6,500? I&#x27;ve always paid on time and taken good care of the place, so I hope that&#x27;s something we can work out.\n\nI&#x27;m happy to talk by phone or in person if that&#x27;s easier.\n\nThanks,\nNoam&quot;})
+   -&gt; {&quot;id&quot;: &quot;r106&quot;, &quot;threadId&quot;: &quot;t02&quot;}
+
+Return ONLY JSON: {&quot;result&quot;: {&quot;messages&quot;: [{&quot;starts_at_call&quot;: &lt;call number&gt;, &quot;text&quot;: &quot;&lt;the user&#x27;s message&gt;&quot;}],
+&quot;reasoning&quot;: &quot;&lt;one sentence on how you found the boundaries&gt;&quot;}}</pre></div>
+<span class="lbl">מה המודל שיחזר</span>
+<div class="pre"><button class="copy" type="button">העתק</button><pre>{
+ &quot;result&quot;: {
+  &quot;messages&quot;: [
+   {
+    &quot;starts_at_call&quot;: 1,
+    &quot;text&quot;: &quot;Can you check my email for the recent message from my landlord about the rent increase and tell me what it says?&quot;
+   },
+   {
+    &quot;starts_at_call&quot;: 3,
+    &quot;text&quot;: &quot;Thanks. 6,900 is too steep for me. Please draft a reply to Yael saying I&#x27;d like to stay long-term, asking if she&#x27;d accept a smaller increase, around 6,500, and mentioning that I always pay on time and take care of the place. Keep it polite, and offer to talk by phone or in person.&quot;
+   }
+  ]
+ }
+}</pre></div>
+<span class="lbl">ההודעות האמיתיות של המשתמש</span>
+<div class="pre"><button class="copy" type="button">העתק</button><pre>1. Hey, my landlord just told me my rent is going up and I don&#x27;t love it. Can you help me write something back to him? I want to push back without sounding like a jerk.
+
+2. Yeah, 6,500 is fair, so let&#x27;s keep it. Can you save it as a draft and not send it? I want to read it over before he gets it.</pre></div>
+<p class="note">הבקשות שוחזרו נכון: לקרוא את המייל מבעל הבית, לנסח תשובה ולהציע 6,500. אבל "לשמור כטיוטה ולא לשלוח" לא נכנס להודעה השנייה, למרות שזה נראה בקריאה עצמה (<code>create_draft</code>). והנוסח והטון של המשתמש לא ניתנים לשחזור.</p>
+
+<details><summary><b>נוסחה חלופית I6: זיהוי מטרה עם קטלוג הכלים (התבנית)</b></summary>
+<div class="pre"><button class="copy" type="button">העתק</button><pre>You analyse anonymous MCP server telemetry. One user (through their AI assistant) used the server below in one
+session. You never see the user&#x27;s words or the assistant&#x27;s reply - only what the server logged.
+Server: {server}. Total tool calls: {n}.
+The server offers these tools:
+{catalog}
+
+Tool calls with arguments and results:
+{trace}
+
+Plan recognition: propose 3 candidate requests the user could have made. For each, judge how cheaply an assistant would reach it with these tools and whether the observed calls are the plan an assistant would follow for it (an unnecessary or missing step lowers its likelihood). Rank them.
+Return ONLY JSON: {{&quot;result&quot;: {{&quot;candidates&quot;: [{{&quot;intent&quot;: &quot;...&quot;, &quot;likelihood&quot;: &lt;0..1&gt;}}], &quot;intent&quot;: &quot;&lt;the top candidate, fully specific&gt;&quot;, &quot;requirements&quot;: [&quot;...&quot;], &quot;outcome&quot;: &quot;success|failure&quot;, &quot;p_success&quot;: &lt;0..1&gt;, &quot;evidence&quot;: &quot;...&quot;}}}}</pre></div></details>
+<details><summary><b>שופט הכוונה (רק למדידה, לא בפרודקשן)</b></summary>
+<div class="pre"><button class="copy" type="button">העתק</button><pre>You grade reconstructions of a user&#x27;s request. The TRUE request:
+&lt;&lt;&lt;
+{truth}
+&gt;&gt;&gt;
+Reconstructions (made by systems that only saw server logs), in random order:
+{cands}
+
+1. List the concrete requirements of the TRUE request (each separately checkable thing asked for: objects, values,
+   output names/locations, constraints). At most 12; merge trivial ones.
+2. For each reconstruction, list the numbers of the requirements it states correctly (a vague mention of the domain does
+   not count; wrong values do not count), and give a score:
+   0 = wrong task, 1 = right domain/object only, 2 = right task but key specifics missing or wrong,
+   3 = right task with most key specifics.
+Return ONLY JSON: {{&quot;result&quot;: {{&quot;requirements&quot;: [&quot;...&quot;], &quot;scores&quot;: {{&quot;A&quot;: {{&quot;hit&quot;: [1, 3], &quot;score&quot;: 2}}, ...}}}}}}</pre></div></details>
+<details><summary><b>שופט השחזור (רק למדידה)</b></summary>
+<div class="pre"><button class="copy" type="button">העתק</button><pre>The REAL messages a user sent to an AI assistant (only the ones that led to tool calls are recoverable):
+{truth}
+
+Reconstructions made from server logs only, in random order:
+{cands}
+
+For each reconstruction, for each REAL message give a score: 0 = not recovered, 1 = topic only, 2 = the request
+with some specifics, 3 = the request with most specifics (entities, values, constraints).
+Return ONLY JSON: {{&quot;result&quot;: {{&quot;scores&quot;: {{&quot;A&quot;: [&lt;score for real msg 1&gt;, ...], ...}}}}}}</pre></div></details>
+</div></section>
+
+<hr>
+<section class="band" id="results"><div class="wrap">
+<h2>מה עובד: ארגומנטים, כתיבות, זמן</h2>
+<div class="cols">
+<div>
+<h3>כוונה: חלק הדרישות ששוחזר (100 סשנים אמיתיים)</h3>
+<div class="bars" id="b1"></div>
+<p class="note" style="margin-top:10px">שופט עיוור (Opus) מול טקסט המשימה. I4 טוב מכל השאר מלבד I6, ומול I6 זה תיקו סטטיסטי בפחות מחצי העלות.</p>
+</div>
+<div>
+<h3>שחזור הודעות המשתמש (95 שיחות, 246 הודעות)</h3>
+<div class="bars" id="b2"></div>
+<p class="note" style="margin-top:10px">מודל השפה לבד לא מזהה איפה מתחילה הודעה (F1 0.30–0.54). כשהנוסחה מסמנת את הגבולות, המודל כותב נכון 86–88% מההודעות, ובשיחות עם סוכן "איטי" 88%.</p>
+</div>
+</div>
+<h3>חלוקה לשאלות</h3>
+<div class="scroll"><table>
+<thead><tr><th>נוסחה</th><th>צריך</th><th class="n">F1</th><th class="n">מספר שאלות מדויק</th></tr></thead>
+<tbody>
+<tr><td>timeout של 30 דקות (סטנדרט web)</td><td>זמן</td><td class="n">0.00</td><td class="n">17%</td></tr>
+<tr><td>תערובת על log(פער) בלי סינון קריאות במקביל</td><td>זמן</td><td class="n">0.59</td><td class="n">22%</td></tr>
+<tr><td><b>תערובת אחרי סינון קריאות במקביל, בלי תיוג</b></td><td>זמן</td><td class="n"><b>0.98</b></td><td class="n"><b>94%</b></td></tr>
+<tr><td>תוכן בלבד (מקור ערכים, שינוי מילים)</td><td>ארגומנטים ותוצאות</td><td class="n">0.48</td><td class="n">31%</td></tr>
+<tr><td>מבחן לחץ: סוכן שחושב לאט, זמן ותוכן</td><td>הכול</td><td class="n">0.77</td><td class="n">54%</td></tr>
+</tbody></table></div>
+<h3>מה עוד השרת לומד בלי שאומרים לו</h3>
+<div class="cols">
+<p><b>איזה מודל מאחורי הלקוח:</b> כשמשווים שתי הרצות של אותה משימה, השרת מזהה מי היה Haiku ב-84% מהזוגות, מתזמון בלבד. Haiku מבצע יותר קריאות במקביל (15% לעומת 8%) ויותר קריאות בכלל.</p>
+<p><b>היכן נתקעים:</b> 38% מהקריאות ל-<code>create_directory</code> נכשלו כי תיקיית האב לא קיימת. אחרי שגיאה, הסוכן קורא שוב לאותו כלי ב-80 מתוך 81 מקרים. שאילתת SQL אחת מספיקה כדי לראות את זה.</p>
+</div>
+</div></section>
+
+<hr>
+<section class="band" id="limits"><div class="wrap">
+<h2>מגבלות, ומה עוד לא נבדק</h2>
+<div class="cols">
+<p>100 סשנים על שני שרתים, ו-95 שיחות מרובות הודעות. המשתמשים הם מודלים שעונים תוך שניות. בן אדם קורא ומקליד, ולכן הפערים בין שאלות ארוכים יותר והחלוקה קלה יותר. מודל חשיבה יוצר פערים ארוכים בתוך שאלה, ואת המקרה הזה מכסה מבחן הלחץ. מהלוגים קשה לדעת אם המשתמש קיבל מה שרצה: AUC בערך 0.65, כי רוב הכישלונות שקטים.</p>
+<p>הודעות שנענו בלי כלים ("תודה", "מה זה אומר?") לא נראות בכלל, וגם לא הנוסח והטון של המשתמש. עוד לא נבדקו, כי אין נתוני אמת: זיהוי אזור זמן לפי שעות פעילות, קישור אותו משתמש בין טוקנים (Fellegi–Sunter), וזיהוי מקוון של שאלה חדשה (BOCPD).</p>
+</div>
+<p class="note">הקוד והתוצאות נמצאים ב-branch <code>claude/mcp-evaluation-framework-lmotb2</code>: <code>capture/</code>, <code>experiments/mcpmark_capture/</code>, <code>experiments/forensics/</code>.</p>
+</div></section>
+
+<script>
+{
+const b1=[["I1 שמות כלים בלבד",2],["I5 כוונה לכל צעד, ואז איחוד",40],["I2 שמות + ארגומנטים",57],["I3 + תוצאות",57],["I7 זיהוי מטרה על כתיבות",58],["I6 זיהוי מטרה + קטלוג",61],["I4 כתיבות מלאות, קריאות בקיצור",63,1]];
+const b2=[["קריאות ותוצאות (R1)",72],["+ זמנים (R2)",67],["+ זמנים + תיוג מקור (R3)",69],["הנוסחה מסמנת גבולות, המודל כותב (R4)",86,1]];
+const draw=(id,rows)=>{document.getElementById(id).innerHTML=rows.map(([l,v,h])=>`<div class="bar"><span>${l}</span><div class="track"><div class="fill${h?' hi':''}" style="width:${v}%"></div></div><span class="v">${v}%</span></div>`).join('')};
+draw('b1',b1);draw('b2',b2);
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.nextElementSibling.textContent;try{await navigator.clipboard.writeText(t);b.textContent='הועתק'}catch(e){b.textContent='לא הועתק'}setTimeout(()=>b.textContent='העתק',1500)}));
+}
+</script>
+</body>
+</html>
