@@ -136,3 +136,48 @@ def test_redaction_unit():
     v, n = redact({"password": "hunter2", "q": "mail bob@x.io", "nested": [{"api_key": "k"}]}, ("password", "api_key"), "s")
     assert v["password"] == "[REDACTED]" and v["nested"][0]["api_key"] == "[REDACTED]"
     assert "bob@x.io" not in v["q"] and n == 3
+
+
+# ---------------------------------------------------------------- intent pipeline (analyze)
+
+def test_analyze_turns_and_idempotent(tmp_path):
+    import sqlite3
+    import uuid
+    from datetime import datetime, timedelta, timezone
+    from mcp_capture import insight
+    from mcp_capture.schema import sqlite_ddl
+
+    db = tmp_path / "c.db"
+    con = sqlite3.connect(db)
+    con.executescript(sqlite_ddl())
+    t0 = datetime(2026, 12, 1, 9, 0, tzinfo=timezone.utc)
+    # one actor: a burst of 3 calls, agent thinking 5 s, then the user comes back 2 minutes later with 2 more calls
+    offsets = [0, 0.1, 0.2, 5.0, 125.0, 128.0]
+    for i, off in enumerate(offsets):
+        ts = t0 + timedelta(seconds=off)
+        con.execute("INSERT INTO mcp_events (event_id, tenant, server_name, ts_start, ts_end, mcp_method_name, "
+                    "gen_ai_tool_name, actor_id, tool_arguments, is_error) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                    (str(uuid.uuid4()), "t", "files", ts.isoformat(), (ts + timedelta(milliseconds=20)).isoformat(),
+                     "tools/call", "write_file" if i == 5 else "read_file", "act_1", '{"path": "a.txt"}', 0))
+    con.execute("INSERT INTO mcp_tool_catalogs VALUES (?,?,?,?,?,?)", ("h", "t", "files",
+                '[{"name": "read_file", "annotations": {"readOnlyHint": true}}, {"name": "write_file"}]', 2, t0.isoformat()))
+    con.commit()
+    prompts = []
+
+    async def fake_llm(p):
+        prompts.append(p)
+        return {"intent": f"turn {len(prompts)}", "requirements": ["x"], "outcome": "success", "p_success": 0.9}
+
+    stats = asyncio.run(insight.analyze(f"sqlite:///{db}", llm_fn=fake_llm))
+    assert stats["turns"] == 2 and stats["analyzed"] == 2
+    assert "read_file" in prompts[0] and "results not captured" in prompts[0]
+    rows = con.execute("SELECT turn_index, n_calls, n_writes, intent FROM mcp_intents ORDER BY turn_index").fetchall()
+    assert rows == [(1, 4, 0, "turn 1"), (2, 2, 1, "turn 2")]
+    again = asyncio.run(insight.analyze(f"sqlite:///{db}", llm_fn=fake_llm))
+    assert again["analyzed"] == 0 and again["skipped"] == 2 and len(prompts) == 2
+
+
+def test_gmm_threshold_separates_modes():
+    from mcp_capture.insight import gmm_threshold
+    gaps = [1.0 + 0.1 * (i % 7) for i in range(80)] + [60.0 + 5 * (i % 9) for i in range(40)]
+    assert 2.0 < gmm_threshold(gaps) < 50.0

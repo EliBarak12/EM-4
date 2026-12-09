@@ -56,6 +56,26 @@ Postgres table is range-partitioned by month on `ts_start` (drop old partitions 
 * **Batches**: protocol batches, notifications, cancelled/unanswered requests (pruned after 10 min), SSE streams.
 * Health and Prometheus text metrics at `/_capture/health`, `/_capture/metrics` (HTTP mode).
 
+## Intent pipeline: `analyze`
+
+A batch job over what the proxy stored. No tool gets an extra field and the user is never asked anything.
+
+```
+python -m mcp_capture analyze --sink postgresql://... [--tenant t] [--server-name s] [--since 2026-12-01]
+python -m mcp_capture analyze --sink ... --dry-run          # only segment and count turns, no LLM
+```
+
+1. **Streams.** It groups `tools/call` events by `mcp_session_id`, or by `actor_id` for stdio, and orders them by time.
+2. **Turns.** It cuts a stream wherever the idle time before a call is long. The threshold comes from a 2-Gaussian mixture on log(gap), fitted after dropping parallel bursts under 0.5 s, and it is never below 30 s (`--turn-gap` or `MCP_INSIGHT_MIN_TURN_GAP`). A gap over 30 min always starts a new session.
+3. **Intent.** It runs I6 (goal recognition) on each turn. The prompt holds the tool catalog and the calls, plus results at capture level 3. The output is 3 ranked candidate requests, then the top one with its requirements, outcome and p_success. It uses `ANTHROPIC_API_KEY` with the SDK (`pip install .[insight]`) when the key is set, and the `claude` CLI otherwise. The model is `MCP_INSIGHT_MODEL`, default `claude-sonnet-5-5`.
+4. **Store.** It writes one row per turn to `mcp_intents`, keyed by a hash of the turn's event ids. A rerun only analyses new turns.
+
+**Why this flow.** I6 was the best general formula on 11 real servers: 60% of the user's requirements recovered on average, and the right task in 91% of sessions (`experiments/many_servers`).
+
+**Why a 30 s floor.** The 3 s mixture threshold in `experiments/forensics` was learned from a simulated user who replied 5–11 s after each answer. On 190 real agent sessions with one request each, 3 s made 415 turns and 30 s made 202, because agents sometimes think for 30 s or more between calls. We have no measured data for real human reply times. The 30 s floor is a reasoned default, not a validated one.
+
+**What it can't do.** Output format, reasons, and anything the assistant decided without calling a tool never reach the server. At the default capture level 1 the arguments are redacted and results are not stored. Use level 2 or 3 where policy allows, because the experiments ran with full arguments and results.
+
 ## Tests
 
 `pytest tests` runs the official MCP Python client against the real `@modelcontextprotocol/server-filesystem` (stdio)

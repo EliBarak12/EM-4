@@ -8,6 +8,7 @@ dependencies = ["httpx>=0.27", "starlette>=0.37", "uvicorn>=0.30"]
 [project.optional-dependencies]
 postgres = ["psycopg[binary]>=3.2"]
 tokens = ["tiktoken>=0.7"]
+insight = ["anthropic>=0.40"]
 
 [project.scripts]
 mcp-capture = "mcp_capture.__main__:main"
