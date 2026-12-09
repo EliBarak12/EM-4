@@ -172,6 +172,7 @@ def excel(p):
 
 
 def duck(p):
+    """Run with the DuckDB version the MCP server ships (uvx --from mcp-server-motherduck python ...), or it cannot open the file."""
     import duckdb
     con = duckdb.connect(str(p))
     con.execute("create table users(user_id int, signup_date date, country varchar, plan varchar, acquisition varchar)")

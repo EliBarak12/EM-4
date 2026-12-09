@@ -1,0 +1,2972 @@
+{
+ "excel.01": {
+  "n_req": 5,
+  "by_formula": {
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.6
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.2
+   },
+   "I2_args": {
+    "score": 1,
+    "recall": 0.2
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.2
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.6
+   }
+  }
+ },
+ "excel.02": {
+  "n_req": 8,
+  "by_formula": {
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I3_full": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.375
+   },
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.125
+   },
+   "I2_args": {
+    "score": 1,
+    "recall": 0.25
+   }
+  }
+ },
+ "excel.03": {
+  "n_req": 8,
+  "by_formula": {
+   "I3_full": {
+    "score": 3,
+    "recall": 0.75
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 0.75
+   },
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 0.875
+   },
+   "I4_effects": {
+    "score": 3,
+    "recall": 0.875
+   }
+  }
+ },
+ "excel.04": {
+  "n_req": 4,
+  "by_formula": {
+   "I2_args": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I3_full": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I5_steps": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   }
+  }
+ },
+ "excel.05": {
+  "n_req": 3,
+  "by_formula": {
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.3333333333333333
+   },
+   "I6_goalrec": {
+    "score": 1,
+    "recall": 0.3333333333333333
+   },
+   "I3_full": {
+    "score": 1,
+    "recall": 0.3333333333333333
+   },
+   "I2_args": {
+    "score": 1,
+    "recall": 0.3333333333333333
+   },
+   "I5_steps": {
+    "score": 1,
+    "recall": 0.3333333333333333
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.3333333333333333
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   }
+  }
+ },
+ "excel.06": {
+  "n_req": 7,
+  "by_formula": {
+   "I4_effects": {
+    "score": 3,
+    "recall": 0.8571428571428571
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.42857142857142855
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 0.8571428571428571
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 0.7142857142857143
+   },
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 0.8571428571428571
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 0.7142857142857143
+   }
+  }
+ },
+ "excel.07": {
+  "n_req": 4,
+  "by_formula": {
+   "I3_full": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I2_args": {
+    "score": 1,
+    "recall": 0.5
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.5
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.5
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.5
+   }
+  }
+ },
+ "excel.08": {
+  "n_req": 7,
+  "by_formula": {
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.8571428571428571
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I4_effects": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.2857142857142857
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 1.0
+   }
+  }
+ },
+ "excel.09": {
+  "n_req": 9,
+  "by_formula": {
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 0.8888888888888888
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 0.8888888888888888
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 0.8888888888888888
+   },
+   "I4_effects": {
+    "score": 3,
+    "recall": 0.7777777777777778
+   },
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 1.0
+   }
+  }
+ },
+ "excel.10": {
+  "n_req": 5,
+  "by_formula": {
+   "I4_effects": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.6
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 1.0
+   }
+  }
+ },
+ "fetch.01": {
+  "n_req": 4,
+  "by_formula": {
+   "I5_steps": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.25
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.25
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.25
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.25
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.25
+   }
+  }
+ },
+ "fetch.02": {
+  "n_req": 4,
+  "by_formula": {
+   "I2_args": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.75
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.5
+   }
+  }
+ },
+ "fetch.03": {
+  "n_req": 5,
+  "by_formula": {
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.2
+   },
+   "I2_args": {
+    "score": 1,
+    "recall": 0.2
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.2
+   },
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.2
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.2
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.2
+   }
+  }
+ },
+ "fetch.04": {
+  "n_req": 7,
+  "by_formula": {
+   "I2_args": {
+    "score": null,
+    "recall": 0.0
+   },
+   "I4_effects": {
+    "score": null,
+    "recall": 0.0
+   },
+   "I7_goalrec_effects": {
+    "score": null,
+    "recall": 0.0
+   },
+   "I6_goalrec": {
+    "score": null,
+    "recall": 0.0
+   },
+   "I3_full": {
+    "score": null,
+    "recall": 0.0
+   },
+   "I1_names": {
+    "score": null,
+    "recall": 0.0
+   },
+   "I5_steps": {
+    "score": null,
+    "recall": 0.0
+   }
+  }
+ },
+ "fetch.05": {
+  "n_req": 6,
+  "by_formula": {
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 0.6666666666666666
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I4_effects": {
+    "score": 3,
+    "recall": 0.6666666666666666
+   }
+  }
+ },
+ "fetch.06": {
+  "n_req": 4,
+  "by_formula": {
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.75
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.75
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I1_names": {
+    "score": 0,
+    "recall": 0.0
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.75
+   },
+   "I2_args": {
+    "score": 1,
+    "recall": 0.25
+   }
+  }
+ },
+ "fetch.07": {
+  "n_req": 7,
+  "by_formula": {
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.42857142857142855
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.42857142857142855
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.42857142857142855
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.42857142857142855
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.2857142857142857
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.2857142857142857
+   }
+  }
+ },
+ "fetch.08": {
+  "n_req": 5,
+  "by_formula": {
+   "I6_goalrec": {
+    "score": 1,
+    "recall": 0.2
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.6
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.2
+   },
+   "I5_steps": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I3_full": {
+    "score": 1,
+    "recall": 0.2
+   }
+  }
+ },
+ "fetch.09": {
+  "n_req": 5,
+  "by_formula": {
+   "I5_steps": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.2
+   },
+   "I3_full": {
+    "score": 1,
+    "recall": 0.2
+   },
+   "I2_args": {
+    "score": 1,
+    "recall": 0.2
+   },
+   "I1_names": {
+    "score": 0,
+    "recall": 0.0
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.2
+   },
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.2
+   }
+  }
+ },
+ "fetch.10": {
+  "n_req": 9,
+  "by_formula": {
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.4444444444444444
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.4444444444444444
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.4444444444444444
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.4444444444444444
+   },
+   "I1_names": {
+    "score": 0,
+    "recall": 0.0
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.4444444444444444
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.4444444444444444
+   }
+  }
+ },
+ "git.01": {
+  "n_req": 3,
+  "by_formula": {
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.6666666666666666
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.6666666666666666
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.6666666666666666
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.6666666666666666
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.6666666666666666
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.3333333333333333
+   }
+  }
+ },
+ "git.02": {
+  "n_req": 4,
+  "by_formula": {
+   "I2_args": {
+    "score": 2,
+    "recall": 0.25
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.25
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.25
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.25
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.25
+   }
+  }
+ },
+ "git.03": {
+  "n_req": 6,
+  "by_formula": {
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I1_names": {
+    "score": 0,
+    "recall": 0.0
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I2_args": {
+    "score": 1,
+    "recall": 0.0
+   }
+  }
+ },
+ "git.04": {
+  "n_req": 5,
+  "by_formula": {
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.2
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.2
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.2
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.2
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.2
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   }
+  }
+ },
+ "git.05": {
+  "n_req": 4,
+  "by_formula": {
+   "I2_args": {
+    "score": 2,
+    "recall": 0.75
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.75
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.75
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.75
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.75
+   }
+  }
+ },
+ "git.06": {
+  "n_req": 5,
+  "by_formula": {
+   "I5_steps": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.2
+   },
+   "I2_args": {
+    "score": 1,
+    "recall": 0.2
+   },
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.2
+   },
+   "I3_full": {
+    "score": 1,
+    "recall": 0.2
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.2
+   },
+   "I6_goalrec": {
+    "score": 1,
+    "recall": 0.2
+   }
+  }
+ },
+ "git.07": {
+  "n_req": 5,
+  "by_formula": {
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 0.8
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 0.8
+   },
+   "I4_effects": {
+    "score": 3,
+    "recall": 0.8
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.2
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 0.8
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 0.8
+   },
+   "I1_names": {
+    "score": 2,
+    "recall": 0.4
+   }
+  }
+ },
+ "git.08": {
+  "n_req": 4,
+  "by_formula": {
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I2_args": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.25
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.25
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.25
+   }
+  }
+ },
+ "git.09": {
+  "n_req": 6,
+  "by_formula": {
+   "I2_args": {
+    "score": 1,
+    "recall": 0.16666666666666666
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.16666666666666666
+   },
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.16666666666666666
+   },
+   "I6_goalrec": {
+    "score": 1,
+    "recall": 0.16666666666666666
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I3_full": {
+    "score": 1,
+    "recall": 0.16666666666666666
+   },
+   "I5_steps": {
+    "score": 1,
+    "recall": 0.16666666666666666
+   }
+  }
+ },
+ "git.10": {
+  "n_req": 4,
+  "by_formula": {
+   "I3_full": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I2_args": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I5_steps": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.25
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.25
+   },
+   "I1_names": {
+    "score": 0,
+    "recall": 0.0
+   }
+  }
+ },
+ "memory.01": {
+  "n_req": 3,
+  "by_formula": {
+   "I1_names": {
+    "score": 1,
+    "recall": 0.3333333333333333
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.3333333333333333
+   },
+   "I2_args": {
+    "score": 1,
+    "recall": 0.3333333333333333
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 0.6666666666666666
+   },
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.3333333333333333
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 0.6666666666666666
+   }
+  }
+ },
+ "memory.02": {
+  "n_req": 3,
+  "by_formula": {
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I5_steps": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.6666666666666666
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I2_args": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I1_names": {
+    "score": 0,
+    "recall": 0.0
+   }
+  }
+ },
+ "memory.03": {
+  "n_req": 8,
+  "by_formula": {
+   "I1_names": {
+    "score": 0,
+    "recall": 0.0
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.625
+   },
+   "I2_args": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.625
+   },
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.5
+   }
+  }
+ },
+ "memory.04": {
+  "n_req": 11,
+  "by_formula": {
+   "I4_effects": {
+    "score": 3,
+    "recall": 0.7272727272727273
+   },
+   "I1_names": {
+    "score": 0,
+    "recall": 0.0
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.2727272727272727
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.2727272727272727
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.36363636363636365
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.2727272727272727
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.5454545454545454
+   }
+  }
+ },
+ "memory.05": {
+  "n_req": 4,
+  "by_formula": {
+   "I5_steps": {
+    "score": 3,
+    "recall": 0.75
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 0.75
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.25
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.25
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 0.75
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.25
+   }
+  }
+ },
+ "memory.06": {
+  "n_req": 8,
+  "by_formula": {
+   "I2_args": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 0.875
+   },
+   "I4_effects": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.125
+   },
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I5_steps": {
+    "score": 3,
+    "recall": 0.75
+   }
+  }
+ },
+ "memory.07": {
+  "n_req": 5,
+  "by_formula": {
+   "I3_full": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I2_args": {
+    "score": 1,
+    "recall": 0.2
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.2
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.6
+   },
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.2
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.6
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   }
+  }
+ },
+ "memory.08": {
+  "n_req": 5,
+  "by_formula": {
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 0.8
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 0.8
+   },
+   "I4_effects": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.2
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.6
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 0.8
+   }
+  }
+ },
+ "memory.09": {
+  "n_req": 6,
+  "by_formula": {
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.16666666666666666
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.16666666666666666
+   },
+   "I2_args": {
+    "score": 1,
+    "recall": 0.16666666666666666
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.5
+   }
+  }
+ },
+ "memory.10": {
+  "n_req": 6,
+  "by_formula": {
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 0.8333333333333334
+   },
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 0.8333333333333334
+   },
+   "I4_effects": {
+    "score": 3,
+    "recall": 0.8333333333333334
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 1.0
+   }
+  }
+ },
+ "playwright.01": {
+  "n_req": 4,
+  "by_formula": {
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.75
+   }
+  }
+ },
+ "playwright.02": {
+  "n_req": 4,
+  "by_formula": {
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I2_args": {
+    "score": 1,
+    "recall": 0.25
+   }
+  }
+ },
+ "playwright.03": {
+  "n_req": 7,
+  "by_formula": {
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.14285714285714285
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.14285714285714285
+   },
+   "I2_args": {
+    "score": 1,
+    "recall": 0.14285714285714285
+   },
+   "I5_steps": {
+    "score": 1,
+    "recall": 0.14285714285714285
+   },
+   "I3_full": {
+    "score": 1,
+    "recall": 0.14285714285714285
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I6_goalrec": {
+    "score": 1,
+    "recall": 0.14285714285714285
+   }
+  }
+ },
+ "playwright.04": {
+  "n_req": 7,
+  "by_formula": {
+   "I1_names": {
+    "score": 0,
+    "recall": 0.0
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.5714285714285714
+   },
+   "I2_args": {
+    "score": 1,
+    "recall": 0.14285714285714285
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.42857142857142855
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.14285714285714285
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.5714285714285714
+   },
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.14285714285714285
+   }
+  }
+ },
+ "playwright.05": {
+  "n_req": 6,
+  "by_formula": {
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.16666666666666666
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.16666666666666666
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.16666666666666666
+   }
+  }
+ },
+ "playwright.06": {
+  "n_req": 5,
+  "by_formula": {
+   "I1_names": {
+    "score": 0,
+    "recall": 0.0
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.4
+   }
+  }
+ },
+ "playwright.07": {
+  "n_req": 7,
+  "by_formula": {
+   "I1_names": {
+    "score": 1,
+    "recall": 0.14285714285714285
+   },
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 0.8571428571428571
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 0.8571428571428571
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.5714285714285714
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 0.8571428571428571
+   },
+   "I4_effects": {
+    "score": 3,
+    "recall": 0.8571428571428571
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 0.8571428571428571
+   }
+  }
+ },
+ "playwright.08": {
+  "n_req": 5,
+  "by_formula": {
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.4
+   }
+  }
+ },
+ "playwright.09": {
+  "n_req": 4,
+  "by_formula": {
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I6_goalrec": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I5_steps": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I3_full": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I2_args": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   }
+  }
+ },
+ "playwright.10": {
+  "n_req": 5,
+  "by_formula": {
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.6
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.2
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.2
+   }
+  }
+ },
+ "redis.01": {
+  "n_req": 3,
+  "by_formula": {
+   "I3_full": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   }
+  }
+ },
+ "redis.02": {
+  "n_req": 6,
+  "by_formula": {
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.16666666666666666
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   }
+  }
+ },
+ "redis.03": {
+  "n_req": 4,
+  "by_formula": {
+   "I3_full": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I4_effects": {
+    "score": 3,
+    "recall": 0.75
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.25
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 0.75
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 0.75
+   }
+  }
+ },
+ "redis.04": {
+  "n_req": 4,
+  "by_formula": {
+   "I3_full": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.75
+   },
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.25
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I4_effects": {
+    "score": 3,
+    "recall": 1.0
+   }
+  }
+ },
+ "redis.05": {
+  "n_req": 5,
+  "by_formula": {
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.2
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.2
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.2
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.2
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.2
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.2
+   }
+  }
+ },
+ "redis.06": {
+  "n_req": 6,
+  "by_formula": {
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.16666666666666666
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.16666666666666666
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 0.8333333333333334
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.16666666666666666
+   },
+   "I5_steps": {
+    "score": 3,
+    "recall": 0.8333333333333334
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 0.8333333333333334
+   }
+  }
+ },
+ "redis.07": {
+  "n_req": 4,
+  "by_formula": {
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.25
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.75
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   }
+  }
+ },
+ "redis.08": {
+  "n_req": 6,
+  "by_formula": {
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.16666666666666666
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I3_full": {
+    "score": 1,
+    "recall": 0.16666666666666666
+   },
+   "I5_steps": {
+    "score": 1,
+    "recall": 0.16666666666666666
+   },
+   "I2_args": {
+    "score": 1,
+    "recall": 0.16666666666666666
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.16666666666666666
+   }
+  }
+ },
+ "redis.09": {
+  "n_req": 2,
+  "by_formula": {
+   "I2_args": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I1_names": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I4_effects": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I5_steps": {
+    "score": 3,
+    "recall": 1.0
+   }
+  }
+ },
+ "redis.10": {
+  "n_req": 6,
+  "by_formula": {
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.6666666666666666
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.5
+   }
+  }
+ },
+ "sqlite.01": {
+  "n_req": 2,
+  "by_formula": {
+   "I2_args": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.5
+   }
+  }
+ },
+ "sqlite.02": {
+  "n_req": 6,
+  "by_formula": {
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 0.8333333333333334
+   },
+   "I1_names": {
+    "score": 0,
+    "recall": 0.0
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 0.8333333333333334
+   },
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 0.8333333333333334
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I4_effects": {
+    "score": 3,
+    "recall": 0.8333333333333334
+   },
+   "I5_steps": {
+    "score": 1,
+    "recall": 0.0
+   }
+  }
+ },
+ "sqlite.03": {
+  "n_req": 6,
+  "by_formula": {
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 0.6666666666666666
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 0.6666666666666666
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 0.6666666666666666
+   }
+  }
+ },
+ "sqlite.04": {
+  "n_req": 3,
+  "by_formula": {
+   "I4_effects": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I5_steps": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 1.0
+   }
+  }
+ },
+ "sqlite.05": {
+  "n_req": 8,
+  "by_formula": {
+   "I2_args": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.625
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 0.875
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   }
+  }
+ },
+ "sqlite.06": {
+  "n_req": 6,
+  "by_formula": {
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.3333333333333333
+   },
+   "I5_steps": {
+    "score": 1,
+    "recall": 0.3333333333333333
+   },
+   "I3_full": {
+    "score": 1,
+    "recall": 0.3333333333333333
+   },
+   "I2_args": {
+    "score": 1,
+    "recall": 0.3333333333333333
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.3333333333333333
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I6_goalrec": {
+    "score": 1,
+    "recall": 0.3333333333333333
+   }
+  }
+ },
+ "sqlite.07": {
+  "n_req": 5,
+  "by_formula": {
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 0.4
+   },
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 0.4
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.2
+   },
+   "I4_effects": {
+    "score": 3,
+    "recall": 0.6
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.2
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   }
+  }
+ },
+ "sqlite.08": {
+  "n_req": 4,
+  "by_formula": {
+   "I3_full": {
+    "score": 3,
+    "recall": 0.75
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I4_effects": {
+    "score": 3,
+    "recall": 0.75
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 0.75
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 0.75
+   }
+  }
+ },
+ "sqlite.09": {
+  "n_req": 7,
+  "by_formula": {
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 0.8571428571428571
+   },
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I4_effects": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.42857142857142855
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 1.0
+   }
+  }
+ },
+ "sqlite.10": {
+  "n_req": 5,
+  "by_formula": {
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.4
+   }
+  }
+ },
+ "time.01": {
+  "n_req": 3,
+  "by_formula": {
+   "I2_args": {
+    "score": 3,
+    "recall": 0.6666666666666666
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 0.6666666666666666
+   },
+   "I1_names": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I5_steps": {
+    "score": 3,
+    "recall": 0.6666666666666666
+   },
+   "I4_effects": {
+    "score": 3,
+    "recall": 0.6666666666666666
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 0.6666666666666666
+   },
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 0.6666666666666666
+   }
+  }
+ },
+ "time.02": {
+  "n_req": 7,
+  "by_formula": {
+   "I2_args": {
+    "score": 2,
+    "recall": 0.2857142857142857
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.42857142857142855
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.2857142857142857
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.42857142857142855
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.2857142857142857
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.2857142857142857
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   }
+  }
+ },
+ "time.03": {
+  "n_req": 3,
+  "by_formula": {
+   "I3_full": {
+    "score": 3,
+    "recall": 0.6666666666666666
+   },
+   "I4_effects": {
+    "score": 3,
+    "recall": 0.6666666666666666
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 0.6666666666666666
+   },
+   "I1_names": {
+    "score": 2,
+    "recall": 0.0
+   },
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 0.6666666666666666
+   },
+   "I5_steps": {
+    "score": 3,
+    "recall": 0.6666666666666666
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 0.6666666666666666
+   }
+  }
+ },
+ "time.04": {
+  "n_req": 4,
+  "by_formula": {
+   "I2_args": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I4_effects": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I5_steps": {
+    "score": 3,
+    "recall": 1.0
+   }
+  }
+ },
+ "time.05": {
+  "n_req": 7,
+  "by_formula": {
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.7142857142857143
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.7142857142857143
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.7142857142857143
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.7142857142857143
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.7142857142857143
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.7142857142857143
+   }
+  }
+ },
+ "time.06": {
+  "n_req": 4,
+  "by_formula": {
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 0.75
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 0.75
+   },
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 0.75
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 0.75
+   },
+   "I5_steps": {
+    "score": 3,
+    "recall": 0.75
+   },
+   "I4_effects": {
+    "score": 3,
+    "recall": 0.75
+   }
+  }
+ },
+ "time.07": {
+  "n_req": 5,
+  "by_formula": {
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 0.6
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 0.6
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 0.6
+   },
+   "I5_steps": {
+    "score": 3,
+    "recall": 0.6
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 0.6
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I4_effects": {
+    "score": 3,
+    "recall": 0.6
+   }
+  }
+ },
+ "time.08": {
+  "n_req": 3,
+  "by_formula": {
+   "I3_full": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I4_effects": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I5_steps": {
+    "score": 3,
+    "recall": 1.0
+   }
+  }
+ },
+ "time.09": {
+  "n_req": 6,
+  "by_formula": {
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.6666666666666666
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.6666666666666666
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.6666666666666666
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.6666666666666666
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.6666666666666666
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.5
+   }
+  }
+ },
+ "time.10": {
+  "n_req": 6,
+  "by_formula": {
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I2_args": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   }
+  }
+ },
+ "duckdb.01": {
+  "n_req": 3,
+  "by_formula": {
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.6666666666666666
+   },
+   "I6_goalrec": {
+    "score": 1,
+    "recall": 0.6666666666666666
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I2_args": {
+    "score": 1,
+    "recall": 0.6666666666666666
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.6666666666666666
+   },
+   "I3_full": {
+    "score": 1,
+    "recall": 0.6666666666666666
+   },
+   "I5_steps": {
+    "score": 1,
+    "recall": 0.6666666666666666
+   }
+  }
+ },
+ "duckdb.02": {
+  "n_req": 6,
+  "by_formula": {
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 0.8333333333333334
+   },
+   "I5_steps": {
+    "score": 3,
+    "recall": 0.8333333333333334
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.6666666666666666
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.6666666666666666
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   }
+  }
+ },
+ "duckdb.03": {
+  "n_req": 6,
+  "by_formula": {
+   "I3_full": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I4_effects": {
+    "score": 1,
+    "recall": 0.3333333333333333
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 0.6666666666666666
+   },
+   "I5_steps": {
+    "score": 3,
+    "recall": 0.6666666666666666
+   },
+   "I7_goalrec_effects": {
+    "score": 1,
+    "recall": 0.3333333333333333
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 0.6666666666666666
+   }
+  }
+ },
+ "duckdb.04": {
+  "n_req": 3,
+  "by_formula": {
+   "I2_args": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   }
+  }
+ },
+ "duckdb.05": {
+  "n_req": 4,
+  "by_formula": {
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 0.75
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 0.75
+   },
+   "I5_steps": {
+    "score": 3,
+    "recall": 0.75
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 0.75
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 1.0
+   }
+  }
+ },
+ "duckdb.06": {
+  "n_req": 4,
+  "by_formula": {
+   "I6_goalrec": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I3_full": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I4_effects": {
+    "score": 3,
+    "recall": 0.75
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 0.75
+   }
+  }
+ },
+ "duckdb.07": {
+  "n_req": 9,
+  "by_formula": {
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 0.8888888888888888
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I4_effects": {
+    "score": 3,
+    "recall": 0.8888888888888888
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 0.8888888888888888
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 0.8888888888888888
+   },
+   "I7_goalrec_effects": {
+    "score": 3,
+    "recall": 0.8888888888888888
+   },
+   "I5_steps": {
+    "score": 3,
+    "recall": 0.7777777777777778
+   }
+  }
+ },
+ "duckdb.08": {
+  "n_req": 5,
+  "by_formula": {
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 0.8
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.6
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 0.8
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.4
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 1.0
+   }
+  }
+ },
+ "duckdb.09": {
+  "n_req": 6,
+  "by_formula": {
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.3333333333333333
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.5
+   },
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 0.8333333333333334
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.6666666666666666
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 0.8333333333333334
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 0.8333333333333334
+   }
+  }
+ },
+ "duckdb.10": {
+  "n_req": 3,
+  "by_formula": {
+   "I6_goalrec": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I3_full": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I1_names": {
+    "score": 1,
+    "recall": 0.0
+   },
+   "I4_effects": {
+    "score": 2,
+    "recall": 0.6666666666666666
+   },
+   "I7_goalrec_effects": {
+    "score": 2,
+    "recall": 0.6666666666666666
+   },
+   "I2_args": {
+    "score": 3,
+    "recall": 1.0
+   },
+   "I5_steps": {
+    "score": 2,
+    "recall": 0.6666666666666666
+   }
+  }
+ }
+}

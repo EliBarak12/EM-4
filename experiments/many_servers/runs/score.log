@@ -1,0 +1,21 @@
+# Intent recovery across 11 real MCP servers
+
+190 sessions: 90 on 9 servers set up here + 100 MCPMark sessions (filesystem, postgres). Truth = the user's request text, never seen by the formulas. Sessions with no tool call count as 0 (invisible).
+
+| server | sessions | no tool call | I1_names | I2_args | I3_full | I4_effects | I6_goalrec | right task (I4 score>=2) |
+|---|---|---|---|---|---|---|---|---|
+| duckdb | 10 | 0 | 0% | 0% | 0% | 0% | 0% | 0% |
+| excel | 10 | 0 | 3% | 61% | 63% | 60% | 68% | 50% |
+| fetch | 10 | 0 | 0% | 26% | 33% | 30% | 39% | 60% |
+| filesystem (MCPMark) | 60 | 0 | 3% | 59% | 60% | 63% | 64% | 97% |
+| git | 10 | 0 | 9% | 33% | 40% | 33% | 42% | 50% |
+| memory | 10 | 0 | 9% | 45% | 61% | 50% | 70% | 50% |
+| playwright | 10 | 0 | 1% | 35% | 49% | 33% | 48% | 50% |
+| postgres (MCPMark) | 40 | 0 | 2% | 53% | 53% | 62% | 55% | 98% |
+| redis | 10 | 0 | 10% | 50% | 54% | 50% | 57% | 90% |
+| sqlite | 10 | 0 | 0% | 68% | 67% | 64% | 70% | 90% |
+| time | 10 | 0 | 3% | 67% | 67% | 67% | 68% | 100% |
+| **average over servers** | | | **4%** | **45%** | **50%** | **46%** | **53%** | **67%** |
+| average over sessions | 190 | | 3% | 50% | 53% | 53% | 56% | 79% |
+
+Best single formula per server: duckdb: I1_names, excel: I6_goalrec, fetch: I6_goalrec, filesystem (MCPMark): I6_goalrec, git: I6_goalrec, memory: I6_goalrec, playwright: I3_full, postgres (MCPMark): I4_effects, redis: I6_goalrec, sqlite: I6_goalrec, time: I6_goalrec

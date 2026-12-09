@@ -3,9 +3,9 @@
  "svc": "duckdb",
  "prompt": "Compare churn between pro and team subscriptions: what share of subscriptions on each plan has a cancelled date, and what's the average number of days from started to cancelled for the ones that churned?",
  "note": "",
- "answer": "I can't run the churn comparison yet. The DuckDB MCP server can't open `analytics.duckdb`. The file uses storage format version 69, and the server's DuckDB only reads versions 64–68. Every call fails with the same error, including `list_tables`, `list_databases` and a bare `select version()`, so I haven't seen the schema or any data.\n\nAny of these would unblock it:\n1. **Upgrade DuckDB** for the MCP server to a version that reads format 69, then I rerun the analysis.\n2. **Export the data** from a newer DuckDB, for example `EXPORT DATABASE 'dir' (FORMAT parquet)`, and put it in the working directory. I can query the Parquet files directly.\n3. **Point me to a copy** of the database that was saved in an older format.\n\nI'd rather not guess at a workaround, such as installing a different DuckDB build or changing the file, without your go-ahead. Which would you like?\n\nWhen I can read the data, I plan to compute these per plan (pro and team):\n- **Churn share:** subscriptions with a non-null cancelled date divided by all subscriptions on that plan.\n- **Average days to cancel:** the average of `cancelled - started` in days, over the churned subscriptions only.",
- "cost_usd": 0.0226534,
+ "answer": "Pro subscriptions churn more often than team ones, but the ones that do churn leave sooner.\n\n| Plan | Subscriptions | Cancelled | Share cancelled | Avg days from start to cancel |\n|---|---|---|---|---|\n| pro | 135 | 39 | 28.9% | 99.8 |\n| team | 44 | 7 | 15.9% | 133.6 |\n\n- **Churn share:** Pro's cancelled share is about 13 percentage points higher than team's.\n- **Time to cancel:** Pro cancellations come about 34 days sooner on average. The range is 22–182 days for pro and 75–171 days for team.\n- **Team sample size:** Team has only 7 cancellations out of 44 subscriptions, so its figures could move a lot with a few more cancellations.\n- **Churn definition:** I counted any subscription with a non-null `cancelled` date as churned, as you described. I didn't check whether any cancelled dates are in the future.",
+ "cost_usd": 0.024873100000000002,
  "num_turns": 4,
- "wall_s": 13.1,
+ "wall_s": 28.5,
  "verify_pass": null
 }
