@@ -2,6 +2,10 @@
 
 The new approach does not establish an improvement over I6. In the exploratory revision it recovered one fewer requirement and added eight fewer unsupported claims. Those counts are sensitive to the judge. In particular, a tool may reveal context from the preceding conversation that the current user message leaves implicit.
 
+## Replaying the stricter decision policy
+
+The single-goal counts below describe the earlier ranking rule. The current `--revised` replay applies the stricter decision policy to the same saved proposals. It gives **0 likely goals in 11 turns**. Eight traces tied, two had no successful step unique to the leading goal and one had only a single call. The possible-requirement scores are unchanged. Accuracy among accepted predictions cannot be estimated with zero accepted cases. This pilot should not be used to tune and validate the rule on the same sample.
+
 ## Design
 
 For each of 11 mock services we selected one tool-visible turn by minimum SHA-256 of the stream/turn key with seed 71. We supplied known turn boundaries and identical tools, arguments and error flags to both arms. We withheld results, earlier conversation, original messages and reference labels. These are simulated calls with recorded arguments, not an exact replay of redacted level 1 capture. The original 190-session benchmark used different tasks, inputs, models and scoring criteria.

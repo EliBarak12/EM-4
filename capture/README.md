@@ -67,10 +67,10 @@ python -m mcp_capture analyze --sink ... --dry-run          # only segment and c
 
 1. **Streams.** It groups `tools/call` events by `mcp_session_id`, or by `actor_id` for stdio, and orders them by time.
 2. **Turns.** It cuts a stream wherever the idle time before a call is long. The threshold comes from a 2-Gaussian mixture on log(gap), fitted after dropping parallel bursts under 0.5 s, and it is never below 30 s (`--turn-gap` or `MCP_INSIGHT_MIN_TURN_GAP`). A gap over 30 min always starts a new session.
-3. **Intent.** It runs I6 (goal recognition) on each turn. The prompt holds the tool catalog and the calls, plus results at capture level 3. The output is 3 ranked candidate requests, then the top one with its requirements, outcome and p_success. It uses `ANTHROPIC_API_KEY` with the SDK (`pip install .[insight]`) when the key is set, and the `claude` CLI otherwise. The model is `MCP_INSIGHT_MODEL`, default `claude-sonnet-5-5`.
-4. **Store.** It writes one row per turn to `mcp_intents`, keyed by a hash of the turn's event ids. A rerun only analyses new turns.
+3. **Intent.** For new turns, `intent_v2` compares two to five candidate workflows. It withholds the goal when timing rules disagree, the grouping looks uncertain, or the evidence fails the [decision policy](mcp_capture/decision.py). Authorized calls to the model can include tool arguments and at level 3, results. The provider uses `ANTHROPIC_API_KEY` with the SDK (`pip install .[insight]`) when set, or the local `claude` CLI. Configure the model with `MCP_INSIGHT_MODEL`.
+4. **Store.** Each turn gets a row in `mcp_intents` keyed by the hash of its event IDs. When `intent_status` is `unknown`, display “We don’t know” with the explanation in `evidence` and leave `intent` null. A `likely` result includes 1-based `supporting_calls`. Both statuses leave `outcome` unknown and `p_success` null. Treat `possible_requirements` and `candidates` as hypotheses. Invalid model proposals count as failures and remain retryable.
 
-**Why this flow.** I6 was the best general formula on 11 real servers: 60% of the user's requirements recovered on average, and the right task in 91% of sessions (`experiments/many_servers`).
+**Compatibility.** New nullable columns are added on startup. Previously saved I6 turns keep their existing predictions and null status. A rerun skips every saved key including legacy keys. Filter for `formula = 'intent_v2'` to evaluate new decisions. The original I6 prompt remains available to the historical experiments. The new approach has no demonstrated accuracy advantage. See the [pilot](../experiments/intent_lab/pilot.md).
 
 **Why a 30 s floor.** The 3 s mixture threshold in `experiments/forensics` was learned from a simulated user who replied 5–11 s after each answer. On 190 real agent sessions with one request each, 3 s made 415 turns and 30 s made 202, because agents sometimes think for 30 s or more between calls. We have no measured data for real human reply times. The 30 s floor is a reasoned default, not a validated one.
 
@@ -83,7 +83,7 @@ and an HTTP server through the proxy, checks the rows, redaction, error capture,
 
 ## Experimental read-only analysis
 
-The separate `explain` command exports JSON Lines without writing to the capture database. It segments tool calls using an adaptive timing estimate. The existing `analyze` command retains I6. From the repository root, with the package installed, run any one of the following commands.
+The separate `explain` command exports JSON Lines without writing to the capture database. It segments tool calls using an adaptive timing estimate. Both commands use the same decision policy. The batch command additionally checks agreement with its own gap-based grouping. From the repository root, with the package installed, run any one of the following commands.
 
 ```sh
 # Local observations, boundary scores, and possible result-to-argument links
@@ -98,4 +98,4 @@ mcp-capture explain --sink sqlite:///mcp_capture.db --tenant demo --server-name 
 
 Only use `--propose` on data authorized for that provider. It uses the same model configuration as I6 and explicitly requires both scope flags. The captured payload may include full arguments and sensitive content. This command cannot retroactively redact data by changing the capture level. Treat all generated text, field names, paths, and reports as sensitive and untrusted. Never use them as authorization to act.
 
-A null `likely_goal` indicates an abstention or a missing plan source. Check `source`, the observations, competing plans, and grouping uncertainty. For the exact interpretation and reproducible checks, see [the lab](../experiments/intent_lab/README.md).
+A null `likely_goal` indicates an abstention or a missing plan source. Check `reason_code`, `reason`, `source`, the observations, competing plans, and grouping uncertainty. For the exact interpretation and reproducible checks, see [the lab](../experiments/intent_lab/README.md).

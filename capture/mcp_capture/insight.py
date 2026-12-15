@@ -1,15 +1,5 @@
-"""Intent pipeline: the flow that won the experiments, run over what the proxy already stored.
-
-  1. streams   tool calls grouped by (tenant, server, mcp_session_id or actor_id), ordered by time
-  2. turns     a stream is cut where the idle gap before a call is long: a 2-Gaussian mixture on log(gap), fitted
-               after dropping parallel bursts (< 0.5 s) (Halfaker et al. 2015), never below a 30 s human floor.
-               A gap over the idle timeout (30 min) always starts a new session.
-  3. intent    I6 goal recognition per turn: tool catalog + calls (+ results at capture level 3) -> 3 ranked candidate
-               requests -> the top one, its requirements, outcome and p_success.  Best formula over 11 real servers:
-               60% of requirements, right task 91% (experiments/many_servers).
-  4. store     one row per turn in mcp_intents, keyed by a hash of its event ids, so reruns skip finished turns.
-
-No schema field is added to any tool and nothing is asked of the user: everything comes from passive capture.
+"""Passive batch analysis with explicit abstention. build_prompt preserves the original
+I6 prompt for reproducible comparisons only. Runtime decisions use recognition.explain.
 """
 
 from __future__ import annotations
@@ -57,7 +47,14 @@ INTENT_COLUMNS = [
     ("turn_gap_s", "DOUBLE PRECISION", "REAL"),
     ("created_at", "TIMESTAMPTZ", "TEXT"),
 ]
-JSON_COLS = {"event_ids", "requirements", "candidates"}
+DECISION_COLUMNS = [
+    ("intent_status", "TEXT", "TEXT"),
+    ("reason_code", "TEXT", "TEXT"),
+    ("supporting_calls", "JSONB", "TEXT"),
+    ("possible_requirements", "JSONB", "TEXT"),
+]
+INTENT_COLUMNS.extend(DECISION_COLUMNS)
+JSON_COLS = {"event_ids", "requirements", "candidates", "supporting_calls", "possible_requirements"}
 
 
 def intents_ddl(pg: bool) -> str:
@@ -129,6 +126,13 @@ class Store:
         for stmt in intents_ddl(self.pg).split(";"):
             if stmt.strip():
                 self.db.execute(stmt)
+
+        # Additive migration. Historic I6 rows remain versioned and ungraded.
+        existing = {c[0] for c in self.db.execute("SELECT * FROM mcp_intents LIMIT 0").description}
+        for name, pg_type, sqlite_type in DECISION_COLUMNS:
+            if name not in existing:
+                clause = "IF NOT EXISTS " if self.pg else ""
+                self.db.execute(f"ALTER TABLE mcp_intents ADD COLUMN {clause}{name} {pg_type if self.pg else sqlite_type}")
 
     def q(self, sql: str, args=()):
         return self.db.execute(sql.replace("?", self.ph), args).fetchall()
@@ -347,56 +351,67 @@ def turn_key(turn: list[Call]) -> str:
 async def analyze(sink: str, tenant: str | None = None, server: str | None = None, since: str | None = None,
                   turn_gap_s: float | None = None, concurrency: int = 4, model: str = MODEL, dry_run: bool = False,
                   llm_fn=None) -> dict:
+    from .recognition import explain
+    from .boundaries import infer_boundaries
     store = Store(sink)
     calls = store.calls(tenant, server, since)
-    by_stream = streams(calls)
+    by_stream = {}
+    for c in calls:
+        key = (c.tenant, c.server, c.stream, c.actor, c.session_linked)
+        by_stream.setdefault(key, []).append(c)
     gap = turn_gap_s or fit_turn_gap(list(by_stream.values()))
     done = store.done()
-    catalogs: dict[tuple, list[dict]] = {}
     sem = asyncio.Semaphore(concurrency)
     llm_fn = llm_fn or (lambda p: llm(p, model))
     stats = {"calls": len(calls), "streams": len(by_stream), "turn_gap_s": round(gap, 2), "turns": 0, "analyzed": 0,
-             "skipped": 0, "failed": 0}
+             "skipped": 0, "failed": 0, "unknown": 0, "likely": 0}
 
     async def run_stream(key, stream):
-        ten, srv, sk = key
-        if (ten, srv) not in catalogs:
-            catalogs[(ten, srv)] = store.catalog(ten, srv)
-        tools = catalogs[(ten, srv)]
-        readonly = {t.get("name"): bool((t.get("annotations") or {}).get("readOnlyHint"))
-                    for t in tools if "readOnlyHint" in (t.get("annotations") or {})}
-        sessions = split_turns(stream, IDLE_S)
+        ten, srv, sk, actor, linked = key
+        isolated = not linked and not actor
+        sessions = [[c] for c in stream] if isolated else split_turns(stream, IDLE_S)
         idx = 0
         for sess in sessions:
+            boundaries = infer_boundaries(sess)
+            start = 0
             for turn in split_turns(sess, gap):
+                end = start + len(turn)
+                uncertain = isolated or any(b.uncertain or b.split for b in boundaries[start:end-1])
+                uncertain |= start > 0 and (boundaries[start-1].uncertain or not boundaries[start-1].split)
+                uncertain |= end < len(sess) and (boundaries[end-1].uncertain or not boundaries[end-1].split)
+                start = end
                 idx += 1
                 stats["turns"] += 1
                 k = turn_key(turn)
                 if k in done or dry_run:
                     stats["skipped"] += 1
                     continue
+                tools = store.catalog(ten, srv, turn[0].ts)
+                readonly = {t["name"]: bool(t["annotations"]["readOnlyHint"]) for t in tools
+                            if "readOnlyHint" in (t.get("annotations") or {})}
+                # Avoid sending unrelated events to a model when boundaries disagree.
                 async with sem:
-                    r = await llm_fn(build_prompt(srv, turn, tools))
-                if not r:
+                    r = await explain(turn, tools=tools, propose=None if uncertain else llm_fn,
+                                      grouping_uncertain=uncertain)
+                if r["source"] == "proposal_failed":
                     stats["failed"] += 1
                     continue
                 store.save({"turn_key": k, "tenant": ten, "server_name": srv, "stream_key": sk, "actor_id": turn[0].actor,
                             "turn_index": idx, "ts_start": turn[0].ts, "ts_end": turn[-1].ts_end or turn[-1].ts,
                             "event_ids": [c.event_id for c in turn], "n_calls": len(turn),
                             "n_writes": sum(is_write(c, readonly) for c in turn),
-                            "n_errors": sum(c.is_error for c in turn), "intent": r.get("intent"),
-                            "requirements": r.get("requirements"), "candidates": r.get("candidates"),
-                            "outcome": r.get("outcome"), "p_success": _float(r.get("p_success")),
-                            "evidence": r.get("evidence"), "formula": "I6_goalrec", "model": model,
+                            "n_errors": sum(c.is_error for c in turn), "intent": r["likely_goal"],
+                            "intent_status": r["intent_status"], "reason_code": r["reason_code"],
+                            "supporting_calls": r["supporting_calls"], "possible_requirements": r["possible_requirements"],
+                            "requirements": [], "candidates": r["candidates"],
+                            "outcome": "unknown", "p_success": None,
+                            "evidence": r["reason"], "formula": "intent_v2", "model": model,
                             "turn_gap_s": gap, "created_at": datetime.now(timezone.utc)})
+                stats[r["intent_status"]] += 1
                 stats["analyzed"] += 1
 
-    await asyncio.gather(*(run_stream(k, s) for k, s in by_stream.items()))
-    return stats
-
-
-def _float(v):
     try:
-        return float(v)
-    except (TypeError, ValueError):
-        return None
+        await asyncio.gather(*(run_stream(k, s) for k, s in by_stream.items()))
+        return stats
+    finally:
+        store.db.close()

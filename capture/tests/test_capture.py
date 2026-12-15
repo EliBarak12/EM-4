@@ -151,8 +151,8 @@ def test_analyze_turns_and_idempotent(tmp_path):
     con = sqlite3.connect(db)
     con.executescript(sqlite_ddl())
     t0 = datetime(2026, 12, 1, 9, 0, tzinfo=timezone.utc)
-    # one actor: a burst of 3 calls, agent thinking 5 s, then the user comes back 2 minutes later with 2 more calls
-    offsets = [0, 0.1, 0.2, 5.0, 125.0, 128.0]
+    # one actor: a burst of 3 calls, agent thinking briefly, then the user comes back 2 minutes later with 2 more calls
+    offsets = [0, 0.1, 0.2, 1.0, 125.0, 126.0]
     for i, off in enumerate(offsets):
         ts = t0 + timedelta(seconds=off)
         con.execute("INSERT INTO mcp_events (event_id, tenant, server_name, ts_start, ts_end, mcp_method_name, "
@@ -166,13 +166,14 @@ def test_analyze_turns_and_idempotent(tmp_path):
 
     async def fake_llm(p):
         prompts.append(p)
-        return {"intent": f"turn {len(prompts)}", "requirements": ["x"], "outcome": "success", "p_success": 0.9}
+        return {"plans": [{"goal": "Review", "steps": ["read_file"]},
+                          {"goal": "Summarize", "steps": ["read_file"]}]}
 
     stats = asyncio.run(insight.analyze(f"sqlite:///{db}", llm_fn=fake_llm))
     assert stats["turns"] == 2 and stats["analyzed"] == 2
-    assert "read_file" in prompts[0] and "results not captured" in prompts[0]
-    rows = con.execute("SELECT turn_index, n_calls, n_writes, intent FROM mcp_intents ORDER BY turn_index").fetchall()
-    assert rows == [(1, 4, 0, "turn 1"), (2, 2, 1, "turn 2")]
+    assert "read_file" in prompts[0] and "possible_requirements" in prompts[0]
+    rows = con.execute("SELECT turn_index, n_calls, n_writes, intent, intent_status FROM mcp_intents ORDER BY turn_index").fetchall()
+    assert rows == [(1, 4, 0, None, "unknown"), (2, 2, 1, None, "unknown")]
     again = asyncio.run(insight.analyze(f"sqlite:///{db}", llm_fn=fake_llm))
     assert again["analyzed"] == 0 and again["skipped"] == 2 and len(prompts) == 2
 

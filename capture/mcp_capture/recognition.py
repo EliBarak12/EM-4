@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import asdict
 
+from .decision import decide
 from .boundaries import infer_boundaries, split_by_boundaries
 from .insight import Call, Store, catalog_text, clip, render, turn_key
 
@@ -131,14 +132,14 @@ def _strings(items):
     return [s[:300] for s in items[:16] if isinstance(s, str) and s.strip()]
 
 
-async def explain(calls: list[Call], plans=None, tools=(), propose=None):
+async def explain(calls: list[Call], plans=None, tools=(), propose=None, *, grouping_uncertain=False):
     """Expose observations independently of the optional, unverified goal generator."""
     if not calls or (plans is not None and propose is not None):
         raise ValueError("expected a non-empty turn and at most one plan source")
     if len({(c.tenant, c.server, c.stream, c.actor, c.session_linked) for c in calls}) != 1:
         raise ValueError("cannot infer across unrelated events")
     edges = provenance(calls)
-    out = {"turn_key": turn_key(calls), "server": calls[0].server,
+    out = {"grouping_uncertain": grouping_uncertain, "turn_key": turn_key(calls), "server": calls[0].server,
            "observed": [{"event_id": c.event_id, "tool": c.tool,
                          "status": "error" if c.is_error else "returned" if c.ts_end else "unanswered",
                          "capture_level": c.capture_level, "truncated": c.truncated, "redactions": c.redactions,
@@ -147,7 +148,7 @@ async def explain(calls: list[Call], plans=None, tools=(), propose=None):
            "possible_reuse": edges, "user_authorization": "unknown", "task_completion": "unknown",
            "possible_requirements": [], "unknowns": [], "source": "observations",
            "candidates": [], "history": [], "likely_goal": None}
-    if propose:
+    if propose and not grouping_uncertain:
         prompt = (INSTRUCTION + "\nCatalog\n" + clip(catalog_text(tools), 12000)
                   + "\nPrior result matches\n" + clip(edges, 6000) + "\nEvents\n" + render(calls, 40000))
         data = await propose(prompt)
@@ -158,7 +159,7 @@ async def explain(calls: list[Call], plans=None, tools=(), propose=None):
                 raise ValueError("expected alternatives")
         except ValueError:
             out["source"] = "proposal_failed"
-            return out
+            return decide(out, calls)
         out["source"] = "model_hypotheses"
         out["unknowns"] = _strings(data.get("unknowns"))
         items = data.get("possible_requirements")
@@ -171,15 +172,11 @@ async def explain(calls: list[Call], plans=None, tools=(), propose=None):
         plans = validate_plans(plans)
         out["source"] = "fixed_plans"
     else:
-        return out
+        return decide(out, calls)
     out["candidates"] = plans
     out["history"] = rank(calls, plans)
     out["weight_type"] = "uncalibrated_model_weight"
-    # Require the leader to survive a more exploratory alternative policy.
-    top = out["history"][-1]["leading_goal"]
-    if top and top == rank(calls, plans, .45)[-1]["leading_goal"]:
-        out["likely_goal"] = top
-    return out
+    return decide(out, calls, rank(calls, plans, .45)[-1]["leading_goal"])
 
 
 async def reports(sink, tenant=None, server=None, since=None, profiles=None, propose=None):
@@ -197,16 +194,14 @@ async def reports(sink, tenant=None, server=None, since=None, profiles=None, pro
                 first = turn[0]
                 tools = store.catalog(first.tenant, first.server, first.ts) if propose else []
                 profile = profiles.get(first.server) if profiles else None
-                row = await explain(turn, profile, tools, propose)
+                grouping = "session" if first.session_linked else "actor" if first.actor else "unlinked"
+                adjacent = bs[max(0, start - 1):start + len(turn)]
+                uncertain = grouping == "unlinked" or any(b.uncertain for b in adjacent)
+                row = await explain(turn, profile, tools, propose, grouping_uncertain=uncertain)
                 row["tenant"] = first.tenant
                 row["boundaries_before_calls"] = [None if i == 0 else asdict(bs[i-1])
                                                    for i in range(start, start + len(turn))]
-                row["grouping"] = ("session" if first.session_linked else
-                                   "actor" if first.actor else "unlinked")
-                adjacent = bs[max(0, start - 1):start + len(turn)]
-                row["grouping_uncertain"] = row["grouping"] == "unlinked" or any(b.uncertain for b in adjacent)
-                if row["grouping_uncertain"]:
-                    row["likely_goal"] = None
+                row["grouping"] = grouping
                 start += len(turn)
                 yield row
     finally:
