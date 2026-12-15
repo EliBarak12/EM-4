@@ -1,0 +1,8 @@
+{
+ "q1":"Now do the same without the 300 employee minimum.",
+ "q5":"Now show all posted invoices regardless of partner.",
+ "q11":"Same sensor. This time get up to three readings from 09:00 to 09:15 UTC the same day and show the minimum.",
+ "q16":"Translate that answer to Hebrew, no need to look it up again.",
+ "q18":"Now evaluate the failed payments alert and tell me the number of rows.",
+ "q22":"Same contact but only closed tickets this time."
+}

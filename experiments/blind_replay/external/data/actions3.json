@@ -1,0 +1,36 @@
+{
+  "q11": [
+    "water",
+    [
+      [
+        "get_stream_metadata",
+        {
+          "namespace_id": "AWA-Production",
+          "stream_id": "FIT-101.PV"
+        }
+      ],
+      [
+        "get_values",
+        {
+          "namespace_id": "AWA-Production",
+          "stream_id": "FIT-101.PV",
+          "start": "2026-12-14T08:00:00Z",
+          "end": "2026-12-14T08:30:00Z",
+          "count": 6
+        }
+      ]
+    ]
+  ],
+  "q12": [
+    "water",
+    [
+      [
+        "get_stream_metadata",
+        {
+          "namespace_id": "AWA-Production",
+          "stream_id": "FIT-101.PV"
+        }
+      ]
+    ]
+  ]
+}

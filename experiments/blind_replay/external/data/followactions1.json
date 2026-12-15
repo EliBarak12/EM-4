@@ -1,0 +1,65 @@
+{
+  "q1": [
+    "crm",
+    [
+      [
+        "search_companies",
+        {
+          "country": "USA",
+          "industry": "Software",
+          "limit": 100
+        }
+      ]
+    ]
+  ],
+  "q5": [
+    "erp",
+    [
+      [
+        "list_invoices",
+        {
+          "state": "posted",
+          "limit": 200
+        }
+      ]
+    ]
+  ],
+  "q11": [
+    "water",
+    [
+      [
+        "get_values",
+        {
+          "namespace_id": "AWA-Production",
+          "stream_id": "FIT-101.PV",
+          "start": "2026-12-14T09:00:00Z",
+          "end": "2026-12-14T09:15:00Z",
+          "count": 3
+        }
+      ]
+    ]
+  ],
+  "q18": [
+    "metabase",
+    [
+      [
+        "get_alert_result",
+        {
+          "alert_id": 2
+        }
+      ]
+    ]
+  ],
+  "q22": [
+    "intercom",
+    [
+      [
+        "list_tickets",
+        {
+          "contact_email": "dana@example.test",
+          "open": false
+        }
+      ]
+    ]
+  ]
+}

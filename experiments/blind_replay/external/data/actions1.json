@@ -1,0 +1,273 @@
+{
+  "q1": [
+    "crm",
+    [
+      [
+        "search_companies",
+        {
+          "country": "USA",
+          "industry": "Software",
+          "min_employees": 300,
+          "limit": 100
+        }
+      ]
+    ]
+  ],
+  "q2": [
+    "crm",
+    [
+      [
+        "top_companies",
+        {
+          "by": "deals",
+          "limit": 3
+        }
+      ]
+    ]
+  ],
+  "q3": [
+    "crm",
+    [
+      [
+        "find_contacts",
+        {
+          "query": "Procurement",
+          "limit": 100
+        }
+      ]
+    ]
+  ],
+  "q4": [
+    "crm",
+    [
+      [
+        "deal_summary",
+        {}
+      ]
+    ]
+  ],
+  "q5": [
+    "erp",
+    [
+      [
+        "list_invoices",
+        {
+          "partner_id": 2,
+          "state": "posted",
+          "limit": 200
+        }
+      ]
+    ]
+  ],
+  "q6": [
+    "erp",
+    [
+      [
+        "search_products",
+        {
+          "query": "Premium Widget"
+        }
+      ]
+    ]
+  ],
+  "q7": [
+    "erp",
+    [
+      [
+        "get_partner",
+        {
+          "partner_id": 1
+        }
+      ]
+    ]
+  ],
+  "q8": [
+    "erp",
+    [
+      [
+        "get_partner",
+        {
+          "partner_id": 1
+        }
+      ]
+    ]
+  ],
+  "q9": [
+    "water",
+    [
+      [
+        "list_namespaces",
+        {}
+      ]
+    ]
+  ],
+  "q10": [
+    "water",
+    [
+      [
+        "list_namespaces",
+        {}
+      ]
+    ]
+  ],
+  "q11": [
+    "water",
+    [
+      [
+        "list_namespaces",
+        {}
+      ]
+    ]
+  ],
+  "q12": [
+    "water",
+    [
+      [
+        "list_namespaces",
+        {}
+      ]
+    ]
+  ],
+  "q13": [
+    "sentry",
+    [
+      [
+        "get_sentry_issue",
+        {
+          "issue_id_or_url": "7041"
+        }
+      ]
+    ]
+  ],
+  "q14": [
+    "sentry",
+    [
+      [
+        "get_sentry_issue",
+        {
+          "issue_id_or_url": "7041"
+        }
+      ]
+    ]
+  ],
+  "q15": [
+    "sentry",
+    [
+      [
+        "get_sentry_issue",
+        {
+          "issue_id_or_url": "7041"
+        }
+      ],
+      [
+        "get_sentry_issue",
+        {
+          "issue_id_or_url": "7043"
+        }
+      ]
+    ]
+  ],
+  "q16": [
+    "sentry",
+    [
+      [
+        "get_sentry_issue",
+        {
+          "issue_id_or_url": "7042"
+        }
+      ]
+    ]
+  ],
+  "q17": [
+    "metabase",
+    [
+      [
+        "list_cards",
+        {}
+      ]
+    ]
+  ],
+  "q18": [
+    "metabase",
+    [
+      [
+        "list_alerts",
+        {
+          "enabled": true,
+          "archived": false
+        }
+      ]
+    ]
+  ],
+  "q19": [
+    "metabase",
+    [
+      [
+        "get_alert_result",
+        {
+          "alert_id": 3
+        }
+      ]
+    ]
+  ],
+  "q20": [
+    "metabase",
+    [
+      [
+        "list_cards",
+        {}
+      ]
+    ]
+  ],
+  "q21": [
+    "intercom",
+    [
+      [
+        "create_ticket",
+        {
+          "title": "Refund delayed",
+          "description": "Still waiting for refund on order R42",
+          "contact_email": "nia@example.test"
+        }
+      ]
+    ]
+  ],
+  "q22": [
+    "intercom",
+    [
+      [
+        "list_tickets",
+        {
+          "contact_email": "dana@example.test",
+          "open": true
+        }
+      ]
+    ]
+  ],
+  "q23": [
+    "intercom",
+    [
+      [
+        "create_ticket",
+        {
+          "title": "Android app crashes at checkout after latest update",
+          "description": "The Android app crashes during checkout after the latest update.",
+          "contact_email": "ben@example.test",
+          "company_id": "84"
+        }
+      ]
+    ]
+  ],
+  "q24": [
+    "intercom",
+    [
+      [
+        "list_tickets",
+        {
+          "contact_email": "sam@example.test",
+          "open": true
+        }
+      ]
+    ]
+  ]
+}

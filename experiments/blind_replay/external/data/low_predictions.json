@@ -1,0 +1,344 @@
+{
+  "039eec103684": {
+    "requests": [
+      {
+        "prompt": "Which streams in AWA-Production match “flow”?",
+        "calls": [
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The namespace may have been selected during discovery. The desired stream details are unclear."
+    ]
+  },
+  "04e2b65e9c6b": {
+    "requests": [
+      {
+        "prompt": "Find the open Intercom tickets for [EMAIL:fea2955d80] and mark the relevant one, ticket 23016, as resolved.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The address is redacted. The ticket ID may have come from the search. The selection criterion, any separate listing request and authorization to resolve it are unknown."
+    ]
+  },
+  "07120b9afe52": {
+    "requests": [
+      {
+        "prompt": "Look up “Premium Widget” in the product catalog.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The search covers names and SKUs. Which product details were wanted is unclear."
+    ]
+  },
+  "1d0c4a43ddd9": {
+    "requests": [
+      {
+        "prompt": "Find the influent flow stream in AWA-Production and get its metadata for FIT-101.PV.",
+        "calls": [
+          2,
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The namespace and stream ID may have been discovered. Specific metadata fields of interest are unknown."
+    ]
+  },
+  "2e5e3c5f3e24": {
+    "requests": [
+      {
+        "prompt": "Look into Sentry issue 7041.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The desired details or depth of analysis are unknown."
+    ]
+  },
+  "30d3fe298c26": {
+    "requests": [
+      {
+        "prompt": "Look up the ERP record for partner 1.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The particular partner details wanted are unknown."
+    ]
+  },
+  "40bef4f2b8bc": {
+    "requests": [
+      {
+        "prompt": "Find the relevant enabled, unarchived Metabase alert and check the current result for alert 2.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The list may have been used only to locate the alert. Its name, the reason for selecting it and any specific metric or follow-up action are unknown."
+    ]
+  },
+  "464bfa5772e5": {
+    "requests": [
+      {
+        "prompt": "Open an Intercom ticket for [EMAIL:5e8187956a] about a delayed refund. The customer is still waiting for the refund on order R42.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The contact address is redacted. The exact wording requested and authorization to submit are unknown."
+    ]
+  },
+  "557d18398557": {
+    "requests": [
+      {
+        "prompt": "Which three companies rank highest by the total value of all their deals?",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The desired supporting details for each company are unknown."
+    ]
+  },
+  "7478adec4b84": {
+    "requests": [
+      {
+        "prompt": "Look into Sentry issue 7042.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The desired details or depth of analysis are unknown."
+    ]
+  },
+  "8b37881f3afe": {
+    "requests": [
+      {
+        "prompt": "Which Intercom tickets are open for [EMAIL:04d7cf2cd9]?",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      },
+      {
+        "prompt": "Which tickets are closed for the same contact?",
+        "calls": [
+          2
+        ],
+        "boundary": "uncertain"
+      }
+    ],
+    "unknown": [
+      "The address is redacted. The two searches could be parts of one request for a breakdown by status, a follow-up, or a fallback after an empty result. Counts versus ticket details are unclear."
+    ]
+  },
+  "8c8928a9fb8b": {
+    "requests": [
+      {
+        "prompt": "Get six readings for FIT-101.PV in AWA-Production from 08:00 to 08:30 UTC on December 14, 2026.",
+        "calls": [
+          4
+        ],
+        "boundary": "first"
+      },
+      {
+        "prompt": "Get three readings from the same stream on December 14, 2026, from 09:00 to 09:15 UTC.",
+        "calls": [
+          5
+        ],
+        "boundary": "uncertain"
+      }
+    ],
+    "unknown": [
+      "The two windows may have been requested together. A comparison or calculation is possible but unspecified. The sample counts are retrieval limits and could reflect a sampling choice. The metadata check may have been preparatory."
+    ]
+  },
+  "95c32cf32b92": {
+    "requests": [
+      {
+        "prompt": "Create an Intercom ticket for [EMAIL:d4bcb9ec5d], associated with company 84, reporting that the Android app crashes during checkout after the latest update.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The contact address is redacted. The exact wording requested and authorization to submit are unknown."
+    ]
+  },
+  "a252503cf802": {
+    "requests": [
+      {
+        "prompt": "Find the posted invoices for partner 2.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      },
+      {
+        "prompt": "Check the posted invoices across all partners.",
+        "calls": [
+          2
+        ],
+        "boundary": "uncertain"
+      }
+    ],
+    "unknown": [
+      "The broader lookup could be a follow-up, a comparison baseline or a check on the first result. No particular aggregation or calculation is visible. The 200-row cap is the tool maximum."
+    ]
+  },
+  "a6893fe7990a": {
+    "requests": [
+      {
+        "prompt": "Which namespaces are available in the AVEVA Connect tenant?",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "This sole listing could also be discovery for an unobserved goal. No specific namespace or requested fields are evident."
+    ]
+  },
+  "adbe62bd0bd2": {
+    "requests": [
+      {
+        "prompt": "Summarize the full deal pipeline, with deal counts and dollar totals by stage and overall.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The breakdown and totals come together by default. The exact figures of interest are unknown."
+    ]
+  },
+  "af692766ea28": {
+    "requests": [
+      {
+        "prompt": "Look into Sentry issue 7041.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      },
+      {
+        "prompt": "Look into Sentry issue 7043 as well.",
+        "calls": [
+          2
+        ],
+        "boundary": "uncertain"
+      }
+    ],
+    "unknown": [
+      "Both issues may have been part of a single request. Whether to compare them, assess a connection or examine specific details is unclear."
+    ]
+  },
+  "c66b9d48315f": {
+    "requests": [
+      {
+        "prompt": "Check the current result of Metabase alert 3. What matches its condition now?",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The alert name, specific metric of interest and any intended action based on the result are unknown."
+    ]
+  },
+  "cf3fe983e53d": {
+    "requests": [
+      {
+        "prompt": "Run the Metabase saved question identified as card 2 and get its results.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The card list may have been used to identify a question by name. Its subject and any requested interpretation of the results are unknown."
+    ]
+  },
+  "d3811890d5c7": {
+    "requests": [
+      {
+        "prompt": "Find US software companies in the CRM, looking in particular for those with at least 300 employees.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The second search kept the US and Software filters but dropped the employee minimum. It may have been a check, a retry, or a separate request for companies of any size. Whether 300 was a firm cutoff and whether the 100-row cap mattered are unclear."
+    ]
+  },
+  "dd2e3fd3f691": {
+    "requests": [
+      {
+        "prompt": "Run the Metabase saved question identified as card 1 and get its results.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The card list may have been used to identify a question by name. Its subject and any requested interpretation of the results are unknown."
+    ]
+  },
+  "fb88fdc595c9": {
+    "requests": [
+      {
+        "prompt": "Find CRM contacts matching “Procurement”.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The search spans names, titles and email addresses. The intended fields, any restriction to specific roles and whether the 100-result limit was requested are unclear."
+    ]
+  }
+}

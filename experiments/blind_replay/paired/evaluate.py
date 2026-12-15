@@ -14,25 +14,28 @@ DATA = HERE / "data"
 ARMS = ("original", "evidence")
 
 
-def read(k):
-    return json.loads((DATA / (k + ".json")).read_text(encoding="utf-8"))
+def read(k, data=DATA):
+    return json.loads((data / (k + ".json")).read_text(encoding="utf-8"))
 
 
-def actions(prefix):
-    files = sorted(DATA.glob(prefix + "[0-9]*.json"), key=lambda p:int(p.stem[len(prefix):]))
+def actions(prefix, data=DATA):
+    files = sorted(data.glob(prefix + "[0-9]*.json"), key=lambda p:int(p.stem[len(prefix):]))
     out = defaultdict(list)
     for p in files:
-        for key, (_, batch) in read(p.stem).items():
+        for key, (_, batch) in read(p.stem, data).items():
             out[key].extend(batch)
     return out
 
 
-def evaluate():
-    packet, mapping, mask, grades, criteria, support = map(read, (
+def evaluate(data=DATA):
+    def load(k):
+        return read(k,data)
+
+    packet, mapping, mask, grades, criteria, support = map(load, (
         "packet", "private_map", "mask", "grades", "criteria", "support"))
-    questions, follow, answers, replies = map(read, ("questions","follow","answers","follow_answers"))
-    initial, later = actions("actions"), actions("followactions")
-    preds = [read(name) for name in ARMS]
+    questions, follow, answers, replies = map(load, ("questions","follow","answers","follow_answers"))
+    initial, later = actions("actions",data), actions("followactions",data)
+    preds = [load(name) for name in ARMS]
     assert set(questions) == set(answers) == set(mapping) == set(grades) == set(support) == set(criteria)
     assert set(replies) == set(follow) <= set(questions)
     assert set(preds[0]) == set(preds[1]) == set(mask) == set(mapping.values()) == set(packet["traces"])

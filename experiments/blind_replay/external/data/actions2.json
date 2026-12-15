@@ -1,0 +1,72 @@
+{
+  "q10": [
+    "water",
+    [
+      [
+        "list_streams",
+        {
+          "namespace_id": "AWA-Production",
+          "query": "flow"
+        }
+      ]
+    ]
+  ],
+  "q11": [
+    "water",
+    [
+      [
+        "list_streams",
+        {
+          "namespace_id": "AWA-Production",
+          "query": "FIT-101.PV"
+        }
+      ]
+    ]
+  ],
+  "q12": [
+    "water",
+    [
+      [
+        "list_streams",
+        {
+          "namespace_id": "AWA-Production",
+          "query": "influent flow"
+        }
+      ]
+    ]
+  ],
+  "q17": [
+    "metabase",
+    [
+      [
+        "run_card",
+        {
+          "card_id": 2
+        }
+      ]
+    ]
+  ],
+  "q20": [
+    "metabase",
+    [
+      [
+        "run_card",
+        {
+          "card_id": 1
+        }
+      ]
+    ]
+  ],
+  "q24": [
+    "intercom",
+    [
+      [
+        "update_ticket",
+        {
+          "ticket_id": "23016",
+          "state_category": "resolved"
+        }
+      ]
+    ]
+  ]
+}

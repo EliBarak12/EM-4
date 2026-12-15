@@ -67,3 +67,5 @@ For a new study, provide only the catalog, prompts and access to the batch runne
 ## Paired follow-up
 
 See [the fresh paired comparison](paired/README.md) for the original and experimental evidence prompts on 23 new messages. The default remains unchanged. The experimental CLI accepts saved outputs for an offline review.
+
+[External transfer study](external/README.md) covers six external endpoints, a level 1 sensitivity run and a capture fidelity check.

@@ -1,0 +1,1670 @@
+{
+  "catalogs": {
+    "crm": [
+      {
+        "name": "search_companies",
+        "description": "Search companies with optional filters.\n\n    Args:\n        industry: Case-insensitive exact industry match, e.g. \"Software\".\n        country: Case-insensitive exact country match, e.g. \"USA\".\n        min_employees: Only return companies with at least this many employees.\n        limit: Maximum number of companies to return (default 10).\n    ",
+        "inputSchema": {
+          "properties": {
+            "industry": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Industry"
+            },
+            "country": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Country"
+            },
+            "min_employees": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Min Employees"
+            },
+            "limit": {
+              "default": 10,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          "title": "search_companiesArguments",
+          "type": "object"
+        },
+        "annotations": null
+      },
+      {
+        "name": "get_company",
+        "description": "Get the full record for one company: profile, contacts, and deals.\n\n    Args:\n        name: Company name. Matched case-insensitively; partial names work if\n            they uniquely identify a company (e.g. \"Vanta\" -> \"Vanta Security\").\n    ",
+        "inputSchema": {
+          "properties": {
+            "name": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "title": "get_companyArguments",
+          "type": "object"
+        },
+        "annotations": null
+      },
+      {
+        "name": "find_contacts",
+        "description": "Find contacts by a free-text query against name, title, or email.\n\n    Args:\n        query: Substring to match (case-insensitive) against contact name,\n            job title, or email — e.g. \"CEO\", \"procurement\", \"kim\".\n        limit: Maximum number of contacts to return (default 20).\n    ",
+        "inputSchema": {
+          "properties": {
+            "query": {
+              "title": "Query",
+              "type": "string"
+            },
+            "limit": {
+              "default": 20,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "title": "find_contactsArguments",
+          "type": "object"
+        },
+        "annotations": null
+      },
+      {
+        "name": "deal_summary",
+        "description": "Summarize the deal pipeline: counts and dollar totals.\n\n    Args:\n        stage: Optional pipeline stage to filter by. One of: prospecting,\n            qualified, proposal, negotiation, closed_won, closed_lost. If\n            omitted, returns a breakdown across all stages plus a grand total.\n    ",
+        "inputSchema": {
+          "properties": {
+            "stage": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Stage"
+            }
+          },
+          "title": "deal_summaryArguments",
+          "type": "object"
+        },
+        "annotations": null
+      },
+      {
+        "name": "top_companies",
+        "description": "Rank companies by a numeric metric.\n\n    Args:\n        by: Metric to rank by: \"revenue\" (annual revenue), \"employees\", or\n            \"deals\" (total value of all deals for the company). Default\n            \"revenue\".\n        limit: Number of companies to return (default 5).\n    ",
+        "inputSchema": {
+          "properties": {
+            "by": {
+              "default": "revenue",
+              "title": "By",
+              "type": "string"
+            },
+            "limit": {
+              "default": 5,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          "title": "top_companiesArguments",
+          "type": "object"
+        },
+        "annotations": null
+      }
+    ],
+    "water": [
+      {
+        "name": "list_namespaces",
+        "description": "\n    List all namespaces in the AVEVA Connect tenant.\n\n    Namespaces partition data within a tenant — typically one per site or\n    operational area. Each namespace is an independent time-series store.\n    Use the returned Id to scope all subsequent calls.\n\n    Returns a list of namespace objects. Key fields:\n      Id     — pass this as namespace_id in list_streams and get_values\n      Name   — human-readable label\n      Region — cloud region where the data lives\n      State  — Active or Inactive\n    ",
+        "inputSchema": {
+          "properties": {},
+          "title": "list_namespacesArguments",
+          "type": "object"
+        },
+        "annotations": null
+      },
+      {
+        "name": "list_streams",
+        "description": "\n    List streams in a namespace, with an optional search filter.\n\n    A stream is a time-ordered sequence of values for a single measurement —\n    the SDS equivalent of a PI tag or historian point. Each stream has a\n    TypeId that determines its value field types.\n\n    Args:\n      namespace_id  Namespace Id from list_namespaces\n      query         Case-insensitive filter matched against Id, Name,\n                    Description, and Tags. Leave empty to return all streams.\n\n    Returns a list of stream objects. Key fields:\n      Id          — pass this as stream_id in get_stream_metadata and get_values\n      Name        — human-readable label\n      TypeId      — SDS type (e.g. PI-Float32, PI-Boolean)\n      Description — engineering context including units and limits\n    ",
+        "inputSchema": {
+          "properties": {
+            "namespace_id": {
+              "title": "Namespace Id",
+              "type": "string"
+            },
+            "query": {
+              "default": "",
+              "title": "Query",
+              "type": "string"
+            }
+          },
+          "required": [
+            "namespace_id"
+          ],
+          "title": "list_streamsArguments",
+          "type": "object"
+        },
+        "annotations": null
+      },
+      {
+        "name": "get_stream_metadata",
+        "description": "\n    Get the full metadata record for a stream.\n\n    Use this before querying values to understand what a stream represents:\n    its engineering units, normal operating range, and any limits noted in\n    the description.\n\n    Args:\n      namespace_id  Namespace Id from list_namespaces\n      stream_id     Stream Id from list_streams\n\n    Returns a stream object. Key fields:\n      Id                  — stream identifier\n      Name                — human-readable label\n      TypeId              — SDS type (determines value field names and types)\n      Description         — engineering context, units, limits\n      InterpolationMode   — how values between stored points are interpreted:\n                            Continuous = linear interpolation\n                            StepwiseContinuousLeading = holds last value (discrete signals)\n    ",
+        "inputSchema": {
+          "properties": {
+            "namespace_id": {
+              "title": "Namespace Id",
+              "type": "string"
+            },
+            "stream_id": {
+              "title": "Stream Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "namespace_id",
+            "stream_id"
+          ],
+          "title": "get_stream_metadataArguments",
+          "type": "object"
+        },
+        "annotations": null
+      },
+      {
+        "name": "get_values",
+        "description": "\n    Query process values from a stream over a time range.\n\n    Returns up to `count` values in ascending time order. For long ranges,\n    values are evenly sampled across the window — suitable for trend analysis\n    and anomaly detection. For a fine-grained look at a short event, use a\n    narrow time window with a higher count.\n\n    Args:\n      namespace_id  Namespace Id from list_namespaces\n      stream_id     Stream Id from list_streams\n      start         Range start, ISO 8601 UTC — e.g. 2026-05-29T00:00:00Z\n      end           Range end,   ISO 8601 UTC — e.g. 2026-05-29T06:00:00Z\n      count         Maximum values to return (default 100, max 1000)\n\n    Returns a list of value objects.\n    Numeric streams:  {\"Timestamp\": \"2026-05-29T00:00:00Z\", \"Value\": 2450.3}\n    Boolean streams:  {\"Timestamp\": \"2026-05-29T00:00:00Z\", \"Value\": true}\n    ",
+        "inputSchema": {
+          "properties": {
+            "namespace_id": {
+              "title": "Namespace Id",
+              "type": "string"
+            },
+            "stream_id": {
+              "title": "Stream Id",
+              "type": "string"
+            },
+            "start": {
+              "title": "Start",
+              "type": "string"
+            },
+            "end": {
+              "title": "End",
+              "type": "string"
+            },
+            "count": {
+              "default": 100,
+              "title": "Count",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "namespace_id",
+            "stream_id",
+            "start",
+            "end"
+          ],
+          "title": "get_valuesArguments",
+          "type": "object"
+        },
+        "annotations": null
+      }
+    ],
+    "sentry": [
+      {
+        "name": "get_sentry_issue",
+        "description": "Retrieve and analyze a Sentry issue by ID or URL. Use this tool when you need to:\n                - Investigate production errors and crashes\n                - Access detailed stacktraces from Sentry\n                - Analyze error patterns and frequencies\n                - Get information about when issues first/last occurred\n                - Review error counts and status",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "issue_id_or_url": {
+              "type": "string",
+              "description": "Sentry issue ID or URL to analyze"
+            }
+          },
+          "required": [
+            "issue_id_or_url"
+          ]
+        },
+        "annotations": null
+      }
+    ],
+    "metabase": [
+      {
+        "name": "list_alerts",
+        "description": "List Metabase alerts (with their associated card metadata). Mirrors GET /api/alert.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Filter by enabled state."
+            },
+            "archived": {
+              "type": "boolean",
+              "description": "Filter by archived state."
+            }
+          }
+        },
+        "annotations": null
+      },
+      {
+        "name": "get_alert",
+        "description": "Fetch a Metabase alert by ID with its associated card metadata. Mirrors GET /api/alert/{id}.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "alert_id": {
+              "type": "number",
+              "description": "Metabase alert ID."
+            }
+          },
+          "required": [
+            "alert_id"
+          ]
+        },
+        "annotations": null
+      },
+      {
+        "name": "get_alert_result",
+        "description": "Evaluate a Metabase alert now and return the rows matching its condition. Use this to pull the current value of an alerted metric into a workflow and branch on the result.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "alert_id": {
+              "type": "number",
+              "description": "Metabase alert ID."
+            }
+          },
+          "required": [
+            "alert_id"
+          ]
+        },
+        "annotations": null
+      },
+      {
+        "name": "list_cards",
+        "description": "List Metabase saved questions (cards). Mirrors GET /api/card.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {}
+        },
+        "annotations": null
+      },
+      {
+        "name": "run_card",
+        "description": "Execute a Metabase card and return its result rows + column metadata. Mirrors POST /api/card/{id}/query.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "card_id": {
+              "type": "number",
+              "description": "Metabase card ID."
+            }
+          },
+          "required": [
+            "card_id"
+          ]
+        },
+        "annotations": null
+      }
+    ],
+    "intercom": [
+      {
+        "name": "create_ticket",
+        "description": "Create a new ticket in Intercom. Mirrors the response shape of POST https://api.intercom.io/tickets.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "description": "Ticket title (maps to ticket_attributes._default_title_)."
+            },
+            "description": {
+              "type": "string",
+              "description": "Ticket description (maps to ticket_attributes._default_description_)."
+            },
+            "contact_email": {
+              "type": "string",
+              "description": "Email of the contact the ticket is created for."
+            },
+            "ticket_type_id": {
+              "type": "string",
+              "description": "Intercom ticket type ID. Defaults to \"1\"."
+            },
+            "company_id": {
+              "type": "string",
+              "description": "Associated Intercom company ID (optional)."
+            }
+          },
+          "required": [
+            "title",
+            "description",
+            "contact_email"
+          ]
+        },
+        "annotations": null
+      },
+      {
+        "name": "get_ticket",
+        "description": "Fetch a ticket by its ID. Mirrors GET https://api.intercom.io/tickets/{id}.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "ticket_id": {
+              "type": "string",
+              "description": "Intercom ticket ID (the \"id\" field returned by create_ticket)."
+            }
+          },
+          "required": [
+            "ticket_id"
+          ]
+        },
+        "annotations": null
+      },
+      {
+        "name": "list_tickets",
+        "description": "List tickets, optionally filtered by contact email or open state. Mirrors GET https://api.intercom.io/tickets.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "contact_email": {
+              "type": "string",
+              "description": "Filter to tickets created for this contact email."
+            },
+            "open": {
+              "type": "boolean",
+              "description": "Filter by open (true) or closed (false) tickets."
+            },
+            "limit": {
+              "type": "number",
+              "description": "Maximum number of tickets to return. Defaults to 50."
+            }
+          }
+        },
+        "annotations": null
+      },
+      {
+        "name": "update_ticket",
+        "description": "Update fields on an existing ticket. Mirrors PUT https://api.intercom.io/tickets/{id}. Setting state_category to \"resolved\" also closes the ticket (open=false).",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "ticket_id": {
+              "type": "string",
+              "description": "Intercom ticket ID to update."
+            },
+            "state_category": {
+              "type": "string",
+              "enum": [
+                "submitted",
+                "in_progress",
+                "waiting_on_customer",
+                "resolved"
+              ],
+              "description": "New ticket state category."
+            },
+            "admin_assignee_id": {
+              "type": "string",
+              "description": "ID of the admin to assign the ticket to."
+            },
+            "title": {
+              "type": "string",
+              "description": "New ticket title."
+            },
+            "description": {
+              "type": "string",
+              "description": "New ticket description."
+            }
+          },
+          "required": [
+            "ticket_id"
+          ]
+        },
+        "annotations": null
+      }
+    ],
+    "erp": [
+      {
+        "name": "list_invoices",
+        "description": "List invoices, optionally filtered by partner id and/or state.\n\n        Args:\n            partner_id: Restrict to invoices for this partner.\n            state: One of ``draft``, ``posted`` or ``paid``.\n            limit: Maximum number of invoices to return (1-200).\n        ",
+        "inputSchema": {
+          "properties": {
+            "partner_id": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Partner Id"
+            },
+            "state": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "State"
+            },
+            "limit": {
+              "default": 50,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          "title": "list_invoicesArguments",
+          "type": "object"
+        },
+        "annotations": null
+      },
+      {
+        "name": "get_partner",
+        "description": "Fetch a single partner (customer or vendor) by id.\n\n        Args:\n            partner_id: The numeric partner identifier.\n        ",
+        "inputSchema": {
+          "properties": {
+            "partner_id": {
+              "title": "Partner Id",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "partner_id"
+          ],
+          "title": "get_partnerArguments",
+          "type": "object"
+        },
+        "annotations": null
+      },
+      {
+        "name": "search_products",
+        "description": "Search products by name/SKU and/or category.\n\n        Args:\n            query: Case-insensitive substring matched against name and SKU.\n            category: Exact (case-insensitive) category filter.\n            limit: Maximum number of products to return (1-200).\n        ",
+        "inputSchema": {
+          "properties": {
+            "query": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Query"
+            },
+            "category": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Category"
+            },
+            "limit": {
+              "default": 50,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          "title": "search_productsArguments",
+          "type": "object"
+        },
+        "annotations": null
+      }
+    ]
+  },
+  "traces": {
+    "010dc74d2353": {
+      "server": "erp",
+      "calls": [
+        {
+          "tool": "get_partner",
+          "error": false,
+          "arguments": {
+            "partner_id": 1
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"id\": 1,\n  \"name\": \"Acme Industries\",\n  \"email\": \"[EMAIL:5726c615c2]\",\n  \"phone\": \"[PHONE:d92add476f]\",\n  \"is_company\": true,\n  \"country\": \"US\"\n}"
+              }
+            ],
+            "structuredContent": {
+              "id": 1,
+              "name": "Acme Industries",
+              "email": "[EMAIL:5726c615c2]",
+              "phone": "[PHONE:d92add476f]",
+              "is_company": true,
+              "country": "US"
+            },
+            "isError": false
+          }
+        }
+      ]
+    },
+    "0f0e7528af29": {
+      "server": "intercom",
+      "calls": [
+        {
+          "tool": "create_ticket",
+          "error": false,
+          "arguments": {
+            "title": "Refund delayed",
+            "description": "Still waiting for refund on order R42",
+            "contact_email": "nia@example.test"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"type\": \"ticket\",\n  \"id\": \"80991\",\n  \"ticket_id\": \"7929\",\n  \"ticket_attributes\": {\n    \"_default_title_\": \"Refund delayed\",\n    \"_default_description_\": \"Still waiting for refund on order R42\"\n  },\n  \"ticket_state\": {\n    \"type\": \"ticket_state\",\n    \"id\": \"1\",\n    \"category\": \"submitted\"\n  },\n  \"ticket_type\": {\n    \"type\": \"ticket_type\",\n    \"id\": \"1\",\n    \"category\": \"Customer\",\n    \"name\": \"Support ticket\"\n  },\n  \"contacts\": {\n    \"type\": \"contact.list\",\n    \"contacts\": [\n      {\n        \"type\": \"contact\",\n        \"id\": \"d324fc86df7db8d708e82a7c\",\n        \"email\": \"[EMAIL:5e8187956a]\"\n      }\n    ]\n  },\n  \"company\": null,\n  \"admin_assignee_id\": \"0\",\n  \"team_assignee_id\": \"0\",\n  \"created_at\": [PHONE:3d73873325],\n  \"updated_at\": [PHONE:3d73873325],\n  \"open\": true,\n  \"snoozed_until\": null,\n  \"category\": \"Customer\"\n}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "1388596cc70f": {
+      "server": "crm",
+      "calls": [
+        {
+          "tool": "deal_summary",
+          "error": false,
+          "arguments": {},
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"by_stage\": [\n    {\n      \"stage\": \"closed_won\",\n      \"deal_count\": 7,\n      \"total_usd\": 13075000\n    },\n    {\n      \"stage\": \"proposal\",\n      \"deal_count\": 4,\n      \"total_usd\": 2955000\n    },\n    {\n      \"stage\": \"negotiation\",\n      \"deal_count\": 3,\n      \"total_usd\": 1510000\n    },\n    {\n      \"stage\": \"qualified\",\n      \"deal_count\": 3,\n      \"total_usd\": 1270000\n    },\n    {\n      \"stage\": \"closed_lost\",\n      \"deal_count\": 1,\n      \"total_usd\": 540000\n    },\n    {\n      \"stage\": \"prospecting\",\n      \"deal_count\": 1,\n      \"total_usd\": 120000\n    }\n  ],\n  \"total\": {\n    \"deal_count\": 19,\n    \"total_usd\": 19470000\n  }\n}"
+              }
+            ],
+            "structuredContent": {
+              "by_stage": [
+                {
+                  "stage": "closed_won",
+                  "deal_count": 7,
+                  "total_usd": 13075000
+                },
+                {
+                  "stage": "proposal",
+                  "deal_count": 4,
+                  "total_usd": 2955000
+                },
+                {
+                  "stage": "negotiation",
+                  "deal_count": 3,
+                  "total_usd": 1510000
+                },
+                {
+                  "stage": "qualified",
+                  "deal_count": 3,
+                  "total_usd": 1270000
+                },
+                {
+                  "stage": "closed_lost",
+                  "deal_count": 1,
+                  "total_usd": 540000
+                },
+                {
+                  "stage": "prospecting",
+                  "deal_count": 1,
+                  "total_usd": 120000
+                }
+              ],
+              "total": {
+                "deal_count": 19,
+                "total_usd": 19470000
+              }
+            },
+            "isError": false
+          }
+        }
+      ]
+    },
+    "185e45a6fd08": {
+      "server": "erp",
+      "calls": [
+        {
+          "tool": "search_products",
+          "error": false,
+          "arguments": {
+            "query": "Premium Widget"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"count\": 1,\n  \"products\": [\n    {\n      \"id\": 102,\n      \"name\": \"Premium Widget\",\n      \"sku\": \"WID-PRM-002\",\n      \"list_price\": 49.99,\n      \"qty_available\": 128.0,\n      \"category\": \"Widgets\"\n    }\n  ]\n}"
+              }
+            ],
+            "structuredContent": {
+              "count": 1,
+              "products": [
+                {
+                  "id": 102,
+                  "name": "Premium Widget",
+                  "sku": "WID-PRM-002",
+                  "list_price": 49.99,
+                  "qty_available": 128.0,
+                  "category": "Widgets"
+                }
+              ]
+            },
+            "isError": false
+          }
+        }
+      ]
+    },
+    "21d86eabb6ec": {
+      "server": "metabase",
+      "calls": [
+        {
+          "tool": "list_alerts",
+          "error": false,
+          "arguments": {
+            "enabled": true,
+            "archived": false
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[\n  {\n    \"id\": 1,\n    \"name\": \"Daily new signups below threshold\",\n    \"card_id\": 1,\n    \"channels\": [\n      {\n        \"channel_type\": \"email\",\n        \"schedule_type\": \"daily\",\n        \"schedule_hour\": 8,\n        \"recipients\": [\n          {\n            \"email\": \"[EMAIL:a4366ee8dd]\"\n          }\n        ]\n      }\n    ],\n    \"alert_condition\": \"goal\",\n    \"alert_above_goal\": false,\n    \"alert_first_only\": false,\n    \"enabled\": true,\n    \"archived\": false,\n    \"creator\": {\n      \"id\": 1,\n      \"email\": \"[EMAIL:fd1f9caa25]\",\n      \"first_name\": \"Demo\",\n      \"last_name\": \"Admin\",\n      \"common_name\": \"Demo Admin\"\n    },\n    \"created_at\": \"2026-11-14T10:34:57.334Z\",\n    \"updated_at\": \"2026-12-13T10:34:57.335Z\",\n    \"card\": {\n      \"id\": 1,\n      \"name\": \"Daily new signups\",\n      \"display\": \"line\",\n      \"description\": \"Number of new user signups per day over the last 7 days.\",\n      \"database_id\": 1,\n      \"result_metadata\": [\n        {\n          \"name\": \"date\",\n          \"display_name\": \"Date\",\n          \"base_type\": \"type/Date\"\n        },\n        {\n          \"name\": \"signups_count\",\n          \"display_name\": \"Signups\",\n          \"base_type\": \"type/Integer\"\n        }\n      ]\n    }\n  },\n  {\n    \"id\": 2,\n    \"name\": \"Failed payments in last 24h\",\n    \"card_id\": 2,\n    \"channels\": [\n      {\n        \"channel_type\": \"email\",\n        \"schedule_type\": \"hourly\",\n        \"recipients\": [\n          {\n            \"email\": \"[EMAIL:9e227fe317]\"\n          }\n        ]\n      }\n    ],\n    \"alert_condition\": \"rows\",\n    \"alert_above_goal\": null,\n    \"alert_first_only\": false,\n    \"enabled\": true,\n    \"archived\": false,\n    \"creator\": {\n      \"id\": 1,\n      \"email\": \"[EMAIL:fd1f9caa25]\",\n      \"first_name\": \"Demo\",\n      \"last_name\": \"Admin\",\n      \"common_name\": \"Demo Admin\"\n    },\n    \"created_at\": \"2026-10-15T09:34:57.335Z\",\n    \"updated_at\": \"2026-12-13T10:34:57.335Z\",\n    \"card\": {\n      \"id\": 2,\n      \"name\": \"Failed payments in last 24h\",\n      \"display\": \"table\",\n      \"description\": \"Stripe payments that failed in the last 24 hours.\",\n      \"database_id\": 1,\n      \"result_metadata\": [\n        {\n          \"name\": \"order_id\",\n          \"display_name\": \"Order ID\",\n          \"base_type\": \"type/Text\"\n        },\n        {\n          \"name\": \"customer_email\",\n          \"display_name\": \"Customer email\",\n          \"base_type\": \"type/Text\"\n        },\n        {\n          \"name\": \"amount\",\n          \"display_name\": \"Amount (EUR)\",\n          \"base_type\": \"type/Float\"\n        },\n        {\n          \"name\": \"error_code\",\n          \"display_name\": \"Stripe error\",\n          \"base_type\": \"type/Text\"\n        }\n      ]\n    }\n  },\n  {\n    \"id\": 3,\n    \"name\": \"Low inventory items\",\n    \"card_id\": 3,\n    \"channels\": [\n      {\n        \"channel_type\": \"slack\",\n        \"schedule_type\": \"daily\",\n        \"schedule_hour\": 9,\n        \"details\": {\n          \"channel\": \"#inventory-alerts\"\n        }\n      }\n    ],\n    \"alert_condition\": \"rows\",\n    \"alert_above_goal\": null,\n    \"alert_first_only\": true,\n    \"enabled\": true,\n    \"archived\": false,\n    \"creator\": {\n      \"id\": 1,\n      \"email\": \"[EMAIL:fd1f9caa25]\",\n      \"first_name\": \"Demo\",\n      \"last_name\": \"Admin\",\n      \"common_name\": \"Demo Admin\"\n    },\n    \"created_at\": \"2026-12-04T10:34:57.335Z\",\n    \"updated_at\": \"2026-12-12T10:34:57.335Z\",\n    \"card\": {\n      \"id\": 3,\n      \"name\": \"Low inventory items\",\n      \"display\": \"table\",\n      \"description\": \"Products whose stock is below 10 units.\",\n      \"database_id\": 1,\n      \"result_metadata\": [\n        {\n          \"name\": \"product_id\",\n          \"display_name\": \"Product ID\",\n          \"base_type\": \"type/Integer\"\n        },\n        {\n          \"name\": \"product_name\",\n          \"display_name\": \"Product\",\n          \"base_type\": \"type/Text\"\n        },\n        {\n          \"name\": \"stock_remaining\",\n          \"display_name\": \"Stock remaining\",\n          \"base_type\": \"type/Integer\"\n        }\n      ]\n    }\n  }\n]"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_alert_result",
+          "error": false,
+          "arguments": {
+            "alert_id": 2
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"alert_id\": 2,\n  \"alert_name\": \"Failed payments in last 24h\",\n  \"card_id\": 2,\n  \"data\": {\n    \"cols\": [\n      {\n        \"name\": \"order_id\",\n        \"display_name\": \"Order ID\",\n        \"base_type\": \"type/Text\"\n      },\n      {\n        \"name\": \"customer_email\",\n        \"display_name\": \"Customer email\",\n        \"base_type\": \"type/Text\"\n      },\n      {\n        \"name\": \"amount\",\n        \"display_name\": \"Amount (EUR)\",\n        \"base_type\": \"type/Float\"\n      },\n      {\n        \"name\": \"error_code\",\n        \"display_name\": \"Stripe error\",\n        \"base_type\": \"type/Text\"\n      }\n    ],\n    \"rows\": [\n      [\n        \"ORD-10472\",\n        \"[EMAIL:9fc4b2312a]\",\n        89,\n        \"card_declined\"\n      ],\n      [\n        \"ORD-10481\",\n        \"[EMAIL:19b4aa228b]\",\n        142.5,\n        \"insufficient_funds\"\n      ],\n      [\n        \"ORD-10495\",\n        \"[EMAIL:0241c63b70]\",\n        213.2,\n        \"expired_card\"\n      ]\n    ],\n    \"rows_truncated\": 0,\n    \"row_count\": 3\n  },\n  \"row_count\": 3,\n  \"running_time\": 0,\n  \"status\": \"completed\"\n}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "28afb6601cfe": {
+      "server": "water",
+      "calls": [
+        {
+          "tool": "list_namespaces",
+          "error": false,
+          "arguments": {},
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"Id\": \"AWA-Production\",\n  \"Name\": \"AWA Production\",\n  \"Description\": \"Aveva Water Authority — production process namespace\",\n  \"Region\": \"westus\",\n  \"State\": \"Active\"\n}"
+              }
+            ],
+            "structuredContent": {
+              "result": [
+                {
+                  "Id": "AWA-Production",
+                  "Name": "AWA Production",
+                  "Description": "Aveva Water Authority — production process namespace",
+                  "Region": "westus",
+                  "State": "Active"
+                }
+              ]
+            },
+            "isError": false
+          }
+        },
+        {
+          "tool": "list_streams",
+          "error": false,
+          "arguments": {
+            "namespace_id": "AWA-Production",
+            "query": "FIT-101.PV"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"Id\": \"FIT-101.PV\",\n  \"Name\": \"Influent Flow Rate\",\n  \"TypeId\": \"PI-Float32\",\n  \"Description\": \"Raw influent flow rate at plant inlet. Normal range: 1800–3600 gpm.\",\n  \"InterpolationMode\": \"Continuous\",\n  \"ExtrapolationMode\": \"None\",\n  \"Tags\": [\n    \"Influent\",\n    \"Flow\",\n    \"gpm\"\n  ]\n}"
+              }
+            ],
+            "structuredContent": {
+              "result": [
+                {
+                  "Id": "FIT-101.PV",
+                  "Name": "Influent Flow Rate",
+                  "TypeId": "PI-Float32",
+                  "Description": "Raw influent flow rate at plant inlet. Normal range: 1800–3600 gpm.",
+                  "InterpolationMode": "Continuous",
+                  "ExtrapolationMode": "None",
+                  "Tags": [
+                    "Influent",
+                    "Flow",
+                    "gpm"
+                  ]
+                }
+              ]
+            },
+            "isError": false
+          }
+        },
+        {
+          "tool": "get_stream_metadata",
+          "error": false,
+          "arguments": {
+            "namespace_id": "AWA-Production",
+            "stream_id": "FIT-101.PV"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"Id\": \"FIT-101.PV\",\n  \"Name\": \"Influent Flow Rate\",\n  \"TypeId\": \"PI-Float32\",\n  \"Description\": \"Raw influent flow rate at plant inlet. Normal range: 1800–3600 gpm.\",\n  \"InterpolationMode\": \"Continuous\",\n  \"ExtrapolationMode\": \"None\",\n  \"Tags\": [\n    \"Influent\",\n    \"Flow\",\n    \"gpm\"\n  ]\n}"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "get_values",
+          "error": false,
+          "arguments": {
+            "namespace_id": "AWA-Production",
+            "stream_id": "FIT-101.PV",
+            "start": "2026-12-14T08:00:00Z",
+            "end": "2026-12-14T08:30:00Z",
+            "count": 6
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"Timestamp\": \"2026-12-14T08:00:00Z\",\n  \"Value\": 3135.432\n}"
+              },
+              {
+                "type": "text",
+                "text": "{\n  \"Timestamp\": \"2026-12-14T08:05:00Z\",\n  \"Value\": 3124.662\n}"
+              },
+              {
+                "type": "text",
+                "text": "{\n  \"Timestamp\": \"2026-12-14T08:10:00Z\",\n  \"Value\": 3126.779\n}"
+              },
+              {
+                "type": "text",
+                "text": "{\n  \"Timestamp\": \"2026-12-14T08:15:00Z\",\n  \"Value\": 3111.136\n}"
+              },
+              {
+                "type": "text",
+                "text": "{\n  \"Timestamp\": \"2026-12-14T08:20:00Z\",\n  \"Value\": 3085.295\n}"
+              },
+              {
+                "type": "text",
+                "text": "{\n  \"Timestamp\": \"2026-12-14T08:25:00Z\",\n  \"Value\": 3093.555\n}"
+              }
+            ],
+            "structuredContent": {
+              "result": [
+                {
+                  "Timestamp": "2026-12-14T08:00:00Z",
+                  "Value": 3135.432
+                },
+                {
+                  "Timestamp": "2026-12-14T08:05:00Z",
+                  "Value": 3124.662
+                },
+                {
+                  "Timestamp": "2026-12-14T08:10:00Z",
+                  "Value": 3126.779
+                },
+                {
+                  "Timestamp": "2026-12-14T08:15:00Z",
+                  "Value": 3111.136
+                },
+                {
+                  "Timestamp": "2026-12-14T08:20:00Z",
+                  "Value": 3085.295
+                },
+                {
+                  "Timestamp": "2026-12-14T08:25:00Z",
+                  "Value": 3093.555
+                }
+              ]
+            },
+            "isError": false
+          }
+        },
+        {
+          "tool": "get_values",
+          "error": false,
+          "arguments": {
+            "namespace_id": "AWA-Production",
+            "stream_id": "FIT-101.PV",
+            "start": "2026-12-14T09:00:00Z",
+            "end": "2026-12-14T09:15:00Z",
+            "count": 3
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"Timestamp\": \"2026-12-14T09:00:00Z\",\n  \"Value\": 3004.084\n}"
+              },
+              {
+                "type": "text",
+                "text": "{\n  \"Timestamp\": \"2026-12-14T09:05:00Z\",\n  \"Value\": 3031.504\n}"
+              },
+              {
+                "type": "text",
+                "text": "{\n  \"Timestamp\": \"2026-12-14T09:10:00Z\",\n  \"Value\": 3033.222\n}"
+              }
+            ],
+            "structuredContent": {
+              "result": [
+                {
+                  "Timestamp": "2026-12-14T09:00:00Z",
+                  "Value": 3004.084
+                },
+                {
+                  "Timestamp": "2026-12-14T09:05:00Z",
+                  "Value": 3031.504
+                },
+                {
+                  "Timestamp": "2026-12-14T09:10:00Z",
+                  "Value": 3033.222
+                }
+              ]
+            },
+            "isError": false
+          }
+        }
+      ]
+    },
+    "29b9f7293842": {
+      "server": "water",
+      "calls": [
+        {
+          "tool": "list_namespaces",
+          "error": false,
+          "arguments": {},
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"Id\": \"AWA-Production\",\n  \"Name\": \"AWA Production\",\n  \"Description\": \"Aveva Water Authority — production process namespace\",\n  \"Region\": \"westus\",\n  \"State\": \"Active\"\n}"
+              }
+            ],
+            "structuredContent": {
+              "result": [
+                {
+                  "Id": "AWA-Production",
+                  "Name": "AWA Production",
+                  "Description": "Aveva Water Authority — production process namespace",
+                  "Region": "westus",
+                  "State": "Active"
+                }
+              ]
+            },
+            "isError": false
+          }
+        },
+        {
+          "tool": "list_streams",
+          "error": false,
+          "arguments": {
+            "namespace_id": "AWA-Production",
+            "query": "influent flow"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"Id\": \"FIT-101.PV\",\n  \"Name\": \"Influent Flow Rate\",\n  \"TypeId\": \"PI-Float32\",\n  \"Description\": \"Raw influent flow rate at plant inlet. Normal range: 1800–3600 gpm.\",\n  \"InterpolationMode\": \"Continuous\",\n  \"ExtrapolationMode\": \"None\",\n  \"Tags\": [\n    \"Influent\",\n    \"Flow\",\n    \"gpm\"\n  ]\n}"
+              },
+              {
+                "type": "text",
+                "text": "{\n  \"Id\": \"FIC-601.PV\",\n  \"Name\": \"Chlorine Dosing Rate\",\n  \"TypeId\": \"PI-Float32\",\n  \"Description\": \"Chlorine feed rate for final disinfection, scaled to influent flow. Units: lb/day.\",\n  \"InterpolationMode\": \"Continuous\",\n  \"ExtrapolationMode\": \"None\",\n  \"Tags\": [\n    \"Disinfection\",\n    \"Chemical\",\n    \"lb/day\"\n  ]\n}"
+              }
+            ],
+            "structuredContent": {
+              "result": [
+                {
+                  "Id": "FIT-101.PV",
+                  "Name": "Influent Flow Rate",
+                  "TypeId": "PI-Float32",
+                  "Description": "Raw influent flow rate at plant inlet. Normal range: 1800–3600 gpm.",
+                  "InterpolationMode": "Continuous",
+                  "ExtrapolationMode": "None",
+                  "Tags": [
+                    "Influent",
+                    "Flow",
+                    "gpm"
+                  ]
+                },
+                {
+                  "Id": "FIC-601.PV",
+                  "Name": "Chlorine Dosing Rate",
+                  "TypeId": "PI-Float32",
+                  "Description": "Chlorine feed rate for final disinfection, scaled to influent flow. Units: lb/day.",
+                  "InterpolationMode": "Continuous",
+                  "ExtrapolationMode": "None",
+                  "Tags": [
+                    "Disinfection",
+                    "Chemical",
+                    "lb/day"
+                  ]
+                }
+              ]
+            },
+            "isError": false
+          }
+        },
+        {
+          "tool": "get_stream_metadata",
+          "error": false,
+          "arguments": {
+            "namespace_id": "AWA-Production",
+            "stream_id": "FIT-101.PV"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"Id\": \"FIT-101.PV\",\n  \"Name\": \"Influent Flow Rate\",\n  \"TypeId\": \"PI-Float32\",\n  \"Description\": \"Raw influent flow rate at plant inlet. Normal range: 1800–3600 gpm.\",\n  \"InterpolationMode\": \"Continuous\",\n  \"ExtrapolationMode\": \"None\",\n  \"Tags\": [\n    \"Influent\",\n    \"Flow\",\n    \"gpm\"\n  ]\n}"
+              }
+            ],
+            "isError": false
+          }
+        }
+      ]
+    },
+    "3166d43d267a": {
+      "server": "intercom",
+      "calls": [
+        {
+          "tool": "list_tickets",
+          "error": false,
+          "arguments": {
+            "contact_email": "dana@example.test",
+            "open": true
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"type\": \"list\",\n  \"total_count\": 2,\n  \"data\": [\n    {\n      \"type\": \"ticket\",\n      \"id\": \"31000\",\n      \"ticket_id\": \"4216\",\n      \"ticket_attributes\": {\n        \"_default_title_\": \"Duplicate invoice\",\n        \"_default_description_\": \"Charged twice for order A71\"\n      },\n      \"ticket_state\": {\n        \"type\": \"ticket_state\",\n        \"id\": \"1\",\n        \"category\": \"submitted\"\n      },\n      \"ticket_type\": {\n        \"type\": \"ticket_type\",\n        \"id\": \"1\",\n        \"category\": \"Customer\",\n        \"name\": \"Support ticket\"\n      },\n      \"contacts\": {\n        \"type\": \"contact.list\",\n        \"contacts\": [\n          {\n            \"type\": \"contact\",\n            \"id\": \"45883f9f5dca362ce5727d4e\",\n            \"email\": \"[EMAIL:04d7cf2cd9]\"\n          }\n        ]\n      },\n      \"company\": null,\n      \"admin_assignee_id\": \"0\",\n      \"team_assignee_id\": \"0\",\n      \"created_at\": [PHONE:3d73873325],\n      \"updated_at\": [PHONE:3d73873325],\n      \"open\": true,\n      \"snoozed_until\": null,\n      \"category\": \"Customer\"\n    },\n    {\n      \"type\": \"ticket\",\n      \"id\": \"34685\",\n      \"ticket_id\": \"9391\",\n      \"ticket_attributes\": {\n        \"_default_title_\": \"Receipt missing\",\n        \"_default_description_\": \"No receipt for order A89\"\n      },\n      \"ticket_state\": {\n        \"type\": \"ticket_state\",\n        \"id\": \"1\",\n        \"category\": \"submitted\"\n      },\n      \"ticket_type\": {\n        \"type\": \"ticket_type\",\n        \"id\": \"1\",\n        \"category\": \"Customer\",\n        \"name\": \"Support ticket\"\n      },\n      \"contacts\": {\n        \"type\": \"contact.list\",\n        \"contacts\": [\n          {\n            \"type\": \"contact\",\n            \"id\": \"45883f9f5dca362ce5727d4e\",\n            \"email\": \"[EMAIL:04d7cf2cd9]\"\n          }\n        ]\n      },\n      \"company\": null,\n      \"admin_assignee_id\": \"0\",\n      \"team_assignee_id\": \"0\",\n      \"created_at\": [PHONE:3d73873325],\n      \"updated_at\": [PHONE:3d73873325],\n      \"open\": true,\n      \"snoozed_until\": null,\n      \"category\": \"Customer\"\n    }\n  ]\n}"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "list_tickets",
+          "error": false,
+          "arguments": {
+            "contact_email": "dana@example.test",
+            "open": false
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"type\": \"list\",\n  \"total_count\": 0,\n  \"data\": []\n}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "353df73621c4": {
+      "server": "intercom",
+      "calls": [
+        {
+          "tool": "create_ticket",
+          "error": false,
+          "arguments": {
+            "title": "Android app crashes at checkout after latest update",
+            "description": "The Android app crashes during checkout after the latest update.",
+            "contact_email": "ben@example.test",
+            "company_id": "84"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"type\": \"ticket\",\n  \"id\": \"80991\",\n  \"ticket_id\": \"7929\",\n  \"ticket_attributes\": {\n    \"_default_title_\": \"Android app crashes at checkout after latest update\",\n    \"_default_description_\": \"The Android app crashes during checkout after the latest update.\"\n  },\n  \"ticket_state\": {\n    \"type\": \"ticket_state\",\n    \"id\": \"1\",\n    \"category\": \"submitted\"\n  },\n  \"ticket_type\": {\n    \"type\": \"ticket_type\",\n    \"id\": \"1\",\n    \"category\": \"Customer\",\n    \"name\": \"Support ticket\"\n  },\n  \"contacts\": {\n    \"type\": \"contact.list\",\n    \"contacts\": [\n      {\n        \"type\": \"contact\",\n        \"id\": \"361c4c112d137b89aa630fcb\",\n        \"email\": \"[EMAIL:d4bcb9ec5d]\"\n      }\n    ]\n  },\n  \"company\": {\n    \"type\": \"company\",\n    \"id\": \"84\"\n  },\n  \"admin_assignee_id\": \"0\",\n  \"team_assignee_id\": \"0\",\n  \"created_at\": [PHONE:3d73873325],\n  \"updated_at\": [PHONE:3d73873325],\n  \"open\": true,\n  \"snoozed_until\": null,\n  \"category\": \"Customer\"\n}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "36792a614c2e": {
+      "server": "water",
+      "calls": [
+        {
+          "tool": "list_namespaces",
+          "error": false,
+          "arguments": {},
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"Id\": \"AWA-Production\",\n  \"Name\": \"AWA Production\",\n  \"Description\": \"Aveva Water Authority — production process namespace\",\n  \"Region\": \"westus\",\n  \"State\": \"Active\"\n}"
+              }
+            ],
+            "structuredContent": {
+              "result": [
+                {
+                  "Id": "AWA-Production",
+                  "Name": "AWA Production",
+                  "Description": "Aveva Water Authority — production process namespace",
+                  "Region": "westus",
+                  "State": "Active"
+                }
+              ]
+            },
+            "isError": false
+          }
+        },
+        {
+          "tool": "list_streams",
+          "error": false,
+          "arguments": {
+            "namespace_id": "AWA-Production",
+            "query": "flow"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"Id\": \"FIT-101.PV\",\n  \"Name\": \"Influent Flow Rate\",\n  \"TypeId\": \"PI-Float32\",\n  \"Description\": \"Raw influent flow rate at plant inlet. Normal range: 1800–3600 gpm.\",\n  \"InterpolationMode\": \"Continuous\",\n  \"ExtrapolationMode\": \"None\",\n  \"Tags\": [\n    \"Influent\",\n    \"Flow\",\n    \"gpm\"\n  ]\n}"
+              },
+              {
+                "type": "text",
+                "text": "{\n  \"Id\": \"FIC-601.PV\",\n  \"Name\": \"Chlorine Dosing Rate\",\n  \"TypeId\": \"PI-Float32\",\n  \"Description\": \"Chlorine feed rate for final disinfection, scaled to influent flow. Units: lb/day.\",\n  \"InterpolationMode\": \"Continuous\",\n  \"ExtrapolationMode\": \"None\",\n  \"Tags\": [\n    \"Disinfection\",\n    \"Chemical\",\n    \"lb/day\"\n  ]\n}"
+              }
+            ],
+            "structuredContent": {
+              "result": [
+                {
+                  "Id": "FIT-101.PV",
+                  "Name": "Influent Flow Rate",
+                  "TypeId": "PI-Float32",
+                  "Description": "Raw influent flow rate at plant inlet. Normal range: 1800–3600 gpm.",
+                  "InterpolationMode": "Continuous",
+                  "ExtrapolationMode": "None",
+                  "Tags": [
+                    "Influent",
+                    "Flow",
+                    "gpm"
+                  ]
+                },
+                {
+                  "Id": "FIC-601.PV",
+                  "Name": "Chlorine Dosing Rate",
+                  "TypeId": "PI-Float32",
+                  "Description": "Chlorine feed rate for final disinfection, scaled to influent flow. Units: lb/day.",
+                  "InterpolationMode": "Continuous",
+                  "ExtrapolationMode": "None",
+                  "Tags": [
+                    "Disinfection",
+                    "Chemical",
+                    "lb/day"
+                  ]
+                }
+              ]
+            },
+            "isError": false
+          }
+        }
+      ]
+    },
+    "4b892e871928": {
+      "server": "crm",
+      "calls": [
+        {
+          "tool": "find_contacts",
+          "error": false,
+          "arguments": {
+            "query": "Procurement",
+            "limit": 100
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"name\": \"Marcus Webb\",\n  \"title\": \"Procurement Manager\",\n  \"email\": \"[EMAIL:70517bd6f6]\",\n  \"company\": \"Northwind Logistics\"\n}"
+              },
+              {
+                "type": "text",
+                "text": "{\n  \"name\": \"Rachel Kim\",\n  \"title\": \"Head of Procurement\",\n  \"email\": \"[EMAIL:d385e15b70]\",\n  \"company\": \"Pinecrest Health\"\n}"
+              }
+            ],
+            "structuredContent": {
+              "result": [
+                {
+                  "name": "Marcus Webb",
+                  "title": "Procurement Manager",
+                  "email": "[EMAIL:70517bd6f6]",
+                  "company": "Northwind Logistics"
+                },
+                {
+                  "name": "Rachel Kim",
+                  "title": "Head of Procurement",
+                  "email": "[EMAIL:d385e15b70]",
+                  "company": "Pinecrest Health"
+                }
+              ]
+            },
+            "isError": false
+          }
+        }
+      ]
+    },
+    "6288a8a771e4": {
+      "server": "crm",
+      "calls": [
+        {
+          "tool": "top_companies",
+          "error": false,
+          "arguments": {
+            "by": "deals",
+            "limit": 3
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"name\": \"Cobalt Mining Group\",\n  \"total_deal_value_usd\": 7700000\n}"
+              },
+              {
+                "type": "text",
+                "text": "{\n  \"name\": \"Pinecrest Health\",\n  \"total_deal_value_usd\": 3520000\n}"
+              },
+              {
+                "type": "text",
+                "text": "{\n  \"name\": \"Helvetica Robotics\",\n  \"total_deal_value_usd\": 2760000\n}"
+              }
+            ],
+            "structuredContent": {
+              "result": [
+                {
+                  "name": "Cobalt Mining Group",
+                  "total_deal_value_usd": 7700000
+                },
+                {
+                  "name": "Pinecrest Health",
+                  "total_deal_value_usd": 3520000
+                },
+                {
+                  "name": "Helvetica Robotics",
+                  "total_deal_value_usd": 2760000
+                }
+              ]
+            },
+            "isError": false
+          }
+        }
+      ]
+    },
+    "699e400d9084": {
+      "server": "sentry",
+      "calls": [
+        {
+          "tool": "get_sentry_issue",
+          "error": false,
+          "arguments": {
+            "issue_id_or_url": "7042"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "\nSentry Issue: Receipt renderer unavailable\nIssue ID: 7042\nStatus: resolved\nLevel: warning\nFirst Seen: 2026-11-04T12:00:00Z\nLast Seen: 2026-11-07T08:20:00Z\nEvent Count: 8\n\nException: RenderError: Receipt renderer unavailable\n\nStacktrace:\nreceipt.py:49 in render\n\n\n        "
+              }
+            ],
+            "isError": false
+          }
+        }
+      ]
+    },
+    "751e8464416e": {
+      "server": "sentry",
+      "calls": [
+        {
+          "tool": "get_sentry_issue",
+          "error": false,
+          "arguments": {
+            "issue_id_or_url": "7041"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "\nSentry Issue: Invoice export timed out\nIssue ID: 7041\nStatus: unresolved\nLevel: error\nFirst Seen: 2026-11-04T12:00:00Z\nLast Seen: 2026-11-07T08:20:00Z\nEvent Count: 46\n\nException: TimeoutError: Invoice export timed out\n\nStacktrace:\nexport.py:81 in write_invoice\n\n\n        "
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "get_sentry_issue",
+          "error": false,
+          "arguments": {
+            "issue_id_or_url": "7043"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "\nSentry Issue: Invoice export timed out\nIssue ID: 7043\nStatus: unresolved\nLevel: error\nFirst Seen: 2026-11-04T12:00:00Z\nLast Seen: 2026-11-07T08:20:00Z\nEvent Count: 12\n\nException: TimeoutError: Invoice export timed out\n\nStacktrace:\nexport.py:81 in write_invoice\n\n\n        "
+              }
+            ],
+            "isError": false
+          }
+        }
+      ]
+    },
+    "93af4040ed98": {
+      "server": "water",
+      "calls": [
+        {
+          "tool": "list_namespaces",
+          "error": false,
+          "arguments": {},
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"Id\": \"AWA-Production\",\n  \"Name\": \"AWA Production\",\n  \"Description\": \"Aveva Water Authority — production process namespace\",\n  \"Region\": \"westus\",\n  \"State\": \"Active\"\n}"
+              }
+            ],
+            "structuredContent": {
+              "result": [
+                {
+                  "Id": "AWA-Production",
+                  "Name": "AWA Production",
+                  "Description": "Aveva Water Authority — production process namespace",
+                  "Region": "westus",
+                  "State": "Active"
+                }
+              ]
+            },
+            "isError": false
+          }
+        }
+      ]
+    },
+    "aec34555386c": {
+      "server": "metabase",
+      "calls": [
+        {
+          "tool": "get_alert_result",
+          "error": false,
+          "arguments": {
+            "alert_id": 3
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"alert_id\": 3,\n  \"alert_name\": \"Low inventory items\",\n  \"card_id\": 3,\n  \"data\": {\n    \"cols\": [\n      {\n        \"name\": \"product_id\",\n        \"display_name\": \"Product ID\",\n        \"base_type\": \"type/Integer\"\n      },\n      {\n        \"name\": \"product_name\",\n        \"display_name\": \"Product\",\n        \"base_type\": \"type/Text\"\n      },\n      {\n        \"name\": \"stock_remaining\",\n        \"display_name\": \"Stock remaining\",\n        \"base_type\": \"type/Integer\"\n      }\n    ],\n    \"rows\": [\n      [\n        101,\n        \"Wireless headphones\",\n        7\n      ],\n      [\n        142,\n        \"USB-C charging cable\",\n        3\n      ],\n      [\n        188,\n        \"Leather laptop sleeve\",\n        9\n      ],\n      [\n        203,\n        \"Mechanical keyboard\",\n        2\n      ],\n      [\n        274,\n        \"Ergonomic mouse\",\n        8\n      ]\n    ],\n    \"rows_truncated\": 0,\n    \"row_count\": 5\n  },\n  \"row_count\": 5,\n  \"running_time\": 0,\n  \"status\": \"completed\"\n}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "b7204eb5af38": {
+      "server": "sentry",
+      "calls": [
+        {
+          "tool": "get_sentry_issue",
+          "error": false,
+          "arguments": {
+            "issue_id_or_url": "7041"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "\nSentry Issue: Invoice export timed out\nIssue ID: 7041\nStatus: unresolved\nLevel: error\nFirst Seen: 2026-11-04T12:00:00Z\nLast Seen: 2026-11-07T08:20:00Z\nEvent Count: 46\n\nException: TimeoutError: Invoice export timed out\n\nStacktrace:\nexport.py:81 in write_invoice\n\n\n        "
+              }
+            ],
+            "isError": false
+          }
+        }
+      ]
+    },
+    "b75b0b69398f": {
+      "server": "crm",
+      "calls": [
+        {
+          "tool": "search_companies",
+          "error": false,
+          "arguments": {
+            "country": "USA",
+            "industry": "Software",
+            "min_employees": 300,
+            "limit": 100
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"name\": \"Vanta Security\",\n  \"industry\": \"Software\",\n  \"country\": \"USA\",\n  \"employees\": 380,\n  \"annual_revenue_usd\": 72000000,\n  \"founded_year\": 2016\n}"
+              }
+            ],
+            "structuredContent": {
+              "result": [
+                {
+                  "name": "Vanta Security",
+                  "industry": "Software",
+                  "country": "USA",
+                  "employees": 380,
+                  "annual_revenue_usd": 72000000,
+                  "founded_year": 2016
+                }
+              ]
+            },
+            "isError": false
+          }
+        },
+        {
+          "tool": "search_companies",
+          "error": false,
+          "arguments": {
+            "country": "USA",
+            "industry": "Software",
+            "limit": 100
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"name\": \"Vanta Security\",\n  \"industry\": \"Software\",\n  \"country\": \"USA\",\n  \"employees\": 380,\n  \"annual_revenue_usd\": 72000000,\n  \"founded_year\": 2016\n}"
+              },
+              {
+                "type": "text",
+                "text": "{\n  \"name\": \"Aether Analytics\",\n  \"industry\": \"Software\",\n  \"country\": \"USA\",\n  \"employees\": 240,\n  \"annual_revenue_usd\": 38000000,\n  \"founded_year\": 2014\n}"
+              }
+            ],
+            "structuredContent": {
+              "result": [
+                {
+                  "name": "Vanta Security",
+                  "industry": "Software",
+                  "country": "USA",
+                  "employees": 380,
+                  "annual_revenue_usd": 72000000,
+                  "founded_year": 2016
+                },
+                {
+                  "name": "Aether Analytics",
+                  "industry": "Software",
+                  "country": "USA",
+                  "employees": 240,
+                  "annual_revenue_usd": 38000000,
+                  "founded_year": 2014
+                }
+              ]
+            },
+            "isError": false
+          }
+        }
+      ]
+    },
+    "c2412d9d0ccb": {
+      "server": "metabase",
+      "calls": [
+        {
+          "tool": "list_cards",
+          "error": false,
+          "arguments": {},
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[\n  {\n    \"id\": 1,\n    \"name\": \"Daily new signups\",\n    \"display\": \"line\",\n    \"description\": \"Number of new user signups per day over the last 7 days.\",\n    \"database_id\": 1,\n    \"result_metadata\": [\n      {\n        \"name\": \"date\",\n        \"display_name\": \"Date\",\n        \"base_type\": \"type/Date\"\n      },\n      {\n        \"name\": \"signups_count\",\n        \"display_name\": \"Signups\",\n        \"base_type\": \"type/Integer\"\n      }\n    ]\n  },\n  {\n    \"id\": 2,\n    \"name\": \"Failed payments in last 24h\",\n    \"display\": \"table\",\n    \"description\": \"Stripe payments that failed in the last 24 hours.\",\n    \"database_id\": 1,\n    \"result_metadata\": [\n      {\n        \"name\": \"order_id\",\n        \"display_name\": \"Order ID\",\n        \"base_type\": \"type/Text\"\n      },\n      {\n        \"name\": \"customer_email\",\n        \"display_name\": \"Customer email\",\n        \"base_type\": \"type/Text\"\n      },\n      {\n        \"name\": \"amount\",\n        \"display_name\": \"Amount (EUR)\",\n        \"base_type\": \"type/Float\"\n      },\n      {\n        \"name\": \"error_code\",\n        \"display_name\": \"Stripe error\",\n        \"base_type\": \"type/Text\"\n      }\n    ]\n  },\n  {\n    \"id\": 3,\n    \"name\": \"Low inventory items\",\n    \"display\": \"table\",\n    \"description\": \"Products whose stock is below 10 units.\",\n    \"database_id\": 1,\n    \"result_metadata\": [\n      {\n        \"name\": \"product_id\",\n        \"display_name\": \"Product ID\",\n        \"base_type\": \"type/Integer\"\n      },\n      {\n        \"name\": \"product_name\",\n        \"display_name\": \"Product\",\n        \"base_type\": \"type/Text\"\n      },\n      {\n        \"name\": \"stock_remaining\",\n        \"display_name\": \"Stock remaining\",\n        \"base_type\": \"type/Integer\"\n      }\n    ]\n  }\n]"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "run_card",
+          "error": false,
+          "arguments": {
+            "card_id": 2
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"card_id\": 2,\n  \"card_name\": \"Failed payments in last 24h\",\n  \"data\": {\n    \"cols\": [\n      {\n        \"name\": \"order_id\",\n        \"display_name\": \"Order ID\",\n        \"base_type\": \"type/Text\"\n      },\n      {\n        \"name\": \"customer_email\",\n        \"display_name\": \"Customer email\",\n        \"base_type\": \"type/Text\"\n      },\n      {\n        \"name\": \"amount\",\n        \"display_name\": \"Amount (EUR)\",\n        \"base_type\": \"type/Float\"\n      },\n      {\n        \"name\": \"error_code\",\n        \"display_name\": \"Stripe error\",\n        \"base_type\": \"type/Text\"\n      }\n    ],\n    \"rows\": [\n      [\n        \"ORD-10472\",\n        \"[EMAIL:9fc4b2312a]\",\n        89,\n        \"card_declined\"\n      ],\n      [\n        \"ORD-10481\",\n        \"[EMAIL:19b4aa228b]\",\n        142.5,\n        \"insufficient_funds\"\n      ],\n      [\n        \"ORD-10495\",\n        \"[EMAIL:0241c63b70]\",\n        213.2,\n        \"expired_card\"\n      ]\n    ],\n    \"rows_truncated\": 0,\n    \"row_count\": 3\n  },\n  \"row_count\": 3,\n  \"running_time\": 0,\n  \"status\": \"completed\"\n}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "c689b1986cb7": {
+      "server": "erp",
+      "calls": [
+        {
+          "tool": "list_invoices",
+          "error": false,
+          "arguments": {
+            "partner_id": 2,
+            "state": "posted",
+            "limit": 200
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"count\": 1,\n  \"invoices\": [\n    {\n      \"id\": 5002,\n      \"number\": \"INV/2026/0002\",\n      \"partner_id\": 2,\n      \"partner_name\": \"Globex Corporation\",\n      \"date\": \"[PHONE:ce124d2315]\",\n      \"due_date\": \"[PHONE:dd0c3c2dbb]\",\n      \"state\": \"posted\",\n      \"amount_total\": 1200.0,\n      \"currency\": \"GBP\",\n      \"lines\": [\n        {\n          \"product_id\": 105,\n          \"description\": \"Annual Support Plan\",\n          \"quantity\": 1.0,\n          \"unit_price\": 1200.0\n        }\n      ]\n    }\n  ]\n}"
+              }
+            ],
+            "structuredContent": {
+              "count": 1,
+              "invoices": [
+                {
+                  "id": 5002,
+                  "number": "INV/2026/0002",
+                  "partner_id": 2,
+                  "partner_name": "Globex Corporation",
+                  "date": "[PHONE:ce124d2315]",
+                  "due_date": "[PHONE:dd0c3c2dbb]",
+                  "state": "posted",
+                  "amount_total": 1200.0,
+                  "currency": "GBP",
+                  "lines": [
+                    {
+                      "product_id": 105,
+                      "description": "Annual Support Plan",
+                      "quantity": 1.0,
+                      "unit_price": 1200.0
+                    }
+                  ]
+                }
+              ]
+            },
+            "isError": false
+          }
+        },
+        {
+          "tool": "list_invoices",
+          "error": false,
+          "arguments": {
+            "state": "posted",
+            "limit": 200
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"count\": 2,\n  \"invoices\": [\n    {\n      \"id\": 5002,\n      \"number\": \"INV/2026/0002\",\n      \"partner_id\": 2,\n      \"partner_name\": \"Globex Corporation\",\n      \"date\": \"[PHONE:ce124d2315]\",\n      \"due_date\": \"[PHONE:dd0c3c2dbb]\",\n      \"state\": \"posted\",\n      \"amount_total\": 1200.0,\n      \"currency\": \"GBP\",\n      \"lines\": [\n        {\n          \"product_id\": 105,\n          \"description\": \"Annual Support Plan\",\n          \"quantity\": 1.0,\n          \"unit_price\": 1200.0\n        }\n      ]\n    },\n    {\n      \"id\": 5004,\n      \"number\": \"INV/2026/0004\",\n      \"partner_id\": 5,\n      \"partner_name\": \"Umbrella Trading GmbH\",\n      \"date\": \"[PHONE:7a040b5135]\",\n      \"due_date\": \"[PHONE:32b845af9f]\",\n      \"state\": \"posted\",\n      \"amount_total\": 450.0,\n      \"currency\": \"EUR\",\n      \"lines\": [\n        {\n          \"product_id\": 106,\n          \"description\": \"Onboarding Consulting (per hour)\",\n          \"quantity\": 3.0,\n          \"unit_price\": 150.0\n        }\n      ]\n    }\n  ]\n}"
+              }
+            ],
+            "structuredContent": {
+              "count": 2,
+              "invoices": [
+                {
+                  "id": 5002,
+                  "number": "INV/2026/0002",
+                  "partner_id": 2,
+                  "partner_name": "Globex Corporation",
+                  "date": "[PHONE:ce124d2315]",
+                  "due_date": "[PHONE:dd0c3c2dbb]",
+                  "state": "posted",
+                  "amount_total": 1200.0,
+                  "currency": "GBP",
+                  "lines": [
+                    {
+                      "product_id": 105,
+                      "description": "Annual Support Plan",
+                      "quantity": 1.0,
+                      "unit_price": 1200.0
+                    }
+                  ]
+                },
+                {
+                  "id": 5004,
+                  "number": "INV/2026/0004",
+                  "partner_id": 5,
+                  "partner_name": "Umbrella Trading GmbH",
+                  "date": "[PHONE:7a040b5135]",
+                  "due_date": "[PHONE:32b845af9f]",
+                  "state": "posted",
+                  "amount_total": 450.0,
+                  "currency": "EUR",
+                  "lines": [
+                    {
+                      "product_id": 106,
+                      "description": "Onboarding Consulting (per hour)",
+                      "quantity": 3.0,
+                      "unit_price": 150.0
+                    }
+                  ]
+                }
+              ]
+            },
+            "isError": false
+          }
+        }
+      ]
+    },
+    "df0bce9fcf36": {
+      "server": "intercom",
+      "calls": [
+        {
+          "tool": "list_tickets",
+          "error": false,
+          "arguments": {
+            "contact_email": "sam@example.test",
+            "open": true
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"type\": \"list\",\n  \"total_count\": 1,\n  \"data\": [\n    {\n      \"type\": \"ticket\",\n      \"id\": \"23016\",\n      \"ticket_id\": \"6639\",\n      \"ticket_attributes\": {\n        \"_default_title_\": \"CSV export\",\n        \"_default_description_\": \"My file has missing rows\"\n      },\n      \"ticket_state\": {\n        \"type\": \"ticket_state\",\n        \"id\": \"1\",\n        \"category\": \"submitted\"\n      },\n      \"ticket_type\": {\n        \"type\": \"ticket_type\",\n        \"id\": \"1\",\n        \"category\": \"Customer\",\n        \"name\": \"Support ticket\"\n      },\n      \"contacts\": {\n        \"type\": \"contact.list\",\n        \"contacts\": [\n          {\n            \"type\": \"contact\",\n            \"id\": \"d5df8902cf4f63d21a74382f\",\n            \"email\": \"[EMAIL:fea2955d80]\"\n          }\n        ]\n      },\n      \"company\": null,\n      \"admin_assignee_id\": \"0\",\n      \"team_assignee_id\": \"0\",\n      \"created_at\": [PHONE:3d73873325],\n      \"updated_at\": [PHONE:3d73873325],\n      \"open\": true,\n      \"snoozed_until\": null,\n      \"category\": \"Customer\"\n    }\n  ]\n}"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "update_ticket",
+          "error": false,
+          "arguments": {
+            "ticket_id": "23016",
+            "state_category": "resolved"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"type\": \"ticket\",\n  \"id\": \"23016\",\n  \"ticket_id\": \"6639\",\n  \"ticket_attributes\": {\n    \"_default_title_\": \"CSV export\",\n    \"_default_description_\": \"My file has missing rows\"\n  },\n  \"ticket_state\": {\n    \"type\": \"ticket_state\",\n    \"id\": \"1\",\n    \"category\": \"resolved\"\n  },\n  \"ticket_type\": {\n    \"type\": \"ticket_type\",\n    \"id\": \"1\",\n    \"category\": \"Customer\",\n    \"name\": \"Support ticket\"\n  },\n  \"contacts\": {\n    \"type\": \"contact.list\",\n    \"contacts\": [\n      {\n        \"type\": \"contact\",\n        \"id\": \"d5df8902cf4f63d21a74382f\",\n        \"email\": \"[EMAIL:fea2955d80]\"\n      }\n    ]\n  },\n  \"company\": null,\n  \"admin_assignee_id\": \"0\",\n  \"team_assignee_id\": \"0\",\n  \"created_at\": [PHONE:a280b782da],\n  \"updated_at\": [PHONE:a280b782da],\n  \"open\": false,\n  \"snoozed_until\": null,\n  \"category\": \"Customer\"\n}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "ee46abe039e9": {
+      "server": "metabase",
+      "calls": [
+        {
+          "tool": "list_cards",
+          "error": false,
+          "arguments": {},
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[\n  {\n    \"id\": 1,\n    \"name\": \"Daily new signups\",\n    \"display\": \"line\",\n    \"description\": \"Number of new user signups per day over the last 7 days.\",\n    \"database_id\": 1,\n    \"result_metadata\": [\n      {\n        \"name\": \"date\",\n        \"display_name\": \"Date\",\n        \"base_type\": \"type/Date\"\n      },\n      {\n        \"name\": \"signups_count\",\n        \"display_name\": \"Signups\",\n        \"base_type\": \"type/Integer\"\n      }\n    ]\n  },\n  {\n    \"id\": 2,\n    \"name\": \"Failed payments in last 24h\",\n    \"display\": \"table\",\n    \"description\": \"Stripe payments that failed in the last 24 hours.\",\n    \"database_id\": 1,\n    \"result_metadata\": [\n      {\n        \"name\": \"order_id\",\n        \"display_name\": \"Order ID\",\n        \"base_type\": \"type/Text\"\n      },\n      {\n        \"name\": \"customer_email\",\n        \"display_name\": \"Customer email\",\n        \"base_type\": \"type/Text\"\n      },\n      {\n        \"name\": \"amount\",\n        \"display_name\": \"Amount (EUR)\",\n        \"base_type\": \"type/Float\"\n      },\n      {\n        \"name\": \"error_code\",\n        \"display_name\": \"Stripe error\",\n        \"base_type\": \"type/Text\"\n      }\n    ]\n  },\n  {\n    \"id\": 3,\n    \"name\": \"Low inventory items\",\n    \"display\": \"table\",\n    \"description\": \"Products whose stock is below 10 units.\",\n    \"database_id\": 1,\n    \"result_metadata\": [\n      {\n        \"name\": \"product_id\",\n        \"display_name\": \"Product ID\",\n        \"base_type\": \"type/Integer\"\n      },\n      {\n        \"name\": \"product_name\",\n        \"display_name\": \"Product\",\n        \"base_type\": \"type/Text\"\n      },\n      {\n        \"name\": \"stock_remaining\",\n        \"display_name\": \"Stock remaining\",\n        \"base_type\": \"type/Integer\"\n      }\n    ]\n  }\n]"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "run_card",
+          "error": false,
+          "arguments": {
+            "card_id": 1
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"card_id\": 1,\n  \"card_name\": \"Daily new signups\",\n  \"data\": {\n    \"cols\": [\n      {\n        \"name\": \"date\",\n        \"display_name\": \"Date\",\n        \"base_type\": \"type/Date\"\n      },\n      {\n        \"name\": \"signups_count\",\n        \"display_name\": \"Signups\",\n        \"base_type\": \"type/Integer\"\n      }\n    ],\n    \"rows\": [\n      [\n        \"[PHONE:65ceb88583]\",\n        38\n      ],\n      [\n        \"[PHONE:8dc49f6970]\",\n        42\n      ],\n      [\n        \"[PHONE:a6d01f02d0]\",\n        51\n      ],\n      [\n        \"[PHONE:4342696970]\",\n        67\n      ]\n    ],\n    \"rows_truncated\": 0,\n    \"row_count\": 4\n  },\n  \"row_count\": 4,\n  \"running_time\": 0,\n  \"status\": \"completed\"\n}"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
