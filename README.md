@@ -4,7 +4,7 @@ What did the agent do? What might the user have asked for? Which parts are unkno
 
 [MCP Capture](capture/README.md) records tool traffic through an HTTP proxy or stdio wrapper. The experimental [intent lab](experiments/intent_lab/README.md) compares possible user goals and shows what evidence changed their ranking. Neither a tool call nor an inferred goal proves permission.
 
-Run the simulated banking demo locally with Python 3.10+.
+Open the [interactive banking demo](experiments/intent_lab/bank_demo.html) locally in your browser, or replay its synthetic events with Python 3.10+.
 
 ```sh
 python experiments/intent_lab/bank_demo.py

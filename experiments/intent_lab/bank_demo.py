@@ -2,6 +2,7 @@
 
 Run from repo root with Python 3.10+. No real financial data, model, network or credentials.
 """
+import argparse
 import asyncio
 import json
 import sys
@@ -62,4 +63,15 @@ async def samples():
 
 
 if __name__ == "__main__":
-    print(json.dumps(asyncio.run(samples()), ensure_ascii=False, indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check-html", action="store_true", help="Compare the standalone demo with a new replay")
+    args = parser.parse_args()
+    results = asyncio.run(samples())
+    if args.check_html:
+        html = (HERE / "bank_demo.html").read_text(encoding="utf-8")
+        saved, _ = json.JSONDecoder().raw_decode(html.split("const data=", 1)[1])
+        if saved != results:
+            raise SystemExit("The demo data differs from the current replay")
+        print("All banking demo traces match the analyzer.")
+    else:
+        print(json.dumps(results, ensure_ascii=False, indent=2))

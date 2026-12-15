@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP Capture · Banking demo</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at 80% 10%,#c8f1e4,transparent 55%),#eff5ef;color:#063536;margin:0;font-family:system-ui,sans-serif;min-height:100vh}
+main{max-width:1080px;width:92%;margin:auto;padding:28px 0}header,.line,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header strong{display:flex;align-items:center;gap:9px;font-size:clamp(17px,3vw,23px);letter-spacing:-.8px}
+small,.tag{font:12px ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase}h1,h2,p{margin:0}
+h1{margin:7vh 0 12px;font-size:clamp(32px,5.4vw,58px);line-height:1.04;letter-spacing:-.055em}p{line-height:1.55;color:#416361}
+nav{display:flex;gap:8px;margin:30px 0 18px;flex-wrap:wrap}button{border:1px solid #a9c8bd;border-radius:30px;padding:12px 18px;color:inherit;background:#ffffff80;font:600 14px system-ui;cursor:pointer}button[aria-pressed=true]{background:#063536;color:#fff;border-color:#063536}button:hover{box-shadow:0 0 0 2px #20a482}button:focus-visible{outline:3px solid #008470;outline-offset:3px}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px}article{border-radius:26px;padding:clamp(22px,3.4vw,38px);background:#fff;border:1px solid #c8ded4;min-width:0;box-shadow:0 14px 50px #06353608}
+article+article{background:radial-gradient(circle at 100% 0,#075950,transparent 66%),#063536;color:white;border:none}article+article p{color:#d2e4de;font-size:15px}h2{font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.04em;margin:24px 0 14px}
+.tag{display:inline-block;padding:6px 13px;background:#ffeabc;border-radius:20px;color:#704409}.tag.yes{color:#063536;background:#c6fa62}
+#events{margin:22px -10px 0}.row{padding:17px 10px;border-radius:12px;font:clamp(12px,1.6vw,17px) ui-monospace,monospace;justify-content:flex-start;gap:12px;overflow-wrap:anywhere}.row b{display:grid;place-content:center;background:#e7f6ef;border-radius:50%;font-size:12px;min-width:28px;height:28px}.support{background:#e3f9ce}.error{background:#fff1e5;color:#8e3400}
+#note{margin-top:22px;padding-top:15px;border-top:1px solid #ffffff30;color:#c6fa62;font-size:14px;line-height:1.6}
+footer{font-size:13px;margin:22px 4px;line-height:1.6;color:#446561}footer strong{display:block;font-size:16px;color:#063536;margin-bottom:8px}
+@media(max-width:770px){section{grid-template-columns:1fr;gap:12px}h1{margin-top:32px}main{padding:18px 0}nav{display:grid;grid-template-columns:1fr 1fr;margin-top:18px}button{padding:10px 5px;font-size:13px}.row{padding:8px 10px;font-size:14px}#events{margin-top:10px}small{font-size:10px}h2{margin-top:14px}#note{margin-top:14px;padding-top:10px}}
+</style></head><body><main>
+<header><strong><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="13" stroke-dasharray="28 8 21 6 13 6"/><circle cx="16" cy="16" r="8" stroke-dasharray="13 6 22 10"/><circle cx="16" cy="16" r="2" stroke="#009e7e"/></svg>MCP Capture</strong><small>Banking demo</small></header>
+<h1>What did the user ask?</h1><p>The prompt is hidden. Change the third call to see what the server can infer.</p>
+<nav aria-label="Choose a trace"><button data-key="shared">Stop at two calls</button><button data-key="recurring">List recurring payments</button><button data-key="spending">Group by category</button><button data-key="failed">Third call fails</button></nav>
+<section aria-live="polite"><article><div class="line"><small>Captured MCP calls</small><small id="count"></small></div><div id="events"></div></article>
+<article><div class="line"><small>User intent</small><span class="tag" id="status"></span></div><h2 id="answer"></h2><p id="why"></p><div id="note"></div></article></section>
+<footer><strong>Task completed? <span id="task"></span></strong>Simulated banking traffic replayed through MCP Capture. This demo compares two predefined goals. Even a successful tool call cannot confirm the user’s approval or what they saw.</footer>
+</main>
+<script>
+const data={
+  "goals": [
+    "Review spending",
+    "Find recurring payments"
+  ],
+  "first": {
+    "intent_status": "unknown",
+    "intent_display": "We don’t know",
+    "reason_code": "shared_trace",
+    "reason": "Multiple goals explain the same calls.",
+    "supporting_calls": [],
+    "task_completion": "unknown",
+    "events": [
+      {
+        "tool": "list_accounts",
+        "status": "returned"
+      }
+    ]
+  },
+  "shared": {
+    "intent_status": "unknown",
+    "intent_display": "We don’t know",
+    "reason_code": "shared_trace",
+    "reason": "Multiple goals explain the same calls.",
+    "supporting_calls": [],
+    "task_completion": "unknown",
+    "events": [
+      {
+        "tool": "list_accounts",
+        "status": "returned"
+      },
+      {
+        "tool": "get_transactions",
+        "status": "returned"
+      }
+    ]
+  },
+  "recurring": {
+    "intent_status": "likely",
+    "intent_display": "Find recurring payments",
+    "reason_code": "distinctive_call",
+    "reason": "The observed calls favor this goal under both agent behavior assumptions.",
+    "supporting_calls": [
+      3
+    ],
+    "task_completion": "unknown",
+    "events": [
+      {
+        "tool": "list_accounts",
+        "status": "returned"
+      },
+      {
+        "tool": "get_transactions",
+        "status": "returned"
+      },
+      {
+        "tool": "list_recurring_payments",
+        "status": "returned"
+      }
+    ]
+  },
+  "spending": {
+    "intent_status": "likely",
+    "intent_display": "Review spending",
+    "reason_code": "distinctive_call",
+    "reason": "The observed calls favor this goal under both agent behavior assumptions.",
+    "supporting_calls": [
+      3
+    ],
+    "task_completion": "unknown",
+    "events": [
+      {
+        "tool": "list_accounts",
+        "status": "returned"
+      },
+      {
+        "tool": "get_transactions",
+        "status": "returned"
+      },
+      {
+        "tool": "group_by_category",
+        "status": "returned"
+      }
+    ]
+  },
+  "failed": {
+    "intent_status": "unknown",
+    "intent_display": "We don’t know",
+    "reason_code": "no_distinctive_call",
+    "reason": "No completed call distinguishes this goal from the alternatives.",
+    "supporting_calls": [],
+    "task_completion": "unknown",
+    "events": [
+      {
+        "tool": "list_accounts",
+        "status": "returned"
+      },
+      {
+        "tool": "get_transactions",
+        "status": "returned"
+      },
+      {
+        "tool": "list_recurring_payments",
+        "status": "error"
+      }
+    ]
+  }
+}
+;
+const el=id=>document.getElementById(id), buttons=document.querySelectorAll('button');
+function show(key){
+ const r=data[key], good=r.intent_status==='likely';
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.key===key));
+ el('count').textContent=String(r.events.length).padStart(2,'0');
+ el('events').replaceChildren();
+ r.events.forEach((event,i)=>{
+   const row=document.createElement('div'), num=document.createElement('b'), text=document.createElement('span');
+   row.className='row '+(event.status==='error'?'error':r.supporting_calls.includes(i+1)?'support':'');
+   num.textContent=String(i+1).padStart(2,'0'); text.textContent=event.tool+(event.status==='error'?' ×':'');
+   row.append(num,text);el('events').append(row);
+ });
+ el('status').textContent=r.intent_status;el('status').className='tag'+(good?' yes':'');
+ el('answer').textContent=r.intent_display;
+ el('why').textContent=key==='failed'?'The agent tried to list recurring payments. The call failed, so this policy withholds a goal.':good?'Only one of the two workflows includes the third call.':r.reason;
+ el('note').textContent=good?'Supporting evidence · Call 0'+r.supporting_calls[0]:data.goals.join('   /   ');
+ el('task').textContent=r.task_completion[0].toUpperCase()+r.task_completion.slice(1);
+}
+for(const button of buttons)button.onclick=()=>show(button.dataset.key);
+show('shared');
+</script></body></html>
