@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@teamshift/sandbox-mcp": "^0.1.0"
+  }
+}

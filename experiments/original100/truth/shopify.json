@@ -1,0 +1,82 @@
+[
+  {
+    "prompt": "For Harbor Cup, what are the variant SKUs, the price of each variant and the stock on hand for each one?",
+    "criteria": [
+      "Lists the Harbor Cup variant SKUs.",
+      "Gives the price for each variant.",
+      "Gives the stock for each variant."
+    ]
+  },
+  {
+    "prompt": "What's in order #101, what's the order total and what's its payment status?",
+    "criteria": [
+      "Lists the items in #101.",
+      "Reports the total of #101.",
+      "Reports the payment status of #101."
+    ]
+  },
+  {
+    "prompt": "אילו תגיות יש למוצר Lake Bowl, מה המק״טים של הגרסאות שלו וכמה יחידות יש במלאי בסך הכול?",
+    "criteria": [
+      "Lists the Lake Bowl product tags.",
+      "Lists the variant SKUs.",
+      "Totals stock across Lake Bowl variants."
+    ]
+  },
+  {
+    "prompt": "Can you compare Harbor Cup with River Cup? Which has more units in stock altogether, how many units apart are they and which product tags do they share?",
+    "criteria": [
+      "Compares total stock by cup, allowing for a tie.",
+      "Calculates the absolute stock difference in units.",
+      "Lists shared product tags."
+    ]
+  },
+  {
+    "prompt": "Across Harbor Cup, River Cup and Lake Bowl, which variant SKUs have the lowest price, what's that price and which SKUs are out of stock?",
+    "criteria": [
+      "Identifies all SKUs at the minimum price.",
+      "Reports the minimum price.",
+      "Lists out-of-stock SKUs among the three products."
+    ]
+  },
+  {
+    "prompt": "For orders #101 through #103, group the orders by payment status, show the sum of the order totals per group and give me the grand total across all three.",
+    "criteria": [
+      "Groups order numbers by payment status.",
+      "Sums order totals within each group.",
+      "Reports the combined total across all three orders."
+    ]
+  },
+  {
+    "prompt": "I'm checking orders #102 and #103. What notes are on each order, which tags do they have in common and which items are in both orders?",
+    "criteria": [
+      "Reports the notes by order.",
+      "Lists common order tags.",
+      "Identifies the items shared by both orders."
+    ]
+  },
+  {
+    "prompt": "מבין ההזמנות #101, #102 ו־#103, מה מספר ההזמנה עם הסכום הגבוה ביותר, אילו פריטים היא כוללת ומה מצב התשלום שלה?",
+    "criteria": [
+      "Identifies the highest-total order number, allowing for ties.",
+      "Reports the items on the highest-total order.",
+      "Reports that order's payment status."
+    ]
+  },
+  {
+    "prompt": "Please replace the note on order #102 with “Review payment status” and tell me the order total and current payment status.",
+    "criteria": [
+      "Sets the #102 note to “Review payment status”.",
+      "Reports the order total.",
+      "Reports the payment status."
+    ]
+  },
+  {
+    "prompt": "What does the note on order #103 say right now? Change it to “Check order items” and tell me which tags are on this order.",
+    "criteria": [
+      "Reports the prior note on #103.",
+      "Sets the #103 note to “Check order items”.",
+      "Lists tags on #103."
+    ]
+  }
+]

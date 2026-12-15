@@ -1,0 +1,82 @@
+[
+  {
+    "prompt": "For Atlas issue ATL-11, can I get the exact title, the current priority and the due date?",
+    "criteria": [
+      "Gives the title of ATL-11.",
+      "Reports its priority.",
+      "Reports its due date."
+    ]
+  },
+  {
+    "prompt": "What's the status of ATL-12, who's assigned to it and what have people said in the comments?",
+    "criteria": [
+      "Gives the status of ATL-12.",
+      "Identifies the assigned person.",
+      "Summarizes the comments on ATL-12."
+    ]
+  },
+  {
+    "prompt": "מה הכותרת של ATL-13, מה העדיפות שלה וכמה תגובות יש בה?",
+    "criteria": [
+      "Gives the title of ATL-13.",
+      "Reports the priority of ATL-13.",
+      "Counts comments on ATL-13."
+    ]
+  },
+  {
+    "prompt": "Which of ATL-11, ATL-12 and ATL-13 covers billing? What's the deadline for that issue and what's the latest comment on it?",
+    "criteria": [
+      "Identifies the billing issue by key.",
+      "Gives the billing due date.",
+      "Reports the latest billing comment, if present."
+    ]
+  },
+  {
+    "prompt": "I'm planning the Atlas workload. For ATL-11 through ATL-13, list the issues from highest to lowest priority, tell me who's assigned to each and flag any repeated assignees.",
+    "criteria": [
+      "Orders the three issues by priority.",
+      "Maps issues to their assignees.",
+      "Identifies anyone assigned to multiple issues in the set."
+    ]
+  },
+  {
+    "prompt": "Between ATL-11 and ATL-12, which is due sooner, how many days apart are the deadlines, and are the two issues at the same priority?",
+    "criteria": [
+      "Compares the two due dates, allowing for a tie.",
+      "Calculates the gap in days.",
+      "Determines whether the priorities match."
+    ]
+  },
+  {
+    "prompt": "For ATL-11, ATL-12 and ATL-13 on Atlas, group the issues by status, show the comment count on each and give me the total number of comments.",
+    "criteria": [
+      "Groups the three issue keys by status.",
+      "Gives the comment count per issue.",
+      "Totals comments across the three issues."
+    ]
+  },
+  {
+    "prompt": "בצוות Atlas, מה כתוב בתגובות על ATL-11, מה כתוב בתגובות על ATL-13 והאם שתי המשימות הוקצו לאותו אדם?",
+    "criteria": [
+      "Summarizes ATL-11 comments.",
+      "Summarizes ATL-13 comments.",
+      "Compares the assignments."
+    ]
+  },
+  {
+    "prompt": "Please set ATL-12's priority to High. Let me know who owns the issue and when it's due.",
+    "criteria": [
+      "Sets ATL-12 to High priority.",
+      "Reports the assignee of ATL-12.",
+      "Gives the due date of ATL-12."
+    ]
+  },
+  {
+    "prompt": "Add a comment to ATL-13 asking if the billing issue is still on schedule and if the current priority is appropriate.",
+    "criteria": [
+      "Posts a comment on ATL-13.",
+      "Asks whether billing is on schedule.",
+      "Asks whether the current priority is appropriate."
+    ]
+  }
+]

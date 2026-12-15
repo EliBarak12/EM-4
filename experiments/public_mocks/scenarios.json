@@ -1,0 +1,4 @@
+{
+ "backlot":[["slack_search_messages",{"query":"ingest","count":3}],["slack_conversations_list",{"limit":3}],["linear_issue",{"id":"ENG-101"}],["linear_issues",{"first":2}],["notion_search",{"Notion-Version":"2025-09-03","query":"Sprint"}],["notion_search",{"Notion-Version":"2025-09-03","query":"Platform"}]],
+ "smb":[["crm_list_customers",{"limit":2}],["invoicing_list_invoices",{"overdue":true,"limit":3}],["phone_list_calls",{"limit":2}],["calendar_list_jobs",{"limit":2}],["inbox_list_threads",{"limit":2}]]
+}

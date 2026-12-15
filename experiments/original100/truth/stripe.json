@@ -1,0 +1,82 @@
+[
+  {
+    "prompt": "What name, email address and description are on the sandbox customer record cus_Harbor?",
+    "criteria": [
+      "Reports the name on cus_Harbor.",
+      "Reports its email address.",
+      "Gives its description."
+    ]
+  },
+  {
+    "prompt": "In the sandbox, what's the status of invoice in_102, how much has been paid in USD and how much is left in USD?",
+    "criteria": [
+      "Reports the status of in_102.",
+      "Gives the paid amount in USD.",
+      "Gives the remaining amount in USD."
+    ]
+  },
+  {
+    "prompt": "מה השם של הלקוח cus_River בסביבת הבדיקה, מה כתובת המייל שלו ומה כתוב בתיאור שלו?",
+    "criteria": [
+      "Reports the name of cus_River.",
+      "Gives the customer's email address.",
+      "Provides the customer description."
+    ]
+  },
+  {
+    "prompt": "For sandbox invoices in_101 through in_104, how much have we collected in total, how much is outstanding in total and how many invoices have a positive balance left? Use USD.",
+    "criteria": [
+      "Sums the paid amounts in USD.",
+      "Sums the remaining balances in USD.",
+      "Counts invoices with a positive remaining amount."
+    ]
+  },
+  {
+    "prompt": "Can you group sandbox invoices in_101 to in_104 by status, count the invoices in each group and give the unpaid amount per group in USD?",
+    "criteria": [
+      "Groups the four invoice IDs by status.",
+      "Counts invoices per status.",
+      "Totals the remaining amount in USD per status."
+    ]
+  },
+  {
+    "prompt": "Compare sandbox invoices in_101 and in_103. Which has more paid against it, what's the dollar difference in payments, and do the statuses match?",
+    "criteria": [
+      "Compares the paid amounts, allowing for a tie.",
+      "Calculates the absolute paid amount difference in USD.",
+      "Compares invoice statuses."
+    ]
+  },
+  {
+    "prompt": "Of sandbox invoices in_101 through in_104, which have been partially paid, which have no balance remaining and which have had zero dollars paid so far?",
+    "criteria": [
+      "Identifies invoices with both positive paid and remaining amounts.",
+      "Lists invoice IDs with zero remaining balance.",
+      "Lists invoice IDs with zero paid."
+    ]
+  },
+  {
+    "prompt": "בסביבת הבדיקה, מה הסטטוס של in_104, כמה דולרים נותרו לתשלום בחשבונית הזאת ומה חלקה באחוזים מסך היתרות של in_101 עד in_104?",
+    "criteria": [
+      "Gives the status of in_104.",
+      "Reports its remaining amount in USD.",
+      "Calculates its share of the four remaining balances or flags a zero denominator."
+    ]
+  },
+  {
+    "prompt": "Set the sandbox description for cus_Harbor to “Harbor invoice review” and tell me the customer name and email on that record.",
+    "criteria": [
+      "Updates the description of cus_Harbor to “Harbor invoice review”.",
+      "Reports the customer name.",
+      "Reports the customer email."
+    ]
+  },
+  {
+    "prompt": "What description does cus_River have in the sandbox right now? Replace it with “River billing review” and tell me the name on the account.",
+    "criteria": [
+      "Gives the previous description of cus_River.",
+      "Updates its description to “River billing review”.",
+      "Gives the account name."
+    ]
+  }
+]

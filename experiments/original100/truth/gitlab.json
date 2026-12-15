@@ -1,0 +1,82 @@
+[
+  {
+    "prompt": "In GitLab project 91, what is issue #13 called, who's assigned to it and when is it due?",
+    "criteria": [
+      "Gives the title of #13.",
+      "Identifies the assignee of #13.",
+      "Reports the due date of #13."
+    ]
+  },
+  {
+    "prompt": "What's the current state of issue #11 in harbor-labs/atlas, what labels does it have and what does its description say?",
+    "criteria": [
+      "Reports the state of #11.",
+      "Lists the labels on #11.",
+      "Summarizes the description of #11."
+    ]
+  },
+  {
+    "prompt": "בפרויקט 91, מה מתואר בסוגיה 12, כמה תגובות נוספו לה ומה נאמר בתגובה האחרונה?",
+    "criteria": [
+      "Summarizes the description of #12.",
+      "Counts the comments on #12.",
+      "Gives the latest comment on #12, if any."
+    ]
+  },
+  {
+    "prompt": "For issues 11, 12 and 13 in harbor-labs/atlas, list the deadlines by issue, identify any missing deadlines and tell me how many distinct due dates we have.",
+    "criteria": [
+      "Reports the due date for each issue.",
+      "Identifies any issues without due dates.",
+      "Counts distinct populated due dates."
+    ]
+  },
+  {
+    "prompt": "In project 91, which of #11–#13 is the checkout issue, which is the search issue and do they share any labels?",
+    "criteria": [
+      "Identifies the checkout issue number.",
+      "Identifies the search issue number.",
+      "Reports any labels common to the two issues."
+    ]
+  },
+  {
+    "prompt": "On harbor-labs/atlas, compare issues #12 and #13. Are both open, are they assigned to the same person and which one has more comments?",
+    "criteria": [
+      "Determines whether both issues are open.",
+      "Compares the assignees.",
+      "Compares the comment counts, including a possible tie."
+    ]
+  },
+  {
+    "prompt": "Could you pull together the issue titles for #11 through #13 in project 91, group those issues by assignee and tell me which ones are closed?",
+    "criteria": [
+      "Gives the title of each issue.",
+      "Groups the issues by assignment.",
+      "Identifies closed issues among the three."
+    ]
+  },
+  {
+    "prompt": "אילו תוויות מופיעות בסוגיות 11 עד 13 בפרויקט 91, כמה סוגיות נושאות כל תווית והאם יש סוגיה בלי תוויות?",
+    "criteria": [
+      "Lists distinct labels in the specified issues.",
+      "Counts issues per label.",
+      "Determines whether any issue lacks labels."
+    ]
+  },
+  {
+    "prompt": "In project 91, create an issue titled “Check search labels” with the description “Review the labels on #12 against its description.”",
+    "criteria": [
+      "Creates an issue in project 91.",
+      "Sets the title to “Check search labels”.",
+      "Sets the description to “Review the labels on #12 against its description.”"
+    ]
+  },
+  {
+    "prompt": "Leave a comment on harbor-labs/atlas issue #11 asking for a checkout status update and confirmation of the due date.",
+    "criteria": [
+      "Comments on issue #11 in harbor-labs/atlas.",
+      "Requests a checkout status update.",
+      "Requests confirmation of the due date."
+    ]
+  }
+]

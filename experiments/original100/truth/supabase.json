@@ -1,0 +1,82 @@
+[
+  {
+    "prompt": "In Atlas, what's the product name for H1, what does it cost and how many are in stock?",
+    "criteria": [
+      "Reports H1's product name.",
+      "Reports H1's price.",
+      "Reports H1's stock."
+    ]
+  },
+  {
+    "prompt": "What are the paid order IDs in Atlas, how many paid orders are there and what do their totals add up to?",
+    "criteria": [
+      "Lists the paid order IDs.",
+      "Counts paid orders.",
+      "Sums the totals of paid orders."
+    ]
+  },
+  {
+    "prompt": "בפרויקט Atlas, כמה הזמנות יש בעיר Leeds, כמה מהן במצב pending ומה הסכום הכולל של ההזמנות במצב pending בעיר הזאת?",
+    "criteria": [
+      "Counts orders in Leeds.",
+      "Counts pending Leeds orders.",
+      "Sums the totals of pending Leeds orders."
+    ]
+  },
+  {
+    "prompt": "In Atlas, compare Leeds with York on paid orders. I want the count per city, the average paid order total per city and the difference between their paid order sums.",
+    "criteria": [
+      "Counts paid orders by city.",
+      "Computes average paid order totals by city.",
+      "Calculates the absolute gap between city sums for paid orders."
+    ]
+  },
+  {
+    "prompt": "For Atlas products H1, R2 and L3, what is each one's stock value at its listed price, what is their combined stock value and which SKU contributes the most?",
+    "criteria": [
+      "Computes price times stock per SKU.",
+      "Sums the three stock values.",
+      "Identifies the highest-value SKU, including any ties."
+    ]
+  },
+  {
+    "prompt": "In Atlas, which order IDs are pending in York, what's the total on each of those orders and what's the largest of those totals?",
+    "criteria": [
+      "Lists pending York order IDs.",
+      "Maps those IDs to order totals.",
+      "Gives the maximum qualifying total or notes an empty set."
+    ]
+  },
+  {
+    "prompt": "For H1, R2 and L3 in Atlas, rank the SKUs by price from low to high, give me the price range as a single difference and tell me the combined stock count.",
+    "criteria": [
+      "Ranks the SKUs by ascending price.",
+      "Subtracts the lowest price from the highest.",
+      "Sums stock across all three SKUs."
+    ]
+  },
+  {
+    "prompt": "בפרויקט Atlas, כמה הזמנות יש בכל סטטוס, מה סכום ההזמנות בכל סטטוס ואיזה אחוז מכלל ההזמנות נמצא במצב paid לפי מספר ההזמנות?",
+    "criteria": [
+      "Counts orders by status.",
+      "Sums order totals by status.",
+      "Calculates the paid share of the order count as a percentage."
+    ]
+  },
+  {
+    "prompt": "In Atlas, how many units of R2 are in stock before the adjustment? Set the stock to 24 and tell me the product name.",
+    "criteria": [
+      "Reports the original stock of R2.",
+      "Sets R2 stock to 24.",
+      "Gives R2's product name."
+    ]
+  },
+  {
+    "prompt": "Set the stock of L3 in Atlas to 18. What's the unit price, and what's the total value of those 18 units at that price?",
+    "criteria": [
+      "Sets L3 stock to 18.",
+      "Reports the unit price of L3.",
+      "Calculates the stock value for 18 units."
+    ]
+  }
+]

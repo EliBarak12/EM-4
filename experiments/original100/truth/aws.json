@@ -1,0 +1,82 @@
+[
+  {
+    "prompt": "In us-east-1, what state is checkout-errors in, what is its threshold and what is the most recent entry in its alarm history?",
+    "criteria": [
+      "Gives the current checkout-errors state.",
+      "Reports its configured threshold.",
+      "Describes the latest history entry, if present."
+    ]
+  },
+  {
+    "prompt": "Between 09:00 and 09:30 UTC on January 15, 2025, in us-east-1, give me the five-minute invocation counts, error counts and average durations in milliseconds for atlas-search.",
+    "criteria": [
+      "Reports atlas-search invocation counts by five-minute interval.",
+      "Reports its error counts by five-minute interval.",
+      "Reports its average duration in milliseconds by five-minute interval."
+    ]
+  },
+  {
+    "prompt": "באזור us-east-1, מה המצב הנוכחי של ההתראה search-errors, מה הסף שלה והאם המצב שלה זהה למצב של checkout-errors?",
+    "criteria": [
+      "Gives the current search-errors state.",
+      "Reports its threshold.",
+      "Compares the current alarm states."
+    ]
+  },
+  {
+    "prompt": "For atlas-checkout in us-east-1 from 09:00 to 09:30 UTC on January 15, 2025, how many invocations were there, how many errors were there and what was the overall error rate as a percentage of invocations?",
+    "criteria": [
+      "Totals atlas-checkout invocations over the window.",
+      "Totals atlas-checkout errors over the window.",
+      "Calculates errors divided by invocations as a percentage, accounting for zero invocations."
+    ]
+  },
+  {
+    "prompt": "For atlas-search and atlas-checkout in us-east-1 on January 15, 2025 from 09:00 to 09:30 UTC, what was the total invocation count for each function, the combined invocation count and the share of invocations handled by atlas-search?",
+    "criteria": [
+      "Reports total invocations by function.",
+      "Adds the two function invocation counts.",
+      "Calculates the atlas-search share of combined invocations."
+    ]
+  },
+  {
+    "prompt": "Looking at five-minute intervals from 09:00 to 09:30 UTC on January 15, 2025 in us-east-1, when did atlas-checkout have its highest average duration, how many milliseconds was that average and how many invocations were in that interval?",
+    "criteria": [
+      "Identifies the interval with the highest average duration, including any ties.",
+      "Gives the peak interval average in milliseconds.",
+      "Gives invocations in the peak interval."
+    ]
+  },
+  {
+    "prompt": "In us-east-1, compare checkout-errors and search-errors. What threshold does each have, which one is higher and which alarms changed state from 09:00 to 09:30 UTC on January 15, 2025?",
+    "criteria": [
+      "Reports the configured threshold for each alarm.",
+      "Compares the threshold values, allowing for equality.",
+      "Identifies alarms with a state change in the given window."
+    ]
+  },
+  {
+    "prompt": "ב־15 בינואר 2025 בין 09:00 ל־09:30 לפי UTC באזור us-east-1, באילו מקטעים של חמש דקות נרשמו שגיאות ב־atlas-search, כמה שגיאות היו בסך הכול בפונקציה הזאת ומה היה מספר השגיאות הגבוה ביותר במקטע אחד?",
+    "criteria": [
+      "Lists five-minute intervals with atlas-search errors.",
+      "Sums atlas-search errors over the given window.",
+      "Gives the largest five-minute error count."
+    ]
+  },
+  {
+    "prompt": "For us-east-1 on January 15, 2025 from 09:00 to 09:30 UTC, compare the five-minute average durations of atlas-search and atlas-checkout. Give me the averages in ms for each function by interval, the intervals where search ran longer on average and the largest absolute gap in ms.",
+    "criteria": [
+      "Reports both functions' average durations in milliseconds by interval.",
+      "Identifies intervals with higher average duration for atlas-search.",
+      "Computes the largest absolute difference in corresponding averages in milliseconds."
+    ]
+  },
+  {
+    "prompt": "Can you summarize the checkout-errors alarm history in us-east-1 from 09:00 to 09:30 UTC on January 15, 2025? I'd like the number of state changes, their timestamps and the state entered at each change.",
+    "criteria": [
+      "Counts state transitions in the window.",
+      "Lists transition timestamps, if any.",
+      "Reports the resulting state of each transition, if any."
+    ]
+  }
+]

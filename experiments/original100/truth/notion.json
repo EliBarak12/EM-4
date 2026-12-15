@@ -1,0 +1,82 @@
+[
+  {
+    "prompt": "Who's responsible for Harbor Plan, what's the deadline and what are we supposed to do next according to the page?",
+    "criteria": [
+      "Names the Harbor Plan owner.",
+      "Reports the Harbor Plan deadline.",
+      "States the Harbor Plan next action."
+    ]
+  },
+  {
+    "prompt": "What cost estimate in USD does Harbor Budget give? Who owns that page, and what do the comments say?",
+    "criteria": [
+      "Gives the Harbor Budget estimate in USD.",
+      "Identifies the Harbor Budget owner.",
+      "Summarizes the Harbor Budget comments."
+    ]
+  },
+  {
+    "prompt": "בדף Harbor Risks, מה הפעולה הבאה, מה תאריך היעד וכמה הערות יש בדף?",
+    "criteria": [
+      "Reports the Harbor Risks next action.",
+      "Gives the Harbor Risks deadline.",
+      "Counts comments on Harbor Risks."
+    ]
+  },
+  {
+    "prompt": "Compare Harbor Plan with Harbor Budget. Do the owners match, which deadline comes first and how far apart are the estimates in dollars?",
+    "criteria": [
+      "Compares the two owners.",
+      "Compares the two deadlines, recognizing a tie.",
+      "Calculates the absolute difference between the two USD estimates."
+    ]
+  },
+  {
+    "prompt": "For Harbor Plan, Harbor Budget and Harbor Risks, give me a list in deadline order, the owner of each page and each page's next action.",
+    "criteria": [
+      "Orders the three pages by deadline.",
+      "Maps each page to its owner.",
+      "Maps each page to its next action."
+    ]
+  },
+  {
+    "prompt": "I'm checking how the Harbor Risks estimate compares with Harbor Budget. What's each page's estimate in USD, and what percentage of the budget estimate is the risks estimate?",
+    "criteria": [
+      "Reports the Harbor Risks estimate in USD.",
+      "Reports the Harbor Budget estimate in USD.",
+      "Calculates the risks estimate as a percentage of the budget estimate."
+    ]
+  },
+  {
+    "prompt": "What does Harbor Plan say the next step is? How many comments are on that page and what does the most recent one say?",
+    "criteria": [
+      "Identifies the next action on Harbor Plan.",
+      "Counts comments on Harbor Plan.",
+      "Reports the latest Harbor Plan comment, if present."
+    ]
+  },
+  {
+    "prompt": "מבין הדפים Harbor Plan, Harbor Risks ו־Harbor Budget, באילו דפים יש הערות, בכמה הערות מדובר בסך הכול וכמה אחראים שונים רשומים בשלושת הדפים?",
+    "criteria": [
+      "Identifies the pages with comments.",
+      "Totals the comments across the three pages.",
+      "Counts distinct owners across the three pages."
+    ]
+  },
+  {
+    "prompt": "Add a comment to Harbor Budget asking if the cost estimate is still accurate and whether we should adjust the deadline.",
+    "criteria": [
+      "Adds a comment to Harbor Budget.",
+      "Asks about the accuracy of the cost estimate.",
+      "Asks whether the deadline should change."
+    ]
+  },
+  {
+    "prompt": "On Harbor Risks, leave a comment asking who will handle the next action and when they expect to finish it.",
+    "criteria": [
+      "Posts a comment on Harbor Risks.",
+      "Asks who will handle the next action.",
+      "Asks for expected completion timing."
+    ]
+  }
+]

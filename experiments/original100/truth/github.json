@@ -1,0 +1,82 @@
+[
+  {
+    "prompt": "Can you give me the title, current state and labels of issue #11 in harbor-labs/atlas?",
+    "criteria": [
+      "Gives the title of #11.",
+      "Reports the state of #11.",
+      "Lists the labels of #11."
+    ]
+  },
+  {
+    "prompt": "In harbor-labs/atlas, who is assigned to #12, when was it opened, and what does the issue body say?",
+    "criteria": [
+      "Identifies the assignee of #12.",
+      "Gives the creation date of #12.",
+      "Summarizes the body of #12."
+    ]
+  },
+  {
+    "prompt": "במאגר harbor-labs/atlas, מה הכותרת של סוגיה 13, כמה תגובות יש לה ומה כתוב בתגובה האחרונה?",
+    "criteria": [
+      "Gives the title of #13.",
+      "Counts comments on #13.",
+      "Reports the content of the latest comment on #13, if any."
+    ]
+  },
+  {
+    "prompt": "Of #11, #12 and #13 in harbor-labs/atlas, which are still open? Who's assigned to each of the three, and how many of them are unassigned?",
+    "criteria": [
+      "Identifies the open issues among the three.",
+      "Maps the three issue numbers to assignees.",
+      "Counts unassigned issues among the three."
+    ]
+  },
+  {
+    "prompt": "For issues 11 through 13 in harbor-labs/atlas, list the issue numbers in creation order, tell me how many days separate the oldest from the newest and give me the oldest issue's title.",
+    "criteria": [
+      "Orders the three issue numbers by creation date.",
+      "Computes the creation date span in days.",
+      "Names the oldest issue by title."
+    ]
+  },
+  {
+    "prompt": "Compare #11 and #13 in harbor-labs/atlas for me. What labels do they share, which labels appear only on #11, and do they have the same assignee?",
+    "criteria": [
+      "Finds shared labels.",
+      "Finds labels on #11 that are absent from #13.",
+      "Compares the two assignments."
+    ]
+  },
+  {
+    "prompt": "I need a quick overview of the search issue among #11–#13 in harbor-labs/atlas. What's its number, what problem is described in the body, and what's been said in the comments?",
+    "criteria": [
+      "Identifies the search issue number.",
+      "Explains the problem described in the search issue body.",
+      "Summarizes the search issue comments."
+    ]
+  },
+  {
+    "prompt": "במאגר harbor-labs/atlas, כמה תגובות יש לכל אחת מהסוגיות 11, 12 ו־13, כמה תגובות יש בסך הכול ולאילו מהן אין תגובות בכלל?",
+    "criteria": [
+      "Gives a comment count for each issue.",
+      "Totals comments across the three issues.",
+      "Identifies any issues with no comments."
+    ]
+  },
+  {
+    "prompt": "On harbor-labs/atlas issue #12, leave a comment asking if the search description is current and whether the labels still fit.",
+    "criteria": [
+      "Adds a comment to #12 in harbor-labs/atlas.",
+      "Asks whether the search description is current.",
+      "Asks whether the labels still apply."
+    ]
+  },
+  {
+    "prompt": "Open an issue in harbor-labs/atlas titled “Review checkout and billing” with the body “Compare the descriptions of #11 and #13.”",
+    "criteria": [
+      "Creates an issue in harbor-labs/atlas.",
+      "Uses the title “Review checkout and billing”.",
+      "Uses the body “Compare the descriptions of #11 and #13.”"
+    ]
+  }
+]

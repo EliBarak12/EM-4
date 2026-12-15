@@ -1,0 +1,10 @@
+/runtime/node_modules/
+/aws/
+/jira/
+/smoke/
+/runs/
+/replay/
+/operators/*/*.log
+/operators/*/*.sqlite
+/operators/*/api.jsonl
+/operators/*/state.json

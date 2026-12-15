@@ -1,0 +1,82 @@
+[
+  {
+    "prompt": "What launch date did the team settle on in #launch? Who started the date discussion, and when did they post it?",
+    "criteria": [
+      "Reports the agreed launch date.",
+      "Names the author of the launch date post.",
+      "Gives the time of the original date post."
+    ]
+  },
+  {
+    "prompt": "I'm catching up on #support. Who posted the support rota, how many replies has it had, and what emoji reactions are on the original post?",
+    "criteria": [
+      "Identifies the rota post author.",
+      "Counts the replies to the rota post.",
+      "Lists the emoji on the original rota post."
+    ]
+  },
+  {
+    "prompt": "Who owns the launch checklist in #launch? I'd also like the text of the original post and the names of the people who replied.",
+    "criteria": [
+      "Identifies the checklist owner.",
+      "Provides the original checklist post text.",
+      "Names the checklist thread respondents."
+    ]
+  },
+  {
+    "prompt": "Which came first in #launch, the date post or the checklist? How far apart were they, and did the same person post both?",
+    "criteria": [
+      "Identifies the earlier post.",
+      "Calculates the time between the two posts.",
+      "Determines whether the authors match."
+    ]
+  },
+  {
+    "prompt": "מה כתוב בתגובה האחרונה בשרשור סידור המשמרות ב־#support, מי כתב אותה ובאיזו שעה?",
+    "criteria": [
+      "Quotes the last rota reply.",
+      "Identifies the last reply's author.",
+      "Gives the time of that reply."
+    ]
+  },
+  {
+    "prompt": "For the launch date thread in #launch, can you give me the first reply, the number of distinct people who replied and the time of the last reply?",
+    "criteria": [
+      "Quotes the first reply in the date thread.",
+      "Counts distinct reply authors.",
+      "Gives the time of the latest reply."
+    ]
+  },
+  {
+    "prompt": "Compare the launch date and checklist posts in #launch. Which has more replies, which original post has more reactions, and who replied to both?",
+    "criteria": [
+      "Compares the reply counts, allowing for a tie.",
+      "Compares total reaction counts on the parent posts, allowing for a tie.",
+      "Identifies the shared reply authors, if any."
+    ]
+  },
+  {
+    "prompt": "What does the #support rota thread say about who covers which shift? Who started the thread, and how long did it take to get the first reply?",
+    "criteria": [
+      "Summarizes the shift assignments in the rota discussion.",
+      "Names the original rota poster.",
+      "Calculates elapsed time to the first reply."
+    ]
+  },
+  {
+    "prompt": "Post a new message in #launch asking who owns the checklist and when the launch is scheduled.",
+    "criteria": [
+      "Adds a top-level message in #launch.",
+      "Asks who owns the checklist.",
+      "Asks about the scheduled launch time."
+    ]
+  },
+  {
+    "prompt": "בשרשור סידור המשמרות ב־#support, הוסיפו תגובה ששואלת מי במשמרת הראשונה ומתי היא מתחילה.",
+    "criteria": [
+      "Adds a reply in the #support rota thread.",
+      "Asks who covers the first shift.",
+      "Asks when the first shift begins."
+    ]
+  }
+]

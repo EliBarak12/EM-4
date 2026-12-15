@@ -1,0 +1,82 @@
+[
+  {
+    "prompt": "Give me the summary line for ATL-12, its current status and its assignee.",
+    "criteria": [
+      "Reports the title of ATL-12.",
+      "Gives the current status.",
+      "Identifies the assignee."
+    ]
+  },
+  {
+    "prompt": "What does the description of ATL-13 say, what's its priority and when is it due?",
+    "criteria": [
+      "Summarizes the description of ATL-13.",
+      "Gives the priority of ATL-13.",
+      "Reports the due date."
+    ]
+  },
+  {
+    "prompt": "מה הכותרת של ATL-11, למי הכרטיס הוקצה ומה כתוב בתגובות?",
+    "criteria": [
+      "Gives the title of ATL-11.",
+      "Identifies the assignee.",
+      "Summarizes comments on ATL-11."
+    ]
+  },
+  {
+    "prompt": "Across ATL-11, ATL-12 and ATL-13, which ticket covers search, which covers billing and which of those two has higher priority?",
+    "criteria": [
+      "Identifies the search ticket.",
+      "Identifies the billing ticket.",
+      "Compares search and billing priorities, allowing for a tie."
+    ]
+  },
+  {
+    "prompt": "For ATL-11 through ATL-13, can you organize the tickets by assignee, include the deadline on each and flag any tickets that have no due date?",
+    "criteria": [
+      "Groups the three tickets by assignment.",
+      "Reports deadlines for the tickets with due dates.",
+      "Identifies tickets with missing due dates."
+    ]
+  },
+  {
+    "prompt": "How does ATL-11 compare to ATL-13? I'd like to know whether their statuses match, how many comments each has and what the latest comment on ATL-13 says.",
+    "criteria": [
+      "Compares the statuses.",
+      "Reports the comment count for each ticket.",
+      "Describes the latest comment on ATL-13, if present."
+    ]
+  },
+  {
+    "prompt": "For project ATL's tickets ATL-11, ATL-12 and ATL-13, give me the highest priority in use, the keys at that priority and the current status of each of the three tickets.",
+    "criteria": [
+      "Identifies the highest priority in this set.",
+      "Lists all tickets at that priority.",
+      "Gives a status for each of the three tickets."
+    ]
+  },
+  {
+    "prompt": "עבור ATL-12 ו־ATL-13, מה תאריך היעד של כל כרטיס, כמה ימים מפרידים בין התאריכים והאם שני הכרטיסים באחריות אותו אדם?",
+    "criteria": [
+      "Reports the two due dates.",
+      "Computes the gap in days.",
+      "Compares the assignees."
+    ]
+  },
+  {
+    "prompt": "Comment on ATL-11 to ask whether checkout is still on track for the due date and whether the priority needs to go up.",
+    "criteria": [
+      "Adds a comment to ATL-11.",
+      "Asks whether checkout is on schedule.",
+      "Asks whether to raise the priority."
+    ]
+  },
+  {
+    "prompt": "Please leave the comment “Can we confirm the billing description?” on ATL-13 and tell me who the ticket is assigned to.",
+    "criteria": [
+      "Posts a comment on ATL-13.",
+      "Uses the exact question “Can we confirm the billing description?”",
+      "Identifies the assignee of ATL-13."
+    ]
+  }
+]

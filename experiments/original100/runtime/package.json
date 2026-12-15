@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "@modelcontextprotocol/server-github": "^2025.4.8",
+    "@modelcontextprotocol/server-slack": "^2025.4.25",
+    "@notionhq/notion-mcp-server": "^2.6.1",
+    "@stripe/mcp": "0.2.5",
+    "@supabase/mcp-server-supabase": "^0.15.0",
+    "@tacticlaunch/mcp-linear": "^1.4.5",
+    "@zereight/mcp-gitlab": "^2.3.16",
+    "shopify-mcp": "^1.0.8"
+  }
+}
