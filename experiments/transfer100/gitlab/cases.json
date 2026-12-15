@@ -1,0 +1,12 @@
+[
+ {"prompt":"List the private Orchard projects that haven't been archived.","criteria":["List private projects","Restrict to Orchard","Exclude archived projects"]},
+ {"prompt":"What’s the default branch for orchard/sync, and what’s its project ID?","criteria":["Identify the default branch","Use orchard/sync","Report the project ID"]},
+ {"prompt":"מה המשקל הכולל של התקלות הפתוחות באבן הדרך Bloom בפרויקט orchard/web?","criteria":["Sum issue weights","Use the Bloom milestone in orchard/web","Count only open issues"]},
+ {"prompt":"For orchard/web’s Bloom milestone, which open issue is due first and on what date?","criteria":["Identify the earliest due open issue","Use Bloom in orchard/web","Report the issue due date"]},
+ {"prompt":"Which has more open bugs, orchard/web or orchard/sync? Give the count for each.","criteria":["Identify the project with more bugs","Compare orchard/web and orchard/sync with counts for both","Restrict both counts to open issues"]},
+ {"prompt":"Set the due date for orchard/web #15 to the deadline of its current milestone.","criteria":["Update the issue due date","Target orchard/web #15","Use its current milestone deadline"]},
+ {"prompt":"Create an issue titled “Test offline queue” in orchard/sync and put it in the Oriole milestone.","criteria":["Create an issue titled Test offline queue","Use orchard/sync","Assign the Oriole milestone"]},
+ {"prompt":"בפרויקט orchard/web, אילו תקלות עם התווית export נסגרו? אפשר לקבל רק את המספרים שלהן?","criteria":["List closed issues","Restrict to the export label in orchard/web","Return only issue numbers"]},
+ {"prompt":"Find the open issue about stalled imports in orchard/sync and set its weight to 5.","criteria":["Change the weight of the open stalled imports issue","Target orchard/sync","Set the weight to 5"]},
+ {"prompt":"How many days apart are the deadlines of the two active milestones in orchard/web?","criteria":["Calculate the gap in days between milestone deadlines","Use orchard/web","Compare the two active milestones only"]}
+]

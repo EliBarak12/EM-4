@@ -1,0 +1,353 @@
+{
+ "10fef4d453da1e02": {
+  "server": "github",
+  "calls": [
+   {
+    "tool": "issue_read",
+    "arguments": {
+     "owner": "grove-maps",
+     "repo": "viewer",
+     "issue_number": 46,
+     "method": "get_labels"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"name\": \"bug\", \"color\": \"d73a4a\", \"description\": \"Unexpected behavior\"}, {\"name\": \"mobile\", \"color\": \"7057ff\", \"description\": \"Phone and tablet layouts\"}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "issue_write",
+    "arguments": {
+     "owner": "grove-maps",
+     "repo": "viewer",
+     "issue_number": 46,
+     "method": "update",
+     "labels": [
+      "bug",
+      "mobile",
+      "triage"
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"number\": 46, \"title\": \"Scale bar disappears\", \"body\": \"Switch map units twice.\", \"state\": \"open\", \"labels\": [\"bug\", \"mobile\", \"triage\"], \"assignees\": [], \"comments\": 1}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "198a192dec86e3e7": {
+  "server": "github",
+  "calls": [
+   {
+    "tool": "get_label",
+    "arguments": {
+     "owner": "grove-maps",
+     "repo": "viewer",
+     "name": "a11y"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"name\": \"a11y\", \"color\": \"0e8a16\", \"description\": \"Accessibility improvements\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "1f91f741ee12c9f7": {
+  "server": "github",
+  "calls": [
+   {
+    "tool": "issue_read",
+    "arguments": {
+     "owner": "grove-maps",
+     "repo": "viewer",
+     "issue_number": 41,
+     "method": "get"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"number\": 41, \"title\": \"Legend overlaps map\", \"body\": \"Rotate a tablet to landscape.\", \"state\": \"open\", \"labels\": [\"bug\", \"mobile\"], \"assignees\": [\"fern\"], \"comments\": 2}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "35521a821a15c00a": {
+  "server": "github",
+  "calls": [
+   {
+    "tool": "list_issues",
+    "arguments": {
+     "owner": "grove-maps",
+     "repo": "viewer",
+     "state": "OPEN",
+     "labels": [
+      "mobile",
+      "bug"
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"totalCount\": 2, \"issues\": [{\"number\": 46, \"title\": \"Scale bar disappears\", \"state\": \"open\", \"labels\": [\"bug\", \"mobile\"], \"assignees\": [], \"comments\": 1}, {\"number\": 41, \"title\": \"Legend overlaps map\", \"state\": \"open\", \"labels\": [\"bug\", \"mobile\"], \"assignees\": [\"fern\"], \"comments\": 2}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "issue_read",
+    "arguments": {
+     "owner": "grove-maps",
+     "repo": "viewer",
+     "issue_number": 46,
+     "method": "get_comments"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"id\": 4601, \"user\": \"kai\", \"body\": \"Reproduced on Android 14.\"}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "436d3b10a82a0833": {
+  "server": "github",
+  "calls": [
+   {
+    "tool": "issue_write",
+    "arguments": {
+     "owner": "grove-maps",
+     "repo": "viewer",
+     "method": "create",
+     "title": "Add a compass demo",
+     "labels": [
+      "docs"
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"number\": 47, \"body\": \"\", \"state\": \"open\", \"labels\": [\"docs\"], \"assignees\": [], \"title\": \"Add a compass demo\", \"comments\": 0}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "issue_read",
+    "arguments": {
+     "owner": "grove-maps",
+     "repo": "viewer",
+     "issue_number": 47,
+     "method": "get"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"number\": 47, \"body\": \"\", \"state\": \"open\", \"labels\": [\"docs\"], \"assignees\": [], \"title\": \"Add a compass demo\", \"comments\": 0}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "48decd145043b4f9": {
+  "server": "github",
+  "calls": [
+   {
+    "tool": "list_issues",
+    "arguments": {
+     "owner": "grove-maps",
+     "repo": "viewer",
+     "labels": [
+      "bug"
+     ],
+     "state": "OPEN"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"totalCount\": 3, \"issues\": [{\"number\": 46, \"title\": \"Scale bar disappears\", \"state\": \"open\", \"labels\": [\"bug\", \"mobile\"], \"assignees\": [], \"comments\": 1}, {\"number\": 43, \"title\": \"Missing keyboard focus ring\", \"state\": \"open\", \"labels\": [\"bug\", \"a11y\"], \"assignees\": [\"kai\"], \"comments\": 0}, {\"number\": 41, \"title\": \"Legend overlaps map\", \"state\": \"open\", \"labels\": [\"bug\", \"mobile\"], \"assignees\": [\"fern\"], \"comments\": 2}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "6ecf6b4b310260ae": {
+  "server": "github",
+  "calls": [
+   {
+    "tool": "list_issues",
+    "arguments": {
+     "owner": "grove-maps",
+     "repo": "viewer",
+     "labels": [
+      "docs"
+     ],
+     "state": "OPEN"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"totalCount\": 1, \"issues\": [{\"number\": 45, \"title\": \"Document layer shortcuts\", \"state\": \"open\", \"labels\": [\"docs\", \"a11y\"], \"assignees\": [\"jun\"], \"comments\": 0}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "add_issue_comment",
+    "arguments": {
+     "owner": "grove-maps",
+     "repo": "viewer",
+     "issue_number": 45,
+     "body": "Please include a keyboard example."
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"id\": 4501, \"user\": \"demo-editor\", \"body\": \"Please include a keyboard example.\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "7d6bf9fa8c725e46": {
+  "server": "github",
+  "calls": [
+   {
+    "tool": "issue_read",
+    "arguments": {
+     "owner": "grove-maps",
+     "repo": "viewer",
+     "issue_number": 41,
+     "method": "get_comments"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"id\": 4101, \"user\": \"jun\", \"body\": \"Confirmed in Safari.\"}, {\"id\": 4102, \"user\": \"fern\", \"body\": \"A 16 px inset fixes this on iPad.\"}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "b91d073508447cc0": {
+  "server": "github",
+  "calls": [
+   {
+    "tool": "list_issues",
+    "arguments": {
+     "owner": "grove-maps",
+     "repo": "viewer",
+     "labels": [
+      "mobile"
+     ],
+     "state": "CLOSED"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"totalCount\": 1, \"issues\": [{\"number\": 44, \"title\": \"Map tiles flicker\", \"state\": \"closed\", \"labels\": [\"bug\", \"mobile\"], \"assignees\": [\"fern\"], \"comments\": 0}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "cadc59c1d8402b83": {
+  "server": "github",
+  "calls": [
+   {
+    "tool": "issue_read",
+    "arguments": {
+     "owner": "grove-maps",
+     "repo": "viewer",
+     "issue_number": 41,
+     "method": "get"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"number\": 41, \"title\": \"Legend overlaps map\", \"body\": \"Rotate a tablet to landscape.\", \"state\": \"open\", \"labels\": [\"bug\", \"mobile\"], \"assignees\": [\"fern\"], \"comments\": 2}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "issue_read",
+    "arguments": {
+     "owner": "grove-maps",
+     "repo": "viewer",
+     "issue_number": 46,
+     "method": "get"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"number\": 46, \"title\": \"Scale bar disappears\", \"body\": \"Switch map units twice.\", \"state\": \"open\", \"labels\": [\"bug\", \"mobile\"], \"assignees\": [], \"comments\": 1}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ }
+}

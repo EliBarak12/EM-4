@@ -1,0 +1,161 @@
+{
+  "2b521ea705d84dcb": {
+    "requests": [
+      {
+        "prompt": "Look up MAP-42.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      },
+      {
+        "prompt": "Look up NAV-8 as well.",
+        "calls": [
+          2
+        ],
+        "boundary": "uncertain"
+      }
+    ],
+    "unknown": [
+      "The two lookups may be a single joint request. The fields of interest and any comparison criterion are unknown."
+    ]
+  },
+  "62225c5b17fb136d": {
+    "requests": [
+      {
+        "prompt": "Add a comment on MAP-42 asking for a coastal sample to be included.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The intended wording and whether posting was authorized cannot be established."
+    ]
+  },
+  "735460463808fa7d": {
+    "requests": [
+      {
+        "prompt": "Find Cartography issues matching “contours” in the Done state.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The desired details for each match are unknown."
+    ]
+  },
+  "7d64b15c5c61c71d": {
+    "requests": [
+      {
+        "prompt": "Look up NAV-9.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The lookup does not show which issue fields were wanted."
+    ]
+  },
+  "7f21f2fb2a9e163e": {
+    "requests": [
+      {
+        "prompt": "Look up who is assigned to MAP-41.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      },
+      {
+        "prompt": "Which issues assigned to that person are In Progress across teams?",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "uncertain"
+      }
+    ],
+    "unknown": [
+      "The first lookup may only have been needed to identify the assignee. It is unclear whether to exclude MAP-41 from the results."
+    ]
+  },
+  "94b6518f46cc0259": {
+    "requests": [
+      {
+        "prompt": "Check the latest comment on MAP-41 by creation time.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The sort direction is implicit. The target could be the comment itself or a particular detail in it."
+    ]
+  },
+  "a8d2cc8e095914c9": {
+    "requests": [
+      {
+        "prompt": "Look up MAP-41.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The lookup does not show which issue fields were wanted."
+    ]
+  },
+  "aaf64142bd3b62ec": {
+    "requests": [
+      {
+        "prompt": "Which Navigation issues in Todo are due before July 10, 2026?",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The search does not reveal which details to report for each match."
+    ]
+  },
+  "d69667bc484a5d5a": {
+    "requests": [
+      {
+        "prompt": "Which Cartography issues are In Progress?",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The desired details or summary of matching issues are unknown."
+    ]
+  },
+  "ece6bca7cd62dbbc": {
+    "requests": [
+      {
+        "prompt": "Find the issue about the offline tile cache and raise its priority to 2.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "Whether the priority was specified as an absolute value or a relative increase, and whether the change was authorized, are unknown."
+    ]
+  }
+}

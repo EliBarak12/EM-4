@@ -1,0 +1,12 @@
+[
+ {"prompt":"How many open bugs are there in grove-maps/viewer?","criteria":["Count bugs","Use grove-maps/viewer","Include only open issues"]},
+ {"prompt":"Who wrote the latest comment on grove-maps/viewer #41, and what fix did they suggest?","criteria":["Identify the latest commenter","Use grove-maps/viewer #41","Describe the suggested fix"]},
+ {"prompt":"מה הכותרת של תקלה 41 במאגר grove-maps/viewer ולמי היא משויכת?","criteria":["Give the issue title","Use grove-maps/viewer #41","Identify the assignee"]},
+ {"prompt":"Which of #41 and #46 in grove-maps/viewer has more comments? By how many?","criteria":["Identify the issue with more comments","Compare grove-maps/viewer #41 and #46","Give the difference in comment counts"]},
+ {"prompt":"In grove-maps/viewer, find the unassigned open mobile bug and tell me which Android version the comments mention.","criteria":["Identify the unassigned bug","Use open mobile issues in grove-maps/viewer","Report the Android version from the comments"]},
+ {"prompt":"Create an issue called “Add a compass demo” in grove-maps/viewer with the docs label.","criteria":["Create an issue titled Add a compass demo","Use grove-maps/viewer","Apply the docs label"]},
+ {"prompt":"Add the triage label to grove-maps/viewer #46 without dropping its existing labels.","criteria":["Add the triage label","Target grove-maps/viewer #46","Preserve all existing labels"]},
+ {"prompt":"מה משמעות התווית a11y במאגר grove-maps/viewer ומה קוד הצבע שלה בהקסה?","criteria":["Explain the a11y label","Use grove-maps/viewer","Give its hexadecimal color code"]},
+ {"prompt":"Find the open docs issue in grove-maps/viewer and leave this comment on it verbatim, “Please include a keyboard example.”","criteria":["Post a comment","Target the open docs issue in grove-maps/viewer","Use the exact text Please include a keyboard example."]},
+ {"prompt":"List the closed mobile issues in grove-maps/viewer using issue numbers only.","criteria":["List closed issues","Use the mobile label in grove-maps/viewer","Return only issue numbers"]}
+]

@@ -1,0 +1,145 @@
+{
+  "549c36bb3eda52a3": {
+    "requests": [
+      {
+        "prompt": "Which CloudWatch alarms are currently in ALARM in us-east-1 and in eu-west-1?",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The two regional checks could be separate turns. A count versus a list or a comparison is unclear."
+    ]
+  },
+  "60660721420bcd52": {
+    "requests": [
+      {
+        "prompt": "For the receipt Lambda from 09:00 to 09:30 UTC on January 15, 2025, how many errors were there relative to the total number of invocations?",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The paired sums suggest an error rate (total errors divided by total invocations), but the two counts alone or a breakdown by interval could also be wanted. No rounding precision is evident."
+    ]
+  },
+  "672e76a3bb504edb": {
+    "requests": [
+      {
+        "prompt": "What does the AWS Lambda Duration metric measure?",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The lookup also supplies units and recommended statistics. It is unclear which details were requested."
+    ]
+  },
+  "726303864b45879a": {
+    "requests": [
+      {
+        "prompt": "Compare the total invocation counts for the digest and receipt Lambda functions from 09:00 to 09:30 UTC on January 15, 2025.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The two lookups could have been separate questions. A difference, ratio or per-interval comparison is not specified."
+    ]
+  },
+  "7fd46211d3de0c30": {
+    "requests": [
+      {
+        "prompt": "How many errors has the digest Lambda recorded?",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "No time range was supplied. The returned five-minute intervals could support a total, a peak or a time series."
+    ]
+  },
+  "91dc02bb6b5fda5c": {
+    "requests": [
+      {
+        "prompt": "What is the history of state changes for the digest-slow CloudWatch alarm?",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The time range and whether the focus was the latest trigger, reasons for changes or repeated firing are unclear."
+    ]
+  },
+  "9a254f007003e1ac": {
+    "requests": [
+      {
+        "prompt": "Which CloudWatch alarms are active in us-east-1?",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      },
+      {
+        "prompt": "Show the receipt Lambda's error counts in us-east-1 for each five-minute interval from 09:00 to 09:30 UTC on January 15, 2025.",
+        "calls": [
+          2
+        ],
+        "boundary": "uncertain"
+      }
+    ],
+    "unknown": [
+      "The error breakdown may be part of one alarm investigation. The alarm result could have supplied the function name. The intended analysis of the six counts is unclear."
+    ]
+  },
+  "ca899d56dced9b1e": {
+    "requests": [
+      {
+        "prompt": "Which CloudWatch alarms are currently in ALARM in us-east-1?",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The observation cannot distinguish an alarm count from a list or a request for trigger details."
+    ]
+  },
+  "db9bfcc6e30f71c5": {
+    "requests": [
+      {
+        "prompt": "Which CloudWatch alarms are active in us-east-1?",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      },
+      {
+        "prompt": "What does the AWS Lambda Duration metric measure?",
+        "calls": [
+          2
+        ],
+        "boundary": "uncertain"
+      }
+    ],
+    "unknown": [
+      "The metric lookup may have been part of explaining an active alarm. It is unclear whether the definition, units or recommended statistics were requested."
+    ]
+  }
+}

@@ -1,0 +1,158 @@
+{
+ "1": [
+  [
+   "stripe_api_details",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetInvoices"
+   }
+  ]
+ ],
+ "2": [
+  [
+   "stripe_api_details",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetInvoices"
+   }
+  ]
+ ],
+ "3": [
+  [
+   "stripe_api_details",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetInvoicesInvoice"
+   }
+  ],
+  [
+   "stripe_api_details",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetCustomersCustomer"
+   }
+  ]
+ ],
+ "4": [
+  [
+   "stripe_api_details",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetCustomers"
+   }
+  ],
+  [
+   "stripe_api_details",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetInvoices"
+   }
+  ]
+ ],
+ "5": [
+  [
+   "stripe_api_details",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "PostCustomersCustomer"
+   }
+  ],
+  [
+   "stripe_api_details",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetCustomersCustomer"
+   }
+  ]
+ ],
+ "6": [
+  [
+   "stripe_api_details",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetCustomers"
+   }
+  ],
+  [
+   "stripe_api_details",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "PostCustomersCustomer"
+   }
+  ]
+ ],
+ "7": [
+  [
+   "stripe_api_details",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetInvoices"
+   }
+  ]
+ ],
+ "8": [
+  [
+   "stripe_api_details",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetInvoicesInvoice"
+   }
+  ],
+  [
+   "stripe_api_details",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetInvoices"
+   }
+  ]
+ ],
+ "9": [
+  [
+   "stripe_api_details",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetCustomers"
+   }
+  ],
+  [
+   "stripe_api_details",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetInvoices"
+   }
+  ]
+ ],
+ "10": [
+  [
+   "stripe_api_details",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetInvoicesInvoice"
+   }
+  ],
+  [
+   "stripe_api_details",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "PostCustomersCustomer"
+   }
+  ]
+ ]
+}

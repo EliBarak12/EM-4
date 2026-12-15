@@ -1,0 +1,12 @@
+[
+  {"prompt":"Who owns MAP-41 and when is it due?","criteria":["Identify the assignee","Use MAP-41","Report the due date"]},
+  {"prompt":"What's the blocker in the newest comment on MAP-41?","criteria":["Identify the blocker described in a comment","Use MAP-41","Use only the newest comment"]},
+  {"prompt":"How many issues does Cartography have in progress? Include their IDs.","criteria":["Count in-progress issues","Restrict to the Cartography team","List the matching identifiers"]},
+  {"prompt":"Raise the offline tile cache issue to High and tell me its old priority.","criteria":["Set priority to High","Target the offline tile cache issue","Report its previous priority"]},
+  {"prompt":"Add a comment to MAP-42 saying exactly “Please include a coastal sample.”","criteria":["Create an issue comment","Target MAP-42","Use the exact body Please include a coastal sample."]},
+  {"prompt":"איזו משימה אמורה להסתיים קודם, MAP-42 או NAV-8, ובכמה ימים?","criteria":["Identify the earlier due issue","Compare MAP-42 and NAV-8","Report the gap in days"]},
+  {"prompt":"How many estimate points are on Navigation's Todo issues due before July 10, 2026?","criteria":["Sum estimate points for issues in Todo","Restrict to the Navigation team","Exclude due dates on or after July 10, 2026"]},
+  {"prompt":"Which Cartography tickets mention contours? Only show completed ones.","criteria":["List identifiers of issues mentioning contours","Restrict to Cartography","Include only completed issues"]},
+  {"prompt":"מה הכותרת של NAV-9 ומה הסטטוס שלה?","criteria":["Report the issue title","Use NAV-9","Report its workflow status"]},
+  {"prompt":"Besides MAP-41, which tickets are assigned to the same person and still in progress?","criteria":["List tickets with the same assignee as MAP-41","Exclude MAP-41 itself","Filter to In Progress"]}
+]

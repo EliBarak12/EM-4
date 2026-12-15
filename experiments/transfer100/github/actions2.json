@@ -1,0 +1,6 @@
+{
+ "5":[["issue_read",{"owner":"grove-maps","repo":"viewer","issue_number":46,"method":"get_comments"}]],
+ "6":[["issue_read",{"owner":"grove-maps","repo":"viewer","issue_number":47,"method":"get"}]],
+ "7":[["issue_write",{"owner":"grove-maps","repo":"viewer","issue_number":46,"method":"update","labels":["bug","mobile","triage"]}]],
+ "9":[["add_issue_comment",{"owner":"grove-maps","repo":"viewer","issue_number":45,"body":"Please include a keyboard example."}]]
+}

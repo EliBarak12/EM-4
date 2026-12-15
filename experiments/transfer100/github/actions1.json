@@ -1,0 +1,132 @@
+{
+  "1": [
+    [
+      "list_issues",
+      {
+        "owner": "grove-maps",
+        "repo": "viewer",
+        "labels": [
+          "bug"
+        ],
+        "state": "OPEN"
+      }
+    ]
+  ],
+  "2": [
+    [
+      "issue_read",
+      {
+        "owner": "grove-maps",
+        "repo": "viewer",
+        "issue_number": 41,
+        "method": "get_comments"
+      }
+    ]
+  ],
+  "3": [
+    [
+      "issue_read",
+      {
+        "owner": "grove-maps",
+        "repo": "viewer",
+        "issue_number": 41,
+        "method": "get"
+      }
+    ]
+  ],
+  "4": [
+    [
+      "issue_read",
+      {
+        "owner": "grove-maps",
+        "repo": "viewer",
+        "issue_number": 41,
+        "method": "get"
+      }
+    ],
+    [
+      "issue_read",
+      {
+        "owner": "grove-maps",
+        "repo": "viewer",
+        "issue_number": 46,
+        "method": "get"
+      }
+    ]
+  ],
+  "5": [
+    [
+      "list_issues",
+      {
+        "owner": "grove-maps",
+        "repo": "viewer",
+        "state": "OPEN",
+        "labels": [
+          "mobile",
+          "bug"
+        ]
+      }
+    ]
+  ],
+  "6": [
+    [
+      "issue_write",
+      {
+        "owner": "grove-maps",
+        "repo": "viewer",
+        "method": "create",
+        "title": "Add a compass demo",
+        "labels": [
+          "docs"
+        ]
+      }
+    ]
+  ],
+  "7": [
+    [
+      "issue_read",
+      {
+        "owner": "grove-maps",
+        "repo": "viewer",
+        "issue_number": 46,
+        "method": "get_labels"
+      }
+    ]
+  ],
+  "8": [
+    [
+      "get_label",
+      {
+        "owner": "grove-maps",
+        "repo": "viewer",
+        "name": "a11y"
+      }
+    ]
+  ],
+  "9": [
+    [
+      "list_issues",
+      {
+        "owner": "grove-maps",
+        "repo": "viewer",
+        "labels": [
+          "docs"
+        ],
+        "state": "OPEN"
+      }
+    ]
+  ],
+  "10": [
+    [
+      "list_issues",
+      {
+        "owner": "grove-maps",
+        "repo": "viewer",
+        "labels": [
+          "mobile"
+        ],
+        "state": "CLOSED"
+      }
+    ]
+  ]
+}

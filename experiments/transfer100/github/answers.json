@@ -1,0 +1,12 @@
+{
+ "1":"grove-maps/viewer has 3 open bugs (#41, #43 and #46).",
+ "2":"@fern wrote the latest comment on #41 and suggested a 16 px inset on iPad.",
+ "3":"הכותרת של תקלה 41 היא „Legend overlaps map”, והיא משויכת ל־@fern.",
+ "4":"#41 has one more comment than #46 (2 versus 1).",
+ "5":"The unassigned mobile bug is #46, “Scale bar disappears.” @kai reproduced it on Android 14.",
+ "6":"Created grove-maps/viewer #47, “Add a compass demo,” with the docs label.",
+ "7":"Added triage to grove-maps/viewer #46 and kept both existing labels, bug and mobile.",
+ "8":"התווית a11y במאגר grove-maps/viewer מיועדת לשיפורי נגישות. קוד הצבע שלה הוא ‎#0e8a16.",
+ "9":"Posted “Please include a keyboard example.” on grove-maps/viewer #45, the open docs issue.",
+ "10":"44"
+}

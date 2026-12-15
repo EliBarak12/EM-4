@@ -1,0 +1,6 @@
+{
+ "slack":{"7":"Widened name matching to descriptions."},
+ "jira":{"10":"Requested issue keys even though only a count was requested."},
+ "aws":{"2":"Added a question about the definition of Duration."},
+ "supabase":{"3":"Required higher sales first.","4":"Explicitly requested all ties.","9":"Added the order amount.","10":"Specified lowest inventory first."}
+}

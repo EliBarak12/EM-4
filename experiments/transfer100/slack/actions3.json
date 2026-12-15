@@ -1,0 +1,8 @@
+{
+ "2":[["slack_get_reactions",{"channel_id":"C7A","message_ts":"1783152600.000001"}]],
+ "3":[["slack_read_thread",{"channel_id":"C7A","message_ts":"1783152600.000001","response_format":"concise"}]],
+ "4":[["slack_add_reaction",{"channel_id":"C7A","message_ts":"1783152360.000001","emoji":"anchor"}]],
+ "5":[["slack_send_message_draft",{"channel_id":"C7B","thread_ts":"1783153080.000001","message":"Can we keep the west aisle clear?"}]],
+ "9":[["slack_read_thread",{"channel_id":"C7B","message_ts":"1783153380.000001","response_format":"concise"}]],
+ "10":[["slack_get_reactions",{"channel_id":"C7A","message_ts":"1783152360.000001"}]]
+}

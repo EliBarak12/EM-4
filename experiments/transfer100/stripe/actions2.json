@@ -1,0 +1,175 @@
+{
+ "1": [
+  [
+   "stripe_api_search",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "intent": "list",
+    "resource": "invoices"
+   }
+  ]
+ ],
+ "2": [
+  [
+   "stripe_api_search",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "intent": "list",
+    "resource": "invoices"
+   }
+  ]
+ ],
+ "3": [
+  [
+   "stripe_api_search",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "intent": "retrieve",
+    "resource": "invoice"
+   }
+  ],
+  [
+   "stripe_api_search",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "intent": "retrieve",
+    "resource": "customer"
+   }
+  ]
+ ],
+ "4": [
+  [
+   "stripe_api_search",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "intent": "list",
+    "resource": "customers"
+   }
+  ],
+  [
+   "stripe_api_search",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "intent": "list",
+    "resource": "invoices"
+   }
+  ]
+ ],
+ "5": [
+  [
+   "stripe_api_search",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "intent": "update",
+    "resource": "customer"
+   }
+  ],
+  [
+   "stripe_api_search",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "intent": "retrieve",
+    "resource": "customer"
+   }
+  ]
+ ],
+ "6": [
+  [
+   "stripe_api_search",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "intent": "list",
+    "resource": "customers"
+   }
+  ],
+  [
+   "stripe_api_search",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "intent": "update",
+    "resource": "customer"
+   }
+  ]
+ ],
+ "7": [
+  [
+   "stripe_api_search",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "intent": "list",
+    "resource": "invoices"
+   }
+  ]
+ ],
+ "8": [
+  [
+   "stripe_api_search",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "intent": "retrieve",
+    "resource": "invoice"
+   }
+  ],
+  [
+   "stripe_api_search",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "intent": "list",
+    "resource": "invoices"
+   }
+  ]
+ ],
+ "9": [
+  [
+   "stripe_api_search",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "intent": "list",
+    "resource": "customers"
+   }
+  ],
+  [
+   "stripe_api_search",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "intent": "list",
+    "resource": "invoices"
+   }
+  ]
+ ],
+ "10": [
+  [
+   "stripe_api_search",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "intent": "retrieve",
+    "resource": "invoice"
+   }
+  ],
+  [
+   "stripe_api_search",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "intent": "update",
+    "resource": "customer"
+   }
+  ]
+ ]
+}

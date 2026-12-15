@@ -1,0 +1,333 @@
+{
+ "0b2779c7b027dc7e": {
+  "server": "gitlab",
+  "calls": [
+   {
+    "tool": "get_project",
+    "arguments": {
+     "project_id": "orchard/sync"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"id\": 302, \"name\": \"Orchard Sync\", \"path_with_namespace\": \"orchard/sync\", \"visibility\": \"private\", \"archived\": false, \"default_branch\": \"trunk\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "189921c260816ec1": {
+  "server": "gitlab",
+  "calls": [
+   {
+    "tool": "list_projects",
+    "arguments": {
+     "search": "Orchard",
+     "visibility": "private",
+     "archived": false
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"id\": 302, \"name\": \"Orchard Sync\", \"path_with_namespace\": \"orchard/sync\", \"visibility\": \"private\", \"archived\": false, \"default_branch\": \"trunk\"}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "4ee1794918de15ec": {
+  "server": "gitlab",
+  "calls": [
+   {
+    "tool": "get_issue",
+    "arguments": {
+     "project_id": "orchard/web",
+     "issue_iid": "15"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"project_id\": 301, \"iid\": 15, \"title\": \"Add export presets\", \"state\": \"opened\", \"labels\": [\"export\", \"feature\"], \"weight\": 5, \"due_date\": null, \"issue_type\": \"issue\", \"milestone\": {\"id\": 512, \"title\": \"Harvest\"}}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "list_milestones",
+    "arguments": {
+     "project_id": "orchard/web",
+     "title": "Harvest"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"id\": 512, \"project_id\": 301, \"iid\": 3, \"title\": \"Harvest\", \"state\": \"active\", \"due_date\": \"[PHONE:54a1fc615f]\"}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "update_issue",
+    "arguments": {
+     "project_id": "orchard/web",
+     "issue_iid": "15",
+     "due_date": "2026-06-30"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"project_id\": 301, \"iid\": 15, \"title\": \"Add export presets\", \"state\": \"opened\", \"labels\": [\"export\", \"feature\"], \"weight\": 5, \"due_date\": \"[PHONE:54a1fc615f]\", \"issue_type\": \"issue\", \"milestone\": {\"id\": 512, \"title\": \"Harvest\"}}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "7e0cc0a5fe667abb": {
+  "server": "gitlab",
+  "calls": [
+   {
+    "tool": "list_issues",
+    "arguments": {
+     "project_id": "orchard/web",
+     "state": "opened",
+     "labels": [
+      "bug"
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"project_id\": 301, \"iid\": 12, \"title\": \"Export skips hidden rows\", \"state\": \"opened\", \"labels\": [\"export\", \"bug\"], \"weight\": 3, \"due_date\": \"[PHONE:c01f7f3439]\", \"issue_type\": \"issue\", \"milestone\": {\"id\": 511, \"title\": \"Bloom\"}}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "list_issues",
+    "arguments": {
+     "project_id": "orchard/sync",
+     "state": "opened",
+     "labels": [
+      "bug"
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"project_id\": 302, \"iid\": 11, \"title\": \"Retry stalled imports\", \"state\": \"opened\", \"labels\": [\"bug\"], \"weight\": 8, \"due_date\": \"[PHONE:16f1c057ea]\", \"issue_type\": \"issue\", \"milestone\": {\"id\": 601, \"title\": \"Oriole\"}}, {\"project_id\": 302, \"iid\": 12, \"title\": \"Merge duplicate tags\", \"state\": \"opened\", \"labels\": [\"bug\"], \"weight\": 1, \"due_date\": \"[PHONE:4ef0c995c9]\", \"issue_type\": \"issue\", \"milestone\": {\"id\": 601, \"title\": \"Oriole\"}}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "a3d5ea196917bf13": {
+  "server": "gitlab",
+  "calls": [
+   {
+    "tool": "list_issues",
+    "arguments": {
+     "project_id": "orchard/sync",
+     "state": "opened",
+     "search": "stalled imports"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"project_id\": 302, \"iid\": 11, \"title\": \"Retry stalled imports\", \"state\": \"opened\", \"labels\": [\"bug\"], \"weight\": 8, \"due_date\": \"[PHONE:16f1c057ea]\", \"issue_type\": \"issue\", \"milestone\": {\"id\": 601, \"title\": \"Oriole\"}}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "update_issue",
+    "arguments": {
+     "project_id": "orchard/sync",
+     "issue_iid": "11",
+     "weight": 5
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"project_id\": 302, \"iid\": 11, \"title\": \"Retry stalled imports\", \"state\": \"opened\", \"labels\": [\"bug\"], \"weight\": 5, \"due_date\": \"[PHONE:16f1c057ea]\", \"issue_type\": \"issue\", \"milestone\": {\"id\": 601, \"title\": \"Oriole\"}}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "get_issue",
+    "arguments": {
+     "project_id": "orchard/sync",
+     "issue_iid": "11"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"project_id\": 302, \"iid\": 11, \"title\": \"Retry stalled imports\", \"state\": \"opened\", \"labels\": [\"bug\"], \"weight\": 5, \"due_date\": \"[PHONE:16f1c057ea]\", \"issue_type\": \"issue\", \"milestone\": {\"id\": 601, \"title\": \"Oriole\"}}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "ae00b0b5a9733c33": {
+  "server": "gitlab",
+  "calls": [
+   {
+    "tool": "list_milestones",
+    "arguments": {
+     "project_id": "orchard/sync",
+     "title": "Oriole"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"id\": 601, \"project_id\": 302, \"iid\": 1, \"title\": \"Oriole\", \"state\": \"active\", \"due_date\": \"[PHONE:2388709d47]\"}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "create_issue",
+    "arguments": {
+     "project_id": "orchard/sync",
+     "title": "Test offline queue",
+     "milestone_id": "601"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"iid\": 14, \"project_id\": 302, \"state\": \"opened\", \"issue_type\": \"issue\", \"labels\": [], \"weight\": null, \"due_date\": null, \"title\": \"Test offline queue\", \"milestone\": {\"id\": 601, \"title\": \"Oriole\"}}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "get_issue",
+    "arguments": {
+     "project_id": "orchard/sync",
+     "issue_iid": "14"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"iid\": 14, \"project_id\": 302, \"state\": \"opened\", \"issue_type\": \"issue\", \"labels\": [], \"weight\": null, \"due_date\": null, \"title\": \"Test offline queue\", \"milestone\": {\"id\": 601, \"title\": \"Oriole\"}}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "bf2cfbed18604857": {
+  "server": "gitlab",
+  "calls": [
+   {
+    "tool": "list_issues",
+    "arguments": {
+     "project_id": "orchard/web",
+     "state": "closed",
+     "labels": [
+      "export"
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"project_id\": 301, \"iid\": 14, \"title\": \"Reset export dialog\", \"state\": \"closed\", \"labels\": [\"export\", \"bug\"], \"weight\": 2, \"due_date\": \"[PHONE:62f472d255]\", \"issue_type\": \"issue\", \"milestone\": {\"id\": 511, \"title\": \"Bloom\"}}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "ed41587bc110047a": {
+  "server": "gitlab",
+  "calls": [
+   {
+    "tool": "list_milestones",
+    "arguments": {
+     "project_id": "orchard/web",
+     "state": "active"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"id\": 511, \"project_id\": 301, \"iid\": 2, \"title\": \"Bloom\", \"state\": \"active\", \"due_date\": \"[PHONE:83a46f6bab]\"}, {\"id\": 512, \"project_id\": 301, \"iid\": 3, \"title\": \"Harvest\", \"state\": \"active\", \"due_date\": \"[PHONE:54a1fc615f]\"}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "fa3c66fce32484e9": {
+  "server": "gitlab",
+  "calls": [
+   {
+    "tool": "list_issues",
+    "arguments": {
+     "project_id": "orchard/web",
+     "state": "opened",
+     "milestone": "Bloom"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"project_id\": 301, \"iid\": 12, \"title\": \"Export skips hidden rows\", \"state\": \"opened\", \"labels\": [\"export\", \"bug\"], \"weight\": 3, \"due_date\": \"[PHONE:c01f7f3439]\", \"issue_type\": \"issue\", \"milestone\": {\"id\": 511, \"title\": \"Bloom\"}}, {\"project_id\": 301, \"iid\": 13, \"title\": \"Sort crop names\", \"state\": \"opened\", \"labels\": [\"feature\"], \"weight\": 5, \"due_date\": \"[PHONE:61bfd1702e]\", \"issue_type\": \"issue\", \"milestone\": {\"id\": 511, \"title\": \"Bloom\"}}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ }
+}

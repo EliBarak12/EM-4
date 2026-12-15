@@ -1,0 +1,165 @@
+[
+ {
+  "name": "stripe_api_read",
+  "description": "Read data from any Stripe API GET operation:\n1. Use stripe_api_search to find the operation ID.\n2. Use stripe_api_details to understand its parameters (required for operations with nested object fields like address, metadata, or restrictions).\n3. Call this tool with the stripe_api_operation_id and a parameters object containing path and query parameters. For mutations (POST/PATCH/PUT/DELETE), use stripe_api_write instead.\nMonetary values in responses are in the smallest currency unit (e.g. 1000 = $10.00 USD for most currencies).",
+  "inputSchema": {
+   "type": "object",
+   "required": [
+    "stripe_api_operation_id",
+    "parameters",
+    "stripe_context",
+    "livemode"
+   ],
+   "properties": {
+    "stripe_api_operation_id": {
+     "type": "string",
+     "description": "The operation ID to execute",
+     "examples": [
+      "PostCustomers",
+      "GetPaymentIntents"
+     ]
+    },
+    "parameters": {
+     "type": "object",
+     "description": "Parameters for the API call. Include path parameters (e.g. 'customer' for /v1/customers/{customer}), query parameters, and body parameters. Array fields (e.g. line_items) must be passed as a JSON array value, not as a plain string."
+    },
+    "stripe_context": {
+     "type": "string",
+     "description": "The account to target for this request. Use the `stripe_context` value returned by list_available_accounts_or_orgs."
+    },
+    "livemode": {
+     "type": "boolean",
+     "description": "Whether to operate in livemode (true) or test mode/ sandbox (false). Must match the livemode of the stripe_context account."
+    }
+   }
+  }
+ },
+ {
+  "name": "stripe_api_write",
+  "description": "Write data using any Stripe API POST, PATCH, PUT, or DELETE operation:\n1. Use stripe_api_search to find the operation ID.\n2. Use stripe_api_details to understand its parameters (required for operations with nested object fields like address, metadata, or restrictions).\n3. Call this tool with the stripe_api_operation_id and a parameters object containing path, query, and body parameters. For read operations (GET), use stripe_api_read instead.\nMonetary values in parameters should be in the smallest currency unit (e.g. 1000 = $10.00 USD for most currencies).",
+  "inputSchema": {
+   "type": "object",
+   "required": [
+    "stripe_api_operation_id",
+    "parameters",
+    "stripe_context",
+    "livemode"
+   ],
+   "properties": {
+    "stripe_api_operation_id": {
+     "type": "string",
+     "description": "The operation ID to execute",
+     "examples": [
+      "PostCustomers",
+      "GetPaymentIntents"
+     ]
+    },
+    "parameters": {
+     "type": "object",
+     "description": "Parameters for the API call. Include path parameters (e.g. 'customer' for /v1/customers/{customer}), query parameters, and body parameters. Array fields (e.g. line_items) must be passed as a JSON array value, not as a plain string."
+    },
+    "stripe_context": {
+     "type": "string",
+     "description": "The account to target for this request. Use the `stripe_context` value returned by list_available_accounts_or_orgs."
+    },
+    "livemode": {
+     "type": "boolean",
+     "description": "Whether to operate in livemode (true) or test mode/ sandbox (false). Must match the livemode of the stripe_context account."
+    },
+    "human_confirmation": {
+     "type": "object",
+     "description": "This tool might require human confirmation before execution. If the previous tool call returned needs_confirmation with a token, pass it here to confirm and execute.",
+     "properties": {
+      "approval_token": {
+       "type": "string",
+       "description": "The ID of the approval token for the request. Find it in the response from the previous tool call in the \"needs_confirmation\" field."
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "stripe_api_search",
+  "description": "Search for Stripe API operations by providing an intent and a resource to operate on.\n\nFor the resource, use a specific, descriptive phrase (e.g. \"issuing card transactions\", \"payout methods\", \"outbound payments\") rather than a single generic noun — Stripe has many similar resources, and the extra qualifiers help disambiguate between them rather than causing a miss. Only fall back to the bare core noun (e.g. \"transactions\") if a specific multi-word search returns no results.\n\nReturns matching operations with their HTTP method, path, summary, and top-level parameter names with types. Does not include parameter descriptions, enum values, or nested object fields — use stripe_api_details to get those before calling the relevant Stripe API execution tool.",
+  "inputSchema": {
+   "type": "object",
+   "required": [
+    "intent",
+    "resource",
+    "stripe_context",
+    "livemode"
+   ],
+   "properties": {
+    "intent": {
+     "type": "string",
+     "description": "The intent of the operation",
+     "examples": [
+      "create",
+      "list",
+      "refund"
+     ]
+    },
+    "resource": {
+     "type": "string",
+     "description": "Target resource the operation is looking to manipulate",
+     "examples": [
+      "customer",
+      "payout methods",
+      "issuing card transactions"
+     ]
+    },
+    "limit": {
+     "type": "integer",
+     "default": 5,
+     "minimum": 1,
+     "maximum": 20,
+     "description": "Maximum number of results to return"
+    },
+    "stripe_context": {
+     "type": "string",
+     "description": "The account to target for this request. Use the `stripe_context` value returned by list_available_accounts_or_orgs."
+    },
+    "livemode": {
+     "type": "boolean",
+     "description": "Whether to operate in livemode (true) or test mode/ sandbox (false). Must match the livemode of the stripe_context account."
+    }
+   }
+  }
+ },
+ {
+  "name": "stripe_api_details",
+  "description": "Get detailed parameter information for a specific Stripe API operation.\nProvide the stripe_api_operation_id from stripe_api_search results to see all path, query, and body parameters with their types, descriptions, and whether they are required.\n\nUse before calling the relevant Stripe API execution tool for operations with nested object fields.\n\nThe response may include an \"LLM Context\" section with usage guidance specific to the operation — follow any instructions there.",
+  "inputSchema": {
+   "type": "object",
+   "required": [
+    "stripe_api_operation_id",
+    "stripe_context",
+    "livemode"
+   ],
+   "properties": {
+    "stripe_api_operation_id": {
+     "type": "string",
+     "description": "The operation ID to get details for (e.g. 'PostCustomers', 'GetPaymentIntents')"
+    },
+    "stripe_context": {
+     "type": "string",
+     "description": "The account to target for this request. Use the `stripe_context` value returned by list_available_accounts_or_orgs."
+    },
+    "livemode": {
+     "type": "boolean",
+     "description": "Whether to operate in livemode (true) or test mode/ sandbox (false). Must match the livemode of the stripe_context account."
+    }
+   }
+  }
+ },
+ {
+  "name": "list_available_accounts_or_orgs",
+  "description": "Lists all Stripe accounts in this session with their stripe_context and livemode values.\n- Call this first to get stripe_context and livemode before any account-specific operation.\n- After calling, ask the user which account to use unless already specified.\n- Warn the user before switching between testmode and livemode.",
+  "inputSchema": {
+   "type": "object",
+   "required": [],
+   "properties": {}
+  }
+ }
+]

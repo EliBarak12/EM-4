@@ -1,0 +1,333 @@
+{
+ "549c36bb3eda52a3": {
+  "server": "aws",
+  "calls": [
+   {
+    "tool": "get_active_alarms",
+    "arguments": {
+     "region": "us-east-1"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"metric_alarms\": [{\"alarm_name\": \"digest-slow\", \"state_value\": \"ALARM\", \"state_reason\": \"Duration 1520, threshold 1200\", \"metric_name\": \"Duration\", \"namespace\": \"AWS/Lambda\", \"dimensions\": [{\"Name\": \"FunctionName\", \"Value\": \"digest\"}], \"threshold\": 1200, \"comparison_operator\": \"GreaterThanThreshold\", \"state_updated_timestamp\": \"2025-01-15T09:30:00Z\"}, {\"alarm_name\": \"receipt-errors\", \"state_value\": \"ALARM\", \"state_reason\": \"Errors 6, threshold 5\", \"metric_name\": \"Errors\", \"namespace\": \"AWS/Lambda\", \"dimensions\": [{\"Name\": \"FunctionName\", \"Value\": \"receipt\"}], \"threshold\": 5, \"comparison_operator\": \"GreaterThanThreshold\", \"state_updated_timestamp\": \"2025-01-15T09:30:00Z\"}], \"composite_alarms\": [], \"has_more_results\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "get_active_alarms",
+    "arguments": {
+     "region": "eu-west-1"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"metric_alarms\": [], \"composite_alarms\": [], \"has_more_results\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "60660721420bcd52": {
+  "server": "aws",
+  "calls": [
+   {
+    "tool": "get_metric_data",
+    "arguments": {
+     "namespace": "AWS/Lambda",
+     "metric_name": "Errors",
+     "statistic": "Sum",
+     "dimensions": [
+      {
+       "name": "FunctionName",
+       "value": "receipt"
+      }
+     ],
+     "start_time": "2025-01-15T09:00:00Z",
+     "end_time": "2025-01-15T09:30:00Z"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"metricDataResults\": [{\"id\": \"m1\", \"label\": \"receipt Errors (Count)\", \"statusCode\": \"Complete\", \"datapoints\": [{\"timestamp\": \"2025-01-15T09:00:00Z\", \"value\": 1}, {\"timestamp\": \"2025-01-15T09:05:00Z\", \"value\": 3}, {\"timestamp\": \"2025-01-15T09:10:00Z\", \"value\": 2}, {\"timestamp\": \"2025-01-15T09:15:00Z\", \"value\": 9}, {\"timestamp\": \"2025-01-15T09:20:00Z\", \"value\": 0}, {\"timestamp\": \"2025-01-15T09:25:00Z\", \"value\": 6}]}], \"messages\": [{\"Code\": \"Info\", \"Value\": \"Snapshot 2025-01-15T09:30:00Z, data from 2025-01-15T09:00:00Z, 5 minute buckets\"}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "get_metric_data",
+    "arguments": {
+     "namespace": "AWS/Lambda",
+     "metric_name": "Invocations",
+     "statistic": "Sum",
+     "dimensions": [
+      {
+       "name": "FunctionName",
+       "value": "receipt"
+      }
+     ],
+     "start_time": "2025-01-15T09:00:00Z",
+     "end_time": "2025-01-15T09:30:00Z"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"metricDataResults\": [{\"id\": \"m1\", \"label\": \"receipt Invocations (Count)\", \"statusCode\": \"Complete\", \"datapoints\": [{\"timestamp\": \"2025-01-15T09:00:00Z\", \"value\": 100}, {\"timestamp\": \"2025-01-15T09:05:00Z\", \"value\": 120}, {\"timestamp\": \"2025-01-15T09:10:00Z\", \"value\": 110}, {\"timestamp\": \"2025-01-15T09:15:00Z\", \"value\": 105}, {\"timestamp\": \"2025-01-15T09:20:00Z\", \"value\": 115}, {\"timestamp\": \"2025-01-15T09:25:00Z\", \"value\": 150}]}], \"messages\": [{\"Code\": \"Info\", \"Value\": \"Snapshot 2025-01-15T09:30:00Z, data from 2025-01-15T09:00:00Z, 5 minute buckets\"}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "672e76a3bb504edb": {
+  "server": "aws",
+  "calls": [
+   {
+    "tool": "get_metric_metadata",
+    "arguments": {
+     "namespace": "AWS/Lambda",
+     "metric_name": "Duration"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"result\": {\"description\": \"Elapsed time spent running the function code, excluding cold start initialization.\", \"recommendedStatistics\": \"Average, Maximum\", \"unit\": \"Milliseconds\"}}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "726303864b45879a": {
+  "server": "aws",
+  "calls": [
+   {
+    "tool": "get_metric_data",
+    "arguments": {
+     "namespace": "AWS/Lambda",
+     "metric_name": "Invocations",
+     "statistic": "Sum",
+     "dimensions": [
+      {
+       "name": "FunctionName",
+       "value": "digest"
+      }
+     ],
+     "start_time": "2025-01-15T09:00:00Z",
+     "end_time": "2025-01-15T09:30:00Z"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"metricDataResults\": [{\"id\": \"m1\", \"label\": \"digest Invocations (Count)\", \"statusCode\": \"Complete\", \"datapoints\": [{\"timestamp\": \"2025-01-15T09:00:00Z\", \"value\": 75}, {\"timestamp\": \"2025-01-15T09:05:00Z\", \"value\": 90}, {\"timestamp\": \"2025-01-15T09:10:00Z\", \"value\": 100}, {\"timestamp\": \"2025-01-15T09:15:00Z\", \"value\": 85}, {\"timestamp\": \"2025-01-15T09:20:00Z\", \"value\": 94}, {\"timestamp\": \"2025-01-15T09:25:00Z\", \"value\": 99}]}], \"messages\": [{\"Code\": \"Info\", \"Value\": \"Snapshot 2025-01-15T09:30:00Z, data from 2025-01-15T09:00:00Z, 5 minute buckets\"}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "get_metric_data",
+    "arguments": {
+     "namespace": "AWS/Lambda",
+     "metric_name": "Invocations",
+     "statistic": "Sum",
+     "dimensions": [
+      {
+       "name": "FunctionName",
+       "value": "receipt"
+      }
+     ],
+     "start_time": "2025-01-15T09:00:00Z",
+     "end_time": "2025-01-15T09:30:00Z"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"metricDataResults\": [{\"id\": \"m1\", \"label\": \"receipt Invocations (Count)\", \"statusCode\": \"Complete\", \"datapoints\": [{\"timestamp\": \"2025-01-15T09:00:00Z\", \"value\": 100}, {\"timestamp\": \"2025-01-15T09:05:00Z\", \"value\": 120}, {\"timestamp\": \"2025-01-15T09:10:00Z\", \"value\": 110}, {\"timestamp\": \"2025-01-15T09:15:00Z\", \"value\": 105}, {\"timestamp\": \"2025-01-15T09:20:00Z\", \"value\": 115}, {\"timestamp\": \"2025-01-15T09:25:00Z\", \"value\": 150}]}], \"messages\": [{\"Code\": \"Info\", \"Value\": \"Snapshot 2025-01-15T09:30:00Z, data from 2025-01-15T09:00:00Z, 5 minute buckets\"}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "7fd46211d3de0c30": {
+  "server": "aws",
+  "calls": [
+   {
+    "tool": "get_metric_data",
+    "arguments": {
+     "namespace": "AWS/Lambda",
+     "metric_name": "Errors",
+     "statistic": "Sum",
+     "dimensions": [
+      {
+       "name": "FunctionName",
+       "value": "digest"
+      }
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"metricDataResults\": [{\"id\": \"m1\", \"label\": \"digest Errors (Count)\", \"statusCode\": \"Complete\", \"datapoints\": [{\"timestamp\": \"2025-01-15T09:00:00Z\", \"value\": 1}, {\"timestamp\": \"2025-01-15T09:05:00Z\", \"value\": 0}, {\"timestamp\": \"2025-01-15T09:10:00Z\", \"value\": 0}, {\"timestamp\": \"2025-01-15T09:15:00Z\", \"value\": 1}, {\"timestamp\": \"2025-01-15T09:20:00Z\", \"value\": 2}, {\"timestamp\": \"2025-01-15T09:25:00Z\", \"value\": 1}]}], \"messages\": [{\"Code\": \"Info\", \"Value\": \"Snapshot 2025-01-15T09:30:00Z, data from 2025-01-15T09:00:00Z, 5 minute buckets\"}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "91dc02bb6b5fda5c": {
+  "server": "aws",
+  "calls": [
+   {
+    "tool": "get_alarm_history",
+    "arguments": {
+     "alarm_name": "digest-slow"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"result\": {\"alarm_details\": {\"alarm_name\": \"digest-slow\", \"alarm_type\": \"MetricAlarm\", \"current_state\": \"ALARM\"}, \"history_items\": [{\"alarm_name\": \"digest-slow\", \"alarm_type\": \"MetricAlarm\", \"timestamp\": \"2025-01-15T09:30:00Z\", \"history_item_type\": \"StateUpdate\", \"history_summary\": \"OK to ALARM\", \"old_state\": \"OK\", \"new_state\": \"ALARM\", \"state_reason\": \"Duration 1520, threshold 1200\"}, {\"alarm_name\": \"digest-slow\", \"alarm_type\": \"MetricAlarm\", \"timestamp\": \"2025-01-15T09:20:00Z\", \"history_item_type\": \"StateUpdate\", \"history_summary\": \"ALARM to OK\", \"old_state\": \"ALARM\", \"new_state\": \"OK\", \"state_reason\": \"Duration 815, threshold 1200\"}, {\"alarm_name\": \"digest-slow\", \"alarm_type\": \"MetricAlarm\", \"timestamp\": \"2025-01-15T09:15:00Z\", \"history_item_type\": \"StateUpdate\", \"history_summary\": \"OK to ALARM\", \"old_state\": \"OK\", \"new_state\": \"ALARM\", \"state_reason\": \"Duration 1350, threshold 1200\"}], \"has_more_results\": false}}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "9a254f007003e1ac": {
+  "server": "aws",
+  "calls": [
+   {
+    "tool": "get_active_alarms",
+    "arguments": {
+     "region": "us-east-1"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"metric_alarms\": [{\"alarm_name\": \"digest-slow\", \"state_value\": \"ALARM\", \"state_reason\": \"Duration 1520, threshold 1200\", \"metric_name\": \"Duration\", \"namespace\": \"AWS/Lambda\", \"dimensions\": [{\"Name\": \"FunctionName\", \"Value\": \"digest\"}], \"threshold\": 1200, \"comparison_operator\": \"GreaterThanThreshold\", \"state_updated_timestamp\": \"2025-01-15T09:30:00Z\"}, {\"alarm_name\": \"receipt-errors\", \"state_value\": \"ALARM\", \"state_reason\": \"Errors 6, threshold 5\", \"metric_name\": \"Errors\", \"namespace\": \"AWS/Lambda\", \"dimensions\": [{\"Name\": \"FunctionName\", \"Value\": \"receipt\"}], \"threshold\": 5, \"comparison_operator\": \"GreaterThanThreshold\", \"state_updated_timestamp\": \"2025-01-15T09:30:00Z\"}], \"composite_alarms\": [], \"has_more_results\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "get_metric_data",
+    "arguments": {
+     "namespace": "AWS/Lambda",
+     "metric_name": "Errors",
+     "region": "us-east-1",
+     "statistic": "Sum",
+     "dimensions": [
+      {
+       "name": "FunctionName",
+       "value": "receipt"
+      }
+     ],
+     "start_time": "2025-01-15T09:00:00Z",
+     "end_time": "2025-01-15T09:30:00Z",
+     "target_datapoints": 6
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"metricDataResults\": [{\"id\": \"m1\", \"label\": \"receipt Errors (Count)\", \"statusCode\": \"Complete\", \"datapoints\": [{\"timestamp\": \"2025-01-15T09:00:00Z\", \"value\": 1}, {\"timestamp\": \"2025-01-15T09:05:00Z\", \"value\": 3}, {\"timestamp\": \"2025-01-15T09:10:00Z\", \"value\": 2}, {\"timestamp\": \"2025-01-15T09:15:00Z\", \"value\": 9}, {\"timestamp\": \"2025-01-15T09:20:00Z\", \"value\": 0}, {\"timestamp\": \"2025-01-15T09:25:00Z\", \"value\": 6}]}], \"messages\": [{\"Code\": \"Info\", \"Value\": \"Snapshot 2025-01-15T09:30:00Z, data from 2025-01-15T09:00:00Z, 5 minute buckets\"}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "ca899d56dced9b1e": {
+  "server": "aws",
+  "calls": [
+   {
+    "tool": "get_active_alarms",
+    "arguments": {
+     "region": "us-east-1"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"metric_alarms\": [{\"alarm_name\": \"digest-slow\", \"state_value\": \"ALARM\", \"state_reason\": \"Duration 1520, threshold 1200\", \"metric_name\": \"Duration\", \"namespace\": \"AWS/Lambda\", \"dimensions\": [{\"Name\": \"FunctionName\", \"Value\": \"digest\"}], \"threshold\": 1200, \"comparison_operator\": \"GreaterThanThreshold\", \"state_updated_timestamp\": \"2025-01-15T09:30:00Z\"}, {\"alarm_name\": \"receipt-errors\", \"state_value\": \"ALARM\", \"state_reason\": \"Errors 6, threshold 5\", \"metric_name\": \"Errors\", \"namespace\": \"AWS/Lambda\", \"dimensions\": [{\"Name\": \"FunctionName\", \"Value\": \"receipt\"}], \"threshold\": 5, \"comparison_operator\": \"GreaterThanThreshold\", \"state_updated_timestamp\": \"2025-01-15T09:30:00Z\"}], \"composite_alarms\": [], \"has_more_results\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "db9bfcc6e30f71c5": {
+  "server": "aws",
+  "calls": [
+   {
+    "tool": "get_active_alarms",
+    "arguments": {
+     "region": "us-east-1"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"metric_alarms\": [{\"alarm_name\": \"digest-slow\", \"state_value\": \"ALARM\", \"state_reason\": \"Duration 1520, threshold 1200\", \"metric_name\": \"Duration\", \"namespace\": \"AWS/Lambda\", \"dimensions\": [{\"Name\": \"FunctionName\", \"Value\": \"digest\"}], \"threshold\": 1200, \"comparison_operator\": \"GreaterThanThreshold\", \"state_updated_timestamp\": \"2025-01-15T09:30:00Z\"}, {\"alarm_name\": \"receipt-errors\", \"state_value\": \"ALARM\", \"state_reason\": \"Errors 6, threshold 5\", \"metric_name\": \"Errors\", \"namespace\": \"AWS/Lambda\", \"dimensions\": [{\"Name\": \"FunctionName\", \"Value\": \"receipt\"}], \"threshold\": 5, \"comparison_operator\": \"GreaterThanThreshold\", \"state_updated_timestamp\": \"2025-01-15T09:30:00Z\"}], \"composite_alarms\": [], \"has_more_results\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "get_metric_metadata",
+    "arguments": {
+     "namespace": "AWS/Lambda",
+     "metric_name": "Duration"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"result\": {\"description\": \"Elapsed time spent running the function code, excluding cold start initialization.\", \"recommendedStatistics\": \"Average, Maximum\", \"unit\": \"Milliseconds\"}}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+[
+{"prompt":"In the Beacon Stripe sandbox, how much is still owed on open invoices for cus_Indigo?","criteria":["Sum the remaining invoice balances","Use cus_Indigo in the Beacon Stripe sandbox","Include only open invoices"]},
+{"prompt":"Which open invoice for cus_Indigo has the biggest remaining balance in the Beacon Stripe sandbox? Give its balance as well.","criteria":["Identify the open invoice with the highest remaining balance","Use cus_Indigo in the Beacon Stripe sandbox","Give the balance on that invoice"]},
+{"prompt":"בחשבון הבדיקה Beacon של Stripe, למי שייכת חשבונית in_205 ומה הסטטוס שלה?","criteria":["Identify the customer by name","Use invoice in_205 in the Beacon Stripe sandbox","Report the invoice status"]},
+{"prompt":"In the Beacon Stripe sandbox, compare Indigo Studio and Spruce Works by total paid on paid invoices. Who paid more and by how much?","criteria":["Identify which customer paid more","Compare Indigo Studio and Spruce Works in the Beacon Stripe sandbox","Calculate the gap using paid invoices only"]},
+{"prompt":"Set the description on customer cus_Spruce in the Beacon Stripe sandbox to “West region” and check that it saved.","criteria":["Set the customer description to West region","Target cus_Spruce in the Beacon Stripe sandbox","Verify the stored description"]},
+{"prompt":"In the Beacon Stripe sandbox, add metadata tier=gold for Indigo Studio. Keep the existing metadata.","criteria":["Add the metadata entry tier=gold","Target Indigo Studio in the Beacon Stripe sandbox","Retain existing metadata entries"]},
+{"prompt":"כמה חשבוניות טיוטה יש בחשבון הבדיקה Beacon של Stripe ומה הסכום הכולל שלהן?","criteria":["Count invoices in the Beacon Stripe sandbox","Limit to drafts","Give their combined total"]},
+{"prompt":"For the customer on in_203 in the Beacon Stripe sandbox, list any paid invoice IDs with the amount paid on each.","criteria":["List paid invoice IDs","Use the customer on in_203 in the Beacon Stripe sandbox","Report the amount paid on each"]},
+{"prompt":"In the Beacon Stripe sandbox, which customers have no open invoices? Return names only.","criteria":["Find customers without open invoices","Cover all customers in the Beacon Stripe sandbox","Return only names"]},
+{"prompt":"In the Beacon Stripe sandbox, set the description on the customer behind invoice in_202 to “Spring pilot” and tell me which customer you updated.","criteria":["Set the description to Spring pilot","Use the customer on in_202 in the Beacon Stripe sandbox","Name the updated customer"]}
+]

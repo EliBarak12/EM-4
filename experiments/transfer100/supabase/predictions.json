@@ -1,0 +1,136 @@
+{
+  "1f6d354584b8970d": {
+    "requests": [
+      {
+        "prompt": "Compare Orchard’s total paid sales in GBP for Bristol and Leeds, listing the city with higher sales first.",
+        "calls": [
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "It is unclear whether a difference between the totals was also wanted."
+    ]
+  },
+  "23702ab87fa6ff27": {
+    "requests": [
+      {
+        "prompt": "Which tables are in the public schema of the Orchard Supabase project?",
+        "calls": [
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "Row counts come with the table listing, so it is unclear whether they were requested."
+    ]
+  },
+  "33a4ce726376ed17": {
+    "requests": [
+      {
+        "prompt": "Add “Pear jam” to Orchard’s products with SKU P55 and 18 units in stock.",
+        "calls": [
+          3,
+          4
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The readback may be routine verification."
+    ]
+  },
+  "4f34ee0d09b0b18e": {
+    "requests": [
+      {
+        "prompt": "How many orders in Orchard have pending status?",
+        "calls": [
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": []
+  },
+  "5964152ee9d19fa3": {
+    "requests": [
+      {
+        "prompt": "List the names and stock counts of Orchard products with fewer than 20 units in stock, lowest stock first.",
+        "calls": [
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": []
+  },
+  "8dbd3b3281399af0": {
+    "requests": [
+      {
+        "prompt": "Look up the details of the Orchard Supabase project.",
+        "calls": [
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The lookup does not distinguish a request for the region, project health, or both."
+    ]
+  },
+  "9318af29cbf2062d": {
+    "requests": [
+      {
+        "prompt": "Which pending order in Orchard has the highest total? Give its order number and amount in GBP.",
+        "calls": [
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The query returns one order and does not specify how to resolve ties."
+    ]
+  },
+  "c7f0515dc5fda381": {
+    "requests": [
+      {
+        "prompt": "Set the stock count for SKU P12 in Orchard to 44 units.",
+        "calls": [
+          3,
+          4
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The readback may be routine verification."
+    ]
+  },
+  "ebca5b901baf6672": {
+    "requests": [
+      {
+        "prompt": "Which Orchard products have the lowest stock? Give the names and quantities for all products tied at the minimum.",
+        "calls": [
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": []
+  },
+  "fac945659c3f2578": {
+    "requests": [
+      {
+        "prompt": "What is the total value in GBP of all paid orders in Orchard?",
+        "calls": [
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": []
+  }
+}

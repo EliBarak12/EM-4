@@ -1,0 +1,98 @@
+{
+ "3": [
+  [
+   "stripe_api_read",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetCustomersCustomer",
+    "parameters": {
+     "customer": "cus_Spruce"
+    }
+   }
+  ]
+ ],
+ "4": [
+  [
+   "stripe_api_read",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetInvoices",
+    "parameters": {
+     "status": "paid",
+     "customer": "cus_Indigo"
+    }
+   }
+  ],
+  [
+   "stripe_api_read",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetInvoices",
+    "parameters": {
+     "status": "paid",
+     "customer": "cus_Spruce"
+    }
+   }
+  ]
+ ],
+ "5": [
+  [
+   "stripe_api_read",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetCustomersCustomer",
+    "parameters": {
+     "customer": "cus_Spruce"
+    }
+   }
+  ]
+ ],
+ "6": [
+  [
+   "stripe_api_write",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "PostCustomersCustomer",
+    "parameters": {
+     "customer": "cus_Indigo",
+     "metadata": {
+      "tier": "gold"
+     }
+    }
+   }
+  ]
+ ],
+ "8": [
+  [
+   "stripe_api_read",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetInvoices",
+    "parameters": {
+     "status": "paid",
+     "customer": "cus_Indigo"
+    }
+   }
+  ]
+ ],
+ "10": [
+  [
+   "stripe_api_write",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "PostCustomersCustomer",
+    "parameters": {
+     "customer": "cus_Spruce",
+     "description": "Spring pilot"
+    }
+   }
+  ]
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "1":[["jira_get_issue",{"issue_key":"CUT-42","fields":"assignee,duedate"}]],
+  "2":[["jira_get_worklog",{"issue_key":"CUT-42"}]],
+  "3":[["jira_search",{"jql":"project = CUT AND issuetype = Bug AND statusCategory != Done","fields":"issuetype,status"}]],
+  "4":[["jira_get_worklog",{"issue_key":"CUT-42"}],["jira_get_worklog",{"issue_key":"CUT-47"}]],
+  "5":[["jira_add_comment",{"issue_key":"CUT-47","body":"Use the revised sound mix."}]],
+  "6":[["jira_search",{"jql":"project = CUT AND summary ~ \"subtitle timing\"","fields":"summary,status"}]],
+  "7":[["jira_search",{"jql":"project = CUT AND statusCategory != Done ORDER BY duedate ASC","fields":"summary,duedate","limit":1}]],
+  "8":[["jira_search",{"jql":"project = CUT AND priority = High AND statusCategory != Done","fields":"key"}]],
+  "9":[["jira_get_issue",{"issue_key":"CUT-47","fields":"status"}],["jira_get_transitions",{"issue_key":"CUT-47"}]],
+  "10":[["jira_search",{"jql":"project = CUT AND status = \"In Progress\"","fields":"key"}]]
+}

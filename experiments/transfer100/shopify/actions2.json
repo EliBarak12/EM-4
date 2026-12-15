@@ -1,0 +1,10 @@
+{
+"2":[["get-order-by-id",{"orderId":"gid://shopify/Order/98104"}]],
+"3":[["get-order-by-id",{"orderId":"gid://shopify/Order/98104"}]],
+"4":[["get-order-by-id",{"orderId":"gid://shopify/Order/98104"}]],
+"6":[["get-product-by-id",{"productId":"gid://shopify/Product/8001"}],["get-product-by-id",{"productId":"gid://shopify/Product/8002"}]],
+"7":[["get-product-by-id",{"productId":"gid://shopify/Product/8001"}],["get-product-by-id",{"productId":"gid://shopify/Product/8002"}]],
+"8":[["update-product",{"id":"gid://shopify/Product/8004","status":"DRAFT"}]],
+"9":[["update-order",{"id":"gid://shopify/Order/98104","note":"Call at pickup"}]],
+"10":[["get-order-by-id",{"orderId":"gid://shopify/Order/98105"}]]
+}

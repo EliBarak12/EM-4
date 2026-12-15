@@ -1,0 +1,5 @@
+{
+"4":[["update-order",{"id":"gid://shopify/Order/98104","tags":["pickup","vip","fragile"]}]],
+"8":[["get-product-by-id",{"productId":"gid://shopify/Product/8004"}]],
+"10":[["get-customer-orders",{"customerId":"601"}]]
+}

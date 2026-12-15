@@ -1,0 +1,5 @@
+{
+ "6":[["list_milestones",{"project_id":"orchard/web","title":"Harvest"}]],
+ "7":[["create_issue",{"project_id":"orchard/sync","title":"Test offline queue","milestone_id":"601"}]],
+ "9":[["update_issue",{"project_id":"orchard/sync","issue_iid":"11","weight":5}]]
+}

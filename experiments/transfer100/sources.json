@@ -1,0 +1,62 @@
+{
+ "slack": {
+  "snapshot": "slack.json",
+  "name": "mcp.slack.com",
+  "version": "captured 2026-10-30",
+  "notes": "official remote mcp.slack.com via Claude Code connector request shape (name/description/input_schema); caller user id replaced with U0TOOLBNCH1"
+ },
+ "linear": {
+  "snapshot": "linear.json",
+  "name": "linear",
+  "version": "1.4.5",
+  "notes": null
+ },
+ "notion": {
+  "snapshot": "notion.json",
+  "name": "Notion API",
+  "version": "1.0.0",
+  "notes": null
+ },
+ "github": {
+  "snapshot": "github.json",
+  "name": "github-mcp-server",
+  "version": "v2.0.3",
+  "notes": null
+ },
+ "supabase": {
+  "snapshot": "supabase.json",
+  "name": "supabase",
+  "version": "0.15.0",
+  "notes": null
+ },
+ "jira": {
+  "snapshot": "atlassian.json",
+  "name": "Atlassian MCP",
+  "version": "3.4.11",
+  "notes": null
+ },
+ "aws": {
+  "snapshot": "aws-cloudwatch.json",
+  "name": "awslabs.cloudwatch-mcp-server",
+  "version": "",
+  "notes": null
+ },
+ "gitlab": {
+  "snapshot": "gitlab.json",
+  "name": "zereight-gitlab-mcp-server",
+  "version": "2.3.16",
+  "notes": null
+ },
+ "stripe": {
+  "snapshot": "stripe.json",
+  "name": "mcp.stripe.com",
+  "version": "captured 2026-09-22",
+  "notes": "Kiln-AI/stripe_world@e34b2c9 tests/surface/real_tool_schemas.json (MIT); get_stripe_account_info excluded (not on live server); inputSchema.type \"object\" restored (the capture stores function parameters without it; MCP requires it)"
+ },
+ "shopify": {
+  "snapshot": "shopify.json",
+  "name": "shopify",
+  "version": "1.0.8-publications.1",
+  "notes": null
+ }
+}

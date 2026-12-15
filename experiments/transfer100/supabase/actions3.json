@@ -1,0 +1,74 @@
+{
+  "1": [
+    [
+      "execute_sql",
+      {
+        "project_id": "orcharddemoprojectuk",
+        "query": "SELECT SUM(total_gbp) AS paid_gbp FROM orders WHERE status='paid'"
+      }
+    ]
+  ],
+  "2": [
+    [
+      "execute_sql",
+      {
+        "project_id": "orcharddemoprojectuk",
+        "query": "SELECT COUNT(*) AS pending_orders FROM orders WHERE status='pending'"
+      }
+    ]
+  ],
+  "3": [
+    [
+      "execute_sql",
+      {
+        "project_id": "orcharddemoprojectuk",
+        "query": "SELECT city,SUM(total_gbp) AS sales_gbp FROM orders WHERE status='paid' AND city IN ('Bristol','Leeds') GROUP BY city ORDER BY sales_gbp DESC"
+      }
+    ]
+  ],
+  "4": [
+    [
+      "execute_sql",
+      {
+        "project_id": "orcharddemoprojectuk",
+        "query": "SELECT name,stock FROM products WHERE stock=(SELECT MIN(stock) FROM products)"
+      }
+    ]
+  ],
+  "5": [
+    [
+      "execute_sql",
+      {
+        "project_id": "orcharddemoprojectuk",
+        "query": "UPDATE products SET stock=44 WHERE sku='P12' RETURNING sku,name,stock"
+      }
+    ]
+  ],
+  "6": [
+    [
+      "execute_sql",
+      {
+        "project_id": "orcharddemoprojectuk",
+        "query": "INSERT INTO products (sku,name,stock) VALUES ('P55','Pear jam',18) RETURNING sku,name,stock"
+      }
+    ]
+  ],
+  "9": [
+    [
+      "execute_sql",
+      {
+        "project_id": "orcharddemoprojectuk",
+        "query": "SELECT order_no,total_gbp FROM orders WHERE status='pending' ORDER BY total_gbp DESC LIMIT 1"
+      }
+    ]
+  ],
+  "10": [
+    [
+      "execute_sql",
+      {
+        "project_id": "orcharddemoprojectuk",
+        "query": "SELECT name, stock FROM products WHERE stock<20 ORDER BY stock ASC"
+      }
+    ]
+  ]
+}

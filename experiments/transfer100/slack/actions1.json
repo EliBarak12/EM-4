@@ -1,0 +1,12 @@
+{
+ "1":[["slack_search_channels",{"keywords":["dock-ops"]}]],
+ "2":[["slack_search_channels",{"keywords":["dock-ops"]}]],
+ "3":[["slack_search_channels",{"keywords":["dock-ops"]}]],
+ "4":[["slack_search_channels",{"keywords":["dock-ops"]}]],
+ "5":[["slack_search_channels",{"keywords":["market-day"]}]],
+ "6":[["slack_search_channels",{"keywords":["market-day"]}]],
+ "7":[["slack_search_channels",{"keywords":["dock"],"include_archived":true,"channel_types":"public_channel"}]],
+ "8":[["slack_search_channels",{"keywords":["market-day"]}]],
+ "9":[["slack_search_channels",{"keywords":["market-day"]}]],
+ "10":[["slack_search_channels",{"keywords":["dock-ops"]}]]
+}

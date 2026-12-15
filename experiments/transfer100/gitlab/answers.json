@@ -1,0 +1,12 @@
+{
+ "1":"Orchard Sync (orchard/sync) is the only private Orchard project that hasn’t been archived.",
+ "2":"The default branch of orchard/sync is trunk. Its project ID is 302.",
+ "3":"המשקל הכולל של התקלות הפתוחות באבן הדרך Bloom בפרויקט orchard/web הוא 8 (3 ועוד 5).",
+ "4":"Of the open Bloom issues in orchard/web, #12, “Export skips hidden rows,” is due first on May 8, 2026.",
+ "5":"orchard/sync has more open bugs, with 2 compared to 1 in orchard/web.",
+ "6":"Set the due date for orchard/web #15 to June 30, 2026, matching the Harvest milestone deadline.",
+ "7":"Created orchard/sync #14, “Test offline queue,” in the Oriole milestone.",
+ "8":"14",
+ "9":"Changed the weight of orchard/sync #11, “Retry stalled imports,” from 8 to 5.",
+ "10":"The two active milestones in orchard/web are due 46 days apart. Bloom is due May 15, 2026, and Harvest is due June 30, 2026."
+}

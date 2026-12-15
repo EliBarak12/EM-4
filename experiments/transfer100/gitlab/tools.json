@@ -1,0 +1,486 @@
+[
+ {
+  "name": "create_issue",
+  "description": "Create a new issue. Open a new issue. Use `update_issue` for an existing issue and `create_issue_note` for discussion.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "project_id": {
+     "type": "string",
+     "description": "Project ID or complete URL-encoded path to project"
+    },
+    "title": {
+     "type": "string",
+     "description": "Issue title"
+    },
+    "description": {
+     "description": "Issue description",
+     "type": "string"
+    },
+    "assignee_ids": {
+     "description": "Array of user IDs to assign",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "labels": {
+     "description": "Array of label names",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "milestone_id": {
+     "description": "Milestone ID to assign",
+     "type": "string"
+    },
+    "issue_type": {
+     "default": "issue",
+     "description": "The type of issue. One of issue, incident, test_case or task.",
+     "type": "string",
+     "enum": [
+      "issue",
+      "incident",
+      "test_case",
+      "task"
+     ]
+    },
+    "weight": {
+     "description": "Weight of the issue (numeric, typically hours of work)",
+     "type": "number"
+    },
+    "jmespath": {
+     "type": "string",
+     "description": "Optional JMESPath expression filtering the JSON result before return."
+    }
+   },
+   "required": [
+    "project_id",
+    "title"
+   ]
+  }
+ },
+ {
+  "name": "list_issues",
+  "description": "List issues (default: created by current user; use scope='all' for all). Use this for issue management: list GitLab issues, optionally scoped with `project_id`. Use `get_issue` when the iid is known and `my_issues` for the current user's assignments.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "project_id": {
+     "description": "Project ID or URL-encoded path (optional - if not provided, lists issues across all accessible projects)",
+     "type": "string"
+    },
+    "assignee_id": {
+     "description": "Return issues assigned to the given user ID (user id, none, or any). Mutually exclusive with assignee_username.",
+     "type": "string"
+    },
+    "assignee_username": {
+     "description": "Return issues assigned to the given username. Mutually exclusive with assignee_id.",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "author_id": {
+     "description": "Return issues created by the given user ID. Mutually exclusive with author_username.",
+     "type": "string"
+    },
+    "author_username": {
+     "description": "Return issues created by the given username. Mutually exclusive with author_id.",
+     "type": "string"
+    },
+    "confidential": {
+     "description": "Filter confidential or public issues",
+     "type": "boolean"
+    },
+    "created_after": {
+     "description": "Return issues created after the given time",
+     "type": "string"
+    },
+    "created_before": {
+     "description": "Return issues created before the given time",
+     "type": "string"
+    },
+    "due_date": {
+     "description": "Return issues that have the due date",
+     "type": "string"
+    },
+    "labels": {
+     "description": "Array of label names",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "milestone": {
+     "description": "Milestone title",
+     "type": "string"
+    },
+    "issue_type": {
+     "description": "Filter to a given type of issue. One of issue, incident, test_case or task",
+     "type": "string",
+     "enum": [
+      "issue",
+      "incident",
+      "test_case",
+      "task"
+     ]
+    },
+    "iteration_id": {
+     "description": "Return issues assigned to the given iteration ID. None returns issues that do not belong to an iteration. Any returns issues that belong to an iteration. ",
+     "type": "string"
+    },
+    "scope": {
+     "description": "Return issues from a specific scope",
+     "type": "string",
+     "enum": [
+      "created_by_me",
+      "assigned_to_me",
+      "all"
+     ]
+    },
+    "search": {
+     "description": "Search for specific terms",
+     "type": "string"
+    },
+    "state": {
+     "description": "Return issues with a specific state",
+     "type": "string",
+     "enum": [
+      "opened",
+      "closed",
+      "all"
+     ]
+    },
+    "updated_after": {
+     "description": "Return issues updated after the given time",
+     "type": "string"
+    },
+    "updated_before": {
+     "description": "Return issues updated before the given time",
+     "type": "string"
+    },
+    "with_labels_details": {
+     "description": "Return more details for each label",
+     "type": "boolean"
+    },
+    "page": {
+     "description": "Page number for pagination (default: 1)",
+     "type": "number"
+    },
+    "per_page": {
+     "description": "Number of items per page (max: 100, default: 20)",
+     "type": "number"
+    },
+    "jmespath": {
+     "type": "string",
+     "description": "Optional JMESPath expression filtering the JSON result before return."
+    },
+    "summary": {
+     "type": "boolean",
+     "description": "If true, return only high-signal fields (id, iid, title, state, web_url, …). Default false keeps the full GitLab JSON."
+    }
+   }
+  }
+ },
+ {
+  "name": "get_issue",
+  "description": "Get details of a specific issue. Returns the issue with a slim nested milestone by default; set full_response=true for the complete milestone object. Use this for issue management: inspect one issue. Use `list_issues` or `my_issues` to discover issues first.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "project_id": {
+     "type": "string",
+     "description": "Project ID or URL-encoded path"
+    },
+    "issue_iid": {
+     "type": "string",
+     "description": "The internal ID of the project issue"
+    },
+    "full_response": {
+     "description": "If true, include the complete milestone object, including its description, on the returned issue. Default returns the issue with a slim milestone (id, iid, title, state, web_url) to reduce token usage.",
+     "type": "boolean"
+    },
+    "jmespath": {
+     "type": "string",
+     "description": "Optional JMESPath expression filtering the JSON result before return."
+    }
+   },
+   "required": [
+    "project_id",
+    "issue_iid"
+   ]
+  }
+ },
+ {
+  "name": "update_issue",
+  "description": "Update an issue. Returns a slim confirmation by default; set full_response=true for the complete updated issue object. Change fields on an existing issue. Use `update_issue_description_patch` for a targeted description edit and `create_issue_note` for discussion.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "project_id": {
+     "type": "string",
+     "description": "Project ID or URL-encoded path"
+    },
+    "issue_iid": {
+     "type": "string",
+     "description": "The internal ID of the project issue"
+    },
+    "title": {
+     "description": "The title of the issue",
+     "type": "string"
+    },
+    "description": {
+     "description": "The description of the issue",
+     "type": "string"
+    },
+    "assignee_ids": {
+     "description": "Array of user IDs to assign issue to",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "confidential": {
+     "description": "Set the issue to be confidential",
+     "type": "boolean"
+    },
+    "discussion_locked": {
+     "description": "Flag to lock discussions",
+     "type": "boolean"
+    },
+    "due_date": {
+     "description": "Date the issue is due (YYYY-MM-DD)",
+     "type": "string"
+    },
+    "labels": {
+     "description": "Array of label names",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "milestone_id": {
+     "description": "Milestone ID to assign",
+     "type": "string"
+    },
+    "state_event": {
+     "description": "Update issue state (close/reopen)",
+     "type": "string",
+     "enum": [
+      "close",
+      "reopen"
+     ]
+    },
+    "weight": {
+     "description": "Weight of the issue (numeric, typically hours of work)",
+     "type": "number"
+    },
+    "issue_type": {
+     "description": "The type of issue. One of issue, incident, test_case or task.",
+     "type": "string",
+     "enum": [
+      "issue",
+      "incident",
+      "test_case",
+      "task"
+     ]
+    },
+    "full_response": {
+     "description": "If true, return the complete updated issue object. Default returns a slim confirmation (iid, title, state, web_url, updated_at) to reduce token usage.",
+     "type": "boolean"
+    },
+    "jmespath": {
+     "type": "string",
+     "description": "Optional JMESPath expression filtering the JSON result before return."
+    }
+   },
+   "required": [
+    "project_id",
+    "issue_iid"
+   ]
+  }
+ },
+ {
+  "name": "get_project",
+  "description": "Get details of a specific project. To find resources, use the matching list or search tool.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "project_id": {
+     "type": "string",
+     "description": "Project ID or URL-encoded path"
+    },
+    "jmespath": {
+     "type": "string",
+     "description": "Optional JMESPath expression filtering the JSON result before return."
+    }
+   },
+   "required": [
+    "project_id"
+   ]
+  }
+ },
+ {
+  "name": "list_projects",
+  "description": "List projects accessible by the current user. For one known resource, use the matching get tool.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "search": {
+     "description": "Search term for projects",
+     "type": "string"
+    },
+    "search_namespaces": {
+     "description": "Needs to be true if search is full path",
+     "type": "boolean"
+    },
+    "owned": {
+     "description": "Filter for projects owned by current user",
+     "type": "boolean"
+    },
+    "membership": {
+     "description": "Filter for projects where current user is a member",
+     "type": "boolean"
+    },
+    "simple": {
+     "description": "Return only limited fields",
+     "type": "boolean"
+    },
+    "archived": {
+     "description": "Filter for archived projects",
+     "type": "boolean"
+    },
+    "visibility": {
+     "description": "Filter by project visibility",
+     "type": "string",
+     "enum": [
+      "public",
+      "internal",
+      "private"
+     ]
+    },
+    "order_by": {
+     "description": "Return projects ordered by field",
+     "type": "string",
+     "enum": [
+      "id",
+      "name",
+      "path",
+      "created_at",
+      "updated_at",
+      "last_activity_at"
+     ]
+    },
+    "sort": {
+     "description": "Return projects sorted in ascending or descending order",
+     "type": "string",
+     "enum": [
+      "asc",
+      "desc"
+     ]
+    },
+    "with_issues_enabled": {
+     "description": "Filter projects with issues feature enabled",
+     "type": "boolean"
+    },
+    "with_merge_requests_enabled": {
+     "description": "Filter projects with merge requests feature enabled",
+     "type": "boolean"
+    },
+    "min_access_level": {
+     "description": "Filter by minimum access level",
+     "type": "number"
+    },
+    "topic": {
+     "description": "Filter by topic (projects tagged with this topic)",
+     "type": "string"
+    },
+    "page": {
+     "description": "Page number for pagination (default: 1)",
+     "type": "number"
+    },
+    "per_page": {
+     "description": "Number of items per page (max: 100, default: 20)",
+     "type": "number"
+    },
+    "jmespath": {
+     "type": "string",
+     "description": "Optional JMESPath expression filtering the JSON result before return."
+    },
+    "summary": {
+     "type": "boolean",
+     "description": "If true, return only high-signal fields (id, iid, title, state, web_url, …). Default false keeps the full GitLab JSON."
+    }
+   }
+  }
+ },
+ {
+  "name": "list_milestones",
+  "description": "List milestones with filtering options. For one known resource, use the matching get tool.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "project_id": {
+     "type": "string",
+     "description": "Project ID or complete URL-encoded path to project"
+    },
+    "iids": {
+     "description": "Return only the milestones having the given iid. An empty array is treated as no filter and is left out of the request.",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "state": {
+     "description": "Return only active or closed milestones",
+     "type": "string",
+     "enum": [
+      "active",
+      "closed"
+     ]
+    },
+    "title": {
+     "description": "Return only milestones with a title matching the provided string",
+     "type": "string"
+    },
+    "search": {
+     "description": "Return only milestones with a title or description matching the provided string",
+     "type": "string"
+    },
+    "include_ancestors": {
+     "description": "Include ancestor groups",
+     "type": "boolean"
+    },
+    "updated_before": {
+     "description": "Return milestones updated before the specified date (ISO 8601 format)",
+     "type": "string"
+    },
+    "updated_after": {
+     "description": "Return milestones updated after the specified date (ISO 8601 format)",
+     "type": "string"
+    },
+    "page": {
+     "description": "Page number for pagination (default: 1)",
+     "type": "number"
+    },
+    "per_page": {
+     "description": "Number of items per page (max: 100, default: 20)",
+     "type": "number"
+    },
+    "jmespath": {
+     "type": "string",
+     "description": "Optional JMESPath expression filtering the JSON result before return."
+    },
+    "summary": {
+     "type": "boolean",
+     "description": "If true, return only high-signal fields (id, iid, title, state, web_url, …). Default false keeps the full GitLab JSON."
+    }
+   },
+   "required": [
+    "project_id"
+   ]
+  }
+ }
+]

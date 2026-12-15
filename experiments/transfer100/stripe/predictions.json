@@ -1,0 +1,136 @@
+{
+  "08b1a8748f2ed451": {
+    "requests": [
+      {
+        "prompt": "Look up the customer associated with invoice in_205.",
+        "calls": [
+          6,
+          7
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The requested customer fields and whether any separate invoice details were wanted are unclear."
+    ]
+  },
+  "0f31eae341614a8d": {
+    "requests": [
+      {
+        "prompt": "Find open invoices for customer cus_Indigo.",
+        "calls": [
+          4
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The calls cannot distinguish an invoice list from a count or a sum of outstanding balances."
+    ]
+  },
+  "3431a9a41a3df71d": {
+    "requests": [
+      {
+        "prompt": "Set the description for customer cus_Spruce to “West region”.",
+        "calls": [
+          6,
+          7
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The readback may be routine verification. Explicit verification instructions and authorization are unknown."
+    ]
+  },
+  "37fc037057ea20d4": {
+    "requests": [
+      {
+        "prompt": "Check open invoices across the account against the customer list.",
+        "calls": [
+          6,
+          7
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "It is unclear whether to identify customers with or without open invoices, provide invoice details, or aggregate balances. The listings may also serve separate questions."
+    ]
+  },
+  "50f14ca150075940": {
+    "requests": [
+      {
+        "prompt": "Set the description of the customer associated with invoice in_202 to “Spring pilot”.",
+        "calls": [
+          6,
+          7
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "Any condition on the invoice, separate request for invoice details, and authorization to make the change are unknown."
+    ]
+  },
+  "8d2f1a88286d2bea": {
+    "requests": [
+      {
+        "prompt": "Find paid invoices for the customer on invoice in_203.",
+        "calls": [
+          6,
+          7
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The invoice lookup may only identify the customer. The desired invoice details, count or total are unclear."
+    ]
+  },
+  "90c414905fa191c2": {
+    "requests": [
+      {
+        "prompt": "Set the customer metadata field “tier” to “gold” for Indigo Studio (cus_Indigo).",
+        "calls": [
+          6,
+          7
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "How the customer was identified and whether the write was authorized are unclear. Retaining other metadata is built into the update."
+    ]
+  },
+  "d34b95b8dfbdd4bd": {
+    "requests": [
+      {
+        "prompt": "Check the paid invoices for Indigo Studio and Spruce Works separately.",
+        "calls": [
+          6,
+          7,
+          8
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The two lookups could be separate requests. No specific comparison of counts or amounts is established."
+    ]
+  },
+  "d5886e7c74f43898": {
+    "requests": [
+      {
+        "prompt": "Find all draft invoices across the account.",
+        "calls": [
+          4
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The search could support a list, a count, or a total value."
+    ]
+  }
+}

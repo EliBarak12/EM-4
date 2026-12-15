@@ -1,0 +1,12 @@
+{
+ "1":[["linear_getIssueById",{"id":"MAP-41"}]],
+ "2":[["linear_getComments",{"issueId":"MAP-41","orderBy":"createdAt","limit":1}]],
+ "3":[["linear_getTeams",{}]],
+ "4":[["linear_searchIssues",{"query":"offline tile cache"}]],
+ "5":[["linear_createComment",{"issueId":"MAP-42","body":"Please include a coastal sample."}]],
+ "6":[["linear_getIssueById",{"id":"MAP-42"}],["linear_getIssueById",{"id":"NAV-8"}]],
+ "7":[["linear_getTeams",{}]],
+ "8":[["linear_getTeams",{}]],
+ "9":[["linear_getIssueById",{"id":"NAV-9"}]],
+ "10":[["linear_getIssueById",{"id":"MAP-41"}]]
+}

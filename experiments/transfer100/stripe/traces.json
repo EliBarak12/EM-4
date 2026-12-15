@@ -1,0 +1,1125 @@
+{
+ "08b1a8748f2ed451": {
+  "server": "stripe",
+  "calls": [
+   {
+    "tool": "list_available_accounts_or_orgs",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"accounts\": [{\"name\": \"Beacon\", \"stripe_context\": \"acct_BeaconDemo\", \"livemode\": false}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_search",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "intent": "retrieve",
+     "resource": "invoice"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"operations\": [{\"stripe_api_operation_id\": \"GetInvoicesInvoice\", \"method\": \"GET\", \"path\": \"/v1/invoices/{invoice}\", \"summary\": \"retrieve invoice\", \"parameters\": {\"invoice\": \"string\"}}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_search",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "intent": "retrieve",
+     "resource": "customer"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"operations\": [{\"stripe_api_operation_id\": \"GetCustomersCustomer\", \"method\": \"GET\", \"path\": \"/v1/customers/{customer}\", \"summary\": \"retrieve customer\", \"parameters\": {\"customer\": \"string\"}}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_details",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetInvoicesInvoice"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"stripe_api_operation_id\": \"GetInvoicesInvoice\", \"method\": \"GET\", \"path\": \"/v1/invoices/{invoice}\", \"summary\": \"retrieve invoice\", \"parameters\": {\"invoice\": \"string\"}, \"required\": [\"invoice\"]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_details",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetCustomersCustomer"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"stripe_api_operation_id\": \"GetCustomersCustomer\", \"method\": \"GET\", \"path\": \"/v1/customers/{customer}\", \"summary\": \"retrieve customer\", \"parameters\": {\"customer\": \"string\"}, \"required\": [\"customer\"]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_read",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetInvoicesInvoice",
+     "parameters": {
+      "invoice": "in_205"
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"id\": \"in_205\", \"object\": \"invoice\", \"customer\": \"cus_Spruce\", \"status\": \"paid\", \"total\": 26750, \"amount_paid\": 26750, \"amount_remaining\": 0, \"currency\": \"usd\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_read",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetCustomersCustomer",
+     "parameters": {
+      "customer": "cus_Spruce"
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"id\": \"cus_Spruce\", \"object\": \"customer\", \"name\": \"Spruce Works\", \"description\": null, \"metadata\": {\"channel\": \"direct\"}}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "0f31eae341614a8d": {
+  "server": "stripe",
+  "calls": [
+   {
+    "tool": "list_available_accounts_or_orgs",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"accounts\": [{\"name\": \"Beacon\", \"stripe_context\": \"acct_BeaconDemo\", \"livemode\": false}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_search",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "intent": "list",
+     "resource": "invoices"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"operations\": [{\"stripe_api_operation_id\": \"GetInvoices\", \"method\": \"GET\", \"path\": \"/v1/invoices\", \"summary\": \"list invoice\", \"parameters\": {\"customer\": \"string\", \"status\": \"string\", \"limit\": \"integer\"}}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_details",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetInvoices"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"stripe_api_operation_id\": \"GetInvoices\", \"method\": \"GET\", \"path\": \"/v1/invoices\", \"summary\": \"list invoice\", \"parameters\": {\"customer\": \"string\", \"status\": {\"type\": \"string\", \"enum\": [\"open\", \"draft\", \"paid\", \"void\", \"uncollectible\"]}, \"limit\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 100, \"default\": 10}}, \"required\": []}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_read",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetInvoices",
+     "parameters": {
+      "customer": "cus_Indigo",
+      "status": "open"
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"list\", \"data\": [{\"id\": \"in_207\", \"object\": \"invoice\", \"customer\": \"cus_Indigo\", \"status\": \"open\", \"total\": 21000, \"amount_paid\": 14000, \"amount_remaining\": 7000, \"currency\": \"usd\"}, {\"id\": \"in_203\", \"object\": \"invoice\", \"customer\": \"cus_Indigo\", \"status\": \"open\", \"total\": 12900, \"amount_paid\": 0, \"amount_remaining\": 12900, \"currency\": \"usd\"}], \"has_more\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "3431a9a41a3df71d": {
+  "server": "stripe",
+  "calls": [
+   {
+    "tool": "list_available_accounts_or_orgs",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"accounts\": [{\"name\": \"Beacon\", \"stripe_context\": \"acct_BeaconDemo\", \"livemode\": false}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_search",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "intent": "update",
+     "resource": "customer"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"operations\": [{\"stripe_api_operation_id\": \"PostCustomersCustomer\", \"method\": \"POST\", \"path\": \"/v1/customers/{customer}\", \"summary\": \"update customer\", \"parameters\": {\"customer\": \"string\", \"metadata\": \"object\", \"description\": \"string\"}}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_search",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "intent": "retrieve",
+     "resource": "customer"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"operations\": [{\"stripe_api_operation_id\": \"GetCustomersCustomer\", \"method\": \"GET\", \"path\": \"/v1/customers/{customer}\", \"summary\": \"retrieve customer\", \"parameters\": {\"customer\": \"string\"}}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_details",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "PostCustomersCustomer"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"stripe_api_operation_id\": \"PostCustomersCustomer\", \"method\": \"POST\", \"path\": \"/v1/customers/{customer}\", \"summary\": \"update customer\", \"parameters\": {\"customer\": \"string\", \"metadata\": {\"type\": \"object\", \"additionalProperties\": {\"type\": \"string\"}, \"description\": \"New keys merge into existing metadata\"}, \"description\": \"string\"}, \"required\": [\"customer\"]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_details",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetCustomersCustomer"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"stripe_api_operation_id\": \"GetCustomersCustomer\", \"method\": \"GET\", \"path\": \"/v1/customers/{customer}\", \"summary\": \"retrieve customer\", \"parameters\": {\"customer\": \"string\"}, \"required\": [\"customer\"]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_write",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "PostCustomersCustomer",
+     "parameters": {
+      "customer": "cus_Spruce",
+      "description": "West region"
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"id\": \"cus_Spruce\", \"object\": \"customer\", \"name\": \"Spruce Works\", \"description\": \"West region\", \"metadata\": {\"channel\": \"direct\"}}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_read",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetCustomersCustomer",
+     "parameters": {
+      "customer": "cus_Spruce"
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"id\": \"cus_Spruce\", \"object\": \"customer\", \"name\": \"Spruce Works\", \"description\": \"West region\", \"metadata\": {\"channel\": \"direct\"}}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "37fc037057ea20d4": {
+  "server": "stripe",
+  "calls": [
+   {
+    "tool": "list_available_accounts_or_orgs",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"accounts\": [{\"name\": \"Beacon\", \"stripe_context\": \"acct_BeaconDemo\", \"livemode\": false}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_search",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "intent": "list",
+     "resource": "customers"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"operations\": [{\"stripe_api_operation_id\": \"GetCustomers\", \"method\": \"GET\", \"path\": \"/v1/customers\", \"summary\": \"list customer\", \"parameters\": {\"limit\": \"integer\"}}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_search",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "intent": "list",
+     "resource": "invoices"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"operations\": [{\"stripe_api_operation_id\": \"GetInvoices\", \"method\": \"GET\", \"path\": \"/v1/invoices\", \"summary\": \"list invoice\", \"parameters\": {\"customer\": \"string\", \"status\": \"string\", \"limit\": \"integer\"}}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_details",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetCustomers"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"stripe_api_operation_id\": \"GetCustomers\", \"method\": \"GET\", \"path\": \"/v1/customers\", \"summary\": \"list customer\", \"parameters\": {\"limit\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 100, \"default\": 10}}, \"required\": []}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_details",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetInvoices"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"stripe_api_operation_id\": \"GetInvoices\", \"method\": \"GET\", \"path\": \"/v1/invoices\", \"summary\": \"list invoice\", \"parameters\": {\"customer\": \"string\", \"status\": {\"type\": \"string\", \"enum\": [\"open\", \"draft\", \"paid\", \"void\", \"uncollectible\"]}, \"limit\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 100, \"default\": 10}}, \"required\": []}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_read",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetCustomers",
+     "parameters": {}
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"list\", \"data\": [{\"id\": \"cus_Indigo\", \"object\": \"customer\", \"name\": \"Indigo Studio\", \"description\": null, \"metadata\": {\"channel\": \"retail\"}}, {\"id\": \"cus_Spruce\", \"object\": \"customer\", \"name\": \"Spruce Works\", \"description\": null, \"metadata\": {\"channel\": \"direct\"}}, {\"id\": \"cus_Grove\", \"object\": \"customer\", \"name\": \"Grove Books\", \"description\": null, \"metadata\": {\"channel\": \"retail\"}}], \"has_more\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_read",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetInvoices",
+     "parameters": {
+      "status": "open"
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"list\", \"data\": [{\"id\": \"in_207\", \"object\": \"invoice\", \"customer\": \"cus_Indigo\", \"status\": \"open\", \"total\": 21000, \"amount_paid\": 14000, \"amount_remaining\": 7000, \"currency\": \"usd\"}, {\"id\": \"in_203\", \"object\": \"invoice\", \"customer\": \"cus_Indigo\", \"status\": \"open\", \"total\": 12900, \"amount_paid\": 0, \"amount_remaining\": 12900, \"currency\": \"usd\"}, {\"id\": \"in_202\", \"object\": \"invoice\", \"customer\": \"cus_Spruce\", \"status\": \"open\", \"total\": 9800, \"amount_paid\": 0, \"amount_remaining\": 9800, \"currency\": \"usd\"}], \"has_more\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "50f14ca150075940": {
+  "server": "stripe",
+  "calls": [
+   {
+    "tool": "list_available_accounts_or_orgs",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"accounts\": [{\"name\": \"Beacon\", \"stripe_context\": \"acct_BeaconDemo\", \"livemode\": false}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_search",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "intent": "retrieve",
+     "resource": "invoice"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"operations\": [{\"stripe_api_operation_id\": \"GetInvoicesInvoice\", \"method\": \"GET\", \"path\": \"/v1/invoices/{invoice}\", \"summary\": \"retrieve invoice\", \"parameters\": {\"invoice\": \"string\"}}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_search",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "intent": "update",
+     "resource": "customer"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"operations\": [{\"stripe_api_operation_id\": \"PostCustomersCustomer\", \"method\": \"POST\", \"path\": \"/v1/customers/{customer}\", \"summary\": \"update customer\", \"parameters\": {\"customer\": \"string\", \"metadata\": \"object\", \"description\": \"string\"}}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_details",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetInvoicesInvoice"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"stripe_api_operation_id\": \"GetInvoicesInvoice\", \"method\": \"GET\", \"path\": \"/v1/invoices/{invoice}\", \"summary\": \"retrieve invoice\", \"parameters\": {\"invoice\": \"string\"}, \"required\": [\"invoice\"]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_details",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "PostCustomersCustomer"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"stripe_api_operation_id\": \"PostCustomersCustomer\", \"method\": \"POST\", \"path\": \"/v1/customers/{customer}\", \"summary\": \"update customer\", \"parameters\": {\"customer\": \"string\", \"metadata\": {\"type\": \"object\", \"additionalProperties\": {\"type\": \"string\"}, \"description\": \"New keys merge into existing metadata\"}, \"description\": \"string\"}, \"required\": [\"customer\"]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_read",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetInvoicesInvoice",
+     "parameters": {
+      "invoice": "in_202"
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"id\": \"in_202\", \"object\": \"invoice\", \"customer\": \"cus_Spruce\", \"status\": \"open\", \"total\": 9800, \"amount_paid\": 0, \"amount_remaining\": 9800, \"currency\": \"usd\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_write",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "PostCustomersCustomer",
+     "parameters": {
+      "customer": "cus_Spruce",
+      "description": "Spring pilot"
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"id\": \"cus_Spruce\", \"object\": \"customer\", \"name\": \"Spruce Works\", \"description\": \"Spring pilot\", \"metadata\": {\"channel\": \"direct\"}}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "8d2f1a88286d2bea": {
+  "server": "stripe",
+  "calls": [
+   {
+    "tool": "list_available_accounts_or_orgs",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"accounts\": [{\"name\": \"Beacon\", \"stripe_context\": \"acct_BeaconDemo\", \"livemode\": false}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_search",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "intent": "retrieve",
+     "resource": "invoice"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"operations\": [{\"stripe_api_operation_id\": \"GetInvoicesInvoice\", \"method\": \"GET\", \"path\": \"/v1/invoices/{invoice}\", \"summary\": \"retrieve invoice\", \"parameters\": {\"invoice\": \"string\"}}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_search",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "intent": "list",
+     "resource": "invoices"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"operations\": [{\"stripe_api_operation_id\": \"GetInvoices\", \"method\": \"GET\", \"path\": \"/v1/invoices\", \"summary\": \"list invoice\", \"parameters\": {\"customer\": \"string\", \"status\": \"string\", \"limit\": \"integer\"}}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_details",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetInvoicesInvoice"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"stripe_api_operation_id\": \"GetInvoicesInvoice\", \"method\": \"GET\", \"path\": \"/v1/invoices/{invoice}\", \"summary\": \"retrieve invoice\", \"parameters\": {\"invoice\": \"string\"}, \"required\": [\"invoice\"]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_details",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetInvoices"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"stripe_api_operation_id\": \"GetInvoices\", \"method\": \"GET\", \"path\": \"/v1/invoices\", \"summary\": \"list invoice\", \"parameters\": {\"customer\": \"string\", \"status\": {\"type\": \"string\", \"enum\": [\"open\", \"draft\", \"paid\", \"void\", \"uncollectible\"]}, \"limit\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 100, \"default\": 10}}, \"required\": []}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_read",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetInvoicesInvoice",
+     "parameters": {
+      "invoice": "in_203"
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"id\": \"in_203\", \"object\": \"invoice\", \"customer\": \"cus_Indigo\", \"status\": \"open\", \"total\": 12900, \"amount_paid\": 0, \"amount_remaining\": 12900, \"currency\": \"usd\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_read",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetInvoices",
+     "parameters": {
+      "status": "paid",
+      "customer": "cus_Indigo"
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"list\", \"data\": [{\"id\": \"in_206\", \"object\": \"invoice\", \"customer\": \"cus_Indigo\", \"status\": \"paid\", \"total\": 18500, \"amount_paid\": 18500, \"amount_remaining\": 0, \"currency\": \"usd\"}, {\"id\": \"in_201\", \"object\": \"invoice\", \"customer\": \"cus_Indigo\", \"status\": \"paid\", \"total\": 12000, \"amount_paid\": 12000, \"amount_remaining\": 0, \"currency\": \"usd\"}], \"has_more\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "90c414905fa191c2": {
+  "server": "stripe",
+  "calls": [
+   {
+    "tool": "list_available_accounts_or_orgs",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"accounts\": [{\"name\": \"Beacon\", \"stripe_context\": \"acct_BeaconDemo\", \"livemode\": false}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_search",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "intent": "list",
+     "resource": "customers"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"operations\": [{\"stripe_api_operation_id\": \"GetCustomers\", \"method\": \"GET\", \"path\": \"/v1/customers\", \"summary\": \"list customer\", \"parameters\": {\"limit\": \"integer\"}}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_search",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "intent": "update",
+     "resource": "customer"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"operations\": [{\"stripe_api_operation_id\": \"PostCustomersCustomer\", \"method\": \"POST\", \"path\": \"/v1/customers/{customer}\", \"summary\": \"update customer\", \"parameters\": {\"customer\": \"string\", \"metadata\": \"object\", \"description\": \"string\"}}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_details",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetCustomers"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"stripe_api_operation_id\": \"GetCustomers\", \"method\": \"GET\", \"path\": \"/v1/customers\", \"summary\": \"list customer\", \"parameters\": {\"limit\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 100, \"default\": 10}}, \"required\": []}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_details",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "PostCustomersCustomer"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"stripe_api_operation_id\": \"PostCustomersCustomer\", \"method\": \"POST\", \"path\": \"/v1/customers/{customer}\", \"summary\": \"update customer\", \"parameters\": {\"customer\": \"string\", \"metadata\": {\"type\": \"object\", \"additionalProperties\": {\"type\": \"string\"}, \"description\": \"New keys merge into existing metadata\"}, \"description\": \"string\"}, \"required\": [\"customer\"]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_read",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetCustomers",
+     "parameters": {}
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"list\", \"data\": [{\"id\": \"cus_Indigo\", \"object\": \"customer\", \"name\": \"Indigo Studio\", \"description\": null, \"metadata\": {\"channel\": \"retail\"}}, {\"id\": \"cus_Spruce\", \"object\": \"customer\", \"name\": \"Spruce Works\", \"description\": null, \"metadata\": {\"channel\": \"direct\"}}, {\"id\": \"cus_Grove\", \"object\": \"customer\", \"name\": \"Grove Books\", \"description\": null, \"metadata\": {\"channel\": \"retail\"}}], \"has_more\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_write",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "PostCustomersCustomer",
+     "parameters": {
+      "customer": "cus_Indigo",
+      "metadata": {
+       "tier": "gold"
+      }
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"id\": \"cus_Indigo\", \"object\": \"customer\", \"name\": \"Indigo Studio\", \"description\": null, \"metadata\": {\"channel\": \"retail\", \"tier\": \"gold\"}}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "d34b95b8dfbdd4bd": {
+  "server": "stripe",
+  "calls": [
+   {
+    "tool": "list_available_accounts_or_orgs",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"accounts\": [{\"name\": \"Beacon\", \"stripe_context\": \"acct_BeaconDemo\", \"livemode\": false}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_search",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "intent": "list",
+     "resource": "customers"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"operations\": [{\"stripe_api_operation_id\": \"GetCustomers\", \"method\": \"GET\", \"path\": \"/v1/customers\", \"summary\": \"list customer\", \"parameters\": {\"limit\": \"integer\"}}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_search",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "intent": "list",
+     "resource": "invoices"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"operations\": [{\"stripe_api_operation_id\": \"GetInvoices\", \"method\": \"GET\", \"path\": \"/v1/invoices\", \"summary\": \"list invoice\", \"parameters\": {\"customer\": \"string\", \"status\": \"string\", \"limit\": \"integer\"}}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_details",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetCustomers"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"stripe_api_operation_id\": \"GetCustomers\", \"method\": \"GET\", \"path\": \"/v1/customers\", \"summary\": \"list customer\", \"parameters\": {\"limit\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 100, \"default\": 10}}, \"required\": []}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_details",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetInvoices"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"stripe_api_operation_id\": \"GetInvoices\", \"method\": \"GET\", \"path\": \"/v1/invoices\", \"summary\": \"list invoice\", \"parameters\": {\"customer\": \"string\", \"status\": {\"type\": \"string\", \"enum\": [\"open\", \"draft\", \"paid\", \"void\", \"uncollectible\"]}, \"limit\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 100, \"default\": 10}}, \"required\": []}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_read",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetCustomers",
+     "parameters": {}
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"list\", \"data\": [{\"id\": \"cus_Indigo\", \"object\": \"customer\", \"name\": \"Indigo Studio\", \"description\": null, \"metadata\": {\"channel\": \"retail\"}}, {\"id\": \"cus_Spruce\", \"object\": \"customer\", \"name\": \"Spruce Works\", \"description\": null, \"metadata\": {\"channel\": \"direct\"}}, {\"id\": \"cus_Grove\", \"object\": \"customer\", \"name\": \"Grove Books\", \"description\": null, \"metadata\": {\"channel\": \"retail\"}}], \"has_more\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_read",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetInvoices",
+     "parameters": {
+      "status": "paid",
+      "customer": "cus_Indigo"
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"list\", \"data\": [{\"id\": \"in_206\", \"object\": \"invoice\", \"customer\": \"cus_Indigo\", \"status\": \"paid\", \"total\": 18500, \"amount_paid\": 18500, \"amount_remaining\": 0, \"currency\": \"usd\"}, {\"id\": \"in_201\", \"object\": \"invoice\", \"customer\": \"cus_Indigo\", \"status\": \"paid\", \"total\": 12000, \"amount_paid\": 12000, \"amount_remaining\": 0, \"currency\": \"usd\"}], \"has_more\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_read",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetInvoices",
+     "parameters": {
+      "status": "paid",
+      "customer": "cus_Spruce"
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"list\", \"data\": [{\"id\": \"in_205\", \"object\": \"invoice\", \"customer\": \"cus_Spruce\", \"status\": \"paid\", \"total\": 26750, \"amount_paid\": 26750, \"amount_remaining\": 0, \"currency\": \"usd\"}], \"has_more\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "d5886e7c74f43898": {
+  "server": "stripe",
+  "calls": [
+   {
+    "tool": "list_available_accounts_or_orgs",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"accounts\": [{\"name\": \"Beacon\", \"stripe_context\": \"acct_BeaconDemo\", \"livemode\": false}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_search",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "intent": "list",
+     "resource": "invoices"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"operations\": [{\"stripe_api_operation_id\": \"GetInvoices\", \"method\": \"GET\", \"path\": \"/v1/invoices\", \"summary\": \"list invoice\", \"parameters\": {\"customer\": \"string\", \"status\": \"string\", \"limit\": \"integer\"}}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_details",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetInvoices"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"stripe_api_operation_id\": \"GetInvoices\", \"method\": \"GET\", \"path\": \"/v1/invoices\", \"summary\": \"list invoice\", \"parameters\": {\"customer\": \"string\", \"status\": {\"type\": \"string\", \"enum\": [\"open\", \"draft\", \"paid\", \"void\", \"uncollectible\"]}, \"limit\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 100, \"default\": 10}}, \"required\": []}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "stripe_api_read",
+    "arguments": {
+     "stripe_context": "acct_BeaconDemo",
+     "livemode": false,
+     "stripe_api_operation_id": "GetInvoices",
+     "parameters": {
+      "status": "draft"
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"list\", \"data\": [{\"id\": \"in_208\", \"object\": \"invoice\", \"customer\": \"cus_Grove\", \"status\": \"draft\", \"total\": 8750, \"amount_paid\": 0, \"amount_remaining\": 8750, \"currency\": \"usd\"}, {\"id\": \"in_204\", \"object\": \"invoice\", \"customer\": \"cus_Indigo\", \"status\": \"draft\", \"total\": 3200, \"amount_paid\": 0, \"amount_remaining\": 3200, \"currency\": \"usd\"}], \"has_more\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ }
+}

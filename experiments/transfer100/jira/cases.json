@@ -1,0 +1,12 @@
+[
+  {"prompt":"Who owns CUT-42 and when is it due?","criteria":["Name the assignee","Use issue CUT-42","Report the due date"]},
+  {"prompt":"How much time has been logged on CUT-42? Give the total in minutes.","criteria":["Sum all logged time","Use issue CUT-42","Express the total in minutes"]},
+  {"prompt":"Count the bugs in project CUT that are still open.","criteria":["Count bugs","Restrict to project CUT","Exclude completed issues"]},
+  {"prompt":"Which of CUT-42 and CUT-47 has more time logged? Give the gap in minutes.","criteria":["Identify the issue with more logged time","Compare CUT-42 with CUT-47","Report the gap in minutes"]},
+  {"prompt":"Add the exact comment “Use the revised sound mix.” to CUT-47.","criteria":["Add an issue comment","Target CUT-47","Use the exact text Use the revised sound mix."]},
+  {"prompt":"Move the subtitle timing ticket in CUT to In Progress and confirm its new status.","criteria":["Transition the issue to In Progress","Target the subtitle timing ticket in CUT","Verify and report the resulting status"]},
+  {"prompt":"Which unfinished CUT issue is due first? Include its deadline.","criteria":["Identify the earliest due issue","Restrict to unfinished issues in CUT","Include its due date"]},
+  {"prompt":"List the keys of High priority issues in CUT. Skip anything already done.","criteria":["List issue keys for High priority items","Restrict to project CUT","Exclude completed issues"]},
+  {"prompt":"מה הסטטוס של CUT-47 ואילו מעברים זמינים ממנו?","criteria":["Report the current status","Use CUT-47","List available transitions"]},
+  {"prompt":"כמה משימות בפרויקט CUT נמצאות בסטטוס In Progress? החזירו רק מספר.","criteria":["Count issues in In Progress","Restrict to project CUT","Return only a number"]}
+]

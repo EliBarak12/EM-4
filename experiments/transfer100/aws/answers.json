@@ -1,0 +1,12 @@
+{
+  "1":"Two alarms are active in us-east-1, digest-slow and receipt-errors.",
+  "2":"The active digest-slow alarm in us-east-1 monitors the digest Lambda function. Its threshold is greater than 1,200 milliseconds.",
+  "3":"digest-slow entered ALARM twice in the past 24 hours, at 09:15 and 09:30 UTC on January 15, 2025.",
+  "4":"digest-slow last returned to OK at 09:20 UTC on January 15, 2025.",
+  "5":"From 09:00 to 09:30 UTC on January 15, 2025, receipt had 700 invocations and digest had 543. That's 157 more for receipt.",
+  "6":"The receipt error rate was 3% from 09:00 to 09:30 UTC on January 15, 2025, with 21 errors in 700 invocations.",
+  "7":"Lambda Duration measures how long the function code runs, excluding cold-start initialization. Label the chart in milliseconds (ms).",
+  "8":"The active us-east-1 error alarm monitors receipt. In the half hour ending at 09:30 UTC on January 15, 2025, receipt peaked at 9 errors from 09:15 to 09:20 UTC.",
+  "9":"בפונקציה digest נרשמו 4 שגיאות ברבע השעה האחרונה, בין 09:15 ל־09:30 לפי שעון UTC.",
+  "10":"באזור us-east-1 יש 2 התראות פעילות ובאזור eu-west-1 אין התראות פעילות. ההפרש הוא 2 התראות."
+}

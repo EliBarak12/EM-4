@@ -1,0 +1,368 @@
+{
+ "03e7a94fa10d224c": {
+  "server": "shopify",
+  "calls": [
+   {
+    "tool": "get-orders",
+    "arguments": {
+     "status": "open"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"orders\": [{\"id\": \"gid://shopify/Order/98106\", \"name\": \"#7106\", \"status\": \"open\", \"totalUSD\": \"36.00\"}, {\"id\": \"gid://shopify/Order/98104\", \"name\": \"#7104\", \"status\": \"open\", \"totalUSD\": \"67.00\"}, {\"id\": \"gid://shopify/Order/98103\", \"name\": \"#7103\", \"status\": \"open\", \"totalUSD\": \"54.00\"}], \"hasNextPage\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "get-order-by-id",
+    "arguments": {
+     "orderId": "gid://shopify/Order/98104"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"order\": {\"id\": \"gid://shopify/Order/98104\", \"name\": \"#7104\", \"customerId\": \"601\", \"status\": \"open\", \"totalUSD\": \"67.00\", \"lineItems\": [{\"title\": \"Cedar Mug\", \"quantity\": 2}, {\"title\": \"Dune Bowl\", \"quantity\": 1}], \"tags\": [\"pickup\", \"vip\"], \"note\": \"Wrap separately\"}}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "0aac0bfd70232745": {
+  "server": "shopify",
+  "calls": [
+   {
+    "tool": "get-orders",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"orders\": [{\"id\": \"gid://shopify/Order/98106\", \"name\": \"#7106\", \"status\": \"open\", \"totalUSD\": \"36.00\"}, {\"id\": \"gid://shopify/Order/98105\", \"name\": \"#7105\", \"status\": \"closed\", \"totalUSD\": \"72.00\"}, {\"id\": \"gid://shopify/Order/98104\", \"name\": \"#7104\", \"status\": \"open\", \"totalUSD\": \"67.00\"}, {\"id\": \"gid://shopify/Order/98103\", \"name\": \"#7103\", \"status\": \"open\", \"totalUSD\": \"54.00\"}, {\"id\": \"gid://shopify/Order/98102\", \"name\": \"#7102\", \"status\": \"cancelled\", \"totalUSD\": \"75.00\"}, {\"id\": \"gid://shopify/Order/98101\", \"name\": \"#7101\", \"status\": \"closed\", \"totalUSD\": \"21.00\"}], \"hasNextPage\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "get-order-by-id",
+    "arguments": {
+     "orderId": "gid://shopify/Order/98104"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"order\": {\"id\": \"gid://shopify/Order/98104\", \"name\": \"#7104\", \"customerId\": \"601\", \"status\": \"open\", \"totalUSD\": \"67.00\", \"lineItems\": [{\"title\": \"Cedar Mug\", \"quantity\": 2}, {\"title\": \"Dune Bowl\", \"quantity\": 1}], \"tags\": [\"pickup\", \"vip\"], \"note\": \"Wrap separately\"}}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "update-order",
+    "arguments": {
+     "id": "gid://shopify/Order/98104",
+     "tags": [
+      "pickup",
+      "vip",
+      "fragile"
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"order\": {\"id\": \"gid://shopify/Order/98104\", \"name\": \"#7104\", \"customerId\": \"601\", \"status\": \"open\", \"totalUSD\": \"67.00\", \"lineItems\": [{\"title\": \"Cedar Mug\", \"quantity\": 2}, {\"title\": \"Dune Bowl\", \"quantity\": 1}], \"tags\": [\"pickup\", \"vip\", \"fragile\"], \"note\": \"Wrap separately\"}, \"userErrors\": []}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "1bbc5302ce574a8f": {
+  "server": "shopify",
+  "calls": [
+   {
+    "tool": "get-products",
+    "arguments": {
+     "searchTitle": "Mug"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"products\": [{\"id\": \"gid://shopify/Product/8001\", \"title\": \"Cedar Mug\", \"status\": \"ACTIVE\"}, {\"id\": \"gid://shopify/Product/8002\", \"title\": \"Pine Mug\", \"status\": \"ACTIVE\"}, {\"id\": \"gid://shopify/Product/8003\", \"title\": \"Ash Mug\", \"status\": \"DRAFT\"}], \"hasNextPage\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "get-product-by-id",
+    "arguments": {
+     "productId": "gid://shopify/Product/8001"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"product\": {\"id\": \"gid://shopify/Product/8001\", \"title\": \"Cedar Mug\", \"status\": \"ACTIVE\", \"totalInventory\": 14, \"priceUSD\": \"21.00\", \"tags\": [\"ceramics\"]}}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "get-product-by-id",
+    "arguments": {
+     "productId": "gid://shopify/Product/8002"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"product\": {\"id\": \"gid://shopify/Product/8002\", \"title\": \"Pine Mug\", \"status\": \"ACTIVE\", \"totalInventory\": 8, \"priceUSD\": \"18.00\", \"tags\": [\"ceramics\"]}}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "2b95ecdaff65141a": {
+  "server": "shopify",
+  "calls": [
+   {
+    "tool": "get-customer-orders",
+    "arguments": {
+     "customerId": "601"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"orders\": [{\"id\": \"gid://shopify/Order/98105\", \"name\": \"#7105\", \"status\": \"closed\", \"totalUSD\": \"72.00\"}, {\"id\": \"gid://shopify/Order/98104\", \"name\": \"#7104\", \"status\": \"open\", \"totalUSD\": \"67.00\"}, {\"id\": \"gid://shopify/Order/98101\", \"name\": \"#7101\", \"status\": \"closed\", \"totalUSD\": \"21.00\"}], \"hasNextPage\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "60a2ea767a5dc811": {
+  "server": "shopify",
+  "calls": [
+   {
+    "tool": "get-orders",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"orders\": [{\"id\": \"gid://shopify/Order/98106\", \"name\": \"#7106\", \"status\": \"open\", \"totalUSD\": \"36.00\"}, {\"id\": \"gid://shopify/Order/98105\", \"name\": \"#7105\", \"status\": \"closed\", \"totalUSD\": \"72.00\"}, {\"id\": \"gid://shopify/Order/98104\", \"name\": \"#7104\", \"status\": \"open\", \"totalUSD\": \"67.00\"}, {\"id\": \"gid://shopify/Order/98103\", \"name\": \"#7103\", \"status\": \"open\", \"totalUSD\": \"54.00\"}, {\"id\": \"gid://shopify/Order/98102\", \"name\": \"#7102\", \"status\": \"cancelled\", \"totalUSD\": \"75.00\"}, {\"id\": \"gid://shopify/Order/98101\", \"name\": \"#7101\", \"status\": \"closed\", \"totalUSD\": \"21.00\"}], \"hasNextPage\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "get-order-by-id",
+    "arguments": {
+     "orderId": "gid://shopify/Order/98104"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"order\": {\"id\": \"gid://shopify/Order/98104\", \"name\": \"#7104\", \"customerId\": \"601\", \"status\": \"open\", \"totalUSD\": \"67.00\", \"lineItems\": [{\"title\": \"Cedar Mug\", \"quantity\": 2}, {\"title\": \"Dune Bowl\", \"quantity\": 1}], \"tags\": [\"pickup\", \"vip\"], \"note\": \"Wrap separately\"}}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "8ce8426c87e1a33e": {
+  "server": "shopify",
+  "calls": [
+   {
+    "tool": "get-orders",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"orders\": [{\"id\": \"gid://shopify/Order/98106\", \"name\": \"#7106\", \"status\": \"open\", \"totalUSD\": \"36.00\"}, {\"id\": \"gid://shopify/Order/98105\", \"name\": \"#7105\", \"status\": \"closed\", \"totalUSD\": \"72.00\"}, {\"id\": \"gid://shopify/Order/98104\", \"name\": \"#7104\", \"status\": \"open\", \"totalUSD\": \"67.00\"}, {\"id\": \"gid://shopify/Order/98103\", \"name\": \"#7103\", \"status\": \"open\", \"totalUSD\": \"54.00\"}, {\"id\": \"gid://shopify/Order/98102\", \"name\": \"#7102\", \"status\": \"cancelled\", \"totalUSD\": \"75.00\"}, {\"id\": \"gid://shopify/Order/98101\", \"name\": \"#7101\", \"status\": \"closed\", \"totalUSD\": \"21.00\"}], \"hasNextPage\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "get-order-by-id",
+    "arguments": {
+     "orderId": "gid://shopify/Order/98105"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"order\": {\"id\": \"gid://shopify/Order/98105\", \"name\": \"#7105\", \"customerId\": \"601\", \"status\": \"closed\", \"totalUSD\": \"72.00\", \"lineItems\": [{\"title\": \"Drift Tray\", \"quantity\": 2}], \"tags\": [\"gift\"], \"note\": \"\"}}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "get-customer-orders",
+    "arguments": {
+     "customerId": "601"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"orders\": [{\"id\": \"gid://shopify/Order/98105\", \"name\": \"#7105\", \"status\": \"closed\", \"totalUSD\": \"72.00\"}, {\"id\": \"gid://shopify/Order/98104\", \"name\": \"#7104\", \"status\": \"open\", \"totalUSD\": \"67.00\"}, {\"id\": \"gid://shopify/Order/98101\", \"name\": \"#7101\", \"status\": \"closed\", \"totalUSD\": \"21.00\"}], \"hasNextPage\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "9562eb190845a902": {
+  "server": "shopify",
+  "calls": [
+   {
+    "tool": "get-orders",
+    "arguments": {
+     "status": "open"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"orders\": [{\"id\": \"gid://shopify/Order/98106\", \"name\": \"#7106\", \"status\": \"open\", \"totalUSD\": \"36.00\"}, {\"id\": \"gid://shopify/Order/98104\", \"name\": \"#7104\", \"status\": \"open\", \"totalUSD\": \"67.00\"}, {\"id\": \"gid://shopify/Order/98103\", \"name\": \"#7103\", \"status\": \"open\", \"totalUSD\": \"54.00\"}], \"hasNextPage\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "update-order",
+    "arguments": {
+     "id": "gid://shopify/Order/98104",
+     "note": "Call at pickup"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"order\": {\"id\": \"gid://shopify/Order/98104\", \"name\": \"#7104\", \"customerId\": \"601\", \"status\": \"open\", \"totalUSD\": \"67.00\", \"lineItems\": [{\"title\": \"Cedar Mug\", \"quantity\": 2}, {\"title\": \"Dune Bowl\", \"quantity\": 1}], \"tags\": [\"pickup\", \"vip\"], \"note\": \"Call at pickup\"}, \"userErrors\": []}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "beab27714afaf473": {
+  "server": "shopify",
+  "calls": [
+   {
+    "tool": "get-orders",
+    "arguments": {
+     "status": "open"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"orders\": [{\"id\": \"gid://shopify/Order/98106\", \"name\": \"#7106\", \"status\": \"open\", \"totalUSD\": \"36.00\"}, {\"id\": \"gid://shopify/Order/98104\", \"name\": \"#7104\", \"status\": \"open\", \"totalUSD\": \"67.00\"}, {\"id\": \"gid://shopify/Order/98103\", \"name\": \"#7103\", \"status\": \"open\", \"totalUSD\": \"54.00\"}], \"hasNextPage\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "c801cb02b9b69fc3": {
+  "server": "shopify",
+  "calls": [
+   {
+    "tool": "get-products",
+    "arguments": {
+     "searchTitle": "Drift Tray"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"products\": [{\"id\": \"gid://shopify/Product/8004\", \"title\": \"Drift Tray\", \"status\": \"ACTIVE\"}], \"hasNextPage\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "update-product",
+    "arguments": {
+     "id": "gid://shopify/Product/8004",
+     "status": "DRAFT"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"product\": {\"id\": \"gid://shopify/Product/8004\", \"title\": \"Drift Tray\", \"status\": \"DRAFT\", \"totalInventory\": 10, \"priceUSD\": \"36.00\", \"tags\": [\"ceramics\"]}, \"userErrors\": []}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "get-product-by-id",
+    "arguments": {
+     "productId": "gid://shopify/Product/8004"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"product\": {\"id\": \"gid://shopify/Product/8004\", \"title\": \"Drift Tray\", \"status\": \"DRAFT\", \"totalInventory\": 10, \"priceUSD\": \"36.00\", \"tags\": [\"ceramics\"]}}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ }
+}

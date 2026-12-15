@@ -1,0 +1,7 @@
+{
+ "3":[["linear_searchIssues",{"teamId":"t1","states":["In Progress"]}]],
+ "4":[["linear_setIssuePriority",{"issueId":"MAP-42","priority":2}]],
+ "7":[["linear_searchIssues",{"teamId":"t2","states":["Todo"],"dates":{"due":{"before":"2026-07-10"}}}]],
+ "8":[["linear_searchIssues",{"teamId":"t1","query":"contours","states":["Done"]}]],
+ "10":[["linear_searchIssues",{"assigneeId":"u1","states":["In Progress"]}]]
+}

@@ -1,0 +1,145 @@
+{
+  "0d78573ac0c938b8": {
+    "requests": [
+      {
+        "prompt": "Which issue in CUT outside the Done category has the earliest due date?",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The summary and due date may have been used to identify the issue or requested as part of the answer."
+    ]
+  },
+  "152db03b99de6820": {
+    "requests": [
+      {
+        "prompt": "How many Bug issues in CUT are outside the Done status category?",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "A list of matching bugs or their statuses is also possible."
+    ]
+  },
+  "47022fe725eeaef3": {
+    "requests": [
+      {
+        "prompt": "How much time has been logged on CUT-42?",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The worklog lookup could also support an entry count or a breakdown. The desired time unit is unknown."
+    ]
+  },
+  "77ecf06b4efd5109": {
+    "requests": [
+      {
+        "prompt": "How much time has been logged on CUT-42 and CUT-47, respectively?",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The lookups could be separate turns. They could support a comparison, a combined total or entry counts. No output unit is evident."
+    ]
+  },
+  "83b4d24f25c00cda": {
+    "requests": [
+      {
+        "prompt": "Which issue keys in CUT have High priority and are outside the Done status category?",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The search also supports a count alone."
+    ]
+  },
+  "9a2e539d77f2e70f": {
+    "requests": [
+      {
+        "prompt": "Which issue keys in CUT have the status In Progress?",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "A count alone would also explain the search."
+    ]
+  },
+  "be12189111430f86": {
+    "requests": [
+      {
+        "prompt": "Add the comment “Use the revised sound mix.” to CUT-47.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The wording is what was posted. Whether it was dictated verbatim or drafted by the assistant is unknown."
+    ]
+  },
+  "eb8532c3e9c4664c": {
+    "requests": [
+      {
+        "prompt": "Find the issue in CUT whose summary mentions subtitle timing and move it to In Progress.",
+        "calls": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The initial search could have been a separate lookup before the status change. The final read appears to verify the transition."
+    ]
+  },
+  "fdd9d750b7c9de2f": {
+    "requests": [
+      {
+        "prompt": "Who is assigned to CUT-42 and when is it due?",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": []
+  },
+  "fe32582b524ff1db": {
+    "requests": [
+      {
+        "prompt": "What is the current status of CUT-47 and which status transitions are available from there?",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The status could be context for the transitions or a separate question. No specific intended destination or request to change the status is established."
+    ]
+  }
+}

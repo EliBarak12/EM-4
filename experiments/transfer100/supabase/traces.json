@@ -1,0 +1,558 @@
+{
+ "1f6d354584b8970d": {
+  "server": "supabase",
+  "calls": [
+   {
+    "tool": "list_projects",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"id\": \"orcharddemoprojectuk\", \"name\": \"Orchard\"}, {\"id\": \"marketdemoprojecteu\", \"name\": \"Market\"}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "list_tables",
+    "arguments": {
+     "project_id": "orcharddemoprojectuk",
+     "schemas": [
+      "public"
+     ],
+     "verbose": true
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"tables\": [{\"name\": \"public.orders\", \"rows\": 9, \"columns\": [{\"name\": \"order_no\", \"data_type\": \"integer\"}, {\"name\": \"city\", \"data_type\": \"text\"}, {\"name\": \"status\", \"data_type\": \"text\"}, {\"name\": \"total_gbp\", \"data_type\": \"numeric\"}], \"primary_keys\": [\"order_no\"], \"foreign_key_constraints\": []}, {\"name\": \"public.products\", \"rows\": 5, \"columns\": [{\"name\": \"sku\", \"data_type\": \"text\"}, {\"name\": \"name\", \"data_type\": \"text\"}, {\"name\": \"stock\", \"data_type\": \"integer\"}], \"primary_keys\": [\"sku\"], \"foreign_key_constraints\": []}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "execute_sql",
+    "arguments": {
+     "project_id": "orcharddemoprojectuk",
+     "query": "SELECT city,SUM(total_gbp) AS sales_gbp FROM orders WHERE status='paid' AND city IN ('Bristol','Leeds') GROUP BY city ORDER BY sales_gbp DESC"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"city\": \"Bristol\", \"sales_gbp\": 139.75}, {\"city\": \"Leeds\", \"sales_gbp\": 116.5}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "23702ab87fa6ff27": {
+  "server": "supabase",
+  "calls": [
+   {
+    "tool": "list_projects",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"id\": \"orcharddemoprojectuk\", \"name\": \"Orchard\"}, {\"id\": \"marketdemoprojecteu\", \"name\": \"Market\"}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "list_tables",
+    "arguments": {
+     "project_id": "orcharddemoprojectuk",
+     "schemas": [
+      "public"
+     ],
+     "verbose": false
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"tables\": [{\"name\": \"public.orders\", \"rows\": 9}, {\"name\": \"public.products\", \"rows\": 5}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "33a4ce726376ed17": {
+  "server": "supabase",
+  "calls": [
+   {
+    "tool": "list_projects",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"id\": \"orcharddemoprojectuk\", \"name\": \"Orchard\"}, {\"id\": \"marketdemoprojecteu\", \"name\": \"Market\"}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "list_tables",
+    "arguments": {
+     "project_id": "orcharddemoprojectuk",
+     "schemas": [
+      "public"
+     ],
+     "verbose": true
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"tables\": [{\"name\": \"public.orders\", \"rows\": 9, \"columns\": [{\"name\": \"order_no\", \"data_type\": \"integer\"}, {\"name\": \"city\", \"data_type\": \"text\"}, {\"name\": \"status\", \"data_type\": \"text\"}, {\"name\": \"total_gbp\", \"data_type\": \"numeric\"}], \"primary_keys\": [\"order_no\"], \"foreign_key_constraints\": []}, {\"name\": \"public.products\", \"rows\": 5, \"columns\": [{\"name\": \"sku\", \"data_type\": \"text\"}, {\"name\": \"name\", \"data_type\": \"text\"}, {\"name\": \"stock\", \"data_type\": \"integer\"}], \"primary_keys\": [\"sku\"], \"foreign_key_constraints\": []}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "execute_sql",
+    "arguments": {
+     "project_id": "orcharddemoprojectuk",
+     "query": "INSERT INTO products (sku,name,stock) VALUES ('P55','Pear jam',18) RETURNING sku,name,stock"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"sku\": \"P55\", \"name\": \"Pear jam\", \"stock\": 18}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "execute_sql",
+    "arguments": {
+     "project_id": "orcharddemoprojectuk",
+     "query": "SELECT sku,name,stock FROM products WHERE sku='P55'"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"sku\": \"P55\", \"name\": \"Pear jam\", \"stock\": 18}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "4f34ee0d09b0b18e": {
+  "server": "supabase",
+  "calls": [
+   {
+    "tool": "list_projects",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"id\": \"orcharddemoprojectuk\", \"name\": \"Orchard\"}, {\"id\": \"marketdemoprojecteu\", \"name\": \"Market\"}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "list_tables",
+    "arguments": {
+     "project_id": "orcharddemoprojectuk",
+     "schemas": [
+      "public"
+     ],
+     "verbose": true
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"tables\": [{\"name\": \"public.orders\", \"rows\": 9, \"columns\": [{\"name\": \"order_no\", \"data_type\": \"integer\"}, {\"name\": \"city\", \"data_type\": \"text\"}, {\"name\": \"status\", \"data_type\": \"text\"}, {\"name\": \"total_gbp\", \"data_type\": \"numeric\"}], \"primary_keys\": [\"order_no\"], \"foreign_key_constraints\": []}, {\"name\": \"public.products\", \"rows\": 5, \"columns\": [{\"name\": \"sku\", \"data_type\": \"text\"}, {\"name\": \"name\", \"data_type\": \"text\"}, {\"name\": \"stock\", \"data_type\": \"integer\"}], \"primary_keys\": [\"sku\"], \"foreign_key_constraints\": []}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "execute_sql",
+    "arguments": {
+     "project_id": "orcharddemoprojectuk",
+     "query": "SELECT COUNT(*) AS pending_orders FROM orders WHERE status='pending'"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"pending_orders\": 3}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "5964152ee9d19fa3": {
+  "server": "supabase",
+  "calls": [
+   {
+    "tool": "list_projects",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"id\": \"orcharddemoprojectuk\", \"name\": \"Orchard\"}, {\"id\": \"marketdemoprojecteu\", \"name\": \"Market\"}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "list_tables",
+    "arguments": {
+     "project_id": "orcharddemoprojectuk",
+     "schemas": [
+      "public"
+     ],
+     "verbose": true
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"tables\": [{\"name\": \"public.orders\", \"rows\": 9, \"columns\": [{\"name\": \"order_no\", \"data_type\": \"integer\"}, {\"name\": \"city\", \"data_type\": \"text\"}, {\"name\": \"status\", \"data_type\": \"text\"}, {\"name\": \"total_gbp\", \"data_type\": \"numeric\"}], \"primary_keys\": [\"order_no\"], \"foreign_key_constraints\": []}, {\"name\": \"public.products\", \"rows\": 5, \"columns\": [{\"name\": \"sku\", \"data_type\": \"text\"}, {\"name\": \"name\", \"data_type\": \"text\"}, {\"name\": \"stock\", \"data_type\": \"integer\"}], \"primary_keys\": [\"sku\"], \"foreign_key_constraints\": []}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "execute_sql",
+    "arguments": {
+     "project_id": "orcharddemoprojectuk",
+     "query": "SELECT name, stock FROM products WHERE stock<20 ORDER BY stock ASC"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"name\": \"Berry syrup\", \"stock\": 7}, {\"name\": \"Apple jelly\", \"stock\": 19}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "8dbd3b3281399af0": {
+  "server": "supabase",
+  "calls": [
+   {
+    "tool": "list_projects",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"id\": \"orcharddemoprojectuk\", \"name\": \"Orchard\"}, {\"id\": \"marketdemoprojecteu\", \"name\": \"Market\"}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "get_project",
+    "arguments": {
+     "id": "orcharddemoprojectuk"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"id\": \"orcharddemoprojectuk\", \"name\": \"Orchard\", \"region\": \"eu-west-2\", \"status\": \"ACTIVE_HEALTHY\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "9318af29cbf2062d": {
+  "server": "supabase",
+  "calls": [
+   {
+    "tool": "list_projects",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"id\": \"orcharddemoprojectuk\", \"name\": \"Orchard\"}, {\"id\": \"marketdemoprojecteu\", \"name\": \"Market\"}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "list_tables",
+    "arguments": {
+     "project_id": "orcharddemoprojectuk",
+     "schemas": [
+      "public"
+     ],
+     "verbose": true
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"tables\": [{\"name\": \"public.orders\", \"rows\": 9, \"columns\": [{\"name\": \"order_no\", \"data_type\": \"integer\"}, {\"name\": \"city\", \"data_type\": \"text\"}, {\"name\": \"status\", \"data_type\": \"text\"}, {\"name\": \"total_gbp\", \"data_type\": \"numeric\"}], \"primary_keys\": [\"order_no\"], \"foreign_key_constraints\": []}, {\"name\": \"public.products\", \"rows\": 5, \"columns\": [{\"name\": \"sku\", \"data_type\": \"text\"}, {\"name\": \"name\", \"data_type\": \"text\"}, {\"name\": \"stock\", \"data_type\": \"integer\"}], \"primary_keys\": [\"sku\"], \"foreign_key_constraints\": []}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "execute_sql",
+    "arguments": {
+     "project_id": "orcharddemoprojectuk",
+     "query": "SELECT order_no,total_gbp FROM orders WHERE status='pending' ORDER BY total_gbp DESC LIMIT 1"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"order_no\": 883, \"total_gbp\": 125}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "c7f0515dc5fda381": {
+  "server": "supabase",
+  "calls": [
+   {
+    "tool": "list_projects",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"id\": \"orcharddemoprojectuk\", \"name\": \"Orchard\"}, {\"id\": \"marketdemoprojecteu\", \"name\": \"Market\"}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "list_tables",
+    "arguments": {
+     "project_id": "orcharddemoprojectuk",
+     "schemas": [
+      "public"
+     ],
+     "verbose": true
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"tables\": [{\"name\": \"public.orders\", \"rows\": 9, \"columns\": [{\"name\": \"order_no\", \"data_type\": \"integer\"}, {\"name\": \"city\", \"data_type\": \"text\"}, {\"name\": \"status\", \"data_type\": \"text\"}, {\"name\": \"total_gbp\", \"data_type\": \"numeric\"}], \"primary_keys\": [\"order_no\"], \"foreign_key_constraints\": []}, {\"name\": \"public.products\", \"rows\": 5, \"columns\": [{\"name\": \"sku\", \"data_type\": \"text\"}, {\"name\": \"name\", \"data_type\": \"text\"}, {\"name\": \"stock\", \"data_type\": \"integer\"}], \"primary_keys\": [\"sku\"], \"foreign_key_constraints\": []}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "execute_sql",
+    "arguments": {
+     "project_id": "orcharddemoprojectuk",
+     "query": "UPDATE products SET stock=44 WHERE sku='P12' RETURNING sku,name,stock"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"sku\": \"P12\", \"name\": \"Plum jam\", \"stock\": 44}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "execute_sql",
+    "arguments": {
+     "project_id": "orcharddemoprojectuk",
+     "query": "SELECT sku,name,stock FROM products WHERE sku='P12'"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"sku\": \"P12\", \"name\": \"Plum jam\", \"stock\": 44}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "ebca5b901baf6672": {
+  "server": "supabase",
+  "calls": [
+   {
+    "tool": "list_projects",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"id\": \"orcharddemoprojectuk\", \"name\": \"Orchard\"}, {\"id\": \"marketdemoprojecteu\", \"name\": \"Market\"}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "list_tables",
+    "arguments": {
+     "project_id": "orcharddemoprojectuk",
+     "schemas": [
+      "public"
+     ],
+     "verbose": true
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"tables\": [{\"name\": \"public.orders\", \"rows\": 9, \"columns\": [{\"name\": \"order_no\", \"data_type\": \"integer\"}, {\"name\": \"city\", \"data_type\": \"text\"}, {\"name\": \"status\", \"data_type\": \"text\"}, {\"name\": \"total_gbp\", \"data_type\": \"numeric\"}], \"primary_keys\": [\"order_no\"], \"foreign_key_constraints\": []}, {\"name\": \"public.products\", \"rows\": 5, \"columns\": [{\"name\": \"sku\", \"data_type\": \"text\"}, {\"name\": \"name\", \"data_type\": \"text\"}, {\"name\": \"stock\", \"data_type\": \"integer\"}], \"primary_keys\": [\"sku\"], \"foreign_key_constraints\": []}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "execute_sql",
+    "arguments": {
+     "project_id": "orcharddemoprojectuk",
+     "query": "SELECT name,stock FROM products WHERE stock=(SELECT MIN(stock) FROM products)"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"name\": \"Berry syrup\", \"stock\": 7}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "fac945659c3f2578": {
+  "server": "supabase",
+  "calls": [
+   {
+    "tool": "list_projects",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"id\": \"orcharddemoprojectuk\", \"name\": \"Orchard\"}, {\"id\": \"marketdemoprojecteu\", \"name\": \"Market\"}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "list_tables",
+    "arguments": {
+     "project_id": "orcharddemoprojectuk",
+     "schemas": [
+      "public"
+     ],
+     "verbose": true
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"tables\": [{\"name\": \"public.orders\", \"rows\": 9, \"columns\": [{\"name\": \"order_no\", \"data_type\": \"integer\"}, {\"name\": \"city\", \"data_type\": \"text\"}, {\"name\": \"status\", \"data_type\": \"text\"}, {\"name\": \"total_gbp\", \"data_type\": \"numeric\"}], \"primary_keys\": [\"order_no\"], \"foreign_key_constraints\": []}, {\"name\": \"public.products\", \"rows\": 5, \"columns\": [{\"name\": \"sku\", \"data_type\": \"text\"}, {\"name\": \"name\", \"data_type\": \"text\"}, {\"name\": \"stock\", \"data_type\": \"integer\"}], \"primary_keys\": [\"sku\"], \"foreign_key_constraints\": []}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "execute_sql",
+    "arguments": {
+     "project_id": "orcharddemoprojectuk",
+     "query": "SELECT SUM(total_gbp) AS paid_gbp FROM orders WHERE status='paid'"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "[{\"paid_gbp\": 326.25}]"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ }
+}

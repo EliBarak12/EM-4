@@ -1,0 +1,12 @@
+[
+  {"prompt":"How many CloudWatch alarms are active in us-east-1? Include their names.","criteria":["Count active alarms","Cover us-east-1","List the alarm names"]},
+  {"prompt":"Which Lambda function is behind the active duration alarm in us-east-1, and what is the threshold with units?","criteria":["Identify the Lambda function","Use the active duration alarm in us-east-1","Report the threshold with its unit"]},
+  {"prompt":"How many times did digest-slow enter ALARM during the last 24 hours?","criteria":["Count transitions into ALARM","Use digest-slow","Limit the history to the last 24 hours"]},
+  {"prompt":"When did digest-slow last return to OK? Give me the time in UTC.","criteria":["Find the latest recovery","Use digest-slow","Report the time in UTC"]},
+  {"prompt":"Compare total Lambda invocations for digest and receipt from 09:00 to 09:30 UTC on Jan 15, 2025.","criteria":["Compare invocation totals","Include digest and receipt","Use Jan 15, 2025 from 09:00 to 09:30 UTC"]},
+  {"prompt":"What was the error rate per invocation for the receipt Lambda from 09:00 to 09:30 UTC on Jan 15, 2025?","criteria":["Calculate errors divided by invocations","Use the receipt function","Use Jan 15, 2025 from 09:00 to 09:30 UTC"]},
+  {"prompt":"What does the Lambda Duration metric measure, and which unit should I put on the chart?","criteria":["Explain what the metric measures","Use AWS/Lambda Duration","Provide the chart unit"]},
+  {"prompt":"For the function behind the active error alarm in us-east-1, which five-minute interval had the most errors in the past half hour?","criteria":["Find the five-minute interval with the most errors","Use the function identified by the active us-east-1 error alarm","Limit the comparison to the past half hour"]},
+  {"prompt":"כמה שגיאות היו בפונקציית Lambda בשם digest ברבע השעה האחרונה?","criteria":["Sum the error count","Use the digest Lambda function","Limit to the last fifteen minutes"]},
+  {"prompt":"באיזה אזור יש יותר התראות פעילות, us-east-1 או eu-west-1? ציין גם את ההפרש.","criteria":["Identify the region with more active alarms","Compare us-east-1 and eu-west-1","Report the difference in alarm counts"]}
+]

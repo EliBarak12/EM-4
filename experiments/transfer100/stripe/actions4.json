@@ -1,0 +1,140 @@
+{
+ "1": [
+  [
+   "stripe_api_read",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetInvoices",
+    "parameters": {
+     "customer": "cus_Indigo",
+     "status": "open"
+    }
+   }
+  ]
+ ],
+ "2": [
+  [
+   "stripe_api_read",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetInvoices",
+    "parameters": {
+     "customer": "cus_Indigo",
+     "status": "open"
+    }
+   }
+  ]
+ ],
+ "3": [
+  [
+   "stripe_api_read",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetInvoicesInvoice",
+    "parameters": {
+     "invoice": "in_205"
+    }
+   }
+  ]
+ ],
+ "4": [
+  [
+   "stripe_api_read",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetCustomers",
+    "parameters": {}
+   }
+  ]
+ ],
+ "5": [
+  [
+   "stripe_api_write",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "PostCustomersCustomer",
+    "parameters": {
+     "customer": "cus_Spruce",
+     "description": "West region"
+    }
+   }
+  ]
+ ],
+ "6": [
+  [
+   "stripe_api_read",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetCustomers",
+    "parameters": {}
+   }
+  ]
+ ],
+ "7": [
+  [
+   "stripe_api_read",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetInvoices",
+    "parameters": {
+     "status": "draft"
+    }
+   }
+  ]
+ ],
+ "8": [
+  [
+   "stripe_api_read",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetInvoicesInvoice",
+    "parameters": {
+     "invoice": "in_203"
+    }
+   }
+  ]
+ ],
+ "9": [
+  [
+   "stripe_api_read",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetCustomers",
+    "parameters": {}
+   }
+  ],
+  [
+   "stripe_api_read",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetInvoices",
+    "parameters": {
+     "status": "open"
+    }
+   }
+  ]
+ ],
+ "10": [
+  [
+   "stripe_api_read",
+   {
+    "stripe_context": "acct_BeaconDemo",
+    "livemode": false,
+    "stripe_api_operation_id": "GetInvoicesInvoice",
+    "parameters": {
+     "invoice": "in_202"
+    }
+   }
+  ]
+ ]
+}

@@ -1,0 +1,139 @@
+{
+  "03e7a94fa10d224c": {
+    "requests": [
+      {
+        "prompt": "Look through open orders and check the details of the order identified as #7104.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The order has the highest total among open orders. It could have been selected by value or specified directly. The particular details sought and whether a separate list was requested are unclear."
+    ]
+  },
+  "0aac0bfd70232745": {
+    "requests": [
+      {
+        "prompt": "Add the “fragile” tag to order #7104 while keeping its existing tags.",
+        "calls": [
+          1,
+          2,
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "Keeping existing tags may have been implicit. The trace does not establish whether the user named the other tags or requested a separate review."
+    ]
+  },
+  "1bbc5302ce574a8f": {
+    "requests": [
+      {
+        "prompt": "Look up the details of the two active mug products, Cedar Mug and Pine Mug.",
+        "calls": [
+          1,
+          2,
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The products may have been named individually or selected by active status. A comparison of price or inventory, another specific field and a recommendation cannot be distinguished."
+    ]
+  },
+  "2b95ecdaff65141a": {
+    "requests": [
+      {
+        "prompt": "Check the order history for customer 601.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The calls do not distinguish a list from a count, spending total, status breakdown or a question about an individual order."
+    ]
+  },
+  "60a2ea767a5dc811": {
+    "requests": [
+      {
+        "prompt": "Look up the details of order #7104.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The requested fields are unknown. They might include items and quantities, tags, the note, customer or total. The order list may have been used only to locate the order."
+    ]
+  },
+  "8ce8426c87e1a33e": {
+    "requests": [
+      {
+        "prompt": "Find the customer behind order #7105 and check their order history.",
+        "calls": [
+          1,
+          2,
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "It is unclear whether to exclude #7105, show other orders, count them or compute a total. The customer identifier was obtained from the order."
+    ]
+  },
+  "9562eb190845a902": {
+    "requests": [
+      {
+        "prompt": "Set the note on the open order identified as #7104 to “Call at pickup”.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The target could have been named directly or selected as the highest-value open order. It is unclear whether open status was an explicit condition."
+    ]
+  },
+  "beab27714afaf473": {
+    "requests": [
+      {
+        "prompt": "Check which Shopify orders are open.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "A list, count, total value or comparison of open orders could all be obtained from the same lookup."
+    ]
+  },
+  "c801cb02b9b69fc3": {
+    "requests": [
+      {
+        "prompt": "Change the Drift Tray product status to Draft.",
+        "calls": [
+          1,
+          2,
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The follow-up lookup may have been routine verification. The trace does not establish a separate request to confirm status or report additional details."
+    ]
+  }
+}

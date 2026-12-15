@@ -1,0 +1,12 @@
+[
+  {"prompt":"What was the total order value in our Orchard project for paid orders only?","criteria":["Sum the order value","Use Orchard","Include only paid orders"]},
+  {"prompt":"How many Orchard orders are still pending?","criteria":["Count orders","Use Orchard","Filter to pending orders"]},
+  {"prompt":"In Orchard, compare paid sales in Bristol and Leeds.","criteria":["Compare sales totals","Compare Bristol and Leeds in Orchard","Restrict sales to paid orders"]},
+  {"prompt":"Which Orchard product has the fewest units in stock? Give the quantity too.","criteria":["Find the product with the lowest inventory","Use Orchard products","Include the stock quantity"]},
+  {"prompt":"Update the stock count for SKU P12 in Orchard to 44 units.","criteria":["Change the stock count","Target Orchard SKU P12","Set the quantity to 44"]},
+  {"prompt":"Add a new Orchard product called Pear jam with SKU P55 and an opening stock of 18.","criteria":["Add Pear jam to Orchard products","Assign SKU P55","Set opening stock to 18"]},
+  {"prompt":"Which public table in Orchard has the most rows, and how many does it have?","criteria":["Identify the largest table by row count","Compare public tables in Orchard","Report the winning row count"]},
+  {"prompt":"Where is our Orchard project hosted? Give me the region code and the project ID.","criteria":["Identify the hosting region by code","Use the Orchard project","Include its project ID"]},
+  {"prompt":"מה מספר ההזמנה היקרה ביותר בפרויקט Orchard שעדיין ממתינה לתשלום?","criteria":["Identify the highest-value order by its number","Use Orchard orders","Restrict to orders pending payment"]},
+  {"prompt":"בפרויקט Orchard, כמה יחידות מכל מוצר יש במלאי אם מתחשבים רק במוצרים עם פחות מ־20 יחידות?","criteria":["List stock quantities by product","Use Orchard products","Include only products with fewer than 20 units"]}
+]

@@ -1,0 +1,12 @@
+[
+  {"prompt":"How many Shopify orders are open, and what's their combined value?","criteria":["Count orders","Include only open Shopify orders","Report their combined value"]},
+  {"prompt":"Which open Shopify order is worth the most, and what items are in it?","criteria":["Identify the highest-value order","Compare only open Shopify orders","List the items in that order"]},
+  {"prompt":"מה כתוב בהערה של הזמנה 7104 בשופיפיי, ואילו תגיות יש לה?","criteria":["Report the order note","Use Shopify order 7104","List its tags"]},
+  {"prompt":"Add a fragile tag to Shopify order 7104 without losing any existing tags.","criteria":["Add the fragile tag","Target Shopify order 7104","Preserve all existing tags"]},
+  {"prompt":"For Shopify customer 601, what did they spend on closed orders? List the order numbers too.","criteria":["Calculate total spending for Shopify customer 601","Include closed orders only","List the qualifying order numbers"]},
+  {"prompt":"Compare the prices of the Cedar Mug and the Pine Mug on Shopify. How much cheaper is the less expensive one?","criteria":["Identify the cheaper mug","Compare Cedar Mug with Pine Mug on Shopify","Give the price difference"]},
+  {"prompt":"כמה ספלים פעילים יש בקטלוג שופיפיי לפי שם המוצר באנגלית (Mug)? תן גם את המלאי הכולל שלהם.","criteria":["Count active products","Match Shopify titles containing Mug","Sum their stock on hand"]},
+  {"prompt":"Move the Shopify listing for Drift Tray to draft and confirm the saved status.","criteria":["Move the listing to draft","Target the Shopify product Drift Tray","Confirm its saved status"]},
+  {"prompt":"Set the Shopify order note to “Call at pickup” on the largest open order by value. Tell me its order number.","criteria":["Set the note to Call at pickup","Choose the highest-value open Shopify order","Report its order number"]},
+  {"prompt":"What other orders has the buyer of Shopify order 7105 placed? Include each one's status.","criteria":["List other orders excluding the reference order","Use the buyer of Shopify order 7105","Give each other order’s status"]}
+]

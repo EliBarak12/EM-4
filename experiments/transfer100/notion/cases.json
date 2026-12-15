@@ -1,0 +1,12 @@
+[
+  {"prompt":"When do volunteers need to arrive for the Willow workshop, and which entrance should they use?","criteria":["Give the volunteer arrival time","Use the Willow workshop page","Identify the entrance for volunteers"]},
+  {"prompt":"What supplies are still missing according to the comments on Willow Workshop? Quote the relevant comment.","criteria":["Identify the missing supplies","Use Willow Workshop comments","Quote the relevant comment verbatim"]},
+  {"prompt":"Compare the seat limits for the Willow and Juniper workshops. How many more people can the larger one fit?","criteria":["Identify the workshop with more seats","Compare Willow and Juniper workshops","Give the difference in seats"]},
+  {"prompt":"Find the most recently edited workshop page and give its last edit date.","criteria":["Identify the most recently edited page","Restrict the search to workshop pages","Report its last edit date"]},
+  {"prompt":"Set the icon on Juniper Workshop to 🌿 and confirm the saved icon.","criteria":["Update the page icon","Target Juniper Workshop","Confirm the saved icon is 🌿"]},
+  {"prompt":"Leave a comment on the Cedar Workshop page saying exactly “Please bring two spare easels.”","criteria":["Post a page comment","Target Cedar Workshop","Use the exact text Please bring two spare easels."]},
+  {"prompt":"How many workshop pages mention a rain plan? List the matching titles.","criteria":["Count pages that mention a rain plan","Consider only workshop pages","List matching page titles"]},
+  {"prompt":"Which workshop has the earliest public start time? Give the time in 24-hour format.","criteria":["Identify the earliest public start","Compare the workshop pages","Give the time in 24-hour format"]},
+  {"prompt":"באיזה חדר מתקיימת סדנת Cedar וכמה מקומות יש בו?","criteria":["Identify the room","Use the Cedar workshop page","Report the seating capacity"]},
+  {"prompt":"כמה תגובות פתוחות יש בדף Juniper Workshop? ענו במספר בלבד.","criteria":["Count unresolved comments","Use the Juniper Workshop page","Return only a number"]}
+]

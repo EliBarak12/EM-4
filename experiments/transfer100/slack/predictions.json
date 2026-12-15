@@ -1,0 +1,157 @@
+{
+  "1842a1ca871b511c": {
+    "requests": [
+      {
+        "prompt": "What did people say in the replies to the ferry signup cutoff post in #dock-ops?",
+        "calls": [
+          1,
+          2,
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The target could have been the latest post, the topic or the author. The calls do not distinguish a thread summary from a question about a particular reply, person or passenger count."
+    ]
+  },
+  "1b34a8ae1835a3e2": {
+    "requests": [
+      {
+        "prompt": "What is the latest message in #market-day?",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "Only the newest post was fetched. Whether the user wanted its text, its author or another detail is unclear."
+    ]
+  },
+  "28b58abb7a363435": {
+    "requests": [
+      {
+        "prompt": "Check the reactions to the ferry signup cutoff message in #dock-ops.",
+        "calls": [
+          1,
+          2,
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The post is also the newest one. The calls do not identify a particular emoji, count, person or comparison across reactions."
+    ]
+  },
+  "4761326526a5eeb4": {
+    "requests": [
+      {
+        "prompt": "Check the recent messages in #dock-ops.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The user may have wanted a recap or a specific fact from a post. No message, topic or author was singled out by a later call."
+    ]
+  },
+  "52c43b1a7424f6ae": {
+    "requests": [
+      {
+        "prompt": "What does the #market-day thread say about a venue for the rain plan?",
+        "calls": [
+          1,
+          2,
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The user might have wanted the final decision, the suggestions, who replied or a summary of the discussion."
+    ]
+  },
+  "7c3776f74d2b5c71": {
+    "requests": [
+      {
+        "prompt": "Check the reactions to the updated pier map post in #dock-ops.",
+        "calls": [
+          1,
+          2,
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The calls do not identify a particular emoji, a count, the people who reacted or a specific question about them."
+    ]
+  },
+  "9f4faae942c97e9d": {
+    "requests": [
+      {
+        "prompt": "Draft a reply to the booth layout post in #market-day asking whether we can keep the west aisle clear.",
+        "calls": [
+          1,
+          2,
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The draft was unsent. Whether the user wanted a draft only, eventual posting or that precise wording cannot be established."
+    ]
+  },
+  "b11e55ff83b95211": {
+    "requests": [
+      {
+        "prompt": "Add an anchor emoji reaction to the updated pier map message in #dock-ops.",
+        "calls": [
+          1,
+          2,
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The observation does not establish how the user identified the post or whether they explicitly authorized the change."
+    ]
+  },
+  "dea4d806d68782b8": {
+    "requests": [
+      {
+        "prompt": "Find public Slack channels matching “dock” in their names or descriptions, including archived channels.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "It is unclear whether the user wanted a list, a count, archive status or a narrower match on names only."
+    ]
+  },
+  "e5df141fcfb99366": {
+    "requests": [
+      {
+        "prompt": "Check recent posts in #market-day and their activity.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The detailed view includes reply counts and reactions. It does not establish whether the question concerns those counts, which post has the most replies, or just the messages themselves."
+    ]
+  }
+}

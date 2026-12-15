@@ -1,0 +1,407 @@
+[
+ {
+  "name": "linear_getTeams",
+  "description": "Get a list of teams from Linear",
+  "inputSchema": {
+   "type": "object",
+   "properties": {}
+  }
+ },
+ {
+  "name": "linear_getIssueById",
+  "description": "Get a specific issue by ID or identifier (e.g., ABC-123)",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The ID or identifier of the issue (e.g., ABC-123)"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  }
+ },
+ {
+  "name": "linear_searchIssues",
+  "description": "Search for issues with various filters",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string",
+     "description": "Text to search for in issue title or description"
+    },
+    "teamId": {
+     "type": "string",
+     "description": "Filter issues by team ID"
+    },
+    "assigneeId": {
+     "type": "string",
+     "description": "Filter issues by assignee ID"
+    },
+    "projectId": {
+     "type": "string",
+     "description": "Filter issues by project ID"
+    },
+    "states": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Filter issues by state name (e.g., 'Todo', 'In Progress', 'Done')"
+    },
+    "dates": {
+     "type": "object",
+     "description": "Date filters. Each key takes { after, before, on }; all provided filters must match",
+     "properties": {
+      "due": {
+       "type": "object",
+       "description": "Filter by due date. 'after' is inclusive and 'before' is exclusive; 'on' cannot be combined with 'after' or 'before'",
+       "properties": {
+        "after": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "On or after (inclusive): a YYYY-MM-DD date or an ISO 8601 duration relative to today (e.g., 'P1W')"
+        },
+        "before": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "Before (exclusive): a YYYY-MM-DD date or an ISO 8601 duration relative to today (e.g., 'P1W')"
+        },
+        "on": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "On this calendar day (YYYY-MM-DD)"
+        }
+       },
+       "additionalProperties": false
+      },
+      "created": {
+       "type": "object",
+       "description": "Filter by creation date. 'after' is inclusive and 'before' is exclusive; 'on' cannot be combined with 'after' or 'before'",
+       "properties": {
+        "after": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "On or after (inclusive): a YYYY-MM-DD date (whole UTC day), an ISO 8601 date-time (e.g., '2026-10-01T15:00:00Z'), or an ISO 8601 duration relative to now (e.g., '-P2W')"
+        },
+        "before": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "Before (exclusive): a YYYY-MM-DD date (whole UTC day), an ISO 8601 date-time (e.g., '2026-10-01T15:00:00Z'), or an ISO 8601 duration relative to now (e.g., '-P2W')"
+        },
+        "on": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "On this calendar day (YYYY-MM-DD, UTC)"
+        }
+       },
+       "additionalProperties": false
+      },
+      "updated": {
+       "type": "object",
+       "description": "Filter by last update date. 'after' is inclusive and 'before' is exclusive; 'on' cannot be combined with 'after' or 'before'",
+       "properties": {
+        "after": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "On or after (inclusive): a YYYY-MM-DD date (whole UTC day), an ISO 8601 date-time (e.g., '2026-10-01T15:00:00Z'), or an ISO 8601 duration relative to now (e.g., '-P2W')"
+        },
+        "before": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "Before (exclusive): a YYYY-MM-DD date (whole UTC day), an ISO 8601 date-time (e.g., '2026-10-01T15:00:00Z'), or an ISO 8601 duration relative to now (e.g., '-P2W')"
+        },
+        "on": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "On this calendar day (YYYY-MM-DD, UTC)"
+        }
+       },
+       "additionalProperties": false
+      },
+      "started": {
+       "type": "object",
+       "description": "Filter by start date. 'after' is inclusive and 'before' is exclusive; 'on' cannot be combined with 'after' or 'before'",
+       "properties": {
+        "after": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "On or after (inclusive): a YYYY-MM-DD date (whole UTC day), an ISO 8601 date-time (e.g., '2026-10-01T15:00:00Z'), or an ISO 8601 duration relative to now (e.g., '-P2W')"
+        },
+        "before": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "Before (exclusive): a YYYY-MM-DD date (whole UTC day), an ISO 8601 date-time (e.g., '2026-10-01T15:00:00Z'), or an ISO 8601 duration relative to now (e.g., '-P2W')"
+        },
+        "on": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "On this calendar day (YYYY-MM-DD, UTC)"
+        }
+       },
+       "additionalProperties": false
+      },
+      "completed": {
+       "type": "object",
+       "description": "Filter by completion date. 'after' is inclusive and 'before' is exclusive; 'on' cannot be combined with 'after' or 'before'",
+       "properties": {
+        "after": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "On or after (inclusive): a YYYY-MM-DD date (whole UTC day), an ISO 8601 date-time (e.g., '2026-10-01T15:00:00Z'), or an ISO 8601 duration relative to now (e.g., '-P2W')"
+        },
+        "before": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "Before (exclusive): a YYYY-MM-DD date (whole UTC day), an ISO 8601 date-time (e.g., '2026-10-01T15:00:00Z'), or an ISO 8601 duration relative to now (e.g., '-P2W')"
+        },
+        "on": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "On this calendar day (YYYY-MM-DD, UTC)"
+        }
+       },
+       "additionalProperties": false
+      },
+      "autoClosed": {
+       "type": "object",
+       "description": "Filter by auto-close date. 'after' is inclusive and 'before' is exclusive; 'on' cannot be combined with 'after' or 'before'",
+       "properties": {
+        "after": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "On or after (inclusive): a YYYY-MM-DD date (whole UTC day), an ISO 8601 date-time (e.g., '2026-10-01T15:00:00Z'), or an ISO 8601 duration relative to now (e.g., '-P2W')"
+        },
+        "before": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "Before (exclusive): a YYYY-MM-DD date (whole UTC day), an ISO 8601 date-time (e.g., '2026-10-01T15:00:00Z'), or an ISO 8601 duration relative to now (e.g., '-P2W')"
+        },
+        "on": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "On this calendar day (YYYY-MM-DD, UTC)"
+        }
+       },
+       "additionalProperties": false
+      },
+      "triaged": {
+       "type": "object",
+       "description": "Filter by triage date. 'after' is inclusive and 'before' is exclusive; 'on' cannot be combined with 'after' or 'before'",
+       "properties": {
+        "after": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "On or after (inclusive): a YYYY-MM-DD date (whole UTC day), an ISO 8601 date-time (e.g., '2026-10-01T15:00:00Z'), or an ISO 8601 duration relative to now (e.g., '-P2W')"
+        },
+        "before": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "Before (exclusive): a YYYY-MM-DD date (whole UTC day), an ISO 8601 date-time (e.g., '2026-10-01T15:00:00Z'), or an ISO 8601 duration relative to now (e.g., '-P2W')"
+        },
+        "on": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "On this calendar day (YYYY-MM-DD, UTC)"
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "additionalProperties": false
+    },
+    "limit": {
+     "type": "number",
+     "description": "Maximum number of issues to return (default: 10)"
+    }
+   },
+   "required": []
+  }
+ },
+ {
+  "name": "linear_createComment",
+  "description": "Add a comment to an issue, project, initiative, update, document content, or as a threaded reply",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "issueId": {
+     "type": "string",
+     "description": "ID or identifier of the issue to comment on (e.g., ABC-123)"
+    },
+    "projectId": {
+     "type": "string",
+     "description": "ID of the project to comment on"
+    },
+    "initiativeId": {
+     "type": "string",
+     "description": "ID of the initiative to comment on"
+    },
+    "projectUpdateId": {
+     "type": "string",
+     "description": "ID of the project update to comment on"
+    },
+    "initiativeUpdateId": {
+     "type": "string",
+     "description": "ID of the initiative update to comment on"
+    },
+    "documentContentId": {
+     "type": "string",
+     "description": "ID of the document content to anchor an inline comment to"
+    },
+    "postId": {
+     "type": "string",
+     "description": "ID of the post to comment on"
+    },
+    "body": {
+     "type": "string",
+     "description": "Text of the comment (Markdown supported)"
+    },
+    "parentId": {
+     "type": "string",
+     "description": "ID of the parent comment to reply to (for threaded comments)"
+    },
+    "quotedText": {
+     "type": "string",
+     "description": "Optional quoted text for inline comments"
+    },
+    "subscriberIds": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Optional user IDs to subscribe to the comment target"
+    }
+   },
+   "required": [
+    "body"
+   ]
+  }
+ },
+ {
+  "name": "linear_setIssuePriority",
+  "description": "Set the priority of an issue",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "issueId": {
+     "type": "string",
+     "description": "ID or identifier of the issue (e.g., ABC-123)"
+    },
+    "priority": {
+     "type": "number",
+     "description": "Priority level (0 = No priority, 1 = Urgent, 2 = High, 3 = Normal, 4 = Low)",
+     "enum": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   },
+   "required": [
+    "issueId",
+    "priority"
+   ]
+  }
+ },
+ {
+  "name": "linear_getComments",
+  "description": "Get comments for an issue, project, initiative, update, or document content",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "issueId": {
+     "type": "string",
+     "description": "ID or identifier of the issue to get comments from (e.g., ABC-123)"
+    },
+    "projectId": {
+     "type": "string",
+     "description": "ID of the project to get comments from"
+    },
+    "initiativeId": {
+     "type": "string",
+     "description": "ID of the initiative to get comments from"
+    },
+    "projectUpdateId": {
+     "type": "string",
+     "description": "ID of the project update to get comments from"
+    },
+    "initiativeUpdateId": {
+     "type": "string",
+     "description": "ID of the initiative update to get comments from"
+    },
+    "documentContentId": {
+     "type": "string",
+     "description": "ID of the document content to get inline comments from"
+    },
+    "postId": {
+     "type": "string",
+     "description": "ID of the post to get comments from"
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "Maximum number of comments to return (default: 25)"
+    },
+    "cursor": {
+     "type": "string",
+     "description": "Pagination cursor returned by Linear"
+    },
+    "orderBy": {
+     "type": "string",
+     "enum": [
+      "createdAt",
+      "updatedAt"
+     ],
+     "description": "Sort comments by created or updated date"
+    }
+   }
+  }
+ }
+]

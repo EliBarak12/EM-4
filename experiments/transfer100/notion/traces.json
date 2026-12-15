@@ -1,0 +1,400 @@
+{
+ "15153d87ccd833ee": {
+  "server": "notion",
+  "calls": [
+   {
+    "tool": "API-post-search",
+    "arguments": {
+     "query": "Workshop",
+     "sort": {
+      "direction": "descending",
+      "timestamp": "last_edited_time"
+     },
+     "page_size": 1
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"list\", \"results\": [{\"id\": \"7f8c7e2b-a487-421b-[CARD:a62c9b6599]\", \"object\": \"page\", \"title\": \"Juniper Workshop\", \"icon\": {\"emoji\": \"🪴\"}, \"last_edited_time\": \"2026-04-13T12:00:00Z\"}], \"has_more\": true, \"next_cursor\": \"1\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "4db2625089506e23": {
+  "server": "notion",
+  "calls": [
+   {
+    "tool": "API-post-search",
+    "arguments": {
+     "query": "Willow Workshop"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"list\", \"results\": [{\"id\": \"7f8c7e2b-a487-421b-[CARD:15b8a17672]\", \"object\": \"page\", \"title\": \"Willow Workshop\", \"icon\": {\"emoji\": \"🎨\"}, \"last_edited_time\": \"2026-04-11T12:00:00Z\"}], \"has_more\": false, \"next_cursor\": null}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "API-retrieve-page-markdown",
+    "arguments": {
+     "page_id": "7f8c7e2b-a487-421b-8924-000000000001"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"page_markdown\", \"id\": \"7f8c7e2b-a487-421b-[CARD:15b8a17672]\", \"markdown\": \"# Willow Workshop\\nRoom: Loft. Capacity: 32 seats. Public start: 10:00. Volunteers arrive at 09:15 via the courtyard entrance. Rain plan: move the welcome table into the lobby.\", \"truncated\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "55d9966813ea8b0d": {
+  "server": "notion",
+  "calls": [
+   {
+    "tool": "API-post-search",
+    "arguments": {
+     "query": "Cedar Workshop"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"list\", \"results\": [{\"id\": \"7f8c7e2b-a487-421b-[CARD:187c260fa5]\", \"object\": \"page\", \"title\": \"Cedar Workshop\", \"icon\": {\"emoji\": \"🌲\"}, \"last_edited_time\": \"2026-04-04T12:00:00Z\"}], \"has_more\": false, \"next_cursor\": null}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "API-create-a-comment",
+    "arguments": {
+     "parent": {
+      "page_id": "7f8c7e2b-a487-421b-8924-000000000003"
+     },
+     "rich_text": [
+      {
+       "text": {
+        "content": "Please bring two spare easels."
+       }
+      }
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"comment\", \"id\": \"7f8c7e2b-a487-421b-[CARD:0372c0ea15]\", \"parent\": {\"page_id\": \"7f8c7e2b-a487-421b-[CARD:187c260fa5]\"}, \"rich_text\": [{\"plain_text\": \"Please bring two spare easels.\"}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "acab49dd38580c81": {
+  "server": "notion",
+  "calls": [
+   {
+    "tool": "API-post-search",
+    "arguments": {
+     "query": "Juniper Workshop"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"list\", \"results\": [{\"id\": \"7f8c7e2b-a487-421b-[CARD:a62c9b6599]\", \"object\": \"page\", \"title\": \"Juniper Workshop\", \"icon\": {\"emoji\": \"🪴\"}, \"last_edited_time\": \"2026-04-13T12:00:00Z\"}], \"has_more\": false, \"next_cursor\": null}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "API-patch-page",
+    "arguments": {
+     "page_id": "7f8c7e2b-a487-421b-8924-000000000002",
+     "icon": {
+      "emoji": "🌿"
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"id\": \"7f8c7e2b-a487-421b-[CARD:a62c9b6599]\", \"object\": \"page\", \"title\": \"Juniper Workshop\", \"icon\": {\"emoji\": \"🌿\"}, \"last_edited_time\": \"2026-04-16T14:00:00Z\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "API-retrieve-a-page",
+    "arguments": {
+     "page_id": "7f8c7e2b-a487-421b-8924-000000000002"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"id\": \"7f8c7e2b-a487-421b-[CARD:a62c9b6599]\", \"object\": \"page\", \"title\": \"Juniper Workshop\", \"icon\": {\"emoji\": \"🌿\"}, \"last_edited_time\": \"2026-04-16T14:00:00Z\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "cea3e8ad9f401dcd": {
+  "server": "notion",
+  "calls": [
+   {
+    "tool": "API-post-search",
+    "arguments": {
+     "query": "Willow Workshop"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"list\", \"results\": [{\"id\": \"7f8c7e2b-a487-421b-[CARD:15b8a17672]\", \"object\": \"page\", \"title\": \"Willow Workshop\", \"icon\": {\"emoji\": \"🎨\"}, \"last_edited_time\": \"2026-04-11T12:00:00Z\"}], \"has_more\": false, \"next_cursor\": null}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "API-retrieve-a-comment",
+    "arguments": {
+     "block_id": "7f8c7e2b-a487-421b-8924-000000000001"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"list\", \"results\": [{\"object\": \"comment\", \"id\": \"7f8c7e2b-a487-421b-[CARD:9103b6bc55]\", \"parent\": {\"page_id\": \"7f8c7e2b-a487-421b-[CARD:15b8a17672]\"}, \"rich_text\": [{\"plain_text\": \"Masks and paint are packed.\"}]}, {\"object\": \"comment\", \"id\": \"7f8c7e2b-a487-421b-[CARD:213441c096]\", \"parent\": {\"page_id\": \"7f8c7e2b-a487-421b-[CARD:15b8a17672]\"}, \"rich_text\": [{\"plain_text\": \"We still need six brushes and a roll of masking tape.\"}]}], \"has_more\": false, \"next_cursor\": null}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "d3560865e10d2d1a": {
+  "server": "notion",
+  "calls": [
+   {
+    "tool": "API-post-search",
+    "arguments": {
+     "query": "Workshop"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"list\", \"results\": [{\"id\": \"7f8c7e2b-a487-421b-[CARD:a62c9b6599]\", \"object\": \"page\", \"title\": \"Juniper Workshop\", \"icon\": {\"emoji\": \"🪴\"}, \"last_edited_time\": \"2026-04-13T12:00:00Z\"}, {\"id\": \"7f8c7e2b-a487-421b-[CARD:15b8a17672]\", \"object\": \"page\", \"title\": \"Willow Workshop\", \"icon\": {\"emoji\": \"🎨\"}, \"last_edited_time\": \"2026-04-11T12:00:00Z\"}, {\"id\": \"7f8c7e2b-a487-421b-[CARD:187c260fa5]\", \"object\": \"page\", \"title\": \"Cedar Workshop\", \"icon\": {\"emoji\": \"🌲\"}, \"last_edited_time\": \"2026-04-04T12:00:00Z\"}], \"has_more\": false, \"next_cursor\": null}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "API-retrieve-page-markdown",
+    "arguments": {
+     "page_id": "7f8c7e2b-a487-421b-8924-000000000002"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"page_markdown\", \"id\": \"7f8c7e2b-a487-421b-[CARD:a62c9b6599]\", \"markdown\": \"# Juniper Workshop\\nRoom: Garden Studio. Capacity: 24 seats. Public start: 09:30. Volunteers arrive at 09:00 via the main gate. Rain plan: use the greenhouse.\", \"truncated\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "API-retrieve-page-markdown",
+    "arguments": {
+     "page_id": "7f8c7e2b-a487-421b-8924-000000000001"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"page_markdown\", \"id\": \"7f8c7e2b-a487-421b-[CARD:15b8a17672]\", \"markdown\": \"# Willow Workshop\\nRoom: Loft. Capacity: 32 seats. Public start: 10:00. Volunteers arrive at 09:15 via the courtyard entrance. Rain plan: move the welcome table into the lobby.\", \"truncated\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "API-retrieve-page-markdown",
+    "arguments": {
+     "page_id": "7f8c7e2b-a487-421b-8924-000000000003"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"page_markdown\", \"id\": \"7f8c7e2b-a487-421b-[CARD:187c260fa5]\", \"markdown\": \"# Cedar Workshop\\nRoom: North Hall. Capacity: 40 seats. Public start: 11:00. Volunteers arrive at 10:00 via the east door.\", \"truncated\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "f22053301e67115d": {
+  "server": "notion",
+  "calls": [
+   {
+    "tool": "API-post-search",
+    "arguments": {
+     "query": "Juniper Workshop"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"list\", \"results\": [{\"id\": \"7f8c7e2b-a487-421b-[CARD:a62c9b6599]\", \"object\": \"page\", \"title\": \"Juniper Workshop\", \"icon\": {\"emoji\": \"🪴\"}, \"last_edited_time\": \"2026-04-13T12:00:00Z\"}], \"has_more\": false, \"next_cursor\": null}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "API-retrieve-a-comment",
+    "arguments": {
+     "block_id": "7f8c7e2b-a487-421b-8924-000000000002"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"list\", \"results\": [{\"object\": \"comment\", \"id\": \"7f8c7e2b-a487-421b-[CARD:93003b6cb6]\", \"parent\": {\"page_id\": \"7f8c7e2b-a487-421b-[CARD:a62c9b6599]\"}, \"rich_text\": [{\"plain_text\": \"The plant labels are sorted.\"}]}, {\"object\": \"comment\", \"id\": \"7f8c7e2b-a487-421b-[CARD:7c46a7c09d]\", \"parent\": {\"page_id\": \"7f8c7e2b-a487-421b-[CARD:a62c9b6599]\"}, \"rich_text\": [{\"plain_text\": \"Do we need a second watering can?\"}]}, {\"object\": \"comment\", \"id\": \"7f8c7e2b-a487-421b-[CARD:b9e69483dc]\", \"parent\": {\"page_id\": \"7f8c7e2b-a487-421b-[CARD:a62c9b6599]\"}, \"rich_text\": [{\"plain_text\": \"Yes, please bring one.\"}]}], \"has_more\": false, \"next_cursor\": null}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "f3845833273b0db9": {
+  "server": "notion",
+  "calls": [
+   {
+    "tool": "API-post-search",
+    "arguments": {
+     "query": "Workshop"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"list\", \"results\": [{\"id\": \"7f8c7e2b-a487-421b-[CARD:a62c9b6599]\", \"object\": \"page\", \"title\": \"Juniper Workshop\", \"icon\": {\"emoji\": \"🪴\"}, \"last_edited_time\": \"2026-04-13T12:00:00Z\"}, {\"id\": \"7f8c7e2b-a487-421b-[CARD:15b8a17672]\", \"object\": \"page\", \"title\": \"Willow Workshop\", \"icon\": {\"emoji\": \"🎨\"}, \"last_edited_time\": \"2026-04-11T12:00:00Z\"}, {\"id\": \"7f8c7e2b-a487-421b-[CARD:187c260fa5]\", \"object\": \"page\", \"title\": \"Cedar Workshop\", \"icon\": {\"emoji\": \"🌲\"}, \"last_edited_time\": \"2026-04-04T12:00:00Z\"}], \"has_more\": false, \"next_cursor\": null}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "API-retrieve-page-markdown",
+    "arguments": {
+     "page_id": "7f8c7e2b-a487-421b-8924-000000000002"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"page_markdown\", \"id\": \"7f8c7e2b-a487-421b-[CARD:a62c9b6599]\", \"markdown\": \"# Juniper Workshop\\nRoom: Garden Studio. Capacity: 24 seats. Public start: 09:30. Volunteers arrive at 09:00 via the main gate. Rain plan: use the greenhouse.\", \"truncated\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "API-retrieve-page-markdown",
+    "arguments": {
+     "page_id": "7f8c7e2b-a487-421b-8924-000000000001"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"page_markdown\", \"id\": \"7f8c7e2b-a487-421b-[CARD:15b8a17672]\", \"markdown\": \"# Willow Workshop\\nRoom: Loft. Capacity: 32 seats. Public start: 10:00. Volunteers arrive at 09:15 via the courtyard entrance. Rain plan: move the welcome table into the lobby.\", \"truncated\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "fa0493a14556d55a": {
+  "server": "notion",
+  "calls": [
+   {
+    "tool": "API-post-search",
+    "arguments": {
+     "query": "Cedar Workshop"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"list\", \"results\": [{\"id\": \"7f8c7e2b-a487-421b-[CARD:187c260fa5]\", \"object\": \"page\", \"title\": \"Cedar Workshop\", \"icon\": {\"emoji\": \"🌲\"}, \"last_edited_time\": \"2026-04-04T12:00:00Z\"}], \"has_more\": false, \"next_cursor\": null}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "API-retrieve-page-markdown",
+    "arguments": {
+     "page_id": "7f8c7e2b-a487-421b-8924-000000000003"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"object\": \"page_markdown\", \"id\": \"7f8c7e2b-a487-421b-[CARD:187c260fa5]\", \"markdown\": \"# Cedar Workshop\\nRoom: North Hall. Capacity: 40 seats. Public start: 11:00. Volunteers arrive at 10:00 via the east door.\", \"truncated\": false}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ }
+}

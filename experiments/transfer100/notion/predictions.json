@@ -1,0 +1,140 @@
+{
+  "15153d87ccd833ee": {
+    "requests": [
+      {
+        "prompt": "Which Notion page with “Workshop” in its title was edited most recently?",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The requested details about the most recent match are unclear."
+    ]
+  },
+  "4db2625089506e23": {
+    "requests": [
+      {
+        "prompt": "Look up the workshop details on the Willow Workshop page in Notion.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The read does not distinguish a general summary from a question about the room, seating, public start, volunteer arrival instructions or rain plan."
+    ]
+  },
+  "55d9966813ea8b0d": {
+    "requests": [
+      {
+        "prompt": "Post “Please bring two spare easels.” as a comment on the Cedar Workshop page in Notion.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "Whether the exact wording was supplied is unclear."
+    ]
+  },
+  "acab49dd38580c81": {
+    "requests": [
+      {
+        "prompt": "Change the Juniper Workshop page icon in Notion to 🌿.",
+        "calls": [
+          1,
+          2,
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The final read may be routine verification. A separate request to confirm the change is unclear."
+    ]
+  },
+  "cea3e8ad9f401dcd": {
+    "requests": [
+      {
+        "prompt": "Check what the comments on the Willow Workshop page in Notion say.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The user may have wanted a specific detail such as which supplies are still needed, a count or a summary of the discussion."
+    ]
+  },
+  "d3560865e10d2d1a": {
+    "requests": [
+      {
+        "prompt": "Look up the details across all the Notion pages with “Workshop” in their titles, covering Juniper, Willow and Cedar.",
+        "calls": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The reads do not reveal whether to compare, aggregate or summarize the workshops, or which details such as seating, timing or rain plans matter."
+    ]
+  },
+  "f22053301e67115d": {
+    "requests": [
+      {
+        "prompt": "Check the comments on the Juniper Workshop page in Notion.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "A count, a summary and a question about what was decided or still needs to be brought would all fit."
+    ]
+  },
+  "f3845833273b0db9": {
+    "requests": [
+      {
+        "prompt": "Look up the details for Juniper Workshop and Willow Workshop in Notion.",
+        "calls": [
+          1,
+          2,
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The pair may have been named or selected from the first two search results. A comparison, its criteria and any separate follow-up are uncertain."
+    ]
+  },
+  "fa0493a14556d55a": {
+    "requests": [
+      {
+        "prompt": "Look up the details on the Cedar Workshop page in Notion.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The desired detail is unclear. The read could support a summary, a logistics question or a check for missing information."
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+ "1": [
+  [
+   "slack_read_channel",
+   {
+    "channel_id": "C7A",
+    "response_format": "concise"
+   }
+  ]
+ ],
+ "2": [
+  [
+   "slack_read_channel",
+   {
+    "channel_id": "C7A",
+    "response_format": "concise"
+   }
+  ]
+ ],
+ "3": [
+  [
+   "slack_read_channel",
+   {
+    "channel_id": "C7A",
+    "response_format": "concise"
+   }
+  ]
+ ],
+ "4": [
+  [
+   "slack_read_channel",
+   {
+    "channel_id": "C7A",
+    "response_format": "concise"
+   }
+  ]
+ ],
+ "5": [
+  [
+   "slack_read_channel",
+   {
+    "channel_id": "C7B",
+    "response_format": "concise"
+   }
+  ]
+ ],
+ "6": [
+  [
+   "slack_read_channel",
+   {
+    "channel_id": "C7B",
+    "response_format": "detailed"
+   }
+  ]
+ ],
+ "8": [
+  [
+   "slack_read_channel",
+   {
+    "channel_id": "C7B",
+    "response_format": "concise",
+    "limit": 1
+   }
+  ]
+ ],
+ "9": [
+  [
+   "slack_read_channel",
+   {
+    "channel_id": "C7B",
+    "response_format": "concise"
+   }
+  ]
+ ],
+ "10": [
+  [
+   "slack_read_channel",
+   {
+    "channel_id": "C7A",
+    "response_format": "concise"
+   }
+  ]
+ ]
+}

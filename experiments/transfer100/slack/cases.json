@@ -1,0 +1,12 @@
+[
+  {"prompt":"Who announced the ferry cutoff in #dock-ops, and what time did they give?","criteria":["Identify the author of the ferry cutoff announcement","Use #dock-ops","Report the announced cutoff time"]},
+  {"prompt":"How many people reacted with :eyes: to the ferry cutoff post in #dock-ops?","criteria":["Count the people who reacted","Target the #dock-ops ferry cutoff post","Count only eyes reactions"]},
+  {"prompt":"בשרשור על סגירת ההרשמה למעבורת בערוץ #dock-ops, מי לקח אחריות על רשימת הנוסעים וכמה נוסעים אושרו?","criteria":["Identify who took responsibility for the passenger list","Use the ferry cutoff thread in #dock-ops","Report the confirmed passenger count"]},
+  {"prompt":"Add an :anchor: reaction to the pier map post in #dock-ops.","criteria":["Add a reaction","Target the pier map post in #dock-ops","Use the anchor emoji"]},
+  {"prompt":"Save a draft reply in the #market-day booth layout thread saying exactly “Can we keep the west aisle clear?”","criteria":["Save an unsent draft reply","Use the booth layout thread in #market-day","Use the exact text Can we keep the west aisle clear?"]},
+  {"prompt":"Which drew more replies in #market-day, the booth layout or the rain plan? Give me the difference.","criteria":["Identify the post with more replies","Compare booth layout and rain plan in #market-day","Report the reply count difference"]},
+  {"prompt":"List the public channels with “dock” in their names, including archived ones. Mark which are archived.","criteria":["List public channel names including archived matches","Restrict to names containing dock","Identify archived matches"]},
+  {"prompt":"מה ההודעה הראשית האחרונה בערוץ #market-day ומי כתב אותה?","criteria":["Report the latest top-level message","Use #market-day","Name its author"]},
+  {"prompt":"What venue did they finally settle on in the #market-day rain plan thread? Give me just the venue name.","criteria":["Identify the final venue decision","Use the #market-day rain plan thread","Return only the venue name"]},
+  {"prompt":"Who reacted to the pier map in #dock-ops with :white_check_mark:?","criteria":["List the people who reacted","Target the pier map post in #dock-ops","Filter to white_check_mark reactions"]}
+]

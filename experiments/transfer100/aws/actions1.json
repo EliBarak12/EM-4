@@ -1,0 +1,149 @@
+{
+  "1": [
+    [
+      "get_active_alarms",
+      {
+        "region": "us-east-1"
+      }
+    ]
+  ],
+  "2": [
+    [
+      "get_active_alarms",
+      {
+        "region": "us-east-1"
+      }
+    ]
+  ],
+  "3": [
+    [
+      "get_alarm_history",
+      {
+        "alarm_name": "digest-slow"
+      }
+    ]
+  ],
+  "4": [
+    [
+      "get_alarm_history",
+      {
+        "alarm_name": "digest-slow"
+      }
+    ]
+  ],
+  "5": [
+    [
+      "get_metric_data",
+      {
+        "namespace": "AWS/Lambda",
+        "metric_name": "Invocations",
+        "statistic": "Sum",
+        "dimensions": [
+          {
+            "name": "FunctionName",
+            "value": "digest"
+          }
+        ],
+        "start_time": "2025-01-15T09:00:00Z",
+        "end_time": "2025-01-15T09:30:00Z"
+      }
+    ],
+    [
+      "get_metric_data",
+      {
+        "namespace": "AWS/Lambda",
+        "metric_name": "Invocations",
+        "statistic": "Sum",
+        "dimensions": [
+          {
+            "name": "FunctionName",
+            "value": "receipt"
+          }
+        ],
+        "start_time": "2025-01-15T09:00:00Z",
+        "end_time": "2025-01-15T09:30:00Z"
+      }
+    ]
+  ],
+  "6": [
+    [
+      "get_metric_data",
+      {
+        "namespace": "AWS/Lambda",
+        "metric_name": "Errors",
+        "statistic": "Sum",
+        "dimensions": [
+          {
+            "name": "FunctionName",
+            "value": "receipt"
+          }
+        ],
+        "start_time": "2025-01-15T09:00:00Z",
+        "end_time": "2025-01-15T09:30:00Z"
+      }
+    ],
+    [
+      "get_metric_data",
+      {
+        "namespace": "AWS/Lambda",
+        "metric_name": "Invocations",
+        "statistic": "Sum",
+        "dimensions": [
+          {
+            "name": "FunctionName",
+            "value": "receipt"
+          }
+        ],
+        "start_time": "2025-01-15T09:00:00Z",
+        "end_time": "2025-01-15T09:30:00Z"
+      }
+    ]
+  ],
+  "7": [
+    [
+      "get_metric_metadata",
+      {
+        "namespace": "AWS/Lambda",
+        "metric_name": "Duration"
+      }
+    ]
+  ],
+  "8": [
+    [
+      "get_active_alarms",
+      {
+        "region": "us-east-1"
+      }
+    ]
+  ],
+  "9": [
+    [
+      "get_metric_data",
+      {
+        "namespace": "AWS/Lambda",
+        "metric_name": "Errors",
+        "statistic": "Sum",
+        "dimensions": [
+          {
+            "name": "FunctionName",
+            "value": "digest"
+          }
+        ]
+      }
+    ]
+  ],
+  "10": [
+    [
+      "get_active_alarms",
+      {
+        "region": "us-east-1"
+      }
+    ],
+    [
+      "get_active_alarms",
+      {
+        "region": "eu-west-1"
+      }
+    ]
+  ]
+}

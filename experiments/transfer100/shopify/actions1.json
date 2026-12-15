@@ -1,0 +1,12 @@
+{
+"1":[["get-orders",{"status":"open"}]],
+"2":[["get-orders",{"status":"open"}]],
+"3":[["get-orders",{}]],
+"4":[["get-orders",{}]],
+"5":[["get-customer-orders",{"customerId":"601"}]],
+"6":[["get-products",{"searchTitle":"Mug"}]],
+"7":[["get-products",{"searchTitle":"Mug"}]],
+"8":[["get-products",{"searchTitle":"Drift Tray"}]],
+"9":[["get-orders",{"status":"open"}]],
+"10":[["get-orders",{}]]
+}

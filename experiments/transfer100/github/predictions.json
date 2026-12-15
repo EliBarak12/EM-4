@@ -1,0 +1,154 @@
+{
+  "10fef4d453da1e02": {
+    "requests": [
+      {
+        "prompt": "Add the triage label to issue #46 in grove-maps/viewer while keeping its existing labels.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "Whether the user explicitly mentioned keeping labels or wanted a report of the labels is unclear."
+    ]
+  },
+  "198a192dec86e3e7": {
+    "requests": [
+      {
+        "prompt": "Look up the a11y label in grove-maps/viewer.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The request could concern its existence, meaning, color or several details."
+    ]
+  },
+  "1f91f741ee12c9f7": {
+    "requests": [
+      {
+        "prompt": "Look up issue #41 in grove-maps/viewer.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "A summary, reproduction details, assignment, labels, status and comment count all fit this read."
+    ]
+  },
+  "35521a821a15c00a": {
+    "requests": [
+      {
+        "prompt": "Find open issues in grove-maps/viewer carrying both the mobile and bug labels.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      },
+      {
+        "prompt": "Check the comments on issue #46 among those matches.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "uncertain"
+      }
+    ],
+    "unknown": [
+      "This may be one lookup with a selection rule or a separate follow-up. The choice of #46 could reflect its position, its lack of an assignee or a named issue. The desired comment detail is unclear."
+    ]
+  },
+  "436d3b10a82a0833": {
+    "requests": [
+      {
+        "prompt": "Create an issue titled “Add a compass demo” in grove-maps/viewer with the docs label.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The read may be routine verification. It is unclear whether an empty body or a specific confirmation was requested."
+    ]
+  },
+  "48decd145043b4f9": {
+    "requests": [
+      {
+        "prompt": "Find the open issues labeled bug in grove-maps/viewer.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The desired output could be a list, count, breakdown or subset based on returned issue details."
+    ]
+  },
+  "6ecf6b4b310260ae": {
+    "requests": [
+      {
+        "prompt": "Find the open issue labeled docs in grove-maps/viewer and comment “Please include a keyboard example.” on it.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "Only one issue matched. Whether the user specified its number, supplied the exact wording or intended a rule for multiple matches is unclear."
+    ]
+  },
+  "7d6bf9fa8c725e46": {
+    "requests": [
+      {
+        "prompt": "Check the comments on issue #41 in grove-maps/viewer.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The user may have wanted a summary, a count, an author or a specific detail such as the suggested fix."
+    ]
+  },
+  "b91d073508447cc0": {
+    "requests": [
+      {
+        "prompt": "Find closed issues with the mobile label in grove-maps/viewer.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "A count, list or particular detail of the matches could be the intended output."
+    ]
+  },
+  "cadc59c1d8402b83": {
+    "requests": [
+      {
+        "prompt": "Look up issues #41 and #46 in grove-maps/viewer together.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The two reads could support a comparison, separate summaries or a follow-up. The relevant fields and any comparison criterion are unknown."
+    ]
+  }
+}

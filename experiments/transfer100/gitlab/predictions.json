@@ -1,0 +1,136 @@
+{
+  "0b2779c7b027dc7e": {
+    "requests": [
+      {
+        "prompt": "Look up the GitLab project orchard/sync.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The lookup does not identify which project details mattered, such as the default branch, visibility or archive status."
+    ]
+  },
+  "189921c260816ec1": {
+    "requests": [
+      {
+        "prompt": "Find private GitLab projects matching “Orchard” that are not archived.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The requested details for each match are unclear."
+    ]
+  },
+  "4ee1794918de15ec": {
+    "requests": [
+      {
+        "prompt": "Set the due date of orchard/web issue #15 to match its milestone’s due date.",
+        "calls": [
+          1,
+          2,
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The update used June 30, 2026. The date may have been supplied directly or derived from the Harvest milestone."
+    ]
+  },
+  "7e0cc0a5fe667abb": {
+    "requests": [
+      {
+        "prompt": "Find the open issues labeled “bug” in orchard/web and orchard/sync, broken down by project.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The two searches could be one comparison or a follow-up adding orchard/sync. The desired list, counts or comparison metric cannot be distinguished.",
+      "The calls omit scope, so whether the user intended an author restriction is unclear."
+    ]
+  },
+  "a3d5ea196917bf13": {
+    "requests": [
+      {
+        "prompt": "Set the weight of the open issue about stalled imports in orchard/sync to 5.",
+        "calls": [
+          1,
+          2,
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The final lookup may be routine verification."
+    ]
+  },
+  "ae00b0b5a9733c33": {
+    "requests": [
+      {
+        "prompt": "Create an issue titled “Test offline queue” in orchard/sync and assign it to the Oriole milestone.",
+        "calls": [
+          1,
+          2,
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "It is unclear whether the user wanted any particular details reported after creation."
+    ]
+  },
+  "bf2cfbed18604857": {
+    "requests": [
+      {
+        "prompt": "Find closed issues labeled “export” in orchard/web.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The call does not establish whether an author restriction was intended or which issue details were wanted."
+    ]
+  },
+  "ed41587bc110047a": {
+    "requests": [
+      {
+        "prompt": "Which milestones are active in orchard/web?",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "It is unclear whether due dates or other details were requested."
+    ]
+  },
+  "fa3c66fce32484e9": {
+    "requests": [
+      {
+        "prompt": "Find open issues in the Bloom milestone of orchard/web.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The desired issue fields or summary and any intended author restriction are unclear."
+    ]
+  }
+}

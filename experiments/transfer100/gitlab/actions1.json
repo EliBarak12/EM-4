@@ -1,0 +1,111 @@
+{
+  "1": [
+    [
+      "list_projects",
+      {
+        "search": "Orchard",
+        "visibility": "private",
+        "archived": false
+      }
+    ]
+  ],
+  "2": [
+    [
+      "get_project",
+      {
+        "project_id": "orchard/sync"
+      }
+    ]
+  ],
+  "3": [
+    [
+      "list_issues",
+      {
+        "project_id": "orchard/web",
+        "state": "opened",
+        "milestone": "Bloom"
+      }
+    ]
+  ],
+  "4": [
+    [
+      "list_issues",
+      {
+        "project_id": "orchard/web",
+        "state": "opened",
+        "milestone": "Bloom"
+      }
+    ]
+  ],
+  "5": [
+    [
+      "list_issues",
+      {
+        "project_id": "orchard/web",
+        "state": "opened",
+        "labels": [
+          "bug"
+        ]
+      }
+    ],
+    [
+      "list_issues",
+      {
+        "project_id": "orchard/sync",
+        "state": "opened",
+        "labels": [
+          "bug"
+        ]
+      }
+    ]
+  ],
+  "6": [
+    [
+      "get_issue",
+      {
+        "project_id": "orchard/web",
+        "issue_iid": "15"
+      }
+    ]
+  ],
+  "7": [
+    [
+      "list_milestones",
+      {
+        "project_id": "orchard/sync",
+        "title": "Oriole"
+      }
+    ]
+  ],
+  "8": [
+    [
+      "list_issues",
+      {
+        "project_id": "orchard/web",
+        "state": "closed",
+        "labels": [
+          "export"
+        ]
+      }
+    ]
+  ],
+  "9": [
+    [
+      "list_issues",
+      {
+        "project_id": "orchard/sync",
+        "state": "opened",
+        "search": "stalled imports"
+      }
+    ]
+  ],
+  "10": [
+    [
+      "list_milestones",
+      {
+        "project_id": "orchard/web",
+        "state": "active"
+      }
+    ]
+  ]
+}

@@ -1,0 +1,324 @@
+{
+ "2b521ea705d84dcb": {
+  "server": "linear",
+  "calls": [
+   {
+    "tool": "linear_getIssueById",
+    "arguments": {
+     "id": "MAP-42"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"id\": \"i1\", \"identifier\": \"MAP-42\", \"title\": \"Tune offline tile cache\", \"state\": {\"name\": \"Todo\"}, \"assignee\": {\"id\": \"u2\", \"name\": \"Lev\"}, \"team\": {\"id\": \"t1\", \"name\": \"Cartography\", \"key\": \"MAP\"}, \"priority\": 3, \"estimate\": 3, \"dueDate\": \"[PHONE:220780a05c]\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "linear_getIssueById",
+    "arguments": {
+     "id": "NAV-8"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"id\": \"i4\", \"identifier\": \"NAV-8\", \"title\": \"Restore route preview\", \"state\": {\"name\": \"In Progress\"}, \"assignee\": {\"id\": \"u1\", \"name\": \"Rae\"}, \"team\": {\"id\": \"t2\", \"name\": \"Navigation\", \"key\": \"NAV\"}, \"priority\": 1, \"estimate\": 5, \"dueDate\": \"[PHONE:7bdc0342fb]\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "62225c5b17fb136d": {
+  "server": "linear",
+  "calls": [
+   {
+    "tool": "linear_createComment",
+    "arguments": {
+     "issueId": "MAP-42",
+     "body": "Please include a coastal sample."
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"id\": \"c3\", \"body\": \"Please include a coastal sample.\", \"issue\": {\"id\": \"i1\", \"identifier\": \"MAP-42\"}, \"user\": {\"id\": \"u0\", \"name\": \"Me\"}, \"createdAt\": \"2026-07-02T13:00:00+00:00\", \"updatedAt\": \"2026-07-02T13:00:00+00:00\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "735460463808fa7d": {
+  "server": "linear",
+  "calls": [
+   {
+    "tool": "linear_getTeams",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"id\": \"t1\", \"name\": \"Cartography\", \"key\": \"MAP\"}, {\"id\": \"t2\", \"name\": \"Navigation\", \"key\": \"NAV\"}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "linear_searchIssues",
+    "arguments": {
+     "teamId": "t1",
+     "query": "contours",
+     "states": [
+      "Done"
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"id\": \"i2\", \"identifier\": \"MAP-43\", \"title\": \"Recolor elevation contours\", \"state\": {\"name\": \"Done\"}, \"assignee\": {\"id\": \"u1\", \"name\": \"Rae\"}, \"team\": {\"id\": \"t1\", \"name\": \"Cartography\", \"key\": \"MAP\"}, \"priority\": 4, \"estimate\": 2, \"dueDate\": \"[PHONE:ce364815c3]\"}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "7d64b15c5c61c71d": {
+  "server": "linear",
+  "calls": [
+   {
+    "tool": "linear_getIssueById",
+    "arguments": {
+     "id": "NAV-9"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"id\": \"i5\", \"identifier\": \"NAV-9\", \"title\": \"Shorten spoken prompts\", \"state\": {\"name\": \"Todo\"}, \"assignee\": {\"id\": \"u2\", \"name\": \"Lev\"}, \"team\": {\"id\": \"t2\", \"name\": \"Navigation\", \"key\": \"NAV\"}, \"priority\": 2, \"estimate\": 3, \"dueDate\": \"[PHONE:dfcc339731]\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "7f21f2fb2a9e163e": {
+  "server": "linear",
+  "calls": [
+   {
+    "tool": "linear_getIssueById",
+    "arguments": {
+     "id": "MAP-41"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"id\": \"i0\", \"identifier\": \"MAP-41\", \"title\": \"Smooth coastal contours\", \"state\": {\"name\": \"In Progress\"}, \"assignee\": {\"id\": \"u1\", \"name\": \"Rae\"}, \"team\": {\"id\": \"t1\", \"name\": \"Cartography\", \"key\": \"MAP\"}, \"priority\": 2, \"estimate\": 5, \"dueDate\": \"[PHONE:dfcc339731]\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "linear_searchIssues",
+    "arguments": {
+     "assigneeId": "u1",
+     "states": [
+      "In Progress"
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"id\": \"i0\", \"identifier\": \"MAP-41\", \"title\": \"Smooth coastal contours\", \"state\": {\"name\": \"In Progress\"}, \"assignee\": {\"id\": \"u1\", \"name\": \"Rae\"}, \"team\": {\"id\": \"t1\", \"name\": \"Cartography\", \"key\": \"MAP\"}, \"priority\": 2, \"estimate\": 5, \"dueDate\": \"[PHONE:dfcc339731]\"}, {\"id\": \"i4\", \"identifier\": \"NAV-8\", \"title\": \"Restore route preview\", \"state\": {\"name\": \"In Progress\"}, \"assignee\": {\"id\": \"u1\", \"name\": \"Rae\"}, \"team\": {\"id\": \"t2\", \"name\": \"Navigation\", \"key\": \"NAV\"}, \"priority\": 1, \"estimate\": 5, \"dueDate\": \"[PHONE:7bdc0342fb]\"}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "94b6518f46cc0259": {
+  "server": "linear",
+  "calls": [
+   {
+    "tool": "linear_getComments",
+    "arguments": {
+     "issueId": "MAP-41",
+     "orderBy": "createdAt",
+     "limit": 1
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"id\": \"c2\", \"body\": \"Sample received. Still blocked on design approval for the smoothing radius.\", \"issue\": {\"id\": \"i0\", \"identifier\": \"MAP-41\"}, \"user\": {\"id\": \"u2\", \"name\": \"Lev\"}, \"createdAt\": \"2026-07-02T12:00:00+00:00\", \"updatedAt\": \"2026-07-02T12:00:00+00:00\"}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "a8d2cc8e095914c9": {
+  "server": "linear",
+  "calls": [
+   {
+    "tool": "linear_getIssueById",
+    "arguments": {
+     "id": "MAP-41"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"id\": \"i0\", \"identifier\": \"MAP-41\", \"title\": \"Smooth coastal contours\", \"state\": {\"name\": \"In Progress\"}, \"assignee\": {\"id\": \"u1\", \"name\": \"Rae\"}, \"team\": {\"id\": \"t1\", \"name\": \"Cartography\", \"key\": \"MAP\"}, \"priority\": 2, \"estimate\": 5, \"dueDate\": \"[PHONE:dfcc339731]\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "aaf64142bd3b62ec": {
+  "server": "linear",
+  "calls": [
+   {
+    "tool": "linear_getTeams",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"id\": \"t1\", \"name\": \"Cartography\", \"key\": \"MAP\"}, {\"id\": \"t2\", \"name\": \"Navigation\", \"key\": \"NAV\"}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "linear_searchIssues",
+    "arguments": {
+     "teamId": "t2",
+     "states": [
+      "Todo"
+     ],
+     "dates": {
+      "due": {
+       "before": "2026-07-10"
+      }
+     }
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"id\": \"i5\", \"identifier\": \"NAV-9\", \"title\": \"Shorten spoken prompts\", \"state\": {\"name\": \"Todo\"}, \"assignee\": {\"id\": \"u2\", \"name\": \"Lev\"}, \"team\": {\"id\": \"t2\", \"name\": \"Navigation\", \"key\": \"NAV\"}, \"priority\": 2, \"estimate\": 3, \"dueDate\": \"[PHONE:dfcc339731]\"}, {\"id\": \"i6\", \"identifier\": \"NAV-10\", \"title\": \"Round walking distances\", \"state\": {\"name\": \"Todo\"}, \"assignee\": {\"id\": \"u1\", \"name\": \"Rae\"}, \"team\": {\"id\": \"t2\", \"name\": \"Navigation\", \"key\": \"NAV\"}, \"priority\": 3, \"estimate\": 2, \"dueDate\": \"[PHONE:7bdc0342fb]\"}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "d69667bc484a5d5a": {
+  "server": "linear",
+  "calls": [
+   {
+    "tool": "linear_getTeams",
+    "arguments": {},
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"id\": \"t1\", \"name\": \"Cartography\", \"key\": \"MAP\"}, {\"id\": \"t2\", \"name\": \"Navigation\", \"key\": \"NAV\"}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "linear_searchIssues",
+    "arguments": {
+     "teamId": "t1",
+     "states": [
+      "In Progress"
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"id\": \"i0\", \"identifier\": \"MAP-41\", \"title\": \"Smooth coastal contours\", \"state\": {\"name\": \"In Progress\"}, \"assignee\": {\"id\": \"u1\", \"name\": \"Rae\"}, \"team\": {\"id\": \"t1\", \"name\": \"Cartography\", \"key\": \"MAP\"}, \"priority\": 2, \"estimate\": 5, \"dueDate\": \"[PHONE:dfcc339731]\"}, {\"id\": \"i3\", \"identifier\": \"MAP-44\", \"title\": \"Fix label collisions\", \"state\": {\"name\": \"In Progress\"}, \"assignee\": {\"id\": \"u3\", \"name\": \"Mika\"}, \"team\": {\"id\": \"t1\", \"name\": \"Cartography\", \"key\": \"MAP\"}, \"priority\": 3, \"estimate\": 2, \"dueDate\": \"[PHONE:bd9bde69ea]\"}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "ece6bca7cd62dbbc": {
+  "server": "linear",
+  "calls": [
+   {
+    "tool": "linear_searchIssues",
+    "arguments": {
+     "query": "offline tile cache"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"id\": \"i1\", \"identifier\": \"MAP-42\", \"title\": \"Tune offline tile cache\", \"state\": {\"name\": \"Todo\"}, \"assignee\": {\"id\": \"u2\", \"name\": \"Lev\"}, \"team\": {\"id\": \"t1\", \"name\": \"Cartography\", \"key\": \"MAP\"}, \"priority\": 3, \"estimate\": 3, \"dueDate\": \"[PHONE:220780a05c]\"}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "linear_setIssuePriority",
+    "arguments": {
+     "issueId": "MAP-42",
+     "priority": 2
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"success\": true, \"issue\": {\"id\": \"i1\", \"identifier\": \"MAP-42\", \"priority\": 2, \"title\": \"Tune offline tile cache\"}}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ }
+}

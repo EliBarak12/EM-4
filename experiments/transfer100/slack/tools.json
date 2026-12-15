@@ -1,0 +1,196 @@
+[
+ {
+  "name": "slack_add_reaction",
+  "description": "Adds a reaction (emoji) to a Slack message.\n\nRequires the channel_id and message_ts of the target message, plus the emoji name without colons (e.g. \"thumbsup\", \"eyes\", \"white_check_mark\"). Adding a duplicate reaction succeeds silently.\n",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "channel_id": {
+     "type": "string",
+     "description": "The ID of the channel containing the message"
+    },
+    "message_ts": {
+     "type": "string",
+     "description": "Timestamp of the message to react to"
+    },
+    "emoji": {
+     "type": "string",
+     "description": "Reaction (emoji) name without colons"
+    }
+   },
+   "required": [
+    "channel_id",
+    "message_ts",
+    "emoji"
+   ]
+  }
+ },
+ {
+  "name": "slack_get_reactions",
+  "description": "Retrieves all reactions (emoji) on a specific Slack message. Read-only.\n\nRequires channel_id and message_ts of the target message. Returns each reaction's emoji name, count, and the users who reacted (with display names and user IDs). Up to 50 users are shown per reaction. The count is always accurate even if the user list is truncated. Messages can have up to 50 unique emoji reactions. If no reactions exist, returns a \"no reactions\" message.\n\nUse slack_read_channel or slack_read_thread to find channel_id and message_ts. Use slack_add_reaction to add a reaction.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "channel_id": {
+     "type": "string",
+     "description": "The ID of the channel containing the message"
+    },
+    "message_ts": {
+     "type": "string",
+     "description": "Timestamp of the message to get reactions for"
+    }
+   },
+   "required": [
+    "channel_id",
+    "message_ts"
+   ]
+  }
+ },
+ {
+  "name": "slack_read_channel",
+  "description": "Reads messages from a Slack channel in reverse chronological order (newest first). To read DM history, use a user_id as channel_id. Read-only.\n\nUse slack_read_thread with message_ts to read thread replies. Use slack_search_channels to find a channel ID by name. Use slack_search_public to search across channels. If 'channel_not_found', try slack_search_channels first.\n",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "channel_id": {
+     "type": "string",
+     "description": "ID of the Channel, private group, or IM channel to fetch history for. Can also be a user_id to read DM history."
+    },
+    "limit": {
+     "type": "integer",
+     "description": "Number of messages to return, between 1 and 100. Default value is 100."
+    },
+    "cursor": {
+     "type": "string",
+     "description": "Paginate through collections of data by setting the cursor parameter to a next_cursor attribute returned by a previous request"
+    },
+    "latest": {
+     "type": "string",
+     "description": "End of time range of messages to include in results (timestamp)"
+    },
+    "oldest": {
+     "type": "string",
+     "description": "Start of time range of messages to include in results (timestamp)"
+    },
+    "response_format": {
+     "type": "string",
+     "description": "Level of detail: 'detailed' (default, includes reactions + thread info) or 'concise'."
+    }
+   },
+   "required": [
+    "channel_id"
+   ]
+  }
+ },
+ {
+  "name": "slack_read_thread",
+  "description": "Reads messages from a specific Slack thread (parent message + all replies). Read-only.\n\nRequires channel_id and message_ts of the parent message. Use slack_search_public or slack_read_channel to find these values. Use slack_search_public with \"is:thread\" to find threads by content. Use slack_send_message with thread_ts to reply to a thread.\n",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "channel_id": {
+     "type": "string",
+     "description": "Channel, private group, or IM channel to fetch thread replies for"
+    },
+    "message_ts": {
+     "type": "string",
+     "description": "Timestamp of the parent message (e.g. \"1234567890.123456\"). Must be a string in Slack ts format with a decimal point."
+    },
+    "limit": {
+     "type": "integer",
+     "description": "Number of messages to return, between 1 and 1000. Default value is 100."
+    },
+    "cursor": {
+     "type": "string",
+     "description": "Paginate through collections of data by setting the cursor parameter to a next_cursor attribute returned by a previous request"
+    },
+    "latest": {
+     "type": "string",
+     "description": "End of time range of messages to include in results. Slack ts format string (e.g. \"1234567890.123456\")."
+    },
+    "oldest": {
+     "type": "string",
+     "description": "Start of time range of messages to include in results. Slack ts format string (e.g. \"1234567890.123456\")."
+    },
+    "response_format": {
+     "type": "string",
+     "description": "Level of detail: 'detailed' (default, includes reactions + thread info) or 'concise'."
+    }
+   },
+   "required": [
+    "channel_id",
+    "message_ts"
+   ]
+  }
+ },
+ {
+  "name": "slack_search_channels",
+  "description": "Search for Slack channels by name or description. Returns channel names, IDs, topics, purposes, and archive status.\n\nKeyword tips: use terms matching channel names/descriptions (e.g., \"engineering\", \"\\\"project alpha\\\"\"). Names are typically lowercase with hyphens.\n\nUse slack_read_channel to read messages from a known channel. Use slack_search_public to search message content across channels.\n---\nSplit your search query into 2 fields:\n\n1. `keywords` — Lexical terms that must appear in the channel's name or attributes. Each element should be a single word or \"quoted phrase\". All AND'd.\n\n2. `natural_language_query` — User's question in conversational tone for semantic re-ranking. Preserve original phrasing; on follow-ups incorporate prior context.\n\nRequire `natural_language_query` + `keywords`.\n\n✅ Semantic search is available for this user.\n\nStrategy: Use keywords for subject terms. If 0 results, broaden by simplifying keywords.\n---",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "channel_types": {
+     "type": "string",
+     "description": "Comma-separated list of channel types to include in the search. Defaults to public_channel. Mix and match channel types by providing a comma-separated list of any combination of public_channel, private_channel. Example: public_channel,private_channel; Second Example: public_channel"
+    },
+    "cursor": {
+     "type": "string",
+     "description": "The cursor returned by the API. Omit this parameter for the first request, and use this to get the next page of results"
+    },
+    "limit": {
+     "type": "integer",
+     "description": "Number of results to return, up to a max of 20. Defaults to 20."
+    },
+    "response_format": {
+     "type": "string",
+     "description": "Level of detail (default: 'detailed'). Options: 'detailed', 'concise'",
+     "enum": [
+      "detailed",
+      "concise"
+     ]
+    },
+    "include_archived": {
+     "type": "boolean",
+     "description": "Include archived channels in the search results"
+    },
+    "keywords": {
+     "type": "array",
+     "description": "Array of lexical search terms. Each element MUST be a single word (no spaces) OR an exact phrase in quotes. All elements are AND'd (every element must match). Use the author test: only include words the author would naturally write.",
+     "items": {
+      "type": "string"
+     }
+    },
+    "natural_language_query": {
+     "type": "string",
+     "description": "The user's question restated in conversational tone. Used for semantic reranking. Do not include filter-like content (people, channels, dates) — those belong in filters. Pass an empty string when the query is purely structural (only filters, no semantic question)."
+    }
+   },
+   "required": []
+  }
+ },
+ {
+  "name": "slack_send_message_draft",
+  "description": "Creates a draft message in a Slack channel. The draft is saved to the user's \"Drafts & Sent\" in Slack without sending it.\n\n## When to Use\n- User wants to prepare a message without sending it immediately\n- User needs to compose a message for later review or sending\n- User wants to draft a message to a specific channel\n\n## When NOT to Use\n- User wants to send a message immediately (use `slack_send_message` instead)\n- User wants to schedule a message (use `slack_send_message` with scheduling)\n- User wants to create drafts in multiple channels (call this tool multiple times)\n\n## Input Parameters:\n- `channel_id`: Single channel ID where the draft should be created\n- `message`: The draft message content using standard markdown. Supports **bold**, _italic_, `code`, ~strikethrough~, >blockquotes, lists, links, and code blocks.\n- `thread_ts` (optional): Timestamp of the parent message to create a draft reply in a thread (e.g., \"1234567890.123456\")\n\n## Output:\nReturns `channel_link` - a Slack web client URL (e.g., https://app.slack.com/client/T123/C456) that opens the channel in the web app where the draft was created.\n\n## Finding value for `channel_id` input:\n- Use `slack_search_users` tool to find user ID for DMs, then use their user_id as the channel_id\n\n## Error Codes:\n- `channel_not_found`: Invalid channel ID or user does not have access to the channel\n- `not_in_channel`: The user is not a member of the channel, so they could not send the draft\n- `attached_draft_exists`: A draft already exists for this channel (user should edit or delete the existing draft first)\n- `failed_to_create_draft`: Draft creation failed for an unknown reason\n\n## Notes:\n- Drafts are created as attached drafts (linked to the specific channel)\n- User must have write access to the channel and be a member of it\n- Only one attached draft is allowed per channel - if a draft already exists, you'll get an error\n",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "channel_id": {
+     "type": "string",
+     "description": "Channel to create draft in"
+    },
+    "message": {
+     "type": "string",
+     "description": "The message content in standard markdown"
+    },
+    "thread_ts": {
+     "type": "string",
+     "description": "Timestamp of the parent message to create a draft reply in a thread"
+    }
+   },
+   "required": [
+    "channel_id",
+    "message"
+   ]
+  }
+ }
+]

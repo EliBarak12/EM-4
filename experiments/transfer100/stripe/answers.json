@@ -1,0 +1,12 @@
+{
+"1":"In Beacon, cus_Indigo owes $199.00 across two open invoices, $70.00 on in_207 and $129.00 on in_203.",
+"2":"Invoice in_203 has the largest open balance for cus_Indigo in Beacon, with $129.00 remaining.",
+"3":"בחשבון הבדיקה Beacon, חשבונית in_205 שייכת ל־Spruce Works. הסטטוס שלה הוא paid (שולמה).",
+"4":"Counting only paid invoices in Beacon, Indigo Studio paid $37.50 more than Spruce Works ($305.00 versus $267.50).",
+"5":"I set the description for cus_Spruce in Beacon to “West region” and verified the saved value.",
+"6":"I added tier=gold to Indigo Studio’s metadata in Beacon and kept channel=retail.",
+"7":"בחשבון הבדיקה Beacon יש שתי חשבוניות טיוטה בסכום כולל של 119.50 דולר ארה״ב.",
+"8":"In Beacon, the customer on in_203 (cus_Indigo) paid $185.00 on in_206 and $120.00 on in_201.",
+"9":"Grove Books",
+"10":"I set the description for Spruce Works (cus_Spruce), the customer on invoice in_202 in Beacon, to “Spring pilot”."
+}

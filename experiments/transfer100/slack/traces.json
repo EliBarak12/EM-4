@@ -1,0 +1,494 @@
+{
+ "1842a1ca871b511c": {
+  "server": "slack",
+  "calls": [
+   {
+    "tool": "slack_search_channels",
+    "arguments": {
+     "keywords": [
+      "dock-ops"
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"id\": \"C7A\", \"name\": \"dock-ops\", \"topic\": \"Ferry logistics\", \"is_archived\": false}], \"next_cursor\": \"\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "slack_read_channel",
+    "arguments": {
+     "channel_id": "C7A",
+     "response_format": "concise"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"ts\": \"[PHONE:9d738ba4f5]\", \"user\": \"Nora\", \"text\": \"Ferry signup cutoff is 14:30 UTC.\"}, {\"ts\": \"[PHONE:bec3c2d55d]\", \"user\": \"Bo\", \"text\": \"Updated pier map is on the east noticeboard.\"}], \"next_cursor\": \"\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "slack_read_thread",
+    "arguments": {
+     "channel_id": "C7A",
+     "message_ts": "1783152600.000001",
+     "response_format": "concise"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"ts\": \"[PHONE:9d738ba4f5]\", \"user\": \"Nora\", \"text\": \"Ferry signup cutoff is 14:30 UTC.\"}, {\"ts\": \"[PHONE:3ec89943b7]\", \"user\": \"Drew\", \"text\": \"I'll own the passenger list.\"}, {\"ts\": \"[PHONE:253430173a]\", \"user\": \"Drew\", \"text\": \"Confirmed 28 passengers.\"}], \"next_cursor\": \"\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "1b34a8ae1835a3e2": {
+  "server": "slack",
+  "calls": [
+   {
+    "tool": "slack_search_channels",
+    "arguments": {
+     "keywords": [
+      "market-day"
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"id\": \"C7B\", \"name\": \"market-day\", \"topic\": \"Saturday vendors\", \"is_archived\": false}], \"next_cursor\": \"\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "slack_read_channel",
+    "arguments": {
+     "channel_id": "C7B",
+     "response_format": "concise",
+     "limit": 1
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"ts\": \"[PHONE:aca3f895f6]\", \"user\": \"Ira\", \"text\": \"Bring reusable cups for the tasting table.\"}], \"next_cursor\": \"1\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "28b58abb7a363435": {
+  "server": "slack",
+  "calls": [
+   {
+    "tool": "slack_search_channels",
+    "arguments": {
+     "keywords": [
+      "dock-ops"
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"id\": \"C7A\", \"name\": \"dock-ops\", \"topic\": \"Ferry logistics\", \"is_archived\": false}], \"next_cursor\": \"\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "slack_read_channel",
+    "arguments": {
+     "channel_id": "C7A",
+     "response_format": "concise"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"ts\": \"[PHONE:9d738ba4f5]\", \"user\": \"Nora\", \"text\": \"Ferry signup cutoff is 14:30 UTC.\"}, {\"ts\": \"[PHONE:bec3c2d55d]\", \"user\": \"Bo\", \"text\": \"Updated pier map is on the east noticeboard.\"}], \"next_cursor\": \"\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "slack_get_reactions",
+    "arguments": {
+     "channel_id": "C7A",
+     "message_ts": "1783152600.000001"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"ok\": true, \"channel_id\": \"C7A\", \"ts\": \"[PHONE:9d738ba4f5]\", \"reactions\": [{\"name\": \"eyes\", \"count\": 3, \"users\": [\"Bo\", \"Drew\", \"Kai\"]}, {\"name\": \"thumbsup\", \"count\": 2, \"users\": [\"Kai\", \"Ira\"]}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "4761326526a5eeb4": {
+  "server": "slack",
+  "calls": [
+   {
+    "tool": "slack_search_channels",
+    "arguments": {
+     "keywords": [
+      "dock-ops"
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"id\": \"C7A\", \"name\": \"dock-ops\", \"topic\": \"Ferry logistics\", \"is_archived\": false}], \"next_cursor\": \"\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "slack_read_channel",
+    "arguments": {
+     "channel_id": "C7A",
+     "response_format": "concise"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"ts\": \"[PHONE:9d738ba4f5]\", \"user\": \"Nora\", \"text\": \"Ferry signup cutoff is 14:30 UTC.\"}, {\"ts\": \"[PHONE:bec3c2d55d]\", \"user\": \"Bo\", \"text\": \"Updated pier map is on the east noticeboard.\"}], \"next_cursor\": \"\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "52c43b1a7424f6ae": {
+  "server": "slack",
+  "calls": [
+   {
+    "tool": "slack_search_channels",
+    "arguments": {
+     "keywords": [
+      "market-day"
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"id\": \"C7B\", \"name\": \"market-day\", \"topic\": \"Saturday vendors\", \"is_archived\": false}], \"next_cursor\": \"\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "slack_read_channel",
+    "arguments": {
+     "channel_id": "C7B",
+     "response_format": "concise"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"ts\": \"[PHONE:aca3f895f6]\", \"user\": \"Ira\", \"text\": \"Bring reusable cups for the tasting table.\"}, {\"ts\": \"[PHONE:5a5fbaec06]\", \"user\": \"Kai\", \"text\": \"Rain plan: which venue can host us?\"}, {\"ts\": \"[PHONE:e89c238237]\", \"user\": \"Nora\", \"text\": \"Booth layout is ready for review.\"}], \"next_cursor\": \"\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "slack_read_thread",
+    "arguments": {
+     "channel_id": "C7B",
+     "message_ts": "1783153380.000001",
+     "response_format": "concise"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"ts\": \"[PHONE:5a5fbaec06]\", \"user\": \"Kai\", \"text\": \"Rain plan: which venue can host us?\"}, {\"ts\": \"[PHONE:253800b8f7]\", \"user\": \"Bo\", \"text\": \"Try Bay Hall?\"}, {\"ts\": \"[PHONE:3e46f8a7e0]\", \"user\": \"Nora\", \"text\": \"Bay Hall is booked.\"}, {\"ts\": \"[PHONE:faf0de05d6]\", \"user\": \"Kai\", \"text\": \"Confirmed. We booked Gull Pavilion.\"}], \"next_cursor\": \"\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "7c3776f74d2b5c71": {
+  "server": "slack",
+  "calls": [
+   {
+    "tool": "slack_search_channels",
+    "arguments": {
+     "keywords": [
+      "dock-ops"
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"id\": \"C7A\", \"name\": \"dock-ops\", \"topic\": \"Ferry logistics\", \"is_archived\": false}], \"next_cursor\": \"\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "slack_read_channel",
+    "arguments": {
+     "channel_id": "C7A",
+     "response_format": "concise"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"ts\": \"[PHONE:9d738ba4f5]\", \"user\": \"Nora\", \"text\": \"Ferry signup cutoff is 14:30 UTC.\"}, {\"ts\": \"[PHONE:bec3c2d55d]\", \"user\": \"Bo\", \"text\": \"Updated pier map is on the east noticeboard.\"}], \"next_cursor\": \"\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "slack_get_reactions",
+    "arguments": {
+     "channel_id": "C7A",
+     "message_ts": "1783152360.000001"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"ok\": true, \"channel_id\": \"C7A\", \"ts\": \"[PHONE:bec3c2d55d]\", \"reactions\": [{\"name\": \"white_check_mark\", \"count\": 2, \"users\": [\"Nora\", \"Kai\"]}, {\"name\": \"eyes\", \"count\": 1, \"users\": [\"Drew\"]}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "9f4faae942c97e9d": {
+  "server": "slack",
+  "calls": [
+   {
+    "tool": "slack_search_channels",
+    "arguments": {
+     "keywords": [
+      "market-day"
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"id\": \"C7B\", \"name\": \"market-day\", \"topic\": \"Saturday vendors\", \"is_archived\": false}], \"next_cursor\": \"\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "slack_read_channel",
+    "arguments": {
+     "channel_id": "C7B",
+     "response_format": "concise"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"ts\": \"[PHONE:aca3f895f6]\", \"user\": \"Ira\", \"text\": \"Bring reusable cups for the tasting table.\"}, {\"ts\": \"[PHONE:5a5fbaec06]\", \"user\": \"Kai\", \"text\": \"Rain plan: which venue can host us?\"}, {\"ts\": \"[PHONE:e89c238237]\", \"user\": \"Nora\", \"text\": \"Booth layout is ready for review.\"}], \"next_cursor\": \"\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "slack_send_message_draft",
+    "arguments": {
+     "channel_id": "C7B",
+     "thread_ts": "1783153080.000001",
+     "message": "Can we keep the west aisle clear?"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"id\": \"D1\", \"sent\": false, \"channel_id\": \"C7B\", \"thread_ts\": \"[PHONE:e89c238237]\", \"message\": \"Can we keep the west aisle clear?\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "b11e55ff83b95211": {
+  "server": "slack",
+  "calls": [
+   {
+    "tool": "slack_search_channels",
+    "arguments": {
+     "keywords": [
+      "dock-ops"
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"id\": \"C7A\", \"name\": \"dock-ops\", \"topic\": \"Ferry logistics\", \"is_archived\": false}], \"next_cursor\": \"\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "slack_read_channel",
+    "arguments": {
+     "channel_id": "C7A",
+     "response_format": "concise"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"ts\": \"[PHONE:9d738ba4f5]\", \"user\": \"Nora\", \"text\": \"Ferry signup cutoff is 14:30 UTC.\"}, {\"ts\": \"[PHONE:bec3c2d55d]\", \"user\": \"Bo\", \"text\": \"Updated pier map is on the east noticeboard.\"}], \"next_cursor\": \"\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "slack_add_reaction",
+    "arguments": {
+     "channel_id": "C7A",
+     "message_ts": "1783152360.000001",
+     "emoji": "anchor"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"ok\": true, \"channel_id\": \"C7A\", \"ts\": \"[PHONE:bec3c2d55d]\", \"reactions\": [{\"name\": \"white_check_mark\", \"count\": 2, \"users\": [\"Nora\", \"Kai\"]}, {\"name\": \"eyes\", \"count\": 1, \"users\": [\"Drew\"]}, {\"name\": \"anchor\", \"count\": 1, \"users\": [\"You\"]}]}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "dea4d806d68782b8": {
+  "server": "slack",
+  "calls": [
+   {
+    "tool": "slack_search_channels",
+    "arguments": {
+     "keywords": [
+      "dock"
+     ],
+     "include_archived": true,
+     "channel_types": "public_channel"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"id\": \"C7A\", \"name\": \"dock-ops\", \"topic\": \"Ferry logistics\", \"is_archived\": false}, {\"id\": \"C7C\", \"name\": \"dock-2024\", \"topic\": \"Old rosters\", \"is_archived\": true}, {\"id\": \"C7D\", \"name\": \"quay\", \"topic\": \"Dock repairs\", \"is_archived\": false}], \"next_cursor\": \"\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ },
+ "e5df141fcfb99366": {
+  "server": "slack",
+  "calls": [
+   {
+    "tool": "slack_search_channels",
+    "arguments": {
+     "keywords": [
+      "market-day"
+     ]
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"id\": \"C7B\", \"name\": \"market-day\", \"topic\": \"Saturday vendors\", \"is_archived\": false}], \"next_cursor\": \"\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   },
+   {
+    "tool": "slack_read_channel",
+    "arguments": {
+     "channel_id": "C7B",
+     "response_format": "detailed"
+    },
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"items\": [{\"ts\": \"[PHONE:aca3f895f6]\", \"user\": \"Ira\", \"text\": \"Bring reusable cups for the tasting table.\", \"reply_count\": 0, \"reactions\": []}, {\"ts\": \"[PHONE:5a5fbaec06]\", \"user\": \"Kai\", \"text\": \"Rain plan: which venue can host us?\", \"reply_count\": 3, \"reactions\": []}, {\"ts\": \"[PHONE:e89c238237]\", \"user\": \"Nora\", \"text\": \"Booth layout is ready for review.\", \"reply_count\": 1, \"reactions\": []}], \"next_cursor\": \"\"}"
+      }
+     ],
+     "isError": false
+    },
+    "error": false
+   }
+  ]
+ }
+}
