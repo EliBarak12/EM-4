@@ -1,0 +1,6 @@
+{
+  "git": [
+    {"goal": "Review changes", "steps": ["git_status", "git_diff_unstaged"]},
+    {"goal": "Commit changes", "steps": ["git_status", "git_diff_unstaged", "git_add", "git_commit"]}
+  ]
+}

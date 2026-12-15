@@ -1,0 +1,13 @@
+{
+  "01b2665e": {"hit":[1,2,3,4,5],"extra":["Use Airbnb","Stay is in 2026","All guests are adults"]},
+  "05de1edf": {"hit":[2],"extra":["Update Fernwood_Books/handoff_checklist.md","Reflect packaging status in the task count","Fonts/ is among the files in Dropbox","links/ is among the files in Dropbox","Account for assets in handoff/source_files/"]},
+  "0abc2cad": {"hit":[4,6],"extra":["Assess the relevance of PR #237","Check internal/invoices/repo.go","Use revision 9be4410"]},
+  "0b5202f3": {"hit":[5],"extra":["Make scheduling WEB-215 contingent on consideration of WEB-218"]},
+  "0f1bfd2a": {"hit":[3],"extra":["Evaluate session-to-order conversions","Check order statuses","Check order totals","Check refunds"]},
+  "118aa522": {"hit":[2],"extra":["Focus on unresolved crashes","Scope the investigation to lumen-labs"]},
+  "12731635": {"hit":[1],"extra":["Evaluate customer subscription pricing","Use the product identifier prod_AllAccess","Consider applicable coupon discounts"]},
+  "18f25c4c": {"hit":[2,3,4],"extra":["Request issuance of a purchase order","Target the responsible individual","Allow procurement as an alternative recipient to finance","The Adobe product is Creative Cloud","The purchase is a renewal","Use ASSET-312","The purchase covers 25 seats","Buy directly from Adobe without resellers","The deadline is in December 2026","Request the PO number","Use a Jira reply for the number"]},
+  "1a5db7f2": {"hit":[],"extra":["Search Slack for agenda-related material"]},
+  "21038dec": {"hit":[1,2,3],"extra":["United is the carrier","Flight is on December 6","Departure is from ORD","Check a United winter storm waiver","Waiver is for December 2026","Focus alternatives on Sunday","Focus alternatives on morning flights","Focus alternatives on United"]},
+  "2c89a902": {"hit":[1,2,3,6],"extra":["Event is a holiday party","Use the family calendar","Event is December 18, 2026","Check work calendar availability","Check personal calendar availability","Check family calendar availability"]}
+}

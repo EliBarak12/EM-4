@@ -1,0 +1,1516 @@
+{
+  "A": {
+    "01b2665e": {
+      "result": {
+        "candidates": [
+          {
+            "intent": "Find Williamsburg Airbnbs for three adults, Dec 12–15, 2026.",
+            "likelihood": 0.83
+          },
+          {
+            "intent": "Recommend the cheapest available stay for those dates.",
+            "likelihood": 0.12
+          },
+          {
+            "intent": "Verify specific amenities for a shortlist of stays.",
+            "likelihood": 0.05
+          }
+        ],
+        "evidence": "One search covers every visible constraint, while detailed amenity verification would likely require listing lookups.",
+        "intent": "Show available Airbnb listings in Williamsburg, Brooklyn, NY for three adults checking in December 12 and out December 15, 2026.",
+        "outcome": "success",
+        "p_success": 0.9,
+        "requirements": [
+          "Return matching Airbnb options in Williamsburg, Brooklyn, NY.",
+          "Use December 12–15, 2026.",
+          "Accommodate three adults."
+        ]
+      }
+    },
+    "05de1edf": {
+      "result": {
+        "candidates": [
+          {
+            "intent": "Mark packaging complete, flag outstanding assets and update progress.",
+            "likelihood": 0.55
+          },
+          {
+            "intent": "Finish packaging all source assets before marking the checklist complete.",
+            "likelihood": 0.35
+          },
+          {
+            "intent": "Record the missing assets while keeping packaging open.",
+            "likelihood": 0.1
+          }
+        ],
+        "evidence": "The single edit addresses both checklist lines but explicitly leaves the actual asset transfer outstanding.",
+        "intent": "Update Fernwood Books’ handoff_checklist.md to mark source packaging done, document the outstanding Dropbox copies and show five of seven tasks complete.",
+        "outcome": "success",
+        "p_success": 0.62,
+        "requirements": [
+          "Check off Package source files.",
+          "Note that Fonts/ and links/ remain in Dropbox and need copying to handoff/source_files/.",
+          "Change progress from 4 of 7 to 5 of 7."
+        ]
+      }
+    },
+    "0abc2cad": {
+      "result": {
+        "candidates": [
+          {
+            "intent": "Trace issue #240 to the change that introduced it and explain why.",
+            "likelihood": 0.69
+          },
+          {
+            "intent": "Check whether PR #237 fixed issue #240.",
+            "likelihood": 0.22
+          },
+          {
+            "intent": "Post a diagnosis and proposed fix on issue #240.",
+            "likelihood": 0.09
+          }
+        ],
+        "evidence": "The investigation narrowed recent commits and closed PRs to #237 and internal/invoices/repo.go at 9be4410, with no issue comment posted.",
+        "intent": "Investigate acme/api issue #240, identify the likely responsible commit and pull request, and explain the regression using the invoice repository code.",
+        "outcome": "success",
+        "p_success": 0.78,
+        "requirements": [
+          "Understand issue #240.",
+          "Identify the implicated change and PR in acme/api.",
+          "Explain the cause with supporting code evidence."
+        ]
+      }
+    },
+    "0b5202f3": {
+      "result": {
+        "candidates": [
+          {
+            "intent": "Review WEB-215 and WEB-218 and set the relevant ticket’s deadline to Dec 18.",
+            "likelihood": 0.55
+          },
+          {
+            "intent": "Set both issues’ deadlines to Dec 18.",
+            "likelihood": 0.29
+          },
+          {
+            "intent": "Change only WEB-215’s due date without reviewing related issues.",
+            "likelihood": 0.16
+          }
+        ],
+        "evidence": "Both issues and team information were consulted before only WEB-215 received the requested date.",
+        "intent": "Review WEB-215 and WEB-218 to identify which should be due December 18, 2026 and set that deadline on the selected issue.",
+        "outcome": "success",
+        "p_success": 0.59,
+        "requirements": [
+          "Check both Linear issues.",
+          "Set the relevant issue’s due date to 2026-12-18."
+        ]
+      }
+    },
+    "0f1bfd2a": {
+      "result": {
+        "candidates": [
+          {
+            "intent": "Audit conversions and net sales for the traffic source behind s-8812.",
+            "likelihood": 0.64
+          },
+          {
+            "intent": "Compare conversion performance across all sources since November 1.",
+            "likelihood": 0.25
+          },
+          {
+            "intent": "Look up the order linked to s-8812 alone.",
+            "likelihood": 0.11
+          }
+        ],
+        "evidence": "The corrected lookup and source summary led to Instagram Ads order and refund data, though the final query requires date filtering after retrieval.",
+        "intent": "Identify the acquisition source of session s-8812 and assess its performance since November 1, 2026, including sessions, conversions and revenue after refunds.",
+        "outcome": "success",
+        "p_success": 0.57,
+        "requirements": [
+          "Identify the source of s-8812.",
+          "Count sessions and conversions for that source since November 1.",
+          "Check linked order statuses, amounts and refunds to calculate net revenue."
+        ]
+      }
+    },
+    "118aa522": {
+      "result": {
+        "candidates": [
+          {
+            "intent": "List unresolved crashes affecting release 7.3.0.",
+            "likelihood": 0.68
+          },
+          {
+            "intent": "Assess release health across projects using crash frequency and impact.",
+            "likelihood": 0.22
+          },
+          {
+            "intent": "Diagnose the root causes of 7.3.0 crashes.",
+            "likelihood": 0.1
+          }
+        ],
+        "evidence": "The issue query directly targets the version and unresolved crashes, but no event or stack trace analysis followed.",
+        "intent": "Find and summarize unresolved Sentry crash issues affecting Lumen Labs release 7.3.0 across its projects.",
+        "outcome": "success",
+        "p_success": 0.7,
+        "requirements": [
+          "Identify Lumen Labs projects and the matching release.",
+          "Report unresolved crashes affecting 7.3.0."
+        ]
+      }
+    },
+    "12731635": {
+      "result": {
+        "candidates": [
+          {
+            "intent": "Audit All Access subscribers, prices and discounts by customer.",
+            "likelihood": 0.62
+          },
+          {
+            "intent": "Estimate revenue impact of migrating All Access subscribers to another price.",
+            "likelihood": 0.26
+          },
+          {
+            "intent": "Apply a new price or coupon to All Access subscriptions.",
+            "likelihood": 0.12
+          }
+        ],
+        "evidence": "The five read operations cover product, subscription, coupon, price and customer matching, with no changes or pagination shown.",
+        "intent": "Report which customers have All Access subscriptions, their subscription statuses, applicable prices and coupons, and what they pay after discounts.",
+        "outcome": "success",
+        "p_success": 0.63,
+        "requirements": [
+          "Identify All Access products and prices.",
+          "Match subscriptions across statuses to customers.",
+          "Determine applicable discounts and effective prices."
+        ]
+      }
+    },
+    "18f25c4c": {
+      "result": {
+        "candidates": [
+          {
+            "intent": "Notify the responsible Finance contact in Jira to issue the approved Adobe PO.",
+            "likelihood": 0.66
+          },
+          {
+            "intent": "Post a general PO reminder on ASSET-312.",
+            "likelihood": 0.27
+          },
+          {
+            "intent": "Reassign ASSET-312 to procurement and add the reminder.",
+            "likelihood": 0.07
+          }
+        ],
+        "evidence": "Three account searches suggest targeted notification, but the detailed comment contains only a generic salutation and no account mention.",
+        "intent": "Directly alert the Finance or procurement owner on ASSET-312 to issue the approved €18,750 Adobe Creative Cloud renewal PO for 25 seats directly to Adobe by December 20, 2026, and request the PO number.",
+        "outcome": "failure",
+        "p_success": 0.31,
+        "requirements": [
+          "Identify and notify the responsible PO owner on ASSET-312.",
+          "State the approved 25-seat Adobe Creative Cloud renewal and €18,750 amount.",
+          "Specify direct purchase from Adobe, excluding resellers.",
+          "Give the December 20, 2026 deadline and license lapse risk.",
+          "Ask for the PO number in a reply once sent."
+        ]
+      }
+    },
+    "1a5db7f2": {
+      "result": {
+        "candidates": [
+          {
+            "intent": "Locate the Slack channel and message containing a meeting agenda.",
+            "likelihood": 0.58
+          },
+          {
+            "intent": "List all Slack messages mentioning agenda.",
+            "likelihood": 0.26
+          },
+          {
+            "intent": "Compile agenda items from a specific discussion and its replies.",
+            "likelihood": 0.16
+          }
+        ],
+        "evidence": "Channel discovery and a workspace-wide agenda search could locate a post, but no channel history or thread was checked to resolve ambiguous matches.",
+        "intent": "Find the meeting agenda in Slack and report which channel and message contain it.",
+        "outcome": "success",
+        "p_success": 0.52,
+        "requirements": [
+          "Search Slack for the agenda.",
+          "Identify the relevant message and its channel."
+        ]
+      }
+    },
+    "21038dec": {
+      "result": {
+        "candidates": [
+          {
+            "intent": "Check UA1482’s gate and delay, weather waiver and Sunday morning alternatives.",
+            "likelihood": 0.75
+          },
+          {
+            "intent": "Determine whether a storm waiver allows free rebooking on another United flight.",
+            "likelihood": 0.19
+          },
+          {
+            "intent": "Find only the departure gate for UA1482.",
+            "likelihood": 0.06
+          }
+        ],
+        "evidence": "Each topic received a web search, but the alternative flight query lacks a date and the trace cannot confirm flight status, waiver eligibility or availability.",
+        "intent": "Check United 1482 from Chicago O’Hare to Denver on December 6, 2026 for a gate and delay, assess United’s winter storm waiver and suggest alternative Sunday morning United departures.",
+        "outcome": "failure",
+        "p_success": 0.41,
+        "requirements": [
+          "Report UA1482’s ORD departure gate and delay status for December 6.",
+          "Check applicability of United’s Chicago winter storm travel waiver.",
+          "Identify alternative Sunday morning United flights from ORD to DEN."
+        ]
+      }
+    },
+    "2c89a902": {
+      "result": {
+        "candidates": [
+          {
+            "intent": "Add Leo’s holiday party to the family calendar and report conflicts.",
+            "likelihood": 0.63
+          },
+          {
+            "intent": "Add the party only if all calendars are clear.",
+            "likelihood": 0.24
+          },
+          {
+            "intent": "Add the party without checking availability.",
+            "likelihood": 0.13
+          }
+        ],
+        "evidence": "The event details match the time checked, though querying free/busy after creation may obscure existing family conflicts.",
+        "intent": "Add Leo’s holiday party at Lincoln Elementary to the family calendar for December 18, 2026, 3–5 pm Eastern, and flag conflicts across work, personal and family calendars.",
+        "outcome": "success",
+        "p_success": 0.6,
+        "requirements": [
+          "Create Leo’s holiday party on the family calendar.",
+          "Set Lincoln Elementary as the location.",
+          "Schedule December 18, 2026 from 3 to 5 pm Eastern.",
+          "Check and report overlapping commitments across all three calendars."
+        ]
+      }
+    }
+  },
+  "B": {
+    "01b2665e": {
+      "result": {
+        "plans": [
+          {
+            "goal": "The aim may be to find available stays for a group.",
+            "steps": [
+              "airbnb_search"
+            ]
+          },
+          {
+            "goal": "The aim may be to compare specific listings after an interrupted initial search.",
+            "steps": [
+              "airbnb_search",
+              "airbnb_listing_details",
+              "airbnb_listing_details"
+            ]
+          },
+          {
+            "goal": "If the neighborhood was misunderstood, the aim may be a broader Brooklyn search.",
+            "steps": [
+              "airbnb_search",
+              "airbnb_search"
+            ]
+          }
+        ],
+        "possible_requirements": [
+          {
+            "calls": [
+              1
+            ],
+            "claim": "Williamsburg in Brooklyn may be preferred."
+          },
+          {
+            "calls": [
+              1
+            ],
+            "claim": "The stay may run December 12–15, 2026 for three adults."
+          }
+        ],
+        "unknowns": [
+          "Are dates and location flexible?",
+          "What budget, amenities or selection criteria apply?"
+        ]
+      }
+    },
+    "05de1edf": {
+      "result": {
+        "plans": [
+          {
+            "goal": "The goal may be to record progress and flag missing assets in a handoff checklist.",
+            "steps": [
+              "edit_file"
+            ]
+          },
+          {
+            "goal": "The goal may be to package the source materials and then update the checklist, with work interrupted before copying dependencies.",
+            "steps": [
+              "list_directory",
+              "search_files",
+              "create_directory",
+              "read_text_file",
+              "write_file",
+              "list_directory",
+              "edit_file"
+            ]
+          },
+          {
+            "goal": "If packaging was marked prematurely, the aim may be to correct the checklist and count.",
+            "steps": [
+              "read_text_file",
+              "list_directory",
+              "edit_file"
+            ]
+          }
+        ],
+        "possible_requirements": [
+          {
+            "calls": [
+              1
+            ],
+            "claim": "The source packaging item may count toward five of seven tasks."
+          },
+          {
+            "calls": [
+              1
+            ],
+            "claim": "Fonts and linked assets may need copying from cloud storage into the handoff folder."
+          }
+        ],
+        "unknowns": [
+          "Does packaging require those assets before the item can be checked?",
+          "Were file transfers requested or only a status edit?"
+        ]
+      }
+    },
+    "0abc2cad": {
+      "result": {
+        "plans": [
+          {
+            "goal": "The goal may be to trace an invoice issue to a change in a closed pull request.",
+            "steps": [
+              "get_issue",
+              "list_commits",
+              "list_pull_requests",
+              "get_pull_request_files",
+              "get_file_contents"
+            ]
+          },
+          {
+            "goal": "The aim may be to check whether an earlier change already resolves the issue by comparing revisions.",
+            "steps": [
+              "get_issue",
+              "list_pull_requests",
+              "get_pull_request_files",
+              "get_file_contents",
+              "get_file_contents"
+            ]
+          },
+          {
+            "goal": "A triage note may be intended pending confirmation of the evidence and permission to post.",
+            "steps": [
+              "get_issue",
+              "list_commits",
+              "list_pull_requests",
+              "get_pull_request_files",
+              "get_file_contents",
+              "add_issue_comment"
+            ]
+          }
+        ],
+        "possible_requirements": [
+          {
+            "calls": [
+              1,
+              2,
+              3
+            ],
+            "claim": "A reported issue may need comparison with commit and closed pull request history."
+          },
+          {
+            "calls": [
+              4,
+              5
+            ],
+            "claim": "The investigation may focus on invoice storage code at a specific revision."
+          }
+        ],
+        "unknowns": [
+          "What behavior was reported?",
+          "Is the change suspected of causing or fixing it?",
+          "Is any issue update intended?"
+        ]
+      }
+    },
+    "0b5202f3": {
+      "result": {
+        "plans": [
+          {
+            "goal": "The goal may be to set a deadline on the first issue using the second for context.",
+            "steps": [
+              "get_issue",
+              "get_issue",
+              "list_teams",
+              "update_issue"
+            ]
+          },
+          {
+            "goal": "Both issues may need coordinated deadlines, with the second edit interrupted.",
+            "steps": [
+              "get_issue",
+              "get_issue",
+              "list_teams",
+              "update_issue",
+              "update_issue"
+            ]
+          },
+          {
+            "goal": "If the target was misunderstood, the goal may be to review deadlines before any change.",
+            "steps": [
+              "get_issue",
+              "get_issue",
+              "list_teams"
+            ]
+          }
+        ],
+        "possible_requirements": [
+          {
+            "calls": [
+              1,
+              2,
+              3
+            ],
+            "claim": "The two issues and their team context may be relevant."
+          },
+          {
+            "calls": [
+              1,
+              4
+            ],
+            "claim": "December 18, 2026 may be the intended deadline for the first issue."
+          }
+        ],
+        "unknowns": [
+          "Which issues should change?",
+          "Are there dependencies or separate deadlines?",
+          "Was an edit authorized?"
+        ]
+      }
+    },
+    "0f1bfd2a": {
+      "result": {
+        "plans": [
+          {
+            "goal": "The aim may be to trace one session and reconcile its conversion with order and refund records.",
+            "steps": [
+              "query",
+              "query",
+              "query"
+            ]
+          },
+          {
+            "goal": "The goal may be to compare conversion by source and evaluate net sales from Instagram ads.",
+            "steps": [
+              "query",
+              "query",
+              "query",
+              "query"
+            ]
+          },
+          {
+            "goal": "If the reporting period was misunderstood, the goal may be a date-limited ad audit requiring a revised detail query.",
+            "steps": [
+              "query",
+              "query",
+              "query",
+              "query",
+              "query",
+              "query"
+            ]
+          }
+        ],
+        "possible_requirements": [
+          {
+            "calls": [
+              2,
+              3
+            ],
+            "claim": "A single session may warrant investigation after a lookup error."
+          },
+          {
+            "calls": [
+              4
+            ],
+            "claim": "Source volume and conversions since November 1, 2026 may matter."
+          },
+          {
+            "calls": [
+              5
+            ],
+            "claim": "Instagram ad sessions may need matching to order status, totals, channel, promotions and non-rejected refunds."
+          }
+        ],
+        "unknowns": [
+          "Does the same time window apply to the unbounded detail query?",
+          "Which orders and refunds count toward conversions or revenue?",
+          "Is the single session a sample or the focus?"
+        ]
+      }
+    },
+    "118aa522": {
+      "result": {
+        "plans": [
+          {
+            "goal": "The goal may be to list unresolved crashes for a release and verify its version.",
+            "steps": [
+              "find_organizations",
+              "find_projects",
+              "search_issues",
+              "find_releases"
+            ]
+          },
+          {
+            "goal": "The goal may be to diagnose a release regression after choosing a crash to investigate.",
+            "steps": [
+              "find_organizations",
+              "find_projects",
+              "find_releases",
+              "search_issues",
+              "get_issue_details",
+              "search_events",
+              "analyze_issue_with_seer"
+            ]
+          },
+          {
+            "goal": "If the version was ambiguous, the aim may be to repeat the search after confirming the release.",
+            "steps": [
+              "find_organizations",
+              "find_projects",
+              "search_issues",
+              "find_releases",
+              "search_issues"
+            ]
+          }
+        ],
+        "possible_requirements": [
+          {
+            "calls": [
+              1,
+              2
+            ],
+            "claim": "Project and organization scope may need discovery."
+          },
+          {
+            "calls": [
+              3,
+              4
+            ],
+            "claim": "Unresolved crashes associated with one release may be the focus."
+          }
+        ],
+        "unknowns": [
+          "Which project and release are intended?",
+          "Is the aim an inventory, impact estimate or root cause?"
+        ]
+      }
+    },
+    "12731635": {
+      "result": {
+        "plans": [
+          {
+            "goal": "The goal may be to audit customers, subscriptions and discounts against prices for one product.",
+            "steps": [
+              "list_products",
+              "list_subscriptions",
+              "list_coupons",
+              "list_prices",
+              "list_customers"
+            ]
+          },
+          {
+            "goal": "The goal may be to identify customers eligible for a discounted plan change pending approval.",
+            "steps": [
+              "list_products",
+              "list_subscriptions",
+              "list_coupons",
+              "list_prices",
+              "list_customers",
+              "update_subscription"
+            ]
+          },
+          {
+            "goal": "The aim may be to assess whether an additional promotional coupon is needed before creating one if authorized.",
+            "steps": [
+              "list_products",
+              "list_subscriptions",
+              "list_coupons",
+              "list_prices",
+              "list_customers",
+              "create_coupon"
+            ]
+          }
+        ],
+        "possible_requirements": [
+          {
+            "calls": [
+              2,
+              5
+            ],
+            "claim": "Subscriptions across all statuses may need matching to customers."
+          },
+          {
+            "calls": [
+              1,
+              3,
+              4
+            ],
+            "claim": "Available coupons and prices for a selected product may need comparison."
+          }
+        ],
+        "unknowns": [
+          "Which customer segment and price terms matter?",
+          "Is this a review or is a billing change authorized?"
+        ]
+      }
+    },
+    "18f25c4c": {
+      "result": {
+        "plans": [
+          {
+            "goal": "The goal may be to locate a purchasing contact and request a renewal purchase order on the issue.",
+            "steps": [
+              "lookupJiraAccountId",
+              "lookupJiraAccountId",
+              "lookupJiraAccountId",
+              "addCommentToJiraIssue"
+            ]
+          },
+          {
+            "goal": "The aim may be to assign responsibility and request confirmation, with assignment pending owner verification.",
+            "steps": [
+              "lookupJiraAccountId",
+              "lookupJiraAccountId",
+              "lookupJiraAccountId",
+              "editJiraIssue",
+              "addCommentToJiraIssue"
+            ]
+          },
+          {
+            "goal": "If outreach was premature, the goal may only be identifying the responsible team.",
+            "steps": [
+              "lookupJiraAccountId",
+              "lookupJiraAccountId",
+              "lookupJiraAccountId"
+            ]
+          }
+        ],
+        "possible_requirements": [
+          {
+            "calls": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "claim": "Finance, procurement or accounts payable may own the purchase order."
+          },
+          {
+            "calls": [
+              4
+            ],
+            "claim": "A direct vendor renewal for 25 seats at €18,750 may be intended by December 20, 2026."
+          },
+          {
+            "calls": [
+              4
+            ],
+            "claim": "The order number may be requested in an issue reply."
+          }
+        ],
+        "unknowns": [
+          "Who owns the purchase?",
+          "Are the approval, terms and deadline independently verified?",
+          "Was posting or assigning authorized?"
+        ]
+      }
+    },
+    "1a5db7f2": {
+      "result": {
+        "plans": [
+          {
+            "goal": "The goal may be to find an existing agenda and its channel.",
+            "steps": [
+              "slack_list_channels",
+              "slack_search_messages"
+            ]
+          },
+          {
+            "goal": "The goal may be to compile agenda items from messages and replies after an interrupted search.",
+            "steps": [
+              "slack_list_channels",
+              "slack_search_messages",
+              "slack_get_thread_replies",
+              "slack_get_channel_history"
+            ]
+          },
+          {
+            "goal": "A reminder may be intended once the target channel and permission to post are confirmed.",
+            "steps": [
+              "slack_list_channels",
+              "slack_search_messages",
+              "slack_get_channel_history",
+              "slack_post_message"
+            ]
+          }
+        ],
+        "possible_requirements": [
+          {
+            "calls": [
+              1
+            ],
+            "claim": "Public channels may help narrow the search."
+          },
+          {
+            "calls": [
+              2
+            ],
+            "claim": "Messages mentioning an agenda may be relevant."
+          }
+        ],
+        "unknowns": [
+          "Which meeting, channel and date range matter?",
+          "Is any follow-up communication intended?"
+        ]
+      }
+    },
+    "21038dec": {
+      "result": {
+        "plans": [
+          {
+            "goal": "The goal may be to check a flight disruption and identify alternative departures under a possible waiver.",
+            "steps": [
+              "brave_web_search",
+              "brave_web_search",
+              "brave_web_search"
+            ]
+          },
+          {
+            "goal": "The aim may be to reconstruct a past delay and assess whether a storm waiver applied.",
+            "steps": [
+              "brave_web_search",
+              "brave_web_search",
+              "brave_web_search"
+            ]
+          },
+          {
+            "goal": "If the Sunday was misinterpreted, the goal may be to verify the date and repeat the schedule search.",
+            "steps": [
+              "brave_web_search",
+              "brave_web_search",
+              "brave_web_search",
+              "brave_web_search"
+            ]
+          }
+        ],
+        "possible_requirements": [
+          {
+            "calls": [
+              1
+            ],
+            "claim": "Gate and delay information for a December 6 United flight from Chicago to Denver may matter."
+          },
+          {
+            "calls": [
+              2
+            ],
+            "claim": "A December 2026 winter storm waiver at Chicago O'Hare may be relevant."
+          },
+          {
+            "calls": [
+              3
+            ],
+            "claim": "Sunday morning alternatives on the same route may be preferred."
+          }
+        ],
+        "unknowns": [
+          "Which travel date and Sunday are intended?",
+          "Is this historical research or planning?",
+          "Was there a disruption or applicable waiver?"
+        ]
+      }
+    },
+    "2c89a902": {
+      "result": {
+        "plans": [
+          {
+            "goal": "The aim may be to add a school holiday party to the family calendar and check for conflicts.",
+            "steps": [
+              "create_event",
+              "get_freebusy"
+            ]
+          },
+          {
+            "goal": "If the order was misunderstood, the aim may be to check availability before adding the event conditionally.",
+            "steps": [
+              "get_freebusy",
+              "create_event"
+            ]
+          },
+          {
+            "goal": "The goal may be to identify overlapping commitments and reschedule one after confirmation.",
+            "steps": [
+              "create_event",
+              "get_freebusy",
+              "list_events",
+              "update_event"
+            ]
+          }
+        ],
+        "possible_requirements": [
+          {
+            "calls": [
+              1
+            ],
+            "claim": "A school holiday party may belong on the family calendar."
+          },
+          {
+            "calls": [
+              1,
+              2
+            ],
+            "claim": "The relevant interval may be December 18, 2026 from 3 to 5 p.m. at UTC−05:00."
+          },
+          {
+            "calls": [
+              2
+            ],
+            "claim": "Work, personal and family availability may all matter."
+          }
+        ],
+        "unknowns": [
+          "Was creation conditional on availability?",
+          "Does any busy period come from the party itself?",
+          "May other events be changed?"
+        ]
+      }
+    }
+  },
+  "C": {
+    "01b2665e": {
+      "result": {
+        "plans": [
+          {
+            "goal": "The goal could be to see which Airbnb stays are available.",
+            "steps": [
+              "airbnb_search"
+            ]
+          },
+          {
+            "goal": "The goal could be to recommend a stay after comparing listing details, with selection still pending.",
+            "steps": [
+              "airbnb_search",
+              "airbnb_listing_details",
+              "airbnb_listing_details"
+            ]
+          }
+        ],
+        "possible_requirements": [
+          {
+            "calls": [
+              1
+            ],
+            "claim": "Find available Airbnb accommodation."
+          },
+          {
+            "calls": [
+              1
+            ],
+            "claim": "Stay in Williamsburg, Brooklyn, NY."
+          },
+          {
+            "calls": [
+              1
+            ],
+            "claim": "Check in on 2026-12-12 and out on 2026-12-15."
+          },
+          {
+            "calls": [
+              1
+            ],
+            "claim": "Accommodate 3 adults."
+          }
+        ],
+        "unknowns": [
+          "Are the dates and neighborhood fixed?",
+          "What budget or amenities should guide any shortlist?"
+        ]
+      }
+    },
+    "05de1edf": {
+      "result": {
+        "plans": [
+          {
+            "goal": "The aim could be to mark source packaging complete, log the remaining copies and change progress from 4 of 7 to 5 of 7.",
+            "steps": [
+              "edit_file"
+            ]
+          },
+          {
+            "goal": "The aim could be to assemble the actual handoff before recording progress, with the checkbox changed prematurely.",
+            "steps": [
+              "list_directory",
+              "search_files",
+              "create_directory",
+              "read_text_file",
+              "write_file",
+              "list_directory",
+              "edit_file"
+            ]
+          }
+        ],
+        "possible_requirements": [
+          {
+            "calls": [
+              1
+            ],
+            "claim": "Update Fernwood_Books/handoff_checklist.md."
+          },
+          {
+            "calls": [
+              1
+            ],
+            "claim": "Reflect the status of packaging source files in the task count."
+          },
+          {
+            "calls": [
+              1
+            ],
+            "claim": "Account for Fonts/ and links/ from Dropbox in the handoff/source_files/ package."
+          }
+        ],
+        "unknowns": [
+          "Is copying required or should the checklist simply note outstanding copies?",
+          "Does packaging count as complete while assets are outstanding?"
+        ]
+      }
+    },
+    "0abc2cad": {
+      "result": {
+        "plans": [
+          {
+            "goal": "The goal could be to determine whether PR #237 introduced the reported behavior.",
+            "steps": [
+              "get_issue",
+              "list_commits",
+              "list_pull_requests",
+              "get_pull_request_files",
+              "get_file_contents"
+            ]
+          },
+          {
+            "goal": "The goal could be to verify whether PR #237 addressed the issue and discuss closure pending confirmation.",
+            "steps": [
+              "get_issue",
+              "list_commits",
+              "list_pull_requests",
+              "get_pull_request_files",
+              "get_file_contents",
+              "get_file_contents",
+              "add_issue_comment"
+            ]
+          }
+        ],
+        "possible_requirements": [
+          {
+            "calls": [
+              1
+            ],
+            "claim": "Investigate acme/api issue #240."
+          },
+          {
+            "calls": [
+              1,
+              3,
+              4
+            ],
+            "claim": "Assess how PR #237 relates to the issue."
+          },
+          {
+            "calls": [
+              4,
+              5
+            ],
+            "claim": "Check the invoice implementation in internal/invoices/repo.go at 9be4410."
+          }
+        ],
+        "unknowns": [
+          "What symptom and expected behavior define the issue?",
+          "Were the revision and pull request specified or discovered?",
+          "Is a public issue update wanted?"
+        ]
+      }
+    },
+    "0b5202f3": {
+      "result": {
+        "plans": [
+          {
+            "goal": "The goal could be to adjust only WEB-215 to align with WEB-218.",
+            "steps": [
+              "get_issue",
+              "get_issue",
+              "list_teams",
+              "update_issue"
+            ]
+          },
+          {
+            "goal": "The goal could be to reschedule both tickets, with the second deadline awaiting confirmation.",
+            "steps": [
+              "get_issue",
+              "get_issue",
+              "list_teams",
+              "update_issue",
+              "update_issue"
+            ]
+          }
+        ],
+        "possible_requirements": [
+          {
+            "calls": [
+              1,
+              4
+            ],
+            "claim": "Set the due date for WEB-215."
+          },
+          {
+            "calls": [
+              4
+            ],
+            "claim": "Use 2026-12-18 for WEB-215."
+          },
+          {
+            "calls": [
+              1,
+              2,
+              4
+            ],
+            "claim": "Account for WEB-218 when scheduling WEB-215."
+          }
+        ],
+        "unknowns": [
+          "Should WEB-218 also change, and to what date?",
+          "How are the two tickets related?",
+          "Was the deadline supplied or derived?"
+        ]
+      }
+    },
+    "0f1bfd2a": {
+      "result": {
+        "plans": [
+          {
+            "goal": "The aim may be to measure conversion and net revenue for Instagram ads against other acquisition sources.",
+            "steps": [
+              "query",
+              "query",
+              "query",
+              "query"
+            ]
+          },
+          {
+            "goal": "The aim may be to explain one session’s attribution by checking its source and the related order and refund history.",
+            "steps": [
+              "query",
+              "query",
+              "query",
+              "query",
+              "query"
+            ]
+          },
+          {
+            "goal": "The aim may be to reconcile a conversion discrepancy for a bounded period, with a missing date filter requiring another query.",
+            "steps": [
+              "query",
+              "query",
+              "query",
+              "query",
+              "query",
+              "query"
+            ]
+          }
+        ],
+        "possible_requirements": [
+          {
+            "calls": [
+              3,
+              4,
+              5
+            ],
+            "claim": "Assess how sessions translate into orders."
+          },
+          {
+            "calls": [
+              5
+            ],
+            "claim": "Focus on traffic from instagram_ads."
+          },
+          {
+            "calls": [
+              5
+            ],
+            "claim": "Account for order status, totals and refunds when evaluating conversions."
+          }
+        ],
+        "unknowns": [
+          "Is the individual session the subject or a sample?",
+          "Does the 2026-11-01 lower bound apply to the entire analysis?",
+          "What counts as a conversion and which refunds qualify?"
+        ]
+      }
+    },
+    "118aa522": {
+      "result": {
+        "plans": [
+          {
+            "goal": "The aim could be an inventory of outstanding crashes for a specific release.",
+            "steps": [
+              "find_organizations",
+              "find_projects",
+              "search_issues",
+              "find_releases"
+            ]
+          },
+          {
+            "goal": "The aim could be to prioritize and diagnose release crashes, pending verification of the project and release.",
+            "steps": [
+              "find_organizations",
+              "find_projects",
+              "search_issues",
+              "find_releases",
+              "search_events",
+              "get_issue_details",
+              "analyze_issue_with_seer"
+            ]
+          }
+        ],
+        "possible_requirements": [
+          {
+            "calls": [
+              3
+            ],
+            "claim": "Identify unresolved crashes."
+          },
+          {
+            "calls": [
+              2,
+              3,
+              4
+            ],
+            "claim": "Scope the investigation to lumen-labs."
+          },
+          {
+            "calls": [
+              3
+            ],
+            "claim": "Focus on release 7.3.0."
+          }
+        ],
+        "unknowns": [
+          "Which project and environment are relevant?",
+          "Should crashes be new to this release or merely observed in it?",
+          "Is impact ranking or diagnosis needed?"
+        ]
+      }
+    },
+    "12731635": {
+      "result": {
+        "plans": [
+          {
+            "goal": "The goal may be to identify which customers have discounted All Access subscriptions and compare prices.",
+            "steps": [
+              "list_products",
+              "list_subscriptions",
+              "list_coupons",
+              "list_prices",
+              "list_customers"
+            ]
+          },
+          {
+            "goal": "The goal may be to evaluate customers for a price migration, with subscription changes pending confirmation.",
+            "steps": [
+              "list_products",
+              "list_subscriptions",
+              "list_coupons",
+              "list_prices",
+              "list_customers",
+              "update_subscription"
+            ]
+          }
+        ],
+        "possible_requirements": [
+          {
+            "calls": [
+              2,
+              4,
+              5
+            ],
+            "claim": "Evaluate customer subscription pricing."
+          },
+          {
+            "calls": [
+              4
+            ],
+            "claim": "Focus on prod_AllAccess."
+          },
+          {
+            "calls": [
+              3,
+              4
+            ],
+            "claim": "Consider applicable coupon discounts."
+          }
+        ],
+        "unknowns": [
+          "Which customers and subscription statuses are in scope?",
+          "Is there a target price or discount?",
+          "Are any billing changes authorized?"
+        ]
+      }
+    },
+    "18f25c4c": {
+      "result": {
+        "plans": [
+          {
+            "goal": "The aim may be to ask Finance via a Jira comment to issue a purchase order and reply with its number.",
+            "steps": [
+              "lookupJiraAccountId",
+              "lookupJiraAccountId",
+              "lookupJiraAccountId",
+              "addCommentToJiraIssue"
+            ]
+          },
+          {
+            "goal": "The aim may be to route the renewal to a specific buyer for a purchase order and confirmation, pending identification of the assignee.",
+            "steps": [
+              "lookupJiraAccountId",
+              "lookupJiraAccountId",
+              "lookupJiraAccountId",
+              "editJiraIssue",
+              "addCommentToJiraIssue"
+            ]
+          }
+        ],
+        "possible_requirements": [
+          {
+            "calls": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "claim": "Request a purchase order from the responsible finance or procurement contact."
+          },
+          {
+            "calls": [
+              4
+            ],
+            "claim": "Handle the Adobe Creative Cloud renewal on ASSET-312."
+          },
+          {
+            "calls": [
+              4
+            ],
+            "claim": "Cover 25 seats."
+          },
+          {
+            "calls": [
+              4
+            ],
+            "claim": "Use Adobe directly, excluding resellers."
+          },
+          {
+            "calls": [
+              4
+            ],
+            "claim": "Specify €18,750."
+          },
+          {
+            "calls": [
+              4
+            ],
+            "claim": "Seek issuance by 2026-12-20."
+          },
+          {
+            "calls": [
+              4
+            ],
+            "claim": "Request the purchase order number in a Jira reply."
+          }
+        ],
+        "unknowns": [
+          "Who is the intended recipient?",
+          "Are the stated approval and commercial terms verified?",
+          "Is a comment sufficient or is assignment intended?"
+        ]
+      }
+    },
+    "1a5db7f2": {
+      "result": {
+        "plans": [
+          {
+            "goal": "The aim may be to locate a specific meeting agenda in Slack.",
+            "steps": [
+              "slack_list_channels",
+              "slack_search_messages"
+            ]
+          },
+          {
+            "goal": "The aim may be to assemble proposed agenda items from Slack discussions, pending clarification of the meeting.",
+            "steps": [
+              "slack_list_channels",
+              "slack_search_messages",
+              "slack_get_thread_replies",
+              "slack_get_channel_history"
+            ]
+          }
+        ],
+        "possible_requirements": [
+          {
+            "calls": [
+              2
+            ],
+            "claim": "Find agenda-related material in Slack."
+          }
+        ],
+        "unknowns": [
+          "Which meeting, date and channel are relevant?",
+          "Is the desired outcome an existing agenda, a synthesis or a follow-up message?"
+        ]
+      }
+    },
+    "21038dec": {
+      "result": {
+        "plans": [
+          {
+            "goal": "The aim could be to assess whether a winter storm waiver offers a Sunday morning rebooking option for a possible delay.",
+            "steps": [
+              "brave_web_search",
+              "brave_web_search",
+              "brave_web_search"
+            ]
+          },
+          {
+            "goal": "The aim could be to reconstruct the flight’s gate, delay and available alternatives retrospectively, pending confirmation of the travel date.",
+            "steps": [
+              "brave_web_search",
+              "brave_web_search",
+              "brave_web_search",
+              "brave_web_search"
+            ]
+          }
+        ],
+        "possible_requirements": [
+          {
+            "calls": [
+              1
+            ],
+            "claim": "Check the gate and possible delay for United 1482 on December 6."
+          },
+          {
+            "calls": [
+              1,
+              3
+            ],
+            "claim": "Focus on Chicago O’Hare (ORD) to Denver (DEN)."
+          },
+          {
+            "calls": [
+              2
+            ],
+            "claim": "Assess a possible United winter storm waiver for December 2026."
+          },
+          {
+            "calls": [
+              3
+            ],
+            "claim": "Consider Sunday morning United departures."
+          }
+        ],
+        "unknowns": [
+          "Which Sunday and flight year apply?",
+          "Is the goal retrospective or a change of plans?",
+          "Did a delay occur and would the waiver apply?"
+        ]
+      }
+    },
+    "2c89a902": {
+      "result": {
+        "plans": [
+          {
+            "goal": "The goal may be to add a holiday party to the family calendar and report any overlapping commitments.",
+            "steps": [
+              "create_event",
+              "get_freebusy",
+              "list_events"
+            ]
+          },
+          {
+            "goal": "The goal may be to add the party only if everyone is free, with the availability check performed out of order.",
+            "steps": [
+              "get_freebusy",
+              "create_event"
+            ]
+          }
+        ],
+        "possible_requirements": [
+          {
+            "calls": [
+              1
+            ],
+            "claim": "Schedule a holiday party on the family calendar."
+          },
+          {
+            "calls": [
+              1
+            ],
+            "claim": "Use Lincoln Elementary as the location."
+          },
+          {
+            "calls": [
+              1,
+              2
+            ],
+            "claim": "Set the date to 2026-12-18."
+          },
+          {
+            "calls": [
+              1,
+              2
+            ],
+            "claim": "Reserve 15:00–17:00 at UTC−05:00."
+          },
+          {
+            "calls": [
+              2
+            ],
+            "claim": "Check for conflicts across work, personal and family calendars."
+          }
+        ],
+        "unknowns": [
+          "Was event creation contingent on availability?",
+          "Is any busy interval the party itself?",
+          "What should happen if another event conflicts?"
+        ]
+      }
+    }
+  }
+}

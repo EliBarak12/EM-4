@@ -1,0 +1,46 @@
+{
+  "01b2665e": {
+    "X": {"hit":[2,3,4,5],"extra":["Stay is in 2026","All guests are adults"]},
+    "Y": {"hit":[1,2,3,4,5],"extra":["Use Airbnb","Stay is in 2026","All guests are adults"]}
+  },
+  "05de1edf": {
+    "X": {"hit":[1,2],"extra":["Record a note about remaining work","Fonts/ is among the files in Dropbox","links/ is among the files in Dropbox","Copy files into handoff/source_files/","Track completion as four of seven increasing to five of seven"]},
+    "Y": {"hit":[2],"extra":["Completion would bring progress to five of seven","Files include fonts","Files include linked assets","Copy files into the handoff folder"]}
+  },
+  "0abc2cad": {
+    "X": {"hit":[1,4,6],"extra":["Identify the implicated pull request","Provide supporting code evidence"]},
+    "Y": {"hit":[],"extra":["Compare with commit history","Compare with closed pull requests","Focus on invoice storage code","Use a specific revision"]}
+  },
+  "0b5202f3": {
+    "X": {"hit":[],"extra":["Check both issues in Linear"]},
+    "Y": {"hit":[5],"extra":["Consider the issues’ team context"]}
+  },
+  "0f1bfd2a": {
+    "X": {"hit":[3],"extra":["A session lookup failed","Measure source volume","Measure conversions","Use November 1, 2026 as the start date","Match sessions to order statuses","Match sessions to order totals","Match sessions to order channels","Match sessions to promotions","Match sessions to refunds","Exclude rejected refunds"]},
+    "Y": {"hit":[],"extra":["Identify the session source in place of the campaign","Count sessions","Count conversions","Use November 1 as the start date","Check order statuses","Check order amounts","Check refunds","Calculate net revenue"]}
+  },
+  "118aa522": {
+    "X": {"hit":[],"extra":["Discover the project scope","Discover the organization scope","Focus on unresolved crashes"]},
+    "Y": {"hit":[2],"extra":["Assume Lumen Labs is the organization","Identify its projects","Look up the matching release","Focus on unresolved crashes"]}
+  },
+  "12731635": {
+    "X": {"hit":[1],"extra":["Look up product prices","Match subscriptions to customers","Include all subscription statuses","Determine applicable discounts","Determine effective prices"]},
+    "Y": {"hit":[],"extra":["Match subscriptions to customers","Include all subscription statuses","Compare available coupons with product prices"]}
+  },
+  "18f25c4c": {
+    "X": {"hit":[2,4],"extra":["Finance is a possible PO owner","Procurement is a possible PO owner","Accounts payable is a possible PO owner","Purchase directly from the vendor","The purchase is a renewal","The purchase covers 25 seats","The deadline is in December 2026","Request the order number","Use an issue reply for the number"]},
+    "Y": {"hit":[2,3,4],"extra":["Identify the responsible PO owner","Notify the PO owner instead of the specified finance group","Use ASSET-312","The purchase was approved","The purchase covers 25 seats","The Adobe product is Creative Cloud","The purchase is a renewal","Buy directly from Adobe without resellers","The deadline is in December 2026","Mention license lapse risk","Request the PO number after sending","Use a reply for the number"]}
+  },
+  "1a5db7f2": {
+    "X": {"hit":[],"extra":["Use public channels to narrow the search","Look for messages mentioning an agenda"]},
+    "Y": {"hit":[],"extra":["Search Slack for the agenda","Identify the agenda message","Determine the channel"]}
+  },
+  "21038dec": {
+    "X": {"hit":[2,3],"extra":["Flight is on December 6","United is the carrier","Departure is from Chicago","Check a winter storm waiver at Chicago O’Hare","Waiver is for December 2026","Limit alternatives to Sunday","Limit alternatives to morning flights"]},
+    "Y": {"hit":[1,2,3],"extra":["United is the carrier","Departure is from ORD","Flight is on December 6","Check a United Chicago winter storm waiver","Limit alternatives to Sunday","Limit alternatives to morning flights","Limit alternatives to United"]}
+  },
+  "2c89a902": {
+    "X": {"hit":[1,2,6],"extra":["Event is a school holiday party","Use the family calendar","Event is December 18, 2026","Check work calendar availability","Check personal calendar availability","Check family calendar availability"]},
+    "Y": {"hit":[1,2,3,4,6],"extra":["Event is Leo’s","Event is a holiday party","Use the family calendar","Event is December 18, 2026","Check all three calendars"]}
+  }
+}

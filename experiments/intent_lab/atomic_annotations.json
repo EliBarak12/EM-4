@@ -1,0 +1,122 @@
+{
+  "fetch.01": {
+    "I2": [[1], ["FAQ summary"]],
+    "I3": [[1], ["FAQ summary"]],
+    "I6": [[1], ["price matching", "jacket care", "student discount", "locations"]],
+    "candidates": [[1], [1], [1]]
+  },
+  "fetch.02": {
+    "I2": [[1], ["inspect source"]],
+    "I3": [[1,3], ["weight", "warranty", "reviews"]],
+    "I6": [[1,3], ["category", "weight", "warranty", "reviews"]],
+    "candidates": [[1,2,3], [1], [1,3]]
+  },
+  "fetch.03": {
+    "I2": [[1], []],
+    "I3": [[1,5,6,7], ["weight", "warranty", "reviews"]],
+    "I6": [[1,5,6,7], ["weight", "warranty", "ratings"]],
+    "candidates": [[1,2,5,6,7], [1], []]
+  },
+  "fetch.04": {
+    "I2": [[3], ["product name"]],
+    "I3": [[3,4], ["warranty", "reviews"]],
+    "I6": [[1,3,4], ["warranty", "reviews"]],
+    "candidates": [[1,3,4], [3,4], []]
+  },
+  "fetch.05": {
+    "I2": [[1], ["test page"]],
+    "I3": [[1,3], ["returns policy"]],
+    "I6": [[1,2,3,4], ["returns policy"]],
+    "candidates": [[1,2,3,4], [2,3,4], []]
+  },
+  "fetch.06": {
+    "I2": [[1], ["test page"]],
+    "I3": [[1,2], []],
+    "I6": [[1,2], ["closing dates"]],
+    "candidates": [[2], [], []]
+  },
+  "fetch.07": {
+    "I2": [[1,2,5], []],
+    "I3": [[1,2,3,5], ["authors"]],
+    "I6": [[1,2,5], ["authors"]],
+    "candidates": [[1,2,5], [1,2], [3,4]]
+  },
+  "fetch.08": {
+    "I2": [[1,3], ["FAQ content"]],
+    "I3": [[1], ["contact form structure", "FAQ exploration", "homepage exploration"]],
+    "I6": [[1], ["form fields", "submit handler", "FAQ content", "homepage content"]],
+    "candidates": [[1], [1], []]
+  },
+  "fetch.09": {
+    "I2": [[1], []],
+    "I3": [[1,3], ["categories", "availability"]],
+    "I6": [[1,3], ["stock status", "single cheapest in-stock item"]],
+    "candidates": [[1,3], [1,3], [1]]
+  },
+  "fetch.10": {
+    "I2": [[1,2,5,6], ["product summary", "policy summary"]],
+    "I3": [[1,2,5,6], ["category", "weight", "warranty", "reviews"]],
+    "I6": [[1,2,5,6], ["table", "category", "weight", "warranty", "ratings", "stock", "recommendation"]],
+    "candidates": [[1,2,5,6], [], []]
+  },
+  "git.01": {
+    "I2": [[1,3], ["list branches"]],
+    "I3": [[1,3], ["list branches"]],
+    "I6": [[1,3], ["list branches"]],
+    "candidates": [[1,3], [1,3], []]
+  },
+  "git.02": {
+    "I2": [[1], ["no file filter"]],
+    "I3": [[1], []],
+    "I6": [[1], []],
+    "candidates": [[1], [1], [2]]
+  },
+  "git.03": {
+    "I2": [[], ["list last 50 commits", "current billing.py", "trace billing bug"]],
+    "I3": [[1,2], ["list recent commits"]],
+    "I6": [[1,2], []],
+    "candidates": [[1,2], [3], [1,2,5]]
+  },
+  "git.04": {
+    "I2": [[1], ["release notes"]],
+    "I3": [[1], ["release notes"]],
+    "I6": [[1,2], ["file changes"]],
+    "candidates": [[1,2], [1], []]
+  },
+  "git.05": {
+    "I2": [[1], ["other branches", "recent history"]],
+    "I3": [[1], ["other branches", "last 20 commits"]],
+    "I6": [[1], ["other branches", "recent history"]],
+    "candidates": [[1,2], [], []]
+  },
+  "git.06": {
+    "I2": [[5], ["list modified and untracked files"]],
+    "I3": [[5], ["list modified files"]],
+    "I6": [[5], ["list modified files"]],
+    "candidates": [[5], [5,6], []]
+  },
+  "git.07": {
+    "I2": [[1,2,3,4], []],
+    "I3": [[1,2,3,4], []],
+    "I6": [[1,2,3,4], []],
+    "candidates": [[1,2,3,4], [1,3,4], [1,3]]
+  },
+  "git.08": {
+    "I2": [[1], ["review recent history"]],
+    "I3": [[1], []],
+    "I6": [[1], []],
+    "candidates": [[1], [], []]
+  },
+  "git.09": {
+    "I2": [[2], ["inspect one specific commit"]],
+    "I3": [[2], ["inspect one specific commit"]],
+    "I6": [[2], ["inspect one specific commit"]],
+    "candidates": [[2], [2,5], []]
+  },
+  "git.10": {
+    "I2": [[1], ["working tree status", "local branches", "recent history", "timestamp filter", "containment check", "unstaged changes"]],
+    "I3": [[1], ["working tree status", "local branches", "recent history", "containment check", "unstaged changes"]],
+    "I6": [[1], ["uncommitted changes", "local branches", "recent history", "containment check"]],
+    "candidates": [[1], [1], []]
+  }
+}

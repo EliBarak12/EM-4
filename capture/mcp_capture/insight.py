@@ -81,6 +81,10 @@ class Call:
     args: object
     result: object
     is_error: bool
+    capture_level: int | None = None
+    truncated: bool = False
+    redactions: int = 0
+    session_linked: bool = False
 
 
 def _ts(v) -> datetime:
@@ -102,18 +106,26 @@ def _json(v):
 class Store:
     """Thin sync access to the capture DB (the pipeline is a batch job, not the hot path)."""
 
-    def __init__(self, sink: str):
+    def __init__(self, sink: str, *, read_only: bool = False):
         self.pg = sink.startswith("postgres")
         if self.pg:
             import psycopg
             self.db = psycopg.connect(sink, autocommit=True)
+            if read_only:
+                self.db.read_only = True
             self.ph = "%s"
         elif sink.startswith("sqlite:///"):
             import sqlite3
-            self.db = sqlite3.connect(sink[len("sqlite:///"):], isolation_level=None)
+            path = sink[len("sqlite:///"):]
+            if read_only:
+                from pathlib import Path
+                path = Path(path).resolve().as_uri() + "?mode=ro"
+            self.db = sqlite3.connect(path, isolation_level=None, uri=read_only)
             self.ph = "?"
         else:
             raise SystemExit(f"analyze needs a postgresql:// or sqlite:/// sink, got {sink!r}")
+        if read_only:
+            return
         for stmt in intents_ddl(self.pg).split(";"):
             if stmt.strip():
                 self.db.execute(stmt)
@@ -129,12 +141,18 @@ class Store:
         if since:
             where.append("ts_start >= ?"); args.append(since)
         rows = self.q("SELECT event_id, tenant, server_name, coalesce(mcp_session_id, actor_id, 'anon'), actor_id, ts_start,"
-                      " ts_end, gen_ai_tool_name, tool_arguments, tool_result, is_error FROM mcp_events WHERE "
-                      + " AND ".join(where) + " ORDER BY ts_start", args)
+                      " ts_end, gen_ai_tool_name, tool_arguments, tool_result, is_error, capture_level, truncated, "
+                      "redactions, mcp_session_id FROM mcp_events WHERE "
+                      + " AND ".join(where) + " ORDER BY ts_start, event_id", args)
         return [Call(str(r[0]), r[1], r[2] or "?", r[3], r[4], _ts(r[5]), _ts(r[6]) if r[6] else None, r[7] or "?",
-                     _json(r[8]), _json(r[9]), bool(r[10])) for r in rows]
+                     _json(r[8]), _json(r[9]), bool(r[10]), r[11], bool(r[12]), r[13] or 0, bool(r[14])) for r in rows]
 
-    def catalog(self, tenant: str, server: str) -> list[dict]:
+    def catalog(self, tenant: str, server: str, as_of: datetime | None = None) -> list[dict]:
+        if as_of is not None:
+            rows = self.q("SELECT tools FROM mcp_tool_catalogs WHERE tenant = ? AND server_name = ? "
+                          "AND first_seen <= ? ORDER BY first_seen DESC LIMIT 1",
+                          (tenant, server, as_of if self.pg else as_of.astimezone(timezone.utc).isoformat(timespec="milliseconds")))
+            return (_json(rows[0][0]) or []) if rows else []
         rows = self.q("SELECT tools FROM mcp_tool_catalogs WHERE tenant = ? AND server_name = ? ORDER BY first_seen DESC",
                       (tenant, server))
         return (_json(rows[0][0]) or []) if rows else []

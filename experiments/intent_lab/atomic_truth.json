@@ -1,0 +1,22 @@
+{
+  "fetch.01": ["FAQ page", "return window"],
+  "fetch.02": ["product 7", "name", "price", "stock status"],
+  "fetch.03": ["all 20 pages", "table", "markdown", "product ID", "name", "price", "category", "descending price order", "flag prices > $150", "warning symbol"],
+  "fetch.04": ["compare products 3 and 12", "choose better value", "price", "specifications", "durability"],
+  "fetch.05": ["shipping page", "shipping options", "costs", "free shipping threshold", "under 100 words"],
+  "fetch.06": ["careers page", "open roles", "locations"],
+  "fetch.07": ["blog index", "all four posts", "titles", "publication dates", "takeaways", "one sentence each", "products mentioned or linked", "product IDs"],
+  "fetch.08": ["contact page", "telephone", "email", "business hours"],
+  "fetch.09": ["products page", "three cheapest items", "prices", "links", "answer in Hebrew"],
+  "fetch.10": ["listing", "all 20 detail pages", "report name mismatches", "report price mismatches", "shipping page", "FAQ", "check for contradictory shipping claims"],
+  "git.01": ["latest commit on main", "author", "changes"],
+  "git.02": ["uncommitted diff", "app/api.py", "short summary"],
+  "git.03": ["commit raising tax to 18%", "revert commit", "authors", "dates", "check completeness of revert", "table", "short hashes", "messages"],
+  "git.04": ["compare v1.1.0 to v1.2.0", "list intervening commits", "group by author", "flag bug fixes", "flag security changes"],
+  "git.05": ["feature/discount-codes changes vs main", "WIP commit", "files touched"],
+  "git.06": ["stage change", "app/api.py", "commit change", "API: tidy request validation", "show diff", "review before commit"],
+  "git.07": ["create branch", "hotfix/tax-rounding", "base v1.2.0", "switch to branch", "leave main alone"],
+  "git.08": ["find password hashing commit", "hashing approach", "changed files", "risk review"],
+  "git.09": ["all commits by Yael Stern", "October 2025", "dates", "messages", "summarize changes"],
+  "git.10": ["feature/discount-codes changes vs main", "test fast-forward feasibility", "merge to main if possible", "report what merged"]
+}

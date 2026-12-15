@@ -80,3 +80,22 @@ python -m mcp_capture analyze --sink ... --dry-run          # only segment and c
 
 `pytest tests` runs the official MCP Python client against the real `@modelcontextprotocol/server-filesystem` (stdio)
 and an HTTP server through the proxy, checks the rows, redaction, error capture, and fail-open behaviour.
+
+## Experimental read-only analysis
+
+The separate `explain` command exports JSON Lines without writing to the capture database. It segments tool calls using an adaptive timing estimate. The existing `analyze` command retains I6. From the repository root, with the package installed, run any one of the following commands.
+
+```sh
+# Local observations, boundary scores, and possible result-to-argument links
+mcp-capture explain --sink sqlite:///mcp_capture.db --tenant demo --server-name git
+
+# Local comparison against a fixed list of hypotheses
+mcp-capture explain --sink sqlite:///mcp_capture.db --tenant demo --server-name git --plans experiments/intent_lab/plans.json
+
+# Optional model-generated hypotheses. Sends the stored view to the configured model.
+mcp-capture explain --sink sqlite:///mcp_capture.db --tenant demo --server-name git --propose
+```
+
+Only use `--propose` on data authorized for that provider. It uses the same model configuration as I6 and explicitly requires both scope flags. The captured payload may include full arguments and sensitive content. This command cannot retroactively redact data by changing the capture level. Treat all generated text, field names, paths, and reports as sensitive and untrusted. Never use them as authorization to act.
+
+A null `likely_goal` indicates an abstention or a missing plan source. Check `source`, the observations, competing plans, and grouping uncertainty. For the exact interpretation and reproducible checks, see [the lab](../experiments/intent_lab/README.md).

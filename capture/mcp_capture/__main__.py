@@ -22,7 +22,7 @@ def main() -> None:
         i = argv.index("--")
         argv, cmd = argv[:i], argv[i + 1:]
     ap = argparse.ArgumentParser(prog="mcp-capture")
-    ap.add_argument("mode", choices=["http", "stdio", "init-db", "analyze"])
+    ap.add_argument("mode", choices=["http", "stdio", "init-db", "analyze", "explain"])
     ap.add_argument("--upstream")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=9000)
@@ -36,7 +36,17 @@ def main() -> None:
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--model", help="analyze: model id (default MCP_INSIGHT_MODEL or claude-sonnet-5-5)")
     ap.add_argument("--dry-run", action="store_true", help="analyze: segment and count turns, no LLM calls")
+    group = ap.add_mutually_exclusive_group()
+    group.add_argument("--plans", help="explain: local JSON mapping server names to candidate plans")
+    group.add_argument("--propose", action="store_true",
+                       help="explain: send stored payloads to the configured model for candidate generation")
     a = ap.parse_args(argv)
+    if (a.plans or a.propose) and a.mode != "explain":
+        ap.error("--plans and --propose require explain")
+    if a.mode == "explain" and (a.dry_run or a.turn_gap is not None):
+        ap.error("explain uses adaptive boundaries and runs locally unless --propose is set")
+    if a.propose and not (a.tenant and a.server_name):
+        ap.error("scope model input with --tenant and --server-name")
     cfg = Config()
     for k, v in (("sink", a.sink), ("tenant", a.tenant), ("server_name", a.server_name), ("level", a.level), ("actor_hint", a.actor)):
         if v is not None:
@@ -46,6 +56,26 @@ def main() -> None:
         if not cmd:
             ap.error("stdio mode needs: -- <server command>")
         sys.exit(asyncio.run(__import__("mcp_capture.stdio_proxy", fromlist=["run"]).run(cmd, cfg)))
+    elif a.mode == "explain":
+        import json
+        from pathlib import Path
+        from . import insight, recognition
+        profiles = None
+        if a.plans:
+            try:
+                raw = json.loads(Path(a.plans).read_text(encoding="utf8"))
+                if not isinstance(raw, dict) or not raw:
+                    raise ValueError("expected a non-empty server mapping")
+                profiles = {k: recognition.validate_plans(v) for k, v in raw.items()}
+            except (OSError, ValueError) as exc:
+                ap.error(str(exc))
+
+        async def export():
+            propose = (lambda p: insight.llm(p, a.model or insight.MODEL)) if a.propose else None
+            async for report in recognition.reports(cfg.sink, a.tenant, a.server_name, a.since, profiles, propose):
+                print(json.dumps(report, ensure_ascii=False, allow_nan=False))
+
+        asyncio.run(export())
     elif a.mode == "analyze":
         import json
         from . import insight
