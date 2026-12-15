@@ -1,0 +1,747 @@
+{
+  "catalogs": {
+    "sqlite": [
+      {
+        "name": "read_query",
+        "description": "Execute a SELECT query on the SQLite database",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "SELECT SQL query to execute"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        },
+        "annotations": null
+      },
+      {
+        "name": "write_query",
+        "description": "Execute an INSERT, UPDATE, or DELETE query on the SQLite database",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "SQL query to execute"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        },
+        "annotations": null
+      },
+      {
+        "name": "create_table",
+        "description": "Create a new table in the SQLite database",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "CREATE TABLE SQL statement"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        },
+        "annotations": null
+      },
+      {
+        "name": "list_tables",
+        "description": "List all tables in the SQLite database",
+        "inputSchema": {
+          "type": "object",
+          "properties": {}
+        },
+        "annotations": null
+      },
+      {
+        "name": "describe_table",
+        "description": "Get the schema information for a specific table",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "table_name": {
+              "type": "string",
+              "description": "Name of the table to describe"
+            }
+          },
+          "required": [
+            "table_name"
+          ]
+        },
+        "annotations": null
+      },
+      {
+        "name": "append_insight",
+        "description": "Add a business insight to the memo",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "insight": {
+              "type": "string",
+              "description": "Business insight discovered from data analysis"
+            }
+          },
+          "required": [
+            "insight"
+          ]
+        },
+        "annotations": null
+      }
+    ],
+    "time": [
+      {
+        "name": "get_current_time",
+        "description": "Get current time in a specific timezones",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "timezone": {
+              "type": "string",
+              "description": "IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Use 'Asia/Jerusalem' as local timezone if no timezone provided by the user."
+            }
+          },
+          "required": [
+            "timezone"
+          ]
+        },
+        "annotations": null
+      },
+      {
+        "name": "convert_time",
+        "description": "Convert time between timezones",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "source_timezone": {
+              "type": "string",
+              "description": "Source IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Use 'Asia/Jerusalem' as local timezone if no source timezone provided by the user."
+            },
+            "time": {
+              "type": "string",
+              "description": "Time to convert in 24-hour format (HH:MM)"
+            },
+            "target_timezone": {
+              "type": "string",
+              "description": "Target IANA timezone name (e.g., 'Asia/Tokyo', 'America/San_Francisco'). Use 'Asia/Jerusalem' as local timezone if no target timezone provided by the user."
+            }
+          },
+          "required": [
+            "source_timezone",
+            "time",
+            "target_timezone"
+          ]
+        },
+        "annotations": null
+      }
+    ]
+  },
+  "traces": {
+    "1792ac452637": {
+      "server": "time",
+      "calls": [
+        {
+          "tool": "get_current_time",
+          "error": false,
+          "arguments": {
+            "timezone": "Australia/Sydney"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"timezone\": \"Australia/Sydney\",\n  \"datetime\": \"2026-12-14T06:36:39+11:00\",\n  \"is_dst\": true\n}"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "get_current_time",
+          "error": false,
+          "arguments": {
+            "timezone": "Pacific/Auckland"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"timezone\": \"Pacific/Auckland\",\n  \"datetime\": \"2026-12-14T08:36:39+13:00\",\n  \"is_dst\": true\n}"
+              }
+            ],
+            "isError": false
+          }
+        }
+      ]
+    },
+    "4cb5c957b772": {
+      "server": "sqlite",
+      "calls": [
+        {
+          "tool": "list_tables",
+          "error": false,
+          "arguments": {},
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'reviews'}]"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "describe_table",
+          "error": false,
+          "arguments": {
+            "table_name": "customers"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'first_name', 'type': 'TEXT', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'last_name', 'type': 'TEXT', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'email', 'type': 'TEXT', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'city', 'type': 'TEXT', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 5, 'name': 'joined', 'type': 'date', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 6, 'name': 'tier', 'type': 'TEXT', 'notnull': 0, 'dflt_value': None, 'pk': 0}]"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "read_query",
+          "error": false,
+          "arguments": {
+            "query": "SELECT city,COUNT(*) AS gold_customers FROM customers WHERE LOWER(tier)='gold' GROUP BY city ORDER BY gold_customers DESC,city LIMIT 3"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'city': 'Toronto', 'gold_customers': 6}, {'city': 'Berlin', 'gold_customers': 2}, {'city': 'Lisbon', 'gold_customers': 2}]"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "read_query",
+          "error": false,
+          "arguments": {
+            "query": "SELECT city,COUNT(*) AS gold_customers FROM customers WHERE LOWER(tier)='gold' GROUP BY city ORDER BY gold_customers DESC,city"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'city': 'Toronto', 'gold_customers': 6}, {'city': 'Berlin', 'gold_customers': 2}, {'city': 'Lisbon', 'gold_customers': 2}, {'city': 'Haifa', 'gold_customers': 1}, {'city': 'London', 'gold_customers': 1}, {'city': 'Madrid', 'gold_customers': 1}, {'city': 'Paris', 'gold_customers': 1}]"
+              }
+            ],
+            "isError": false
+          }
+        }
+      ]
+    },
+    "504b4a604f18": {
+      "server": "time",
+      "calls": [
+        {
+          "tool": "convert_time",
+          "error": false,
+          "arguments": {
+            "source_timezone": "Europe/Berlin",
+            "time": "00:00",
+            "target_timezone": "America/Toronto"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"source\": {\n    \"timezone\": \"Europe/Berlin\",\n    \"datetime\": \"2026-12-13T00:00:00+01:00\",\n    \"is_dst\": false\n  },\n  \"target\": {\n    \"timezone\": \"America/Toronto\",\n    \"datetime\": \"2026-12-12T18:00:00-05:00\",\n    \"is_dst\": false\n  },\n  \"time_difference\": \"-6.0h\"\n}"
+              }
+            ],
+            "isError": false
+          }
+        }
+      ]
+    },
+    "723d4fd4248a": {
+      "server": "sqlite",
+      "calls": [
+        {
+          "tool": "list_tables",
+          "error": false,
+          "arguments": {},
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'reviews'}]"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "describe_table",
+          "error": false,
+          "arguments": {
+            "table_name": "orders"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'customer_id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'ordered_at', 'type': 'date', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'status', 'type': 'TEXT', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'shipping_city', 'type': 'TEXT', 'notnull': 0, 'dflt_value': None, 'pk': 0}]"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "describe_table",
+          "error": false,
+          "arguments": {
+            "table_name": "order_items"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'cid': 0, 'name': 'order_id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 1, 'name': 'product_id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'qty', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'unit_price', 'type': 'REAL', 'notnull': 0, 'dflt_value': None, 'pk': 0}]"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "describe_table",
+          "error": false,
+          "arguments": {
+            "table_name": "products"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'category', 'type': 'TEXT', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'price', 'type': 'REAL', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'stock', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 0}]"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "read_query",
+          "error": false,
+          "arguments": {
+            "query": "SELECT p.name, ROUND(SUM(i.qty*i.unit_price),2) AS revenue FROM orders o JOIN order_items i ON o.id=i.order_id JOIN products p ON p.id=i.product_id WHERE LOWER(o.status)='delivered' AND o.ordered_at>='2025-04-01' AND o.ordered_at<'2025-07-01' GROUP BY p.id, p.name ORDER BY revenue DESC, p.name LIMIT 3"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'name': 'Down Sleeping Bag', 'revenue': 3627.0}, {'name': 'Ridge Pack 30L', 'revenue': 2023.0}, {'name': 'Alpine Tent 2P', 'revenue': 1945.0}]"
+              }
+            ],
+            "isError": false
+          }
+        }
+      ]
+    },
+    "8432a7504bb1": {
+      "server": "sqlite",
+      "calls": [
+        {
+          "tool": "list_tables",
+          "error": false,
+          "arguments": {},
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'reviews'}]"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "describe_table",
+          "error": false,
+          "arguments": {
+            "table_name": "products"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'category', 'type': 'TEXT', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'price', 'type': 'REAL', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'stock', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 0}]"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "read_query",
+          "error": false,
+          "arguments": {
+            "query": "SELECT name,stock FROM products WHERE LOWER(category)='camping' AND stock<50 ORDER BY stock,name"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[]"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "read_query",
+          "error": false,
+          "arguments": {
+            "query": "SELECT name,category,stock FROM products ORDER BY stock,name"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'name': 'Summit Jacket', 'category': 'jackets', 'stock': 10}, {'name': 'Puffy Vest', 'category': 'jackets', 'stock': 16}, {'name': 'Wool Socks 3-pack', 'category': 'apparel', 'stock': 26}, {'name': 'Daypack 18L', 'category': 'bags', 'stock': 30}, {'name': 'Hydration Bladder 2L', 'category': 'gear', 'stock': 33}, {'name': 'Insulated Bottle', 'category': 'gear', 'stock': 33}, {'name': 'Fleece Midlayer', 'category': 'apparel', 'stock': 40}, {'name': 'Trek Poles', 'category': 'gear', 'stock': 40}, {'name': 'Trail Gaiters', 'category': 'gear', 'stock': 50}, {'name': 'Ridge Pack 30L', 'category': 'bags', 'stock': 53}, {'name': 'Rain Shell Lite', 'category': 'jackets', 'stock': 66}, {'name': 'Merino Base Layer', 'category': 'apparel', 'stock': 72}, {'name': 'Down Sleeping Bag', 'category': 'camping', 'stock': 74}, {'name': 'Trail Runner 2', 'category': 'shoes', 'stock': 79}, {'name': 'Map Compass', 'category': 'gear', 'stock': 82}, {'name': 'Alpine Tent 2P', 'category': 'camping', 'stock': 84}, {'name': 'Camp Chair', 'category': 'camping', 'stock': 85}, {'name': 'Headlamp 400', 'category': 'gear', 'stock': 85}, {'name': 'Approach Shoe', 'category': 'shoes', 'stock': 91}, {'name': 'Camp Stove Mini', 'category': 'camping', 'stock': 119}]"
+              }
+            ],
+            "isError": false
+          }
+        }
+      ]
+    },
+    "a6b5428f9c53": {
+      "server": "time",
+      "calls": [
+        {
+          "tool": "convert_time",
+          "error": false,
+          "arguments": {
+            "source_timezone": "America/New_York",
+            "time": "08:30",
+            "target_timezone": "Europe/Paris"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"source\": {\n    \"timezone\": \"America/New_York\",\n    \"datetime\": \"2026-12-13T08:30:00-05:00\",\n    \"is_dst\": false\n  },\n  \"target\": {\n    \"timezone\": \"Europe/Paris\",\n    \"datetime\": \"2026-12-13T14:30:00+01:00\",\n    \"is_dst\": false\n  },\n  \"time_difference\": \"+6.0h\"\n}"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "convert_time",
+          "error": false,
+          "arguments": {
+            "source_timezone": "America/New_York",
+            "time": "11:45",
+            "target_timezone": "Europe/Madrid"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"source\": {\n    \"timezone\": \"America/New_York\",\n    \"datetime\": \"2026-12-13T11:45:00-05:00\",\n    \"is_dst\": false\n  },\n  \"target\": {\n    \"timezone\": \"Europe/Madrid\",\n    \"datetime\": \"2026-12-13T17:45:00+01:00\",\n    \"is_dst\": false\n  },\n  \"time_difference\": \"+6.0h\"\n}"
+              }
+            ],
+            "isError": false
+          }
+        }
+      ]
+    },
+    "ac0551daab99": {
+      "server": "time",
+      "calls": [
+        {
+          "tool": "convert_time",
+          "error": false,
+          "arguments": {
+            "source_timezone": "Asia/Jerusalem",
+            "time": "09:15",
+            "target_timezone": "Asia/Tokyo"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"source\": {\n    \"timezone\": \"Asia/Jerusalem\",\n    \"datetime\": \"2026-12-13T09:15:00+02:00\",\n    \"is_dst\": false\n  },\n  \"target\": {\n    \"timezone\": \"Asia/Tokyo\",\n    \"datetime\": \"2026-12-13T16:15:00+09:00\",\n    \"is_dst\": false\n  },\n  \"time_difference\": \"+7.0h\"\n}"
+              }
+            ],
+            "isError": false
+          }
+        }
+      ]
+    },
+    "bdfdbf64821a": {
+      "server": "sqlite",
+      "calls": [
+        {
+          "tool": "list_tables",
+          "error": false,
+          "arguments": {},
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'reviews'}]"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "describe_table",
+          "error": false,
+          "arguments": {
+            "table_name": "products"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'category', 'type': 'TEXT', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'price', 'type': 'REAL', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'stock', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 0}]"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "read_query",
+          "error": false,
+          "arguments": {
+            "query": "SELECT name,category,price,stock,ROUND(140-price,2) AS card_balance FROM products WHERE LOWER(category) IN ('footwear','shoes') AND stock>0 ORDER BY price,name LIMIT 3"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'name': 'Trail Runner 2', 'category': 'shoes', 'price': 129.0, 'stock': 79, 'card_balance': 11.0}, {'name': 'Approach Shoe', 'category': 'shoes', 'price': 149.0, 'stock': 91, 'card_balance': -9.0}]"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "read_query",
+          "error": false,
+          "arguments": {
+            "query": "SELECT name,price,stock,ROUND(MAX(0,price-140),2) AS shortfall FROM products WHERE LOWER(category)='jackets' AND stock>0 ORDER BY price,name LIMIT 1"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'name': 'Puffy Vest', 'price': 139.0, 'stock': 16, 'shortfall': 0.0}]"
+              }
+            ],
+            "isError": false
+          }
+        }
+      ]
+    },
+    "cea9ab079353": {
+      "server": "time",
+      "calls": [
+        {
+          "tool": "convert_time",
+          "error": false,
+          "arguments": {
+            "source_timezone": "America/Los_Angeles",
+            "time": "18:45",
+            "target_timezone": "Europe/London"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"source\": {\n    \"timezone\": \"America/Los_Angeles\",\n    \"datetime\": \"2026-12-13T18:45:00-08:00\",\n    \"is_dst\": false\n  },\n  \"target\": {\n    \"timezone\": \"Europe/London\",\n    \"datetime\": \"2026-12-14T02:45:00+00:00\",\n    \"is_dst\": false\n  },\n  \"time_difference\": \"+8.0h\"\n}"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "convert_time",
+          "error": false,
+          "arguments": {
+            "source_timezone": "America/Los_Angeles",
+            "time": "18:45",
+            "target_timezone": "Asia/Singapore"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"source\": {\n    \"timezone\": \"America/Los_Angeles\",\n    \"datetime\": \"2026-12-13T18:45:00-08:00\",\n    \"is_dst\": false\n  },\n  \"target\": {\n    \"timezone\": \"Asia/Singapore\",\n    \"datetime\": \"2026-12-14T10:45:00+08:00\",\n    \"is_dst\": false\n  },\n  \"time_difference\": \"+16.0h\"\n}"
+              }
+            ],
+            "isError": false
+          }
+        }
+      ]
+    },
+    "e76d3295a86b": {
+      "server": "sqlite",
+      "calls": [
+        {
+          "tool": "list_tables",
+          "error": false,
+          "arguments": {},
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'reviews'}]"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "describe_table",
+          "error": false,
+          "arguments": {
+            "table_name": "orders"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'customer_id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'ordered_at', 'type': 'date', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'status', 'type': 'TEXT', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'shipping_city', 'type': 'TEXT', 'notnull': 0, 'dflt_value': None, 'pk': 0}]"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "read_query",
+          "error": false,
+          "arguments": {
+            "query": "SELECT status,COUNT(*) AS n FROM orders WHERE LOWER(shipping_city)='haifa' AND ordered_at>='2025-01-01' AND ordered_at<'2026-01-01' GROUP BY status"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'status': 'cancelled', 'n': 2}, {'status': 'delivered', 'n': 30}, {'status': 'processing', 'n': 3}, {'status': 'returned', 'n': 3}, {'status': 'shipped', 'n': 3}]"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "read_query",
+          "error": false,
+          "arguments": {
+            "query": "SELECT SUM(LOWER(status)='returned') AS returned,COUNT(*) AS total,ROUND(100.0*SUM(LOWER(status)='returned')/COUNT(*),1) AS percent_returned FROM orders WHERE LOWER(shipping_city)='haifa' AND ordered_at>='2025-01-01' AND ordered_at<'2026-01-01'"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'returned': 3, 'total': 41, 'percent_returned': 7.3}]"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "read_query",
+          "error": false,
+          "arguments": {
+            "query": "SELECT SUM(LOWER(status)='returned') AS returned,COUNT(*) AS total,ROUND(100.0*SUM(LOWER(status)='returned')/COUNT(*),1) AS percent_returned FROM orders WHERE LOWER(shipping_city)='jerusalem' AND ordered_at>='2025-01-01' AND ordered_at<'2026-01-01'"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'returned': 7, 'total': 34, 'percent_returned': 20.6}]"
+              }
+            ],
+            "isError": false
+          }
+        }
+      ]
+    },
+    "eb272a7f51f0": {
+      "server": "sqlite",
+      "calls": [
+        {
+          "tool": "list_tables",
+          "error": false,
+          "arguments": {},
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'reviews'}]"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "describe_table",
+          "error": false,
+          "arguments": {
+            "table_name": "reviews"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'product_id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'customer_id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'rating', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'body', 'type': 'TEXT', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 5, 'name': 'created', 'type': 'date', 'notnull': 0, 'dflt_value': None, 'pk': 0}]"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "describe_table",
+          "error": false,
+          "arguments": {
+            "table_name": "products"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'category', 'type': 'TEXT', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'price', 'type': 'REAL', 'notnull': 0, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'stock', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 0}]"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "tool": "read_query",
+          "error": false,
+          "arguments": {
+            "query": "SELECT p.name,ROUND(AVG(r.rating),2) AS avg_rating,COUNT(r.id) AS reviews,MAX(r.rating) AS highest,p.stock,p.price FROM products p LEFT JOIN reviews r ON p.id=r.product_id WHERE p.name IN ('Summit Jacket','Rain Shell Lite') GROUP BY p.id ORDER BY avg_rating DESC"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{'name': 'Summit Jacket', 'avg_rating': 3.71, 'reviews': 7, 'highest': 5, 'stock': 10, 'price': 249.0}, {'name': 'Rain Shell Lite', 'avg_rating': 3.38, 'reviews': 8, 'highest': 5, 'stock': 66, 'price': 159.0}]"
+              }
+            ],
+            "isError": false
+          }
+        }
+      ]
+    }
+  }
+}

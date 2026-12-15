@@ -1,0 +1,24 @@
+{
+  "q3": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT name,category,stock FROM products ORDER BY stock,name"
+        }
+      ]
+    ]
+  ],
+  "q9": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT city,COUNT(*) AS gold_customers FROM customers WHERE LOWER(tier)='gold' GROUP BY city ORDER BY gold_customers DESC,city"
+        }
+      ]
+    ]
+  ]
+}

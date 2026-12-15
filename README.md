@@ -11,3 +11,5 @@ python experiments/intent_lab/bank_demo.py
 ```
 
 The first two calls fit both spending review and recurring payments. MCP Capture answers **We don’t know**. A successful third call distinguishes the two predefined workflows. A failed third call leaves intent unknown. The demo uses the capture tap, temporary SQLite storage and the read-only analyzer. It requires no user data or model. For evidence and limits, see the [research report](experiments/intent_lab/RESEARCH.md), [matched pilot](experiments/intent_lab/pilot.md) and [timing stress test](experiments/intent_lab/boundary_results.md).
+
+[Blind two-agent experiment](experiments/blind_replay/README.md) compares the original user messages with prompt reconstructions from real SQLite and Time server calls on synthetic data.

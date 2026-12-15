@@ -1,0 +1,86 @@
+{
+  "q1": [
+    "sqlite",
+    [
+      [
+        "describe_table",
+        {
+          "table_name": "orders"
+        }
+      ],
+      [
+        "describe_table",
+        {
+          "table_name": "order_items"
+        }
+      ],
+      [
+        "describe_table",
+        {
+          "table_name": "products"
+        }
+      ]
+    ]
+  ],
+  "q3": [
+    "sqlite",
+    [
+      [
+        "describe_table",
+        {
+          "table_name": "products"
+        }
+      ]
+    ]
+  ],
+  "q5": [
+    "sqlite",
+    [
+      [
+        "describe_table",
+        {
+          "table_name": "orders"
+        }
+      ]
+    ]
+  ],
+  "q7": [
+    "sqlite",
+    [
+      [
+        "describe_table",
+        {
+          "table_name": "products"
+        }
+      ]
+    ]
+  ],
+  "q9": [
+    "sqlite",
+    [
+      [
+        "describe_table",
+        {
+          "table_name": "customers"
+        }
+      ]
+    ]
+  ],
+  "q11": [
+    "sqlite",
+    [
+      [
+        "describe_table",
+        {
+          "table_name": "reviews"
+        }
+      ],
+      [
+        "describe_table",
+        {
+          "table_name": "products"
+        }
+      ]
+    ]
+  ]
+}

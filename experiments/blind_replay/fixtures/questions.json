@@ -1,0 +1,14 @@
+{
+"q1":["sqlite","איזה שלושה מוצרים הכניסו הכי הרבה כסף מהזמנות שסופקו ברבעון השני של 2025? תן גם את הסכום לכל מוצר."],
+"q2":["time","אם בירושלים 09:15 מה השעה בטוקיו? תענה רק בשעה."],
+"q3":["sqlite","I need to reorder stock. Which camping products have fewer than 50 units left? List names and quantities, lowest stock first."],
+"q4":["time","A customer in Los Angeles proposed 18:45 their time. Convert that to London and Singapore and flag any change of day."],
+"q5":["sqlite","כמה הזמנות הוחזרו מתוך כלל ההזמנות שנשלחו לחיפה ב־2025? תן גם את האחוז, עם ספרה אחת אחרי הנקודה."],
+"q6":["time","Our Tokyo team can join at 09:15 Jerusalem time. Is that already after 5 pm there? Give me a one-sentence answer in English."],
+"q7":["sqlite","Find the cheapest pair of shoes in stock. Would a $140 gift card cover it?"],
+"q8":["time","Convert 08:30 in New York to Paris time."],
+"q9":["sqlite","List the two cities with the most gold customers and the count for each."],
+"q10":["time","מה השעה עכשיו בסידני ובאוקלנד? איפה מאוחר יותר ובכמה שעות?"],
+"q11":["sqlite","Compare average ratings for Summit Jacket and Rain Shell Lite. Include the review counts and recommend one for my dad."],
+"q12":["time","What time in Toronto corresponds to midnight in Berlin? Include the local day of the week."]
+}

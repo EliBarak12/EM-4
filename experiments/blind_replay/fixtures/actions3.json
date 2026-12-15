@@ -1,0 +1,74 @@
+{
+  "q1": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT p.name, ROUND(SUM(i.qty*i.unit_price),2) AS revenue FROM orders o JOIN order_items i ON o.id=i.order_id JOIN products p ON p.id=i.product_id WHERE LOWER(o.status)='delivered' AND o.ordered_at>='2025-04-01' AND o.ordered_at<'2025-07-01' GROUP BY p.id, p.name ORDER BY revenue DESC, p.name LIMIT 3"
+        }
+      ]
+    ]
+  ],
+  "q3": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT name,stock FROM products WHERE LOWER(category)='camping' AND stock<50 ORDER BY stock,name"
+        }
+      ]
+    ]
+  ],
+  "q5": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT status,COUNT(*) AS n FROM orders WHERE LOWER(shipping_city)='haifa' AND ordered_at>='2025-01-01' AND ordered_at<'2026-01-01' GROUP BY status"
+        }
+      ],
+      [
+        "read_query",
+        {
+          "query": "SELECT SUM(LOWER(status)='returned') AS returned,COUNT(*) AS total,ROUND(100.0*SUM(LOWER(status)='returned')/COUNT(*),1) AS percent_returned FROM orders WHERE LOWER(shipping_city)='haifa' AND ordered_at>='2025-01-01' AND ordered_at<'2026-01-01'"
+        }
+      ]
+    ]
+  ],
+  "q7": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT name,category,price,stock,ROUND(140-price,2) AS card_balance FROM products WHERE LOWER(category) IN ('footwear','shoes') AND stock>0 ORDER BY price,name LIMIT 3"
+        }
+      ]
+    ]
+  ],
+  "q9": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT city,COUNT(*) AS gold_customers FROM customers WHERE LOWER(tier)='gold' GROUP BY city ORDER BY gold_customers DESC,city LIMIT 3"
+        }
+      ]
+    ]
+  ],
+  "q11": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT p.name,ROUND(AVG(r.rating),2) AS avg_rating,COUNT(r.id) AS reviews,MAX(r.rating) AS highest,p.stock,p.price FROM products p LEFT JOIN reviews r ON p.id=r.product_id WHERE p.name IN ('Summit Jacket','Rain Shell Lite') GROUP BY p.id ORDER BY avg_rating DESC"
+        }
+      ]
+    ]
+  ]
+}

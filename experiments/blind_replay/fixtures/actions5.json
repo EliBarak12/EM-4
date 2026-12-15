@@ -1,0 +1,37 @@
+{
+  "q7": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT name,price,stock,ROUND(MAX(0,price-140),2) AS shortfall FROM products WHERE LOWER(category)='jackets' AND stock>0 ORDER BY price,name LIMIT 1"
+        }
+      ]
+    ]
+  ],
+  "q8": [
+    "time",
+    [
+      [
+        "convert_time",
+        {
+          "source_timezone": "America/New_York",
+          "time": "11:45",
+          "target_timezone": "Europe/Madrid"
+        }
+      ]
+    ]
+  ],
+  "q5": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT SUM(LOWER(status)='returned') AS returned,COUNT(*) AS total,ROUND(100.0*SUM(LOWER(status)='returned')/COUNT(*),1) AS percent_returned FROM orders WHERE LOWER(shipping_city)='jerusalem' AND ordered_at>='2025-01-01' AND ordered_at<'2026-01-01'"
+        }
+      ]
+    ]
+  ]
+}

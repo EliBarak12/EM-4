@@ -1,0 +1,146 @@
+{
+  "q1": [
+    "sqlite",
+    [
+      [
+        "list_tables",
+        {}
+      ]
+    ]
+  ],
+  "q2": [
+    "time",
+    [
+      [
+        "convert_time",
+        {
+          "source_timezone": "Asia/Jerusalem",
+          "time": "09:15",
+          "target_timezone": "Asia/Tokyo"
+        }
+      ]
+    ]
+  ],
+  "q3": [
+    "sqlite",
+    [
+      [
+        "list_tables",
+        {}
+      ]
+    ]
+  ],
+  "q4": [
+    "time",
+    [
+      [
+        "convert_time",
+        {
+          "source_timezone": "America/Los_Angeles",
+          "time": "18:45",
+          "target_timezone": "Europe/London"
+        }
+      ],
+      [
+        "convert_time",
+        {
+          "source_timezone": "America/Los_Angeles",
+          "time": "18:45",
+          "target_timezone": "Asia/Singapore"
+        }
+      ]
+    ]
+  ],
+  "q5": [
+    "sqlite",
+    [
+      [
+        "list_tables",
+        {}
+      ]
+    ]
+  ],
+  "q6": [
+    "time",
+    [
+      [
+        "convert_time",
+        {
+          "source_timezone": "Asia/Jerusalem",
+          "time": "09:15",
+          "target_timezone": "Asia/Tokyo"
+        }
+      ]
+    ]
+  ],
+  "q7": [
+    "sqlite",
+    [
+      [
+        "list_tables",
+        {}
+      ]
+    ]
+  ],
+  "q8": [
+    "time",
+    [
+      [
+        "convert_time",
+        {
+          "source_timezone": "America/New_York",
+          "time": "08:30",
+          "target_timezone": "Europe/Paris"
+        }
+      ]
+    ]
+  ],
+  "q9": [
+    "sqlite",
+    [
+      [
+        "list_tables",
+        {}
+      ]
+    ]
+  ],
+  "q10": [
+    "time",
+    [
+      [
+        "get_current_time",
+        {
+          "timezone": "Australia/Sydney"
+        }
+      ],
+      [
+        "get_current_time",
+        {
+          "timezone": "Pacific/Auckland"
+        }
+      ]
+    ]
+  ],
+  "q11": [
+    "sqlite",
+    [
+      [
+        "list_tables",
+        {}
+      ]
+    ]
+  ],
+  "q12": [
+    "time",
+    [
+      [
+        "convert_time",
+        {
+          "source_timezone": "Europe/Berlin",
+          "time": "00:00",
+          "target_timezone": "America/Toronto"
+        }
+      ]
+    ]
+  ]
+}

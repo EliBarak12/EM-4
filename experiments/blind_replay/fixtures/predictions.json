@@ -1,0 +1,199 @@
+{
+  "1792ac452637": {
+    "requests": [
+      {
+        "prompt": "What time is it now in Sydney and Auckland?",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The two lookups could also support a question about the time difference or which city is ahead. The trace gives no clear reason to split them."
+    ]
+  },
+  "4cb5c957b772": {
+    "requests": [
+      {
+        "prompt": "Which three cities have the most Gold-tier customers, and how many does each have?",
+        "calls": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The unrestricted query may check for ties at the cutoff. A full ranking and an alphabetical tiebreak are possible but unconfirmed requirements."
+    ]
+  },
+  "504b4a604f18": {
+    "requests": [
+      {
+        "prompt": "What time is it in Toronto when it is midnight in Berlin?",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "Midnight could be a reference point for an offset calculation. The tool takes no date and does not reveal whether a day change was specifically requested."
+    ]
+  },
+  "723d4fd4248a": {
+    "requests": [
+      {
+        "prompt": "Which three products earned the most revenue from delivered orders placed in Q2 2025 (April through June)? Give each product's name and revenue, calculated from quantities and sale prices.",
+        "calls": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "Rounding to two decimal places and breaking ties by product name could be implementation choices."
+    ]
+  },
+  "8432a7504bb1": {
+    "requests": [
+      {
+        "prompt": "Which camping products have fewer than 50 units in stock, and how many units of each are available?",
+        "calls": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "Checking all categories after an empty result looks like verification. A broader inventory list or a particular sort order may not have been requested."
+    ]
+  },
+  "a6b5428f9c53": {
+    "requests": [
+      {
+        "prompt": "Convert 8:30 a.m. New York time to Paris time.",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      },
+      {
+        "prompt": "Convert 11:45 a.m. New York time to Madrid time.",
+        "calls": [
+          2
+        ],
+        "boundary": "likely"
+      }
+    ],
+    "unknown": [
+      "Both the time and the destination changed. This could be a revision, a follow-up or two conversions requested together. No date is recoverable from the arguments."
+    ]
+  },
+  "ac0551daab99": {
+    "requests": [
+      {
+        "prompt": "What time is it in Tokyo when it is 9:15 a.m. local time in the source time zone, treated as Jerusalem?",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "Jerusalem is the default source zone, so the user may have omitted the location or specified it explicitly. The date is unknown."
+    ]
+  },
+  "bdfdbf64821a": {
+    "requests": [
+      {
+        "prompt": "Find the cheapest in-stock footwear options and show how much of a 140 card balance would be left after buying each individually.",
+        "calls": [
+          1,
+          2,
+          3
+        ],
+        "boundary": "first"
+      },
+      {
+        "prompt": "What is the cheapest in-stock jacket, and how much extra would I need beyond the same 140 balance to afford it?",
+        "calls": [
+          4
+        ],
+        "boundary": "likely"
+      }
+    ],
+    "unknown": [
+      "The footwear query looks for up to three options. The user may have wanted three, a single cheapest option or a comparison of affordable choices. Currency and card type are unclear.",
+      "The category and calculation both change, but the two purchases could be alternatives in one request."
+    ]
+  },
+  "cea9ab079353": {
+    "requests": [
+      {
+        "prompt": "Convert 6:45 p.m. Los Angeles time to local times in London and Singapore.",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The same source time supports one multi-city conversion. A separately added destination is also possible. No date or specific requirement to flag day changes is evident."
+    ]
+  },
+  "e76d3295a86b": {
+    "requests": [
+      {
+        "prompt": "Of all orders placed in 2025 with Haifa as the shipping city, how many were returned and what percentage of the total was that?",
+        "calls": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "boundary": "first"
+      },
+      {
+        "prompt": "What were the corresponding returned count, total orders and return rate for Jerusalem in 2025?",
+        "calls": [
+          5
+        ],
+        "boundary": "uncertain"
+      }
+    ],
+    "unknown": [
+      "The second city could be part of a single comparison or a follow-up. A difference in percentage points is not established.",
+      "The Haifa status breakdown may be a check of status values. Rounding to one decimal place may be the assistant's choice."
+    ]
+  },
+  "eb272a7f51f0": {
+    "requests": [
+      {
+        "prompt": "Compare the Summit Jacket and Rain Shell Lite by average customer rating and number of reviews. Which has the higher average?",
+        "calls": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The query also checks highest individual rating, stock and price. It is unclear which of these details were requested or whether the user wanted a recommendation."
+    ]
+  }
+}
