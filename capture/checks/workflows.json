@@ -1,0 +1,17 @@
+{
+ "Notion": [
+   {"goal":"Find and update an existing page, then check the revision","steps":["search","fetch","notion_update_page","fetch"]},
+   {"goal":"Find and review a page","steps":["search","fetch"]},
+   {"goal":"Create a page from an existing reference","steps":["search","fetch","notion_create_pages"]}
+ ],
+ "Spaces": [
+   {"goal":"Update an existing document and verify the change","steps":["read_page","edit_page","read_page"]},
+   {"goal":"Inspect the current document","steps":["read_page"]},
+   {"goal":"Duplicate the document","steps":["read_page","duplicate_page"]}
+ ],
+ "Filesystem": [
+   {"goal":"Write and verify a file in a new directory","steps":["create_directory","write_file","read_text_file"]},
+   {"goal":"Inspect an existing file","steps":["read_text_file"]},
+   {"goal":"Find files by name","steps":["list_directory","search_files"]}
+ ]
+}

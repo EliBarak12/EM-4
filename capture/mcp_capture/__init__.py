@@ -8,4 +8,4 @@ Event fields follow the OpenTelemetry GenAI/MCP semantic conventions (mcp.method
 mcp.session.id, jsonrpc.request.id, gen_ai.tool.call.arguments / result, error.type, rpc.status_code, ...).
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

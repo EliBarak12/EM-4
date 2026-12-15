@@ -1,0 +1,13 @@
+*
+!pyproject.toml
+!mcp_capture/
+!mcp_capture/*.py
+!dashboard/
+!checks/
+!checks/workflows.json
+**/node_modules
+**/__pycache__
+**/static
+**/*.db*
+**/.env*
+**/test-results

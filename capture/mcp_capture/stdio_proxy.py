@@ -35,7 +35,8 @@ async def run(cmd: list[str], cfg: Config) -> int:
     conn = Conn(key=str(uuid.uuid4()), transport="pipe")
     conn.actor_id = tap.actor_from_credential(cfg.actor_hint or os.getenv("USER", "") + ":" + conn.key)
 
-    child = await asyncio.create_subprocess_exec(*cmd, stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
+    env = {k: v for k, v in os.environ.items() if not k.startswith("MCP_CAPTURE_")}
+    child = await asyncio.create_subprocess_exec(*cmd, env=env, stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
                                                  stderr=None, limit=LIMIT)
     loop = asyncio.get_running_loop()
     stdin = asyncio.StreamReader(limit=LIMIT)

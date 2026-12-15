@@ -1,0 +1,9 @@
+{
+  "name": "em4-capture-local",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "bin": {"em4": "em4.mjs"},
+  "files": ["em4.mjs","*.whl"],
+  "engines": {"node": ">=22"}
+}

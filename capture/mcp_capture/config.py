@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import secrets
 from dataclasses import dataclass, field
 
 
@@ -21,7 +22,7 @@ class Config:
     flush_interval_s: float = float(os.getenv("MCP_CAPTURE_FLUSH_S", "1.0"))
     # stdio has no auth header: who is on the other end (set per user/process by the launcher)
     actor_hint: str = os.getenv("MCP_CAPTURE_ACTOR", "")
-    hash_salt: str = os.getenv("MCP_CAPTURE_SALT", "change-me")
+    hash_salt: str = os.getenv("MCP_CAPTURE_SALT") or secrets.token_hex(32)
     redact_keys: tuple[str, ...] = field(default_factory=lambda: tuple(
         k.strip().lower() for k in os.getenv(
             "MCP_CAPTURE_REDACT_KEYS", "password,passwd,secret,token,api_key,apikey,authorization,cookie,ssn,card_number,cvv"

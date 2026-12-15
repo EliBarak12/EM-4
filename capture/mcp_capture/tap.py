@@ -168,11 +168,11 @@ class Tap:
             ev["is_error"] = True
             ev["rpc_status_code"] = str(error.get("code"))
             ev["error_type"] = str(error.get("code"))
-            ev["error_message"] = str(error.get("message"))[:500]
+            ev["error_message"] = None
         elif isinstance(result, dict) and result.get("isError"):
             ev["is_error"] = True
             ev["error_type"] = "tool_error"
-            ev["error_message"] = _content_text(result)[:500]
+            ev["error_message"] = None
         else:
             ev["is_error"] = False if resp is not None else None
 

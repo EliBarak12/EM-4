@@ -1,0 +1,57 @@
+x-env: &env
+  MCP_CAPTURE_SINK: postgresql://em4:${POSTGRES_PASSWORD:?run setup-env.py}@db/em4
+  MCP_CAPTURE_TENANT: ${MCP_CAPTURE_TENANT:-default}
+x-app: &app
+  image: em4-local:0.2
+  build: .
+  restart: unless-stopped
+  depends_on:
+    init:
+      condition: service_completed_successfully
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: em4
+      POSTGRES_USER: em4
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run setup-env.py}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U em4 -d em4"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  init:
+    <<: *app
+    command: ["init-db"]
+    environment: *env
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+  gateway:
+    <<: *app
+    environment:
+      <<: *env
+      MCP_CAPTURE_PROXY_TOKEN: ${MCP_CAPTURE_PROXY_TOKEN:?run setup-env.py}
+      MCP_CAPTURE_UPSTREAM_TOKEN: ${MCP_CAPTURE_UPSTREAM_TOKEN:-}
+      MCP_CAPTURE_SALT: ${MCP_CAPTURE_SALT:?run setup-env.py}
+      MCP_CAPTURE_SERVER: ${MCP_CAPTURE_SERVER:-}
+    command: ["http","--host","0.0.0.0","--port","9000","--upstream","${MCP_UPSTREAM:?set MCP_UPSTREAM}"]
+    ports: ["127.0.0.1:9000:9000"]
+  dashboard:
+    <<: *app
+    environment:
+      <<: *env
+      MCP_CAPTURE_UI_TOKEN: ${MCP_CAPTURE_UI_TOKEN:?run setup-env.py}
+    command: ["dashboard","--host","0.0.0.0","--port","9400"]
+    ports: ["127.0.0.1:9400:9400"]
+  worker:
+    <<: *app
+    environment: *env
+    command: ["worker","--plans","/app/workflows.json"]
+    volumes: ["./checks/workflows.json:/app/workflows.json:ro"]
+volumes:
+  pgdata:

@@ -1,2 +1,14 @@
 __pycache__/
 *.pyc
+node_modules/
+.env
+*.db
+*.db-wal
+*.db-shm
+capture/mcp_capture/static/
+capture/dashboard/test-results/
+*.egg-info/
+build/
+dist/
+capture/launcher/*.whl
+capture/launcher/*.tgz

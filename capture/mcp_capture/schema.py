@@ -126,3 +126,20 @@ CREATE TABLE IF NOT EXISTS mcp_tool_catalogs (
   PRIMARY KEY (tenant, server_name, catalog_hash)
 );
 """
+
+
+def jobs_ddl(pg: bool) -> str:
+    # Keep the queue separate from retained history. Work per stream, not per request.
+    return f"""
+CREATE TABLE IF NOT EXISTS mcp_work (
+  stream TEXT PRIMARY KEY, tenant TEXT NOT NULL, server_name TEXT NOT NULL,
+  touched DOUBLE PRECISION NOT NULL, lease_until DOUBLE PRECISION NOT NULL DEFAULT 0,
+  owner TEXT, attempts INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS mcp_ready ON mcp_work(tenant,touched);
+CREATE TABLE IF NOT EXISTS mcp_pending (
+  stream TEXT NOT NULL, event_id {'UUID' if pg else 'TEXT'} NOT NULL,
+  ts_start {'TIMESTAMPTZ' if pg else 'TEXT'} NOT NULL,
+  PRIMARY KEY(stream,ts_start,event_id)
+);
+"""

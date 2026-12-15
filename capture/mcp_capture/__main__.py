@@ -22,7 +22,8 @@ def main() -> None:
         i = argv.index("--")
         argv, cmd = argv[:i], argv[i + 1:]
     ap = argparse.ArgumentParser(prog="mcp-capture")
-    ap.add_argument("mode", choices=["http", "stdio", "init-db", "analyze", "explain"])
+    ap.add_argument("mode", choices=["http", "stdio", "init-db", "analyze", "explain", "worker", "dashboard"])
+    ap.add_argument("--once", action="store_true", help="worker: drain eligible streams and exit")
     ap.add_argument("--upstream")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=9000)
@@ -37,12 +38,16 @@ def main() -> None:
     ap.add_argument("--model", help="analyze: model id (default MCP_INSIGHT_MODEL or claude-sonnet-5-5)")
     ap.add_argument("--dry-run", action="store_true", help="analyze: segment and count turns, no LLM calls")
     group = ap.add_mutually_exclusive_group()
-    group.add_argument("--plans", help="explain: local JSON mapping server names to candidate plans")
+    group.add_argument("--plans", help="worker or explain: local JSON mapping server names to candidate plans")
     group.add_argument("--propose", action="store_true",
-                       help="explain: send stored payloads to the configured model for candidate generation")
+                       help="worker or explain: send stored payloads to the configured model for candidate generation")
     a = ap.parse_args(argv)
-    if (a.plans or a.propose) and a.mode != "explain":
-        ap.error("--plans and --propose require explain")
+    if a.once and a.mode != "worker":
+        ap.error("--once is only valid for worker")
+    if a.mode == "worker" and (a.since or a.dry_run):
+        ap.error("--since and --dry-run require batch analysis")
+    if (a.plans or a.propose) and a.mode not in ("explain", "worker"):
+        ap.error("--plans and --propose require explain or worker")
     if a.mode == "explain" and (a.dry_run or a.turn_gap is not None):
         ap.error("explain uses adaptive boundaries and runs locally unless --propose is set")
     if a.propose and not (a.tenant and a.server_name):
@@ -52,7 +57,39 @@ def main() -> None:
         if v is not None:
             setattr(cfg, k, v)
     logging.basicConfig(level=os.getenv("MCP_CAPTURE_LOG", "WARNING"), stream=sys.stderr)  # never log to stdout (stdio!)
-    if a.mode == "stdio":
+    if a.mode in ("dashboard", "worker", "init-db") and not cfg.sink.startswith(("postgresql://", "postgres://", "sqlite:///")):
+        ap.error("use a PostgreSQL or SQLite sink")
+    if a.mode == "worker":
+        import json
+        from pathlib import Path
+        from . import insight, recognition, worker
+        profiles = {}
+        if a.plans:
+            profiles = {k: recognition.validate_plans(v) for k,v in json.loads(Path(a.plans).read_text()).items()}
+        if a.propose and not a.model and not os.getenv("MCP_INSIGHT_MODEL"):
+            ap.error("select a configured model with --model")
+        model = a.model or insight.MODEL
+        propose = (lambda p: insight.llm(p, model)) if a.propose else None
+        print(asyncio.run(worker.run(cfg, gap=a.turn_gap if a.turn_gap is not None else insight.DEFAULT_TURN_GAP_S,
+                                     concurrency=a.concurrency, profiles=profiles, propose=propose,
+                                     model=model, once=a.once)))
+    elif a.mode == "dashboard":
+        import secrets
+        import uvicorn
+        from .dashboard import build_dashboard
+        from .worker import initialize
+        token = os.getenv("MCP_CAPTURE_UI_TOKEN")
+        if not token:
+            if a.host not in ("127.0.0.1", "localhost", "::1"):
+                ap.error("set MCP_CAPTURE_UI_TOKEN for non-loopback binding")
+            token = secrets.token_hex(32)
+            print("Local dashboard token", token, file=sys.stderr)
+        if token in (os.getenv("MCP_CAPTURE_PROXY_TOKEN"), os.getenv("MCP_CAPTURE_UPSTREAM_TOKEN")):
+            ap.error("dashboard credentials must be distinct")
+        asyncio.run(initialize(cfg.sink))
+        print(f"Dashboard http://{a.host}:{a.port}", file=sys.stderr)
+        uvicorn.run(build_dashboard(cfg, token, a.port), host=a.host, port=a.port, log_level="warning")
+    elif a.mode == "stdio":
         if not cmd:
             ap.error("stdio mode needs: -- <server command>")
         sys.exit(asyncio.run(__import__("mcp_capture.stdio_proxy", fromlist=["run"]).run(cmd, cfg)))
@@ -86,16 +123,15 @@ def main() -> None:
     elif a.mode == "http":
         import uvicorn
         from .http_proxy import build_app
+        if not a.upstream:
+            ap.error("http needs --upstream")
+        if a.host not in ("127.0.0.1", "localhost", "::1") and not os.getenv("MCP_CAPTURE_PROXY_TOKEN"):
+            ap.error("set MCP_CAPTURE_PROXY_TOKEN for non-loopback binding")
         uvicorn.run(build_app(a.upstream, cfg), host=a.host, port=a.port, log_level="warning")
     else:
-        from .sink import backend_for
-
-        async def init():
-            b = backend_for(cfg.sink)
-            await b.open()
-            await b.close()
-        asyncio.run(init())
-        print("schema ready:", cfg.sink)
+        from .worker import initialize
+        asyncio.run(initialize(cfg.sink))
+        print("schema ready")
 
 
 if __name__ == "__main__":

@@ -65,6 +65,10 @@ async def run(s,score):
                     for col in I.JSON_COLS:
                         if col in t and isinstance(t[col],str):t[col]=json.loads(t[col])
                     t.pop('created_at')
+                    # Compare the original schema while checking the new activity fields separately.
+                    assert len(t['tool_names']) == t['n_calls'] and t['category']
+                    assert isinstance(t['unknowns'], list)
+                    for added in ('category', 'tool_names', 'unknowns'): t.pop(added)
                 if score:assert not stats['failed'] and sum(t['n_calls'] for t in turns)==len(ts),(s,i,refs,stats)
                 row[mode]=dict(calls=ts,turns=turns,proposals=refs,stats=stats)
         row['same']=row['runs']['calls']==row['replay']['calls']

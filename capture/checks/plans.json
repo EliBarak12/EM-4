@@ -1,0 +1,18 @@
+{
+  "DeepWiki": [
+    {"goal":"Read the repository wiki after reviewing its structure","steps":["read_wiki_structure","read_wiki_contents"]},
+    {"goal":"List available wiki topics","steps":["read_wiki_structure"]}
+  ],
+  "Microsoft Learn": [
+    {"goal":"Find and read a Microsoft documentation page","steps":["microsoft_docs_search","microsoft_docs_fetch"]},
+    {"goal":"Collect search results for documentation","steps":["microsoft_docs_search"]}
+  ],
+  "Notion": [
+    {"goal":"Draft a page, revise it and verify the saved text","steps":["notion_create_pages","notion_update_page","fetch"]},
+    {"goal":"Review an existing page","steps":["fetch"]}
+  ],
+  "Spaces": [
+    {"goal":"Set up a space and verify edits to a new page","steps":["create_space","create_page","edit_page","read_page"]},
+    {"goal":"Revise an existing page","steps":["edit_page","read_page"]}
+  ]
+}

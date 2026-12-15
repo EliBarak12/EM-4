@@ -1,5 +1,7 @@
 # EM-4 · MCP Capture
 
+[Self-host the dashboard and intent worker](capture/SELF_HOST.md) · [Live checks and load results](capture/checks/RESULTS.md)
+
 What did the agent do? What might the user have asked for? Which parts are unknowable from the server?
 
 [MCP Capture](capture/README.md) records tool traffic through an HTTP proxy or stdio wrapper. The experimental [intent lab](experiments/intent_lab/README.md) compares possible user goals and shows what evidence changed their ranking. Neither a tool call nor an inferred goal proves permission.

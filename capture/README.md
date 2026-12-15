@@ -1,5 +1,7 @@
 # mcp-capture
 
+[Self-host the dashboard and intent worker](SELF_HOST.md) · [Live checks and load results](checks/RESULTS.md)
+
 Passive capture of every MCP request/response into a database, with no change to the MCP server or client and no extra
 tool, field, or feedback prompt. You put it in front of the server (HTTP) or wrap the server command (stdio).
 
@@ -12,6 +14,7 @@ tool, field, or feedback prompt. You put it in front of the server (HTTP) or wra
 ```
 
 ```bash
+(cd dashboard && npm ci && npm run build)
 pip install -e '.[postgres,tokens]'
 mcp-capture init-db --sink postgresql://user:pw@host/db
 # HTTP (Streamable HTTP + SSE)
@@ -38,13 +41,12 @@ dots become underscores), so the rows can be exported as OTel spans/metrics with
 Also: `mcp_sessions` (one row per `initialize`: client, protocol, capabilities) and `mcp_tool_catalogs` (each distinct
 `tools/list` answer, hashed and deduplicated, so you know exactly which tool descriptions the model saw).
 
-Postgres table is range-partitioned by month on `ts_start` (drop old partitions for retention), indexed by
+Postgres is range-partitioned with a default partition and a monthly DDL helper on `ts_start` (drop old partitions for retention), indexed by
 (tenant, server, actor, ts), (tenant, server, tool, ts) and session.
 
 ## Production properties
 
-* **Fail-open, off the hot path.** The message is forwarded before it is parsed; parsing and DB writes happen on a
-  bounded in-memory queue. If the DB is down or slow, events are dropped and counted (`/_capture/metrics`), calls keep
+* **Fail-open, off the hot path.** The tap parses messages in process. Database writes run behind a bounded in-memory queue. If the DB is down or slow, events are dropped and counted (`/_capture/metrics`), calls keep
   working. Tested: DB unreachable → tool calls still succeed.
 * **Overhead.** Measured on the real filesystem server over stdio, 300 calls: p50 0.93 ms direct vs 0.94 ms captured,
   p95 1.50 vs 1.36 ms (noise).

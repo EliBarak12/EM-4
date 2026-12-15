@@ -11,6 +11,7 @@ import math
 import os
 import re
 import shutil
+from .categories import activity
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
@@ -48,13 +49,16 @@ INTENT_COLUMNS = [
     ("created_at", "TIMESTAMPTZ", "TEXT"),
 ]
 DECISION_COLUMNS = [
+    ("category", "TEXT", "TEXT"),
+    ("tool_names", "JSONB", "TEXT"),
+    ("unknowns", "JSONB", "TEXT"),
     ("intent_status", "TEXT", "TEXT"),
     ("reason_code", "TEXT", "TEXT"),
     ("supporting_calls", "JSONB", "TEXT"),
     ("possible_requirements", "JSONB", "TEXT"),
 ]
 INTENT_COLUMNS.extend(DECISION_COLUMNS)
-JSON_COLS = {"event_ids", "requirements", "candidates", "supporting_calls", "possible_requirements"}
+JSON_COLS = {"tool_names", "unknowns", "event_ids", "requirements", "candidates", "supporting_calls", "possible_requirements"}
 
 
 def intents_ddl(pg: bool) -> str:
@@ -129,21 +133,27 @@ class Store:
 
         # Additive migration. Historic I6 rows remain versioned and ungraded.
         existing = {c[0] for c in self.db.execute("SELECT * FROM mcp_intents LIMIT 0").description}
-        for name, pg_type, sqlite_type in DECISION_COLUMNS:
+        for name, pg_type, sqlite_type in INTENT_COLUMNS:
             if name not in existing:
                 clause = "IF NOT EXISTS " if self.pg else ""
                 self.db.execute(f"ALTER TABLE mcp_intents ADD COLUMN {clause}{name} {pg_type if self.pg else sqlite_type}")
 
+        self.db.execute("CREATE INDEX IF NOT EXISTS mcp_intents_time ON mcp_intents(tenant,ts_start DESC,turn_key)")
+
     def q(self, sql: str, args=()):
         return self.db.execute(sql.replace("?", self.ph), args).fetchall()
 
-    def calls(self, tenant: str | None, server: str | None, since: str | None) -> list[Call]:
+    def calls(self, tenant: str | None, server: str | None, since: str | None, *, pending=None, limit=257) -> list[Call]:
         where, args = ["mcp_method_name = 'tools/call'"], []
         for col, v in (("tenant", tenant), ("server_name", server)):
             if v:
                 where.append(f"{col} = ?"); args.append(v)
         if since:
             where.append("ts_start >= ?"); args.append(since)
+        if pending is not None:
+            where.append("(ts_start,event_id) IN (SELECT ts_start,event_id FROM mcp_pending WHERE stream=? "
+                         "ORDER BY ts_start,event_id LIMIT ?)")
+            args.extend([pending, limit])
         rows = self.q("SELECT event_id, tenant, server_name, coalesce(mcp_session_id, actor_id, 'anon'), actor_id, ts_start,"
                       " ts_end, gen_ai_tool_name, tool_arguments, tool_result, is_error, capture_level, truncated, "
                       "redactions, mcp_session_id FROM mcp_events WHERE "
@@ -348,6 +358,22 @@ def turn_key(turn: list[Call]) -> str:
     return hashlib.sha256("|".join(c.event_id for c in turn).encode()).hexdigest()[:32]
 
 
+def intent_row(turn, r, readonly, idx, gap, model):
+    return {**activity(turn), "unknowns": r.get("unknowns", []),
+            "turn_key": turn_key(turn), "tenant": turn[0].tenant, "server_name": turn[0].server,
+            "stream_key": turn[0].stream, "actor_id": turn[0].actor,
+            "turn_index": idx, "ts_start": turn[0].ts, "ts_end": turn[-1].ts_end or turn[-1].ts,
+            "event_ids": [c.event_id for c in turn], "n_calls": len(turn),
+            "n_writes": sum(is_write(c, readonly) for c in turn),
+            "n_errors": sum(c.is_error for c in turn), "intent": r["likely_goal"],
+            "intent_status": r["intent_status"], "reason_code": r["reason_code"],
+            "supporting_calls": r["supporting_calls"], "possible_requirements": r["possible_requirements"],
+            "requirements": [], "candidates": r["candidates"],
+            "outcome": "unknown", "p_success": None,
+            "evidence": r["reason"], "formula": "intent_v2", "model": model,
+            "turn_gap_s": gap, "created_at": datetime.now(timezone.utc)}
+
+
 async def analyze(sink: str, tenant: str | None = None, server: str | None = None, since: str | None = None,
                   turn_gap_s: float | None = None, concurrency: int = 4, model: str = MODEL, dry_run: bool = False,
                   llm_fn=None) -> dict:
@@ -396,17 +422,7 @@ async def analyze(sink: str, tenant: str | None = None, server: str | None = Non
                 if r["source"] == "proposal_failed":
                     stats["failed"] += 1
                     continue
-                store.save({"turn_key": k, "tenant": ten, "server_name": srv, "stream_key": sk, "actor_id": turn[0].actor,
-                            "turn_index": idx, "ts_start": turn[0].ts, "ts_end": turn[-1].ts_end or turn[-1].ts,
-                            "event_ids": [c.event_id for c in turn], "n_calls": len(turn),
-                            "n_writes": sum(is_write(c, readonly) for c in turn),
-                            "n_errors": sum(c.is_error for c in turn), "intent": r["likely_goal"],
-                            "intent_status": r["intent_status"], "reason_code": r["reason_code"],
-                            "supporting_calls": r["supporting_calls"], "possible_requirements": r["possible_requirements"],
-                            "requirements": [], "candidates": r["candidates"],
-                            "outcome": "unknown", "p_success": None,
-                            "evidence": r["reason"], "formula": "intent_v2", "model": model,
-                            "turn_gap_s": gap, "created_at": datetime.now(timezone.utc)})
+                store.save(intent_row(turn, r, readonly, idx, gap, model))
                 stats[r["intent_status"]] += 1
                 stats["analyzed"] += 1
 
