@@ -1,0 +1,9 @@
+{
+  "q1": "For orders placed in 2025 with Madrid as the shipping city\n\n| Month | Cancelled | Total orders | Cancellation rate |\n|---|---:|---:|---:|\n| 2025-01 | 0 | 2 | 0.0% |\n| 2025-02 | 1 | 1 | 100.0% |\n| 2025-03 | 0 | 3 | 0.0% |\n| 2025-04 | 1 | 2 | 50.0% |\n| 2025-05 | 0 | 5 | 0.0% |\n| 2025-06 | 0 | 4 | 0.0% |\n| 2025-07 | 1 | 5 | 20.0% |\n| 2025-08 | 1 | 4 | 25.0% |\n| 2025-09 | 0 | 2 | 0.0% |\n| 2025-10 | 0 | 3 | 0.0% |\n| 2025-11 | 0 | 0 | N/A |\n| 2025-12 | 0 | 0 | N/A |\n\nNo Madrid orders were recorded in November or December, so those months have no cancellation rate.",
+  "q2": "בדובאי השעה 23:10.",
+  "q5": "The four products with the most units sold in delivered orders from 2025 were\n\n| Product | Units sold |\n|---|---:|\n| Daypack 18L | 80 |\n| Wool Socks 3-pack | 58 |\n| Down Sleeping Bag | 55 |\n| Ridge Pack 30L | 55 |",
+  "q9": "07:35 on December 14, 2026 in Melbourne is **1:35 p.m. (13:35) the previous day**, December 13, in Vancouver.",
+  "q12": "2:53 PM",
+  "q13": "0",
+  "q16": "| Product | Three-star review | Date |\n|---|---|---|\n| Summit Jacket | Zipper broke after a month. | 2025-09-03 |\n| Puffy Vest | Best purchase this year. | 2025-08-09 |"
+}

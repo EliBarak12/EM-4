@@ -1,0 +1,184 @@
+{
+  "q1": [
+    "sqlite",
+    [
+      [
+        "list_tables",
+        {}
+      ]
+    ]
+  ],
+  "q2": [
+    "time",
+    [
+      [
+        "convert_time",
+        {
+          "source_timezone": "Asia/Jerusalem",
+          "time": "21:10",
+          "target_timezone": "Europe/London"
+        }
+      ]
+    ]
+  ],
+  "q3": [
+    "sqlite",
+    [
+      [
+        "list_tables",
+        {}
+      ]
+    ]
+  ],
+  "q4": [
+    "time",
+    [
+      [
+        "convert_time",
+        {
+          "source_timezone": "Asia/Jerusalem",
+          "time": "21:10",
+          "target_timezone": "Europe/London"
+        }
+      ]
+    ]
+  ],
+  "q5": [
+    "sqlite",
+    [
+      [
+        "list_tables",
+        {}
+      ]
+    ]
+  ],
+  "q6": [
+    "time",
+    [
+      [
+        "convert_time",
+        {
+          "source_timezone": "America/Chicago",
+          "time": "23:40",
+          "target_timezone": "Asia/Kolkata"
+        }
+      ],
+      [
+        "convert_time",
+        {
+          "source_timezone": "America/Chicago",
+          "time": "23:40",
+          "target_timezone": "Asia/Tokyo"
+        }
+      ]
+    ]
+  ],
+  "q7": [
+    "sqlite",
+    [
+      [
+        "list_tables",
+        {}
+      ]
+    ]
+  ],
+  "q8": [
+    "sqlite",
+    [
+      [
+        "list_tables",
+        {}
+      ]
+    ]
+  ],
+  "q9": [
+    "time",
+    [
+      [
+        "convert_time",
+        {
+          "source_timezone": "Australia/Melbourne",
+          "time": "06:05",
+          "target_timezone": "America/Los_Angeles"
+        }
+      ]
+    ]
+  ],
+  "q10": [
+    "sqlite",
+    [
+      [
+        "list_tables",
+        {}
+      ]
+    ]
+  ],
+  "q11": [
+    "sqlite",
+    [
+      [
+        "list_tables",
+        {}
+      ]
+    ]
+  ],
+  "q12": [
+    "time",
+    [
+      [
+        "get_current_time",
+        {
+          "timezone": "Asia/Hong_Kong"
+        }
+      ]
+    ]
+  ],
+  "q13": [
+    "sqlite",
+    [
+      [
+        "list_tables",
+        {}
+      ]
+    ]
+  ],
+  "q14": [
+    "sqlite",
+    [
+      [
+        "list_tables",
+        {}
+      ]
+    ]
+  ],
+  "q15": [
+    "time",
+    [
+      [
+        "convert_time",
+        {
+          "source_timezone": "Europe/Lisbon",
+          "time": "14:20",
+          "target_timezone": "America/New_York"
+        }
+      ],
+      [
+        "convert_time",
+        {
+          "source_timezone": "Europe/Lisbon",
+          "time": "16:50",
+          "target_timezone": "America/New_York"
+        }
+      ]
+    ]
+  ],
+  "q16": [
+    "sqlite",
+    [
+      [
+        "list_tables",
+        {}
+      ]
+    ]
+  ]
+}

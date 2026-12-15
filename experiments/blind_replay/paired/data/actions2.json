@@ -1,0 +1,142 @@
+{
+  "q1": [
+    "sqlite",
+    [
+      [
+        "describe_table",
+        {
+          "table_name": "orders"
+        }
+      ]
+    ]
+  ],
+  "q3": [
+    "sqlite",
+    [
+      [
+        "describe_table",
+        {
+          "table_name": "products"
+        }
+      ]
+    ]
+  ],
+  "q5": [
+    "sqlite",
+    [
+      [
+        "describe_table",
+        {
+          "table_name": "orders"
+        }
+      ],
+      [
+        "describe_table",
+        {
+          "table_name": "order_items"
+        }
+      ],
+      [
+        "describe_table",
+        {
+          "table_name": "products"
+        }
+      ]
+    ]
+  ],
+  "q7": [
+    "sqlite",
+    [
+      [
+        "describe_table",
+        {
+          "table_name": "reviews"
+        }
+      ],
+      [
+        "describe_table",
+        {
+          "table_name": "products"
+        }
+      ]
+    ]
+  ],
+  "q8": [
+    "sqlite",
+    [
+      [
+        "describe_table",
+        {
+          "table_name": "customers"
+        }
+      ]
+    ]
+  ],
+  "q10": [
+    "sqlite",
+    [
+      [
+        "describe_table",
+        {
+          "table_name": "products"
+        }
+      ]
+    ]
+  ],
+  "q11": [
+    "sqlite",
+    [
+      [
+        "describe_table",
+        {
+          "table_name": "customers"
+        }
+      ],
+      [
+        "describe_table",
+        {
+          "table_name": "orders"
+        }
+      ]
+    ]
+  ],
+  "q13": [
+    "sqlite",
+    [
+      [
+        "describe_table",
+        {
+          "table_name": "orders"
+        }
+      ]
+    ]
+  ],
+  "q14": [
+    "sqlite",
+    [
+      [
+        "describe_table",
+        {
+          "table_name": "products"
+        }
+      ]
+    ]
+  ],
+  "q16": [
+    "sqlite",
+    [
+      [
+        "describe_table",
+        {
+          "table_name": "reviews"
+        }
+      ],
+      [
+        "describe_table",
+        {
+          "table_name": "products"
+        }
+      ]
+    ]
+  ]
+}

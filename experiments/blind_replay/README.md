@@ -63,3 +63,7 @@ python "$EXP/packet.py"
 The first four batches answer the initial requests, and batch five covers follow-ups. Each batch starts a fresh stdio connection per active conversation and appends to the same per-conversation database. A fixed seed generates the store. The time implementation uses the execution date, so clock results, daylight offsets and content hashes can change. Compare fresh results by conversation using the new private map. Replaying batches tests tools and capture. A new assistant may choose different tools and requires new grading.
 
 For a new study, provide only the catalog, prompts and access to the batch runner to the first agent. Give the second agent only instruction.txt and the new packet.json in a fresh context. Never send the private map or actions batches. The optional `python "$EXP/reconstruct.py" packet.json --send-to-model` uses the existing Claude provider one trace at a time and can incur charges. Only use it for approved synthetic data. This provider path was checked with a stub. The reported run used a separate ChatGPT agent seeing the complete deduplicated packet. Neither mode should be used on private traces without authorization. Manually grade new outputs against a new frozen rubric. The archived scorer is specific to these fixtures.
+
+## Paired follow-up
+
+See [the fresh paired comparison](paired/README.md) for the original and experimental evidence prompts on 23 new messages. The default remains unchanged. The experimental CLI accepts saved outputs for an offline review.

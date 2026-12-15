@@ -1,0 +1,24 @@
+{
+  "q1": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT MAX(ordered_at) AS latest_order,COUNT(*) AS total,SUM(CASE WHEN ordered_at>='2025-12-01' THEN 1 ELSE 0 END) AS december FROM orders WHERE ordered_at >= '2025-01-01' AND ordered_at < '2026-01-01'"
+        }
+      ]
+    ]
+  ],
+  "q13": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT status,COUNT(*) AS berlin_orders FROM orders WHERE lower(shipping_city)='berlin' AND ordered_at>='2025-10-01' AND ordered_at<'2025-11-01' GROUP BY status"
+        }
+      ]
+    ]
+  ]
+}

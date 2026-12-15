@@ -1,0 +1,18 @@
+{
+"q1":["sqlite","For all orders placed in 2025, show the cancellation rate by month. Include cancelled and total counts, round the percentage to one decimal, oldest month first."],
+"q2":["time","מה השעה בלונדון כשבתל אביב 21:10? תן לי תשובה קצרה."],
+"q3":["sqlite","I'm replacing my hiking kit. List the gear products priced between 25 and 50 inclusive, in stock, most expensive first. Give name, price and stock."],
+"q4":["time","If we leave at 21:10 in Tel Aviv, is London already past 8 pm? Just say yes or no."],
+"q5":["sqlite","איזה ארבעה מוצרים נמכרו בהכי הרבה יחידות בהזמנות שסופקו ב־2025? תכלול את מספר היחידות, לא את ההכנסה."],
+"q6":["time","At 23:40 in Chicago, what day and time is it in Delhi and Tokyo? Put both in a table."],
+"q7":["sqlite","Which categories have at least 15 reviews averaging under 4 stars? Give the average to two decimals and review count for each, worst first."],
+"q8":["sqlite","כמה לקוחות חדשים הצטרפו בפריז ב־2024 וב־2025 בנפרד? באיזו שנה הצטרפו יותר וכמה יותר?"],
+"q9":["time","Convert 06:05 in Melbourne to San Francisco local time."],
+"q10":["sqlite","Which in-stock bags cost less than 60? Show names and prices. If none qualify, tell me how far over budget the cheapest in-stock one is."],
+"q11":["sqlite","For each customer tier, how many different customers placed at least two delivered orders in 2025? Sort the tiers by this count, highest first."],
+"q12":["time","מה השעה עכשיו בהונג קונג?"],
+"q13":["sqlite","How many orders shipped to Berlin in October 2025 were returned? I need just the number."],
+"q14":["sqlite","Compare the total value of current stock for shoes and jackets at list price. Which is larger and by how much?"],
+"q15":["time","What does a 14:20 to 16:50 Lisbon meeting look like in New York? How long is the meeting?"],
+"q16":["sqlite","Find the five most recent one-star reviews for jackets. Show product name, review text and date, newest first. I'll share this with support."]
+}

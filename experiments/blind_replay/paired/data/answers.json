@@ -1,0 +1,18 @@
+{
+  "q1": "| Month | Cancelled | Total orders | Cancellation rate |\n|---|---:|---:|---:|\n| 2025-01 | 1 | 20 | 5.0% |\n| 2025-02 | 1 | 24 | 4.2% |\n| 2025-03 | 0 | 22 | 0.0% |\n| 2025-04 | 2 | 15 | 13.3% |\n| 2025-05 | 1 | 28 | 3.6% |\n| 2025-06 | 0 | 30 | 0.0% |\n| 2025-07 | 2 | 29 | 6.9% |\n| 2025-08 | 3 | 33 | 9.1% |\n| 2025-09 | 2 | 28 | 7.1% |\n| 2025-10 | 0 | 42 | 0.0% |\n| 2025-11 | 1 | 29 | 3.4% |\n| 2025-12 | 0 | 0 | N/A |\n\nThe latest recorded order was November 27. December has no recorded orders, so its cancellation rate is undefined.",
+  "q2": "בלונדון השעה 19:10.",
+  "q3": "| Product | Price | In stock |\n|---|---:|---:|\n| Headlamp 400 | 39.00 | 85 |\n| Trail Gaiters | 35.00 | 50 |\n| Insulated Bottle | 34.00 | 33 |\n| Hydration Bladder 2L | 29.00 | 33 |\n| Map Compass | 25.00 | 82 |",
+  "q4": "No.",
+  "q5": "ארבעת המוצרים שנמכרו בהכי הרבה יחידות בהזמנות מ־2025 שסופקו הם\n\n| מוצר | יחידות שנמכרו |\n|---|---:|\n| Daypack 18L | 80 |\n| Wool Socks 3-pack | 58 |\n| Down Sleeping Bag | 55 |\n| Ridge Pack 30L | 55 |",
+  "q6": "For 23:40 in Chicago on Monday, December 14, 2026, both cities are already on the next day.\n\n| City | Local day | Local time |\n|---|---|---|\n| Delhi | Tuesday, December 15 | 11:10 |\n| Tokyo | Tuesday, December 15 | 14:40 |",
+  "q7": "| Category | Average stars | Reviews |\n|---|---:|---:|\n| jackets | 3.71 | 24 |\n| apparel | 3.78 | 27 |\n| shoes | 3.81 | 16 |",
+  "q8": "בפריז הצטרפו 4 לקוחות חדשים ב־2024 ו־3 ב־2025. ב־2024 הצטרף לקוח אחד יותר.",
+  "q9": "06:05 on December 14, 2026 in Melbourne is **11:05 a.m. the previous day**, December 13, in San Francisco.",
+  "q10": "No in-stock bags cost less than 60. The cheapest is the Daypack 18L at 79.00, which is **19.00 over budget**.",
+  "q11": "| Tier | Customers with at least two delivered orders in 2025 |\n|---|---:|\n| basic | 33 |\n| gold | 11 |\n| silver | 6 |",
+  "q12": "נכון לבדיקה, השעה בהונג קונג היא 14:53.",
+  "q13": "0",
+  "q14": "At list price, current shoe stock is worth 23,750.00 and jacket stock is worth 15,208.00. **Shoes are worth 8,542.00 more.**",
+  "q15": "On December 14, 2026, the meeting runs from **9:20 a.m. to 11:50 a.m. in New York** and lasts **2 hours 30 minutes**.",
+  "q16": "Only four one-star jacket reviews were found.\n\n| Product | Review text | Date |\n|---|---|---|\n| Rain Shell Lite | Runs small, size up. | 2025-09-11 |\n| Summit Jacket | Color faded quickly. | 2025-09-10 |\n| Puffy Vest | Best purchase this year. | 2025-08-03 |\n| Rain Shell Lite | Zipper broke after a month. | 2025-06-30 |"
+}

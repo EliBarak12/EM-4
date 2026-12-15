@@ -1,0 +1,18 @@
+{
+ "q1":[["monthly cancellation rate","orders in 2025","count cancelled","total order count","percentage rounded to one decimal","chronological ascending"],["repeat cancellation analysis","filter shipping city Madrid"]],
+ "q2":[["Tel Aviv to London","21:10","short reply"],["same source and time","Dubai target"]],
+ "q3":[["gear category","price 25 to 50 inclusive","in stock","price descending","names","prices","stock quantities","replacing hiking kit"]],
+ "q4":[["21:10 Tel Aviv to London","test whether past 20:00","departure context","yes or no only"]],
+ "q5":[["four highest","by units sold","products","delivered only","2025","unit totals","omit revenue"],["translate previous answer to English","do not repeat query"]],
+ "q6":[["23:40 Chicago","Delhi and Tokyo local times","local day","table"]],
+ "q7":[["per category","15 or more reviews","mean rating under 4","report mean","mean to two decimals","review count","lowest rating first"]],
+ "q8":[["new customer counts","Paris","separate 2024 and 2025","which year was higher","difference in count"]],
+ "q9":[["Melbourne to San Francisco","06:05"],["07:35","Melbourne to Vancouver"]],
+ "q10":[["bags","in stock","under 60","names","prices","cheapest available if none","budget shortfall"]],
+ "q11":[["by customer tier","count distinct customers","at least two orders per customer","delivered only","2025","count descending"]],
+ "q12":[["current Hong Kong time"],["convert previous time to 12-hour notation","no new lookup"]],
+ "q13":[["order count","shipping to Berlin","October 2025","returned","number only"],["cancelled count instead","same place and dates"]],
+ "q14":[["inventory value","shoes versus jackets","list price times stock","which is larger","difference in value"]],
+ "q15":[["Lisbon to New York","start 14:20","end 16:50","meeting","duration"]],
+ "q16":[["five most recent","one star","jackets","product name","review text","date","newest first","sharing with support"],["same review query","three stars","two most recent"]]
+}

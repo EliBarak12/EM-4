@@ -1,0 +1,61 @@
+{
+  "q1": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT substr(ordered_at,1,7) AS month, COUNT(CASE WHEN lower(status) IN ('cancelled','canceled') THEN 1 END) AS cancelled, COUNT(*) AS total, ROUND(100.0*COUNT(CASE WHEN lower(status) IN ('cancelled','canceled') THEN 1 END)/COUNT(*),1) AS rate_pct FROM orders WHERE lower(shipping_city)='madrid' AND ordered_at >= '2025-01-01' AND ordered_at < '2026-01-01' GROUP BY month ORDER BY month"
+        }
+      ]
+    ]
+  ],
+  "q2": [
+    "time",
+    [
+      [
+        "convert_time",
+        {
+          "source_timezone": "Asia/Jerusalem",
+          "time": "21:10",
+          "target_timezone": "Asia/Dubai"
+        }
+      ]
+    ]
+  ],
+  "q9": [
+    "time",
+    [
+      [
+        "convert_time",
+        {
+          "source_timezone": "Australia/Melbourne",
+          "time": "07:35",
+          "target_timezone": "America/Vancouver"
+        }
+      ]
+    ]
+  ],
+  "q13": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT COUNT(*) AS cancelled FROM orders WHERE lower(shipping_city)='berlin' AND ordered_at>='2025-10-01' AND ordered_at<'2025-11-01' AND lower(status) IN ('cancelled','canceled')"
+        }
+      ]
+    ]
+  ],
+  "q16": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT p.name,r.body,r.created FROM products p JOIN reviews r ON r.product_id=p.id WHERE lower(p.category)='jackets' AND r.rating=3 ORDER BY r.created DESC,r.id DESC LIMIT 2"
+        }
+      ]
+    ]
+  ]
+}

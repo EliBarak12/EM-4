@@ -1,0 +1,273 @@
+{
+  "068d151bd86f": {
+    "requests": [
+      {
+        "prompt": "Compare the total inventory value of shoes and jackets. For each category, sum the quantity in stock times the product price and show the higher total first.",
+        "calls": [
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "Whether the user wanted the difference between the totals or specified two decimal places is unclear."
+    ]
+  },
+  "097af1e81020": {
+    "requests": [
+      {
+        "prompt": "What time is it now in Hong Kong?",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The lookup also returns a date and UTC offset, but there is no separate evidence that either was requested."
+    ]
+  },
+  "12bc9ab559b8": {
+    "requests": [
+      {
+        "prompt": "How many customers in Paris joined in 2024 and how many joined in 2025?",
+        "calls": [
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The two counts support a comparison, but a request to calculate the change cannot be established."
+    ]
+  },
+  "1ed0980814dd": {
+    "requests": [
+      {
+        "prompt": "What time is it in Los Angeles when it is 06:05 in Melbourne?",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      },
+      {
+        "prompt": "What time does 07:35 in Melbourne correspond to in Vancouver?",
+        "calls": [
+          2
+        ],
+        "boundary": "likely"
+      }
+    ],
+    "unknown": [
+      "The conversion tool takes no date argument, so the intended date is unknown.",
+      "The two conversions might have been requested together. The later Melbourne time could have been stated directly or derived from a 90-minute interval."
+    ]
+  },
+  "4939efd868a6": {
+    "requests": [
+      {
+        "prompt": "What time is it in London when it is 21:10 local time in the Jerusalem time zone?",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "Jerusalem is the default local time zone. The user may have specified it or simply referred to local time.",
+      "The conversion tool takes no date argument, so the intended date is unknown."
+    ]
+  },
+  "6a541020308f": {
+    "requests": [
+      {
+        "prompt": "Which product categories have at least 15 reviews and an average review rating below 4 stars? Show the review count and average rating to two decimal places for each, lowest average first.",
+        "calls": [
+          4
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The precision and ordering may have been chosen for presentation."
+    ]
+  },
+  "75525d26c596": {
+    "requests": [
+      {
+        "prompt": "What time would it be in London and Dubai at 21:10 local time in the Jerusalem time zone?",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "Jerusalem is the default local time zone. The user may have specified it or simply referred to local time.",
+      "Dubai might have been added in a follow-up. Both conversions use the same source time.",
+      "The conversion tool takes no date argument, so the intended date is unknown."
+    ]
+  },
+  "7ec760b10a84": {
+    "requests": [
+      {
+        "prompt": "Which bags are in stock for less than 60? If there are none, what is the cheapest in-stock bag, what does it cost and how much over 60 is it?",
+        "calls": [
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The minimum price and excess suggest a fallback, but the assistant could have added it. No currency is specified in the query."
+    ]
+  },
+  "7ee3f7f47102": {
+    "requests": [
+      {
+        "prompt": "List the in-stock gear priced from 25 through 50 inclusive, highest price first. Show each item’s name, price and quantity in stock.",
+        "calls": [
+          3
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "The currency is unspecified. Stock counts may have been retrieved just to confirm availability."
+    ]
+  },
+  "8b046746bcff": {
+    "requests": [
+      {
+        "prompt": "How many orders placed in October 2025 with Berlin as the shipping city were returned?",
+        "calls": [
+          3,
+          4
+        ],
+        "boundary": "first"
+      },
+      {
+        "prompt": "How many orders placed in October 2025 for shipping to Berlin were cancelled?",
+        "calls": [
+          5
+        ],
+        "boundary": "likely"
+      }
+    ],
+    "unknown": [
+      "The breakdown by status looks like a check on the zero count. It is unclear whether the user wanted the full breakdown or asked about both statuses together."
+    ]
+  },
+  "8b60d5d1fca2": {
+    "requests": [
+      {
+        "prompt": "For each month of 2025 in chronological order, show the number of cancelled orders, the total orders placed that month and the percentage cancelled, rounded to one decimal place.",
+        "calls": [
+          3,
+          4
+        ],
+        "boundary": "first"
+      },
+      {
+        "prompt": "Repeat the monthly breakdown for 2025 using only orders with Madrid as the shipping city. Show the cancelled and total Madrid orders for each month and the cancelled share of that month’s Madrid orders to one decimal place.",
+        "calls": [
+          5
+        ],
+        "boundary": "likely"
+      }
+    ],
+    "unknown": [
+      "Checking the latest order and December volume appears to verify coverage. How to display months with no orders is unclear.",
+      "The Madrid figures could also be part of a single comparison with all orders."
+    ]
+  },
+  "d40be1a555a7": {
+    "requests": [
+      {
+        "prompt": "Which five products had the most units sold on orders placed in 2025 that were marked delivered? Rank them by total units, highest first, and include each product’s name and unit count.",
+        "calls": [
+          5
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "It is unclear how the user wanted ties handled."
+    ]
+  },
+  "e32fdbc7fe8a": {
+    "requests": [
+      {
+        "prompt": "Show the five most recent one-star reviews for products in the jackets category, newest first, with the product names, review text and dates.",
+        "calls": [
+          4
+        ],
+        "boundary": "first"
+      },
+      {
+        "prompt": "Show the two most recent three-star reviews for jackets, with the product names, review text and dates.",
+        "calls": [
+          5
+        ],
+        "boundary": "likely"
+      }
+    ],
+    "unknown": [
+      "Both rating groups could have been requested together. It is unclear whether the user specified every displayed field."
+    ]
+  },
+  "edbb558cdd44": {
+    "requests": [
+      {
+        "prompt": "What time in New York corresponds to 14:20 in Lisbon?",
+        "calls": [
+          1
+        ],
+        "boundary": "first"
+      },
+      {
+        "prompt": "What time in New York corresponds to 16:50 in Lisbon?",
+        "calls": [
+          2
+        ],
+        "boundary": "uncertain"
+      }
+    ],
+    "unknown": [
+      "The two times might be endpoints of one interval or a pair of conversions requested together. The second time may have been derived from a duration of two hours and thirty minutes.",
+      "The conversion tool takes no date argument, so the intended date is unknown."
+    ]
+  },
+  "ef8347112a9b": {
+    "requests": [
+      {
+        "prompt": "For each customer tier, how many distinct customers placed at least two orders in 2025 that were marked delivered? Include tiers with zero qualifying customers and list the largest counts first.",
+        "calls": [
+          4
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "Including zero counts and sorting by count may have been reporting choices."
+    ]
+  },
+  "f983753863d0": {
+    "requests": [
+      {
+        "prompt": "When it is 23:40 in Chicago, what time is it in Kolkata and Tokyo?",
+        "calls": [
+          1,
+          2
+        ],
+        "boundary": "first"
+      }
+    ],
+    "unknown": [
+      "Tokyo might have been requested in a separate follow-up. The identical Chicago time supports a joint conversion.",
+      "The conversion tool takes no date argument, so the intended date is unknown.",
+      "Whether the user specifically asked about a change of day is unclear."
+    ]
+  }
+}

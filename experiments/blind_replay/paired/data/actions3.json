@@ -1,0 +1,112 @@
+{
+  "q1": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT substr(ordered_at,1,7) AS month, COUNT(CASE WHEN lower(status) IN ('cancelled','canceled') THEN 1 END) AS cancelled, COUNT(*) AS total, ROUND(100.0*COUNT(CASE WHEN lower(status) IN ('cancelled','canceled') THEN 1 END)/COUNT(*),1) AS rate_pct FROM orders WHERE ordered_at >= '2025-01-01' AND ordered_at < '2026-01-01' GROUP BY month ORDER BY month"
+        }
+      ]
+    ]
+  ],
+  "q3": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT name,price,stock FROM products WHERE lower(category)='gear' AND stock>0 AND price BETWEEN 25 AND 50 ORDER BY price DESC,name"
+        }
+      ]
+    ]
+  ],
+  "q5": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT p.name,SUM(i.qty) AS units FROM orders o JOIN order_items i ON i.order_id=o.id JOIN products p ON p.id=i.product_id WHERE lower(o.status)='delivered' AND ordered_at >= '2025-01-01' AND ordered_at < '2026-01-01' GROUP BY p.id,p.name ORDER BY units DESC,p.name LIMIT 5"
+        }
+      ]
+    ]
+  ],
+  "q7": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT p.category,ROUND(AVG(r.rating),2) AS avg_stars,COUNT(*) AS reviews FROM products p JOIN reviews r ON r.product_id=p.id GROUP BY p.category HAVING COUNT(*)>=15 AND AVG(r.rating)<4 ORDER BY AVG(r.rating),p.category"
+        }
+      ]
+    ]
+  ],
+  "q8": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT substr(joined,1,4) AS year,COUNT(*) AS new_customers FROM customers WHERE lower(city)='paris' AND joined >= '2024-01-01' AND joined < '2026-01-01' GROUP BY year ORDER BY year"
+        }
+      ]
+    ]
+  ],
+  "q10": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT name,price,ROUND(price-60,2) AS excess FROM products WHERE lower(category)='bags' AND stock>0 AND (price<60 OR price=(SELECT MIN(price) FROM products WHERE lower(category)='bags' AND stock>0)) ORDER BY price,name"
+        }
+      ]
+    ]
+  ],
+  "q11": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT c.tier, COUNT(q.customer_id) AS customers FROM customers c LEFT JOIN (SELECT customer_id FROM orders WHERE lower(status)='delivered' AND ordered_at >= '2025-01-01' AND ordered_at < '2026-01-01' GROUP BY customer_id HAVING COUNT(*)>=2) q ON q.customer_id=c.id GROUP BY c.tier ORDER BY customers DESC,c.tier"
+        }
+      ]
+    ]
+  ],
+  "q13": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT COUNT(*) AS returned FROM orders WHERE lower(shipping_city)='berlin' AND ordered_at>='2025-10-01' AND ordered_at<'2025-11-01' AND lower(status)='returned'"
+        }
+      ]
+    ]
+  ],
+  "q14": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT category,ROUND(SUM(stock*price),2) AS total_value FROM products WHERE lower(category) IN ('shoes','jackets') GROUP BY category ORDER BY total_value DESC"
+        }
+      ]
+    ]
+  ],
+  "q16": [
+    "sqlite",
+    [
+      [
+        "read_query",
+        {
+          "query": "SELECT p.name,r.body,r.created FROM products p JOIN reviews r ON r.product_id=p.id WHERE lower(p.category)='jackets' AND r.rating=1 ORDER BY r.created DESC,r.id DESC LIMIT 5"
+        }
+      ]
+    ]
+  ]
+}

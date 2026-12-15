@@ -29,8 +29,11 @@ def validate(view, guess):
             raise ValueError("invalid citations")
 
 
-async def predict(packet, provider):
-    instruction = (HERE / "instruction.txt").read_text()
+METHODS = {"original": HERE / "instruction.txt", "evidence": HERE / "paired" / "method.txt"}
+
+
+async def predict(packet, provider, method="original"):
+    instruction = METHODS[method].read_text(encoding="utf-8")
     predictions = {}
     for key, view in packet["traces"].items():
         server = view["server"]
@@ -47,10 +50,26 @@ async def predict(packet, provider):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("packet", type=Path)
-    parser.add_argument("--send-to-model", action="store_true", required=True,
+    parser.add_argument("--method", choices=sorted(METHODS), default="original")
+    parser.add_argument("--review", action="store_true",
+                        help="Separate observed parameters from uncertain user claims")
+    input_mode = parser.add_mutually_exclusive_group(required=True)
+    input_mode.add_argument("--saved", type=Path, help="Read saved predictions for this packet locally")
+    input_mode.add_argument("--send-to-model", action="store_true",
                         help="Send only an authorized packet to the configured Claude provider")
     args = parser.parse_args()
-    sys.path.insert(0, str(HERE.parents[1] / "capture"))
-    from mcp_capture.insight import llm
-    packet = json.loads(args.packet.read_text())
-    print(json.dumps(asyncio.run(predict(packet, llm)), ensure_ascii=False, indent=2))
+    packet = json.loads(args.packet.read_text(encoding="utf-8"))
+    if args.saved:
+        predictions = json.loads(args.saved.read_text(encoding="utf-8"))
+        if set(predictions) != set(packet["traces"]):
+            raise ValueError("Predictions do not match packet")
+        for key, view in packet["traces"].items():
+            validate(view, predictions[key])
+    else:
+        sys.path.insert(0, str(HERE.parents[1] / "capture"))
+        from mcp_capture.insight import llm
+        predictions = asyncio.run(predict(packet, llm, args.method))
+    if args.review:
+        from audit import review
+        predictions = {key: review(packet["traces"][key], guess) for key, guess in predictions.items()}
+    print(json.dumps(predictions, ensure_ascii=False, indent=2))
