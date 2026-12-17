@@ -41,7 +41,7 @@ def scope(cfg):
     return "tenant=?", [cfg.tenant]
 
 
-def inferred(store, cfg, *, evidence=False):
+def inferred(store, cfg, *, evidence=False, timing=None):
     where, args = scope(cfg)
     fields = (
         "NULL,NULL,NULL,NULL,NULL,event_ids"
@@ -88,6 +88,8 @@ def inferred(store, cfg, *, evidence=False):
         cid, last = sessions[identity]
         sessions[identity] = (cid, max(last, _ts(end) if end else start))
         if evidence:
+            if timing is not None:
+                timing.setdefault(cid, ("inferred", start, []))[2].append(_ts(end) if end else start)
             batches[cid].append((len(batches[cid]) + 1, None, _json(reason) or []))
             continue
         calls = _json(names) or []

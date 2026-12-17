@@ -35,6 +35,11 @@ type Message = {
     goal: string | null;
     call?: string;
     field?: string;
+    history?: {
+      after: string;
+      threads: number;
+      next: { tool: string; count: number }[];
+    };
   };
   ordinal: number;
   question: string | null;
@@ -170,6 +175,20 @@ function Transcript({
                   <small>Call {m.estimate.call} · {m.estimate.field}</small>
                 )}
               </div>
+            )}
+            {m.estimate?.history && (
+              <aside className="prior-pattern">
+                <strong>Earlier conversations · same server</strong>
+                <p>After the first <code>{m.estimate.history.after}</code>, the next turn started with</p>
+                {m.estimate.history.next.map(({ tool, count }) => (
+                  <div key={tool}>
+                    <code>{tool}</code>
+                    <meter min={0} max={m.estimate!.history!.threads} value={count} />
+                    <b>{count} of {m.estimate!.history!.threads}</b>
+                  </div>
+                ))}
+                <small>Historical frequency only. The estimate uses this conversation’s evidence.</small>
+              </aside>
             )}
             {inferred ? (
               <p className="unknownreason">

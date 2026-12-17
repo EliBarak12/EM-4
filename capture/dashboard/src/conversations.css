@@ -360,3 +360,24 @@
     max-width: 47%;
   }
 }
+.prior-pattern {
+  margin: 8px 0;
+  padding: 14px 16px;
+  background: #eff6ff;
+  color: #243e62;
+  border-radius: 10px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.prior-pattern p { margin: 6px 0; }
+.prior-pattern > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28% auto;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+.prior-pattern meter { width: 100%; }
+.prior-pattern small { color: #455e80; }
+.prior-pattern { align-self: stretch; }
+.prior-pattern strong { font-size: 14px; letter-spacing: normal; }

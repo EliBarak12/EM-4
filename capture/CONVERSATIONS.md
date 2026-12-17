@@ -76,3 +76,11 @@ Three scripted conversations exercised a real local Filesystem MCP server in a t
 | Calls, previews and derived links | 6 | 5 | 1 |
 
 Both agents assigned the same status on each turn. A file read identified the document but left the specific question about a rollback threshold unresolved. A question answered without a tool call remained unknown. These are decision counts, not accuracy measurements. This small sample showed no gain from derived links. On the separate earlier metadata-only dataset, the input gate abstained on all 28 questions without invoking a model.
+
+### Cross-conversation history
+
+The reconstruction batch now walks the selected tenant and server in chronological order. It maintains separate counts for simulations, recorded chats and inferred sessions. Only conversations whose last observed timestamp precedes the target's first timestamp contribute. These are observations in the bounded batch window. Late events and missing calls may change the counts on the next run.
+
+For each tool, a prior conversation votes once at its first occurrence. The vote is the first tool of the immediately following turn. An absent or empty next turn stays in the denominator. For a current turn's final tool, show up to three next tools with at least three supporting conversations. Only tool names and counts enter the historical context. The current conversation still needs its own evidence. Changing the supplied counts invalidates cached estimates. The dashboard displays the snapshot used during reconstruction.
+
+In a December 17 paired exercise, five scripted chats used eleven live GitHub connector calls. Three of the four earlier chats went from a file read to a commit lookup. Two isolated agents reconstructed the fifth chat with and without these counts using the local test adapter. Both marked all three requests partial. Both identified the test file read and missed that the question targeted its imports. One held-out chat cannot establish a change in accuracy.
