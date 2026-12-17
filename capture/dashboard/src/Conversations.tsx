@@ -30,6 +30,12 @@ type Thread = {
   errors: number;
 };
 type Message = {
+  estimate?: {
+    status: "unknown" | "likely" | "partial";
+    goal: string | null;
+    call?: string;
+    field?: string;
+  };
   ordinal: number;
   question: string | null;
   answer: string | null;
@@ -155,6 +161,15 @@ function Transcript({
               </details>
             ) : (
               <div className="nocalls">No tool calls</div>
+            )}
+            {m.estimate && (
+              <div className="answer">
+                <span>Agent estimate · {m.estimate.status}</span>
+                <div dir="auto">{m.estimate.goal || "Insufficient evidence"}</div>
+                {m.estimate.call && (
+                  <small>Call {m.estimate.call} · {m.estimate.field}</small>
+                )}
+              </div>
             )}
             {inferred ? (
               <p className="unknownreason">

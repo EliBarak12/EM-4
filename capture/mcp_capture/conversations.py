@@ -41,11 +41,16 @@ def scope(cfg):
     return "tenant=?", [cfg.tenant]
 
 
-def inferred(store, cfg):
+def inferred(store, cfg, *, evidence=False):
     where, args = scope(cfg)
+    fields = (
+        "NULL,NULL,NULL,NULL,NULL,event_ids"
+        if evidence
+        else "intent_status,intent,category,tool_names,n_errors,evidence"
+    )
     rows = store.q(
         f"""SELECT turn_key, server_name, ts_start, ts_end, actor_id, stream_key,
-                       intent_status,intent,category,tool_names,n_errors,evidence
+                       {fields}
                        FROM mcp_intents WHERE {where}
                        AND (stream_key IS NULL OR substr(stream_key,1,4) <> 'msg_')
                        ORDER BY ts_start DESC,turn_key DESC LIMIT ?""",
@@ -53,19 +58,38 @@ def inferred(store, cfg):
     )
     batches = {}
     sessions = {}
-    for key, server, ts, end, actor, stream, status, goal, category, names, errors, reason in reversed(
-        rows[:LIMIT]
-    ):
+    for (
+        key,
+        server,
+        ts,
+        end,
+        actor,
+        stream,
+        status,
+        goal,
+        category,
+        names,
+        errors,
+        reason,
+    ) in reversed(rows[:LIMIT]):
         # Actor fallback alone can conflate unrelated browser tabs or users on a service account.
         linked = stream and stream not in (actor, "anon", "?")
         identity = (server, actor, stream) if linked else (server, actor, stream, key)
         start = _ts(ts)
-        if identity not in sessions or (start - sessions[identity][1]).total_seconds() >= IDLE_S:
-            cid = hashlib.sha256(json.dumps([cfg.tenant, server, actor, stream, key]).encode()).hexdigest()
+        if (
+            identity not in sessions
+            or (start - sessions[identity][1]).total_seconds() >= IDLE_S
+        ):
+            cid = hashlib.sha256(
+                json.dumps([cfg.tenant, server, actor, stream, key]).encode()
+            ).hexdigest()
             sessions[identity] = (cid, start)
             batches[cid] = []
         cid, last = sessions[identity]
         sessions[identity] = (cid, max(last, _ts(end) if end else start))
+        if evidence:
+            batches[cid].append((len(batches[cid]) + 1, None, _json(reason) or []))
+            continue
         calls = _json(names) or []
         batches[cid].append(
             dict(
@@ -94,10 +118,18 @@ def summary(cid, turns, rules):
             if question
             else "Observed · " + first["category"]
         )
-        preview = question or " → ".join(o["name"] for o in first["operations"]) or "Unknown request"
+        preview = (
+            question
+            or " → ".join(o["name"] for o in first["operations"])
+            or "Unknown request"
+        )
     else:
         # Unmatched opening questions are grouped by exact normalised text only.
-        label = classify(question, rules, re.sub(r"\s+", " ", question).strip().casefold().rstrip("?.!"))
+        label = classify(
+            question,
+            rules,
+            re.sub(r"\s+", " ", question).strip().casefold().rstrip("?.!"),
+        )
         preview = question
     return dict(
         id=cid,
@@ -143,11 +175,21 @@ def conversations(store, cfg, detail=None):
                 errors=sum(bool(op.get("failed")) for op in ops),
             )
         )
-    if detail and detail in batches:
-        return batches[detail]
-    passive, limited = inferred(store, cfg)
     if detail:
-        return passive.get(detail)
+        turns = batches.get(detail) or inferred(store, cfg)[0].get(detail)
+        if turns:
+            rows = store.q(
+                """SELECT estimates FROM mcp_reconstructions
+                            WHERE tenant=? AND server_name=? AND conversation_key=?""",
+                (cfg.tenant, turns[0]["server"], detail),
+            )
+            if rows:
+                estimates = _json(rows[0][0])
+                if set(estimates) == {str(t["ordinal"]) for t in turns}:
+                    for t in turns:
+                        t["estimate"] = estimates[str(t["ordinal"])]
+        return turns
+    passive, limited = inferred(store, cfg)
     rules = topics()
     index = []
     for cid, turns in {**batches, **passive}.items():

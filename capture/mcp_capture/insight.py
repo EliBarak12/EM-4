@@ -127,6 +127,9 @@ class Store:
             raise SystemExit(f"analyze needs a postgresql:// or sqlite:/// sink, got {sink!r}")
         if read_only:
             return
+        self.db.execute("""CREATE TABLE IF NOT EXISTS mcp_reconstructions (
+            tenant TEXT, server_name TEXT, conversation_key TEXT, fingerprint TEXT,
+            model TEXT, estimates TEXT, PRIMARY KEY(tenant,server_name,conversation_key))""")
         for stmt in intents_ddl(self.pg).split(";"):
             if stmt.strip():
                 self.db.execute(stmt)

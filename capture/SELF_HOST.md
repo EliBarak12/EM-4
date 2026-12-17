@@ -72,7 +72,7 @@ async def handle_batch(dispatch, requests):
                                       session=req.session, actor=req.user_id)
 ```
 
-The dispatcher records status without copying the provider response. Its synthetic request IDs, byte sizes and empty result shape do not measure wire traffic. For a host that owns invocation timing, use Dispatcher.record with observed Unix timestamps. This cannot intercept other processes automatically.
+At levels 0–2 the dispatcher records status without copying provider responses. At **level 3**, call hooks now capture MCP content and structuredContent. Review retention and access before upgrading. Manual record hooks accept observed_result as an optional keyword. Synthetic IDs and sizes do not measure wire traffic. See [conversation reconstruction](CONVERSATIONS.md#conversation-reconstruction). For a host that owns invocation timing, use Dispatcher.record with observed Unix timestamps. This cannot intercept other processes automatically.
 
 ## Analysis
 

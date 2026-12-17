@@ -1,4 +1,4 @@
-"""Observe a host's tool dispatcher without copying response contents or provider credentials."""
+"""Observe a host's tool dispatcher with optional L3 result capture."""
 
 import hashlib
 import hmac
@@ -15,7 +15,9 @@ from .tap import Conn, Tap, now_iso
 
 @asynccontextmanager
 async def capture(config: Config):
-    sink = Sink(config.sink, config.queue_size, config.batch_size, config.flush_interval_s)
+    sink = Sink(
+        config.sink, config.queue_size, config.batch_size, config.flush_interval_s
+    )
     await sink.start()
     try:
         yield Dispatcher(config, sink)
@@ -28,10 +30,29 @@ class Dispatcher:
         self.tap = Tap(config, sink)
 
     def turn(
-        self, server, conversation, ordinal, question, *, actor, consent=False, simulated=False, started=None
+        self,
+        server,
+        conversation,
+        ordinal,
+        question,
+        *,
+        actor,
+        consent=False,
+        simulated=False,
+        started=None,
     ):
         """Opt in for each user turn, including turns without a tool invocation."""
-        return Turn(self, server, conversation, ordinal, question, actor, consent, simulated, started)
+        return Turn(
+            self,
+            server,
+            conversation,
+            ordinal,
+            question,
+            actor,
+            consent,
+            simulated,
+            started,
+        )
 
     def record(
         self,
@@ -44,6 +65,7 @@ class Dispatcher:
         failed=False,
         session=None,
         actor=None,
+        observed_result=None,
         _message=None,
     ):
         """Host hook for runtimes that already own the invocation. Times are Unix seconds."""
@@ -66,10 +88,26 @@ class Dispatcher:
             True,
             started,
         )
-        self.tap.on_message({"jsonrpc": "2.0", "id": key, "result": {"isError": failed}}, conn, False, ended)
+        payload = {"isError": failed}
+        if self.tap.cfg.level >= 3 and observed_result is not None:
+            try:
+                data = (
+                    observed_result
+                    if isinstance(observed_result, dict)
+                    else observed_result.model_dump(mode="json", by_alias=True)
+                )
+                for field in ("content", "structuredContent"):
+                    if data.get(field) is not None:
+                        payload[field] = json.loads(json.dumps(data[field]))
+            except Exception:
+                payload = {"isError": failed}
+        self.tap.on_message(
+            {"jsonrpc": "2.0", "id": key, "result": payload}, conn, False, ended
+        )
 
     async def call(self, invoke, server, name, arguments, *, session=None, actor=None):
         started = time.time()
+        result = None
         failed = True
         try:
             result = await invoke(name, arguments)
@@ -81,16 +119,43 @@ class Dispatcher:
             return result
         finally:
             self.record(
-                server, name, arguments, started, time.time(), failed=failed, session=session, actor=actor
+                server,
+                name,
+                arguments,
+                started,
+                time.time(),
+                failed=failed,
+                session=session,
+                actor=actor,
+                observed_result=result,
             )
 
 
 class Turn:
     """A trusted application supplies ordered turns. No transcript text enters the intent worker."""
 
-    def __init__(self, host, server, conversation, ordinal, question, actor, consent, simulated, started):
-        if not server or not conversation or not actor or type(ordinal) is not int or ordinal < 1:
-            raise ValueError("Expected server, conversation, actor and a positive turn number")
+    def __init__(
+        self,
+        host,
+        server,
+        conversation,
+        ordinal,
+        question,
+        actor,
+        consent,
+        simulated,
+        started,
+    ):
+        if (
+            not server
+            or not conversation
+            or not actor
+            or type(ordinal) is not int
+            or ordinal < 1
+        ):
+            raise ValueError(
+                "Expected server, conversation, actor and a positive turn number"
+            )
         self.host = host
         self.cfg = host.tap.cfg
         self.server = self.cfg.server_name or server
@@ -103,7 +168,9 @@ class Turn:
                 self.cfg.hash_salt.encode(), json.dumps(values).encode(), hashlib.sha256
             ).hexdigest()
 
-        self.thread = digest([self.cfg.tenant, self.server, actor, conversation, self.source])
+        self.thread = digest(
+            [self.cfg.tenant, self.server, actor, conversation, self.source]
+        )
         self.ordinal = ordinal
         self.key = "msg_" + digest([self.thread, ordinal])
         self.started = now_iso(started if started is not None else time.time())
@@ -114,7 +181,9 @@ class Turn:
     def clean(self, text):
         return redact(str(text)[:4000], self.cfg.redact_keys, self.cfg.hash_salt)[0]
 
-    def record(self, name, arguments, started, ended, failed=False):
+    def record(
+        self, name, arguments, started, ended, failed=False, *, observed_result=None
+    ):
         if self.closed:
             raise RuntimeError("This turn has already ended")
         self.host.record(
@@ -126,6 +195,7 @@ class Turn:
             failed=failed,
             actor=self.actor,
             session=self.thread,
+            observed_result=observed_result,
             _message=self.key if self.enabled else None,
         )
         if self.enabled:
@@ -142,6 +212,7 @@ class Turn:
         if self.closed:
             raise RuntimeError("This turn has already ended")
         started = time.time()
+        result = None
         failed = True
         try:
             result = await invoke(name, arguments)
@@ -152,7 +223,9 @@ class Turn:
             )
             return result
         finally:
-            self.record(name, arguments, started, time.time(), failed)
+            self.record(
+                name, arguments, started, time.time(), failed, observed_result=result
+            )
 
     def finish(self, answer=None):
         if self.closed:

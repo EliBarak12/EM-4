@@ -50,3 +50,29 @@ On December 17, 2026, nine scripted Hebrew conversations drove 30 connector call
 | Local setup | 1 |
 
 The ranking reflects the selected scenarios and configured phrase rules. It does not estimate customer demand or measure prompt recovery accuracy. The integration ran on SQLite. Tests cover passive grouping, consent, zero-call follow-ups, redaction and isolation by tenant, actor and server.
+
+## Conversation reconstruction
+
+After ingestion, run the worker for passive sessions. Host-linked conversations use the supplied turn numbers directly. The following offline batch explicitly authorizes sending scoped evidence to the configured model through the existing Anthropic SDK or Claude CLI adapter.
+
+```sh
+python -m mcp_capture reconstruct --tenant "$TENANT" --server-name "$SERVER" \
+  --propose --model "$MCP_INSIGHT_MODEL"
+```
+
+The first pass counts tools and links repeated arguments, changed fields, failed attempts followed by success and values that appeared in earlier results. A substring match can be coincidental. The agent sees short previews and may inspect up to eight fields in each of two rounds, drawn only from stored arguments, results and matching tool schemas. It cannot execute tools. It has no query for transcript text or previous estimates. A tool may itself echo a question or personal data. Redaction is best effort. At L3 arguments are stored in full before the reconstruction pass applies redaction. Use only approved data and model endpoints.
+
+The agent must cite evidence from an opened field on the current turn. The validator checks text matches, not semantic entailment. Repeated identical arguments, result-only citations and truncated calls support at most a partial estimate. No calls or metadata alone yield unknown. The dashboard shows these estimates separately in the conversation detail. The original topic index and intent decisions are unchanged.
+
+The batch considers the latest 2,000 messages and 2,000 passive decisions per scope, up to 20 contiguous turns, 64 calls per turn and 128 calls per conversation. Longer conversations are omitted. A 60,000 character prompt cap and 2,000 character lookups bound model input. The latest complete result is cached per tenant, server and conversation in mcp_reconstructions using model, prompt version and evidence. Re-run after new events. Apply the same access and deletion policy as for events. No incremental processing or throughput guarantee for this batch.
+
+### Paired pilot, December 17, 2026
+
+Three scripted conversations exercised a real local Filesystem MCP server in a temporary directory. Twelve questions generated eleven calls including a failed read. Two isolated agents used the same numbered turns, field previews, lookup budget and validator. Only one saw the derived tool counts, repeated values, argument changes, result matches and recovery indicators. Both used one lookup round per conversation via a local test adapter. The deployment provider was not exercised.
+
+| Input | Likely | Partial | Unknown |
+| --- | ---: | ---: | ---: |
+| Calls and previews | 6 | 5 | 1 |
+| Calls, previews and derived links | 6 | 5 | 1 |
+
+Both agents assigned the same status on each turn. A file read identified the document but left the specific question about a rollback threshold unresolved. A question answered without a tool call remained unknown. These are decision counts, not accuracy measurements. This small sample showed no gain from derived links. On the separate earlier metadata-only dataset, the input gate abstained on all 28 questions without invoking a model.

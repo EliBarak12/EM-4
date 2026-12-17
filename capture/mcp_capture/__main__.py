@@ -22,7 +22,7 @@ def main() -> None:
         i = argv.index("--")
         argv, cmd = argv[:i], argv[i + 1:]
     ap = argparse.ArgumentParser(prog="mcp-capture")
-    ap.add_argument("mode", choices=["http", "stdio", "init-db", "analyze", "explain", "worker", "dashboard"])
+    ap.add_argument("mode", choices=["http", "stdio", "init-db", "analyze", "explain", "worker", "dashboard", "reconstruct"])
     ap.add_argument("--once", action="store_true", help="worker: drain eligible streams and exit")
     ap.add_argument("--upstream")
     ap.add_argument("--host", default="127.0.0.1")
@@ -46,7 +46,9 @@ def main() -> None:
         ap.error("--once is only valid for worker")
     if a.mode == "worker" and (a.since or a.dry_run):
         ap.error("--since and --dry-run require batch analysis")
-    if (a.plans or a.propose) and a.mode not in ("explain", "worker"):
+    if a.mode == "reconstruct" and (not a.propose or not a.model or a.dry_run or a.since or a.turn_gap is not None):
+        ap.error("reconstruct requires --propose --model with explicit scope and no batch flags")
+    if (a.plans or (a.propose and a.mode != "reconstruct")) and a.mode not in ("explain", "worker"):
         ap.error("--plans and --propose require explain or worker")
     if a.mode == "explain" and (a.dry_run or a.turn_gap is not None):
         ap.error("explain uses adaptive boundaries and runs locally unless --propose is set")
@@ -59,7 +61,15 @@ def main() -> None:
     logging.basicConfig(level=os.getenv("MCP_CAPTURE_LOG", "WARNING"), stream=sys.stderr)  # never log to stdout (stdio!)
     if a.mode in ("dashboard", "worker", "init-db") and not cfg.sink.startswith(("postgresql://", "postgres://", "sqlite:///")):
         ap.error("use a PostgreSQL or SQLite sink")
-    if a.mode == "worker":
+    if a.mode == "reconstruct":
+        from . import insight, reconstruct, worker
+        asyncio.run(worker.initialize(cfg.sink))
+        store = insight.Store(cfg.sink)
+        try:
+            print(asyncio.run(reconstruct.run(store, cfg, a.model, lambda p: insight.llm(p, a.model))))
+        finally:
+            store.db.close()
+    elif a.mode == "worker":
         import json
         from pathlib import Path
         from . import insight, recognition, worker
