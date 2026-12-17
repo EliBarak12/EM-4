@@ -122,3 +122,46 @@ async def test_passive(tmp_path):
     assert await run(s, cfg, "m", None) == {"unknown": 1}
     assert conversations(s, cfg, cid)[0]["estimate"]["status"] == "unknown"
     s.db.close()
+
+
+async def test_contrast_requires_citations_and_separate_cache(tmp_path):
+    cfg = Config(
+        sink="sqlite:///" + str(tmp_path / "m.db"),
+        tenant="lab",
+        server_name="sql",
+        level=1,
+    )
+    async with capture(cfg) as host:
+        t = host.turn("sql", "s", 1, "hidden", actor="a", consent=True)
+        t.record("read_query", {"query": "SELECT status FROM issues"}, 100, 101)
+        t.finish()
+    store = Store(cfg.sink)
+    prompts = []
+
+    async def ask(prompt):
+        prompts.append(prompt)
+        if len(prompts) % 2:
+            return {"lookup": ["1.1.arguments"]}
+        return {
+            "turns": {
+                "1": {
+                    "goal": "What is the status?",
+                    "status": "likely",
+                    "call": "1.1",
+                    "quote": "status",
+                }
+            }
+        }
+
+    assert await run(store, cfg, "model", ask) == {"likely": 1}
+    assert await run(store, cfg, "model", ask, strategy="contrast") == {"likely": 1}
+    assert (
+        len(prompts) == 4
+        and "competing user goals" in prompts[2]
+        and "competing user goals" not in prompts[0]
+    )
+    assert "hidden" not in prompts[2]
+    assert (await run(store, cfg, "model", ask, strategy="contrast"))[
+        "cached_threads"
+    ] == 1
+    store.db.close()

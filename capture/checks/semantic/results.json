@@ -1,0 +1,330 @@
+{
+  "direct": {
+    "all": {
+      "likely": 87,
+      "clean": 19.0,
+      "extra": 24.5,
+      "criteria": 176.0,
+      "clean_likely": 19.0,
+      "partial": 13
+    },
+    "read": {
+      "likely": 65,
+      "clean": 9.0,
+      "extra": 24.5,
+      "criteria": 124.0,
+      "clean_likely": 9.0,
+      "partial": 13
+    },
+    "write": {
+      "likely": 22,
+      "clean": 10.0,
+      "extra": 0.0,
+      "criteria": 52.0,
+      "clean_likely": 10.0
+    },
+    "aws": {
+      "likely": 10,
+      "clean": 2.0,
+      "extra": 5.0,
+      "criteria": 16.5,
+      "clean_likely": 2.0
+    },
+    "github": {
+      "likely": 8,
+      "clean": 2.0,
+      "extra": 0.0,
+      "criteria": 18.0,
+      "clean_likely": 2.0,
+      "partial": 2
+    },
+    "gitlab": {
+      "likely": 9,
+      "clean": 4.0,
+      "extra": 0.0,
+      "criteria": 20.0,
+      "clean_likely": 4.0,
+      "partial": 1
+    },
+    "jira": {
+      "likely": 10,
+      "clean": 4.0,
+      "extra": 1.5,
+      "criteria": 24.0,
+      "clean_likely": 4.0
+    },
+    "linear": {
+      "partial": 3,
+      "clean": 0.0,
+      "extra": 0.5,
+      "criteria": 16.0,
+      "clean_likely": 0.0,
+      "likely": 7
+    },
+    "notion": {
+      "partial": 5,
+      "clean": 1.0,
+      "extra": 1.5,
+      "criteria": 15.0,
+      "clean_likely": 1.0,
+      "likely": 5
+    },
+    "shopify": {
+      "likely": 9,
+      "clean": 0.0,
+      "extra": 3.5,
+      "criteria": 10.0,
+      "clean_likely": 0.0,
+      "partial": 1
+    },
+    "slack": {
+      "partial": 1,
+      "clean": 2.0,
+      "extra": 3.5,
+      "criteria": 18.0,
+      "clean_likely": 2.0,
+      "likely": 9
+    },
+    "stripe": {
+      "likely": 10,
+      "clean": 0.0,
+      "extra": 4.0,
+      "criteria": 12.0,
+      "clean_likely": 0.0
+    },
+    "supabase": {
+      "likely": 10,
+      "clean": 4.0,
+      "extra": 5.0,
+      "criteria": 26.5,
+      "clean_likely": 4.0
+    },
+    "judges": [
+      19,
+      19
+    ]
+  },
+  "steps": {
+    "all": {
+      "likely": 100,
+      "clean": 17.5,
+      "extra": 24.5,
+      "criteria": 175.5,
+      "clean_likely": 17.5
+    },
+    "read": {
+      "likely": 78,
+      "clean": 8.5,
+      "extra": 24.5,
+      "criteria": 124.5,
+      "clean_likely": 8.5
+    },
+    "write": {
+      "likely": 22,
+      "clean": 9.0,
+      "extra": 0.0,
+      "criteria": 51.0,
+      "clean_likely": 9.0
+    },
+    "aws": {
+      "likely": 10,
+      "clean": 2.0,
+      "extra": 5.0,
+      "criteria": 16.0,
+      "clean_likely": 2.0
+    },
+    "github": {
+      "likely": 10,
+      "clean": 2.0,
+      "extra": 0.0,
+      "criteria": 18.0,
+      "clean_likely": 2.0
+    },
+    "gitlab": {
+      "likely": 10,
+      "clean": 4.0,
+      "extra": 0.0,
+      "criteria": 20.0,
+      "clean_likely": 4.0
+    },
+    "jira": {
+      "likely": 10,
+      "clean": 2.5,
+      "extra": 2.0,
+      "criteria": 22.0,
+      "clean_likely": 2.5
+    },
+    "linear": {
+      "likely": 10,
+      "clean": 0.0,
+      "extra": 0.0,
+      "criteria": 16.0,
+      "clean_likely": 0.0
+    },
+    "notion": {
+      "likely": 10,
+      "clean": 0.0,
+      "extra": 3.0,
+      "criteria": 13.0,
+      "clean_likely": 0.0
+    },
+    "shopify": {
+      "likely": 10,
+      "clean": 1.0,
+      "extra": 2.5,
+      "criteria": 9.0,
+      "clean_likely": 1.0
+    },
+    "slack": {
+      "likely": 10,
+      "clean": 1.0,
+      "extra": 5.0,
+      "criteria": 17.0,
+      "clean_likely": 1.0
+    },
+    "stripe": {
+      "likely": 10,
+      "clean": 1.0,
+      "extra": 2.0,
+      "criteria": 18.0,
+      "clean_likely": 1.0
+    },
+    "supabase": {
+      "likely": 10,
+      "clean": 4.0,
+      "extra": 5.0,
+      "criteria": 26.5,
+      "clean_likely": 4.0
+    },
+    "judges": [
+      17,
+      18
+    ]
+  },
+  "contrast": {
+    "all": {
+      "partial": 50,
+      "clean": 21.5,
+      "extra": 12.0,
+      "criteria": 170.5,
+      "clean_likely": 21.5,
+      "likely": 50
+    },
+    "read": {
+      "partial": 50,
+      "clean": 7.5,
+      "extra": 11.0,
+      "criteria": 114.0,
+      "clean_likely": 7.5,
+      "likely": 28
+    },
+    "write": {
+      "likely": 22,
+      "clean": 14.0,
+      "extra": 1.0,
+      "criteria": 56.5,
+      "clean_likely": 14.0
+    },
+    "aws": {
+      "partial": 6,
+      "clean": 1.0,
+      "extra": 2.0,
+      "criteria": 13.0,
+      "clean_likely": 1.0,
+      "likely": 4
+    },
+    "github": {
+      "partial": 6,
+      "clean": 2.0,
+      "extra": 1.0,
+      "criteria": 17.0,
+      "clean_likely": 2.0,
+      "likely": 4
+    },
+    "gitlab": {
+      "likely": 5,
+      "clean": 4.0,
+      "extra": 0.0,
+      "criteria": 20.0,
+      "clean_likely": 4.0,
+      "partial": 5
+    },
+    "jira": {
+      "likely": 8,
+      "clean": 4.5,
+      "extra": 2.5,
+      "criteria": 22.5,
+      "clean_likely": 4.5,
+      "partial": 2
+    },
+    "linear": {
+      "partial": 4,
+      "clean": 0.0,
+      "extra": 0.0,
+      "criteria": 15.5,
+      "clean_likely": 0.0,
+      "likely": 6
+    },
+    "notion": {
+      "partial": 7,
+      "clean": 1.0,
+      "extra": 0.0,
+      "criteria": 13.0,
+      "clean_likely": 1.0,
+      "likely": 3
+    },
+    "shopify": {
+      "partial": 7,
+      "clean": 2.0,
+      "extra": 2.0,
+      "criteria": 14.0,
+      "clean_likely": 2.0,
+      "likely": 3
+    },
+    "slack": {
+      "partial": 5,
+      "clean": 1.0,
+      "extra": 0.5,
+      "criteria": 14.0,
+      "clean_likely": 1.0,
+      "likely": 5
+    },
+    "stripe": {
+      "partial": 6,
+      "clean": 2.0,
+      "extra": 0.0,
+      "criteria": 16.0,
+      "clean_likely": 2.0,
+      "likely": 4
+    },
+    "supabase": {
+      "likely": 8,
+      "clean": 4.0,
+      "extra": 4.0,
+      "criteria": 25.5,
+      "clean_likely": 4.0,
+      "partial": 2
+    },
+    "judges": [
+      21,
+      22
+    ]
+  },
+  "clean_differences": {
+    "direct-steps": [
+      1.5,
+      -3.0,
+      6.5
+    ],
+    "direct-contrast": [
+      -2.5,
+      -9.0,
+      3.0
+    ],
+    "steps-contrast": [
+      -4.0,
+      -9.0,
+      1.0
+    ]
+  }
+}

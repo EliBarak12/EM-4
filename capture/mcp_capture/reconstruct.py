@@ -225,7 +225,13 @@ def validate(brief, opened, answers, cfg):
     return out
 
 
-async def investigate(trace, cfg, ask, patterns=None):
+STRATEGIES = {
+    "standard": "",
+    "contrast": """Consider two competing user goals that could produce this trace. Check which selected fields, explicit filters, mutations, calculations or later uses discriminate between them. Preserve concrete targets and constraints. If the same calls would serve both, report just the shared goal as partial. A field appearing in a result does not mean the user requested it.""",
+}
+
+
+async def investigate(trace, cfg, ask, patterns=None, *, strategy="standard"):
     brief, details = aggregate(trace)
     if patterns:
         brief["prior_threads"] = patterns
@@ -235,6 +241,8 @@ async def investigate(trace, cfg, ask, patterns=None):
     for remaining in (2, 1, 0):
         prompt = (
             RULES
+            + "\n"
+            + STRATEGIES[strategy]
             + "\n"
             + encode({"summary": brief, "opened": opened, "lookups_left": remaining})
         )
@@ -258,7 +266,7 @@ async def investigate(trace, cfg, ask, patterns=None):
             opened[key] = details[ref][field][:2000]
 
 
-async def run(store, cfg, model, ask):
+async def run(store, cfg, model, ask, *, strategy="standard"):
     totals = Counter()
     for cid, items, patterns in history(store, cfg):
         trace = evidence(store, cfg, items)
@@ -267,7 +275,9 @@ async def run(store, cfg, model, ask):
             continue
         scope = (cfg.tenant, cfg.server_name, cid)
         digest = hashlib.sha256(
-            encode([2, RULES, model, trace, patterns]).encode()
+            encode(
+                [3, RULES, strategy, STRATEGIES[strategy], model, trace, patterns]
+            ).encode()
         ).hexdigest()
         cached = store.q(
             """SELECT estimates FROM mcp_reconstructions WHERE tenant=? AND server_name=?
@@ -278,10 +288,12 @@ async def run(store, cfg, model, ask):
             totals["cached_threads"] += 1
             results = _json(cached[0][0])
         else:
-            results = await investigate(trace, cfg, ask, patterns)
+            results = await investigate(trace, cfg, ask, patterns, strategy=strategy)
             if results is None:
                 totals["failed_threads"] += 1
                 continue
+            for decision in results.values():
+                decision["strategy"] = strategy
             for n, pattern in patterns.items():
                 results[n]["history"] = pattern
             store.db.execute(

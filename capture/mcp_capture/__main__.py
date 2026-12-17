@@ -41,7 +41,10 @@ def main() -> None:
     group.add_argument("--plans", help="worker or explain: local JSON mapping server names to candidate plans")
     group.add_argument("--propose", action="store_true",
                        help="worker or explain: send stored payloads to the configured model for candidate generation")
+    ap.add_argument("--strategy", choices=["standard", "contrast"], help="reconstruct: compare competing explanations with contrast")
     a = ap.parse_args(argv)
+    if a.strategy and a.mode != "reconstruct":
+        ap.error("--strategy is only valid for reconstruct")
     if a.once and a.mode != "worker":
         ap.error("--once is only valid for worker")
     if a.mode == "worker" and (a.since or a.dry_run):
@@ -66,7 +69,7 @@ def main() -> None:
         asyncio.run(worker.initialize(cfg.sink))
         store = insight.Store(cfg.sink)
         try:
-            print(asyncio.run(reconstruct.run(store, cfg, a.model, lambda p: insight.llm(p, a.model))))
+            print(asyncio.run(reconstruct.run(store, cfg, a.model, lambda p: insight.llm(p, a.model), strategy=a.strategy or "standard")))
         finally:
             store.db.close()
     elif a.mode == "worker":

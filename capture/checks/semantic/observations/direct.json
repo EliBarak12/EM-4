@@ -1,0 +1,382 @@
+{
+  "549c36bb3eda52a3": [
+    "likely",
+    "Which CloudWatch alarms are firing in us-east-1 and eu-west-1?"
+  ],
+  "60660721420bcd52": [
+    "likely",
+    "Calculate the receipt Lambda error rate from errors and invocations between 09:00 and 09:30 UTC on January 15, 2025."
+  ],
+  "672e76a3bb504edb": [
+    "likely",
+    "What does AWS Lambda Duration measure, in what units, and which statistics are recommended?"
+  ],
+  "726303864b45879a": [
+    "likely",
+    "Compare invocation totals for the digest and receipt Lambda functions between 09:00 and 09:30 UTC on January 15, 2025."
+  ],
+  "7fd46211d3de0c30": [
+    "likely",
+    "How many errors has the digest Lambda recorded recently?"
+  ],
+  "91dc02bb6b5fda5c": [
+    "likely",
+    "Show the recent state changes and triggers for the digest-slow CloudWatch alarm."
+  ],
+  "9a254f007003e1ac": [
+    "likely",
+    "Check active alarms in us-east-1 and show receipt Lambda errors in five-minute intervals from 09:00 to 09:30 UTC on January 15, 2025 against the alarm threshold."
+  ],
+  "ca899d56dced9b1e": [
+    "likely",
+    "Which CloudWatch alarms are currently active in us-east-1?"
+  ],
+  "db9bfcc6e30f71c5": [
+    "likely",
+    "Check active alarms in us-east-1 and explain the Lambda Duration metric and its units."
+  ],
+  "10fef4d453da1e02": [
+    "likely",
+    "Add the triage label to grove-maps/viewer issue #46 while keeping its existing labels."
+  ],
+  "198a192dec86e3e7": [
+    "likely",
+    "Show the details of the a11y label in grove-maps/viewer."
+  ],
+  "1f91f741ee12c9f7": [
+    "partial",
+    "Show me the details of issue #41 in grove-maps/viewer."
+  ],
+  "35521a821a15c00a": [
+    "likely",
+    "List open mobile bugs in grove-maps/viewer and show the comments on the unassigned one."
+  ],
+  "436d3b10a82a0833": [
+    "likely",
+    "Create an issue titled Add a compass demo in grove-maps/viewer with the docs label and confirm its creation."
+  ],
+  "48decd145043b4f9": [
+    "likely",
+    "List all open issues labeled bug in grove-maps/viewer."
+  ],
+  "6ecf6b4b310260ae": [
+    "likely",
+    "Find the open docs issue in grove-maps/viewer and comment asking for a keyboard example."
+  ],
+  "7d6bf9fa8c725e46": [
+    "likely",
+    "Show me the comments on grove-maps/viewer issue #41."
+  ],
+  "b91d073508447cc0": [
+    "likely",
+    "List closed mobile issues in grove-maps/viewer."
+  ],
+  "cadc59c1d8402b83": [
+    "partial",
+    "Compare the details of issues #41 and #46 in grove-maps/viewer."
+  ],
+  "0b2779c7b027dc7e": [
+    "partial",
+    "Look up the GitLab project details for orchard/sync."
+  ],
+  "189921c260816ec1": [
+    "likely",
+    "Find private, unarchived GitLab projects matching Orchard."
+  ],
+  "4ee1794918de15ec": [
+    "likely",
+    "Set orchard/web issue #15's due date to match its Harvest milestone."
+  ],
+  "7e0cc0a5fe667abb": [
+    "likely",
+    "Compare open bugs in orchard/web and orchard/sync."
+  ],
+  "a3d5ea196917bf13": [
+    "likely",
+    "Find the open stalled imports issue in orchard/sync, set its weight to 5 and verify the change."
+  ],
+  "ae00b0b5a9733c33": [
+    "likely",
+    "Create an issue titled Test offline queue under the Oriole milestone in orchard/sync and verify it."
+  ],
+  "bf2cfbed18604857": [
+    "likely",
+    "List closed issues labeled export in orchard/web."
+  ],
+  "ed41587bc110047a": [
+    "likely",
+    "Which milestones are active in orchard/web and when are they due?"
+  ],
+  "fa3c66fce32484e9": [
+    "likely",
+    "List open issues in the Bloom milestone of orchard/web."
+  ],
+  "0d78573ac0c938b8": [
+    "likely",
+    "Which unfinished CUT issue is due first, and when?"
+  ],
+  "152db03b99de6820": [
+    "likely",
+    "How many unresolved bugs are in CUT, and what are their statuses?"
+  ],
+  "47022fe725eeaef3": [
+    "likely",
+    "How much time has been logged on CUT-42?"
+  ],
+  "77ecf06b4efd5109": [
+    "likely",
+    "Compare total time logged on CUT-42 and CUT-47."
+  ],
+  "83b4d24f25c00cda": [
+    "likely",
+    "Which high-priority CUT issues are still unfinished?"
+  ],
+  "9a2e539d77f2e70f": [
+    "likely",
+    "Which CUT issues are In Progress?"
+  ],
+  "be12189111430f86": [
+    "likely",
+    "Comment on CUT-47 asking to use the revised sound mix."
+  ],
+  "eb8532c3e9c4664c": [
+    "likely",
+    "Find the subtitle timing issue in CUT, move it to In Progress, and verify its new status."
+  ],
+  "fdd9d750b7c9de2f": [
+    "likely",
+    "Who is assigned to CUT-42 and when is it due?"
+  ],
+  "fe32582b524ff1db": [
+    "likely",
+    "What is CUT-47's current status and which transitions are available?"
+  ],
+  "2b521ea705d84dcb": [
+    "partial",
+    "Compare the details of Linear issues MAP-42 and NAV-8."
+  ],
+  "62225c5b17fb136d": [
+    "likely",
+    "Comment on MAP-42 requesting a coastal sample."
+  ],
+  "735460463808fa7d": [
+    "likely",
+    "Find completed Cartography issues about contours."
+  ],
+  "7d64b15c5c61c71d": [
+    "partial",
+    "Look up Linear issue NAV-9 and summarize its details."
+  ],
+  "7f21f2fb2a9e163e": [
+    "likely",
+    "Who owns MAP-41 and what issues do they currently have in progress?"
+  ],
+  "94b6518f46cc0259": [
+    "likely",
+    "What is the latest comment on MAP-41?"
+  ],
+  "a8d2cc8e095914c9": [
+    "partial",
+    "Show the details for Linear issue MAP-41."
+  ],
+  "aaf64142bd3b62ec": [
+    "likely",
+    "Which Navigation issues are in Todo and due before July 10, 2026?"
+  ],
+  "d69667bc484a5d5a": [
+    "likely",
+    "Which Cartography issues are currently In Progress?"
+  ],
+  "ece6bca7cd62dbbc": [
+    "likely",
+    "Set the offline tile cache issue to high priority (2)."
+  ],
+  "15153d87ccd833ee": [
+    "likely",
+    "Which Notion page matching Workshop was edited most recently?"
+  ],
+  "4db2625089506e23": [
+    "partial",
+    "Look up the Willow Workshop logistics in Notion."
+  ],
+  "55d9966813ea8b0d": [
+    "likely",
+    "Comment on the Cedar Workshop page asking for two spare easels."
+  ],
+  "acab49dd38580c81": [
+    "likely",
+    "Change the Juniper Workshop page icon to 🌿 and confirm the update."
+  ],
+  "cea3e8ad9f401dcd": [
+    "likely",
+    "Summarize the Willow Workshop comments about supplies still needed."
+  ],
+  "d3560865e10d2d1a": [
+    "partial",
+    "Compare the logistics across all Workshop pages in Notion."
+  ],
+  "f22053301e67115d": [
+    "likely",
+    "What did the Juniper Workshop comments say to bring?"
+  ],
+  "f3845833273b0db9": [
+    "partial",
+    "Compare the details on the Juniper and Willow Workshop pages."
+  ],
+  "fa0493a14556d55a": [
+    "partial",
+    "Look up the Cedar Workshop logistics in Notion."
+  ],
+  "03e7a94fa10d224c": [
+    "likely",
+    "Which open Shopify order has the highest value, and what are its details?"
+  ],
+  "0aac0bfd70232745": [
+    "likely",
+    "Add the fragile tag to order #7104 while preserving its existing tags."
+  ],
+  "1bbc5302ce574a8f": [
+    "likely",
+    "Compare prices and available inventory for active mug products."
+  ],
+  "2b95ecdaff65141a": [
+    "likely",
+    "Show customer 601's order history, including statuses and totals."
+  ],
+  "60a2ea767a5dc811": [
+    "partial",
+    "Show the details of order #7104, including items, tags and notes."
+  ],
+  "8ce8426c87e1a33e": [
+    "likely",
+    "Find the customer behind order #7105 and summarize their order history."
+  ],
+  "9562eb190845a902": [
+    "likely",
+    "Set the note on the highest-value open order, #7104, to Call at pickup."
+  ],
+  "beab27714afaf473": [
+    "likely",
+    "List open Shopify orders and their totals."
+  ],
+  "c801cb02b9b69fc3": [
+    "likely",
+    "Set the Drift Tray product to draft and confirm its status."
+  ],
+  "1842a1ca871b511c": [
+    "likely",
+    "Check the ferry signup thread in #dock-ops for who owns the passenger list and the confirmed passenger count."
+  ],
+  "1b34a8ae1835a3e2": [
+    "likely",
+    "What is the latest message in #market-day and who posted it?"
+  ],
+  "28b58abb7a363435": [
+    "likely",
+    "Who reacted to the ferry signup cutoff message in #dock-ops, and with which emojis?"
+  ],
+  "4761326526a5eeb4": [
+    "partial",
+    "Summarize the recent ferry logistics updates in #dock-ops."
+  ],
+  "52c43b1a7424f6ae": [
+    "likely",
+    "Which venue did the #market-day rain plan thread confirm?"
+  ],
+  "7c3776f74d2b5c71": [
+    "likely",
+    "Who reacted to the updated pier map message in #dock-ops, and with which emojis?"
+  ],
+  "9f4faae942c97e9d": [
+    "likely",
+    "Draft an unsent reply to the booth layout post in #market-day asking to keep the west aisle clear."
+  ],
+  "b11e55ff83b95211": [
+    "likely",
+    "React with an anchor to the updated pier map post in #dock-ops."
+  ],
+  "dea4d806d68782b8": [
+    "likely",
+    "Find public Slack channels matching dock, including archived ones."
+  ],
+  "e5df141fcfb99366": [
+    "likely",
+    "Which recent posts in #market-day have replies, and how many does each have?"
+  ],
+  "08b1a8748f2ed451": [
+    "likely",
+    "Identify the customer on Stripe invoice in_205 and summarize the invoice amount and payment status."
+  ],
+  "0f31eae341614a8d": [
+    "likely",
+    "List open invoices for cus_Indigo and total their remaining balances."
+  ],
+  "3431a9a41a3df71d": [
+    "likely",
+    "Set Stripe customer cus_Spruce's description to West region and verify the change."
+  ],
+  "37fc037057ea20d4": [
+    "likely",
+    "Summarize outstanding balances on open Stripe invoices by customer name."
+  ],
+  "50f14ca150075940": [
+    "likely",
+    "Set the Stripe customer description for the customer on invoice in_202 to Spring pilot."
+  ],
+  "8d2f1a88286d2bea": [
+    "likely",
+    "Find the customer on Stripe invoice in_203 and total their paid invoices."
+  ],
+  "90c414905fa191c2": [
+    "likely",
+    "Set Indigo Studio's Stripe customer metadata tier to gold while retaining existing metadata."
+  ],
+  "d34b95b8dfbdd4bd": [
+    "likely",
+    "Compare total paid invoice amounts for Indigo Studio and Spruce Works."
+  ],
+  "d5886e7c74f43898": [
+    "likely",
+    "List draft Stripe invoices and their total value."
+  ],
+  "1f6d354584b8970d": [
+    "likely",
+    "Compare Orchard's paid sales in GBP for Bristol and Leeds, highest first."
+  ],
+  "23702ab87fa6ff27": [
+    "likely",
+    "List tables in Orchard's public schema with row counts."
+  ],
+  "33a4ce726376ed17": [
+    "likely",
+    "Add Pear jam to Orchard's products with SKU P55 and stock 18 and verify the entry."
+  ],
+  "4f34ee0d09b0b18e": [
+    "likely",
+    "How many Orchard orders are pending?"
+  ],
+  "5964152ee9d19fa3": [
+    "likely",
+    "List Orchard products with fewer than 20 units in stock, showing names and quantities from lowest stock up."
+  ],
+  "8dbd3b3281399af0": [
+    "likely",
+    "What are the region and current health status of the Orchard Supabase project?"
+  ],
+  "9318af29cbf2062d": [
+    "likely",
+    "Find Orchard's highest-value pending order and report its order number and GBP total."
+  ],
+  "c7f0515dc5fda381": [
+    "likely",
+    "Set stock for SKU P12 in Orchard to 44 and verify the update."
+  ],
+  "ebca5b901baf6672": [
+    "likely",
+    "Which Orchard products have the lowest stock, and how many units remain?"
+  ],
+  "fac945659c3f2578": [
+    "likely",
+    "What is the GBP total for all paid orders in Orchard?"
+  ]
+}

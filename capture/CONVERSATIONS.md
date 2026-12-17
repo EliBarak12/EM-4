@@ -84,3 +84,7 @@ The reconstruction batch now walks the selected tenant and server in chronologic
 For each tool, a prior conversation votes once at its first occurrence. The vote is the first tool of the immediately following turn. An absent or empty next turn stays in the denominator. For a current turn's final tool, show up to three next tools with at least three supporting conversations. Only tool names and counts enter the historical context. The current conversation still needs its own evidence. Changing the supplied counts invalidates cached estimates. The dashboard displays the snapshot used during reconstruction.
 
 In a December 17 paired exercise, five scripted chats used eleven live GitHub connector calls. Three of the four earlier chats went from a file read to a commit lookup. Two isolated agents reconstructed the fifth chat with and without these counts using the local test adapter. Both marked all three requests partial. Both identified the test file read and missed that the question targeted its imports. One held-out chat cannot establish a change in accuracy.
+
+### Comparing possible goals
+
+Append `--strategy contrast` to the reconstruct command to compare two candidate goals and narrow the estimate to shared evidence when they cannot be distinguished. The default remains `standard`. The strategy participates in cache invalidation. A successful rerun replaces the latest estimates for that conversation. The [paired evaluation](checks/semantic/README.md) describes the differences between the offline reader test and the validated SQL probe.

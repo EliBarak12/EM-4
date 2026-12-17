@@ -1,0 +1,164 @@
+{
+  "Who owns incident 73?": {
+    "broad": {
+      "query": "SELECT * FROM incidents WHERE id=73",
+      "call": "1.1",
+      "field": "arguments",
+      "goal": "Look up incident 73. The desired detail is unclear.",
+      "status": "partial",
+      "strategy": "contrast"
+    },
+    "selective": {
+      "query": "SELECT owner FROM incidents WHERE id=73",
+      "call": "1.1",
+      "field": "arguments",
+      "goal": "Identify the owner of incident 73.",
+      "status": "likely",
+      "strategy": "contrast"
+    }
+  },
+  "What is its severity?": {
+    "broad": {
+      "query": "SELECT * FROM incidents WHERE id=73",
+      "call": "2.1",
+      "field": "arguments",
+      "goal": "Look up incident 73 again. The desired detail is unclear.",
+      "status": "partial",
+      "strategy": "contrast"
+    },
+    "selective": {
+      "query": "SELECT severity FROM incidents WHERE id=73",
+      "call": "2.1",
+      "field": "arguments",
+      "goal": "Find the severity of incident 73.",
+      "status": "likely",
+      "strategy": "contrast"
+    }
+  },
+  "What about the severity of incident 82?": {
+    "broad": {
+      "query": "SELECT * FROM incidents WHERE id=82",
+      "call": "3.1",
+      "field": "arguments",
+      "goal": "Look up incident 82. The desired detail is unclear.",
+      "status": "partial",
+      "strategy": "contrast"
+    },
+    "selective": {
+      "query": "SELECT severity FROM incidents WHERE id=82",
+      "call": "3.1",
+      "field": "arguments",
+      "goal": "Find the severity of incident 82.",
+      "status": "likely",
+      "strategy": "contrast"
+    }
+  },
+  "How many incidents are still open?": {
+    "broad": {
+      "query": "SELECT * FROM incidents WHERE status='open'",
+      "call": "1.1",
+      "field": "arguments",
+      "goal": "Find all open incidents.",
+      "status": "likely",
+      "strategy": "contrast"
+    },
+    "selective": {
+      "query": "SELECT COUNT(*) FROM incidents WHERE status='open'",
+      "call": "1.1",
+      "field": "arguments",
+      "goal": "Count all open incidents.",
+      "status": "likely",
+      "strategy": "contrast"
+    }
+  },
+  "How many of those are critical?": {
+    "broad": {
+      "query": "SELECT * FROM incidents WHERE status='open' AND severity='critical'",
+      "call": "2.1",
+      "field": "arguments",
+      "goal": "Narrow the open incidents to those with critical severity.",
+      "status": "likely",
+      "strategy": "contrast"
+    },
+    "selective": {
+      "query": "SELECT COUNT(*) FROM incidents WHERE status='open' AND severity='critical'",
+      "call": "2.1",
+      "field": "arguments",
+      "goal": "Count open incidents with critical severity.",
+      "status": "likely",
+      "strategy": "contrast"
+    }
+  },
+  "List the owners of those open critical incidents without duplicates.": {
+    "broad": {
+      "query": "SELECT * FROM incidents WHERE status='open' AND severity='critical'",
+      "call": "3.1",
+      "field": "arguments",
+      "goal": "The same open critical incidents were checked again. The reason is unclear.",
+      "status": "partial",
+      "strategy": "contrast"
+    },
+    "selective": {
+      "query": "SELECT DISTINCT owner FROM incidents WHERE status='open' AND severity='critical'",
+      "call": "3.1",
+      "field": "arguments",
+      "goal": "List the distinct owners of open critical incidents.",
+      "status": "likely",
+      "strategy": "contrast"
+    }
+  },
+  "What is the average duration in minutes for resolved incidents?": {
+    "broad": {
+      "query": "SELECT * FROM incidents WHERE status='resolved'",
+      "call": "1.1",
+      "field": "arguments",
+      "goal": "Find all resolved incidents.",
+      "status": "likely",
+      "strategy": "contrast"
+    },
+    "selective": {
+      "query": "SELECT AVG(minutes) FROM incidents WHERE status='resolved'",
+      "call": "1.1",
+      "field": "arguments",
+      "goal": "Calculate the average duration in minutes for resolved incidents.",
+      "status": "likely",
+      "strategy": "contrast"
+    }
+  },
+  "And the longest duration among them?": {
+    "broad": {
+      "query": "SELECT * FROM incidents WHERE status='resolved'",
+      "call": "2.1",
+      "field": "arguments",
+      "goal": "The resolved incidents were checked again. The reason is unclear.",
+      "status": "partial",
+      "strategy": "contrast"
+    },
+    "selective": {
+      "query": "SELECT MAX(minutes) FROM incidents WHERE status='resolved'",
+      "call": "2.1",
+      "field": "arguments",
+      "goal": "Find the maximum duration in minutes for resolved incidents.",
+      "status": "likely",
+      "strategy": "contrast"
+    }
+  },
+  "What are the IDs of resolved incidents lasting more than an hour?": {
+    "broad": {
+      "query": "SELECT * FROM incidents WHERE status='resolved' AND minutes>60",
+      "call": "3.1",
+      "field": "arguments",
+      "goal": "Narrow the resolved incidents to those lasting more than 60 minutes.",
+      "status": "likely",
+      "strategy": "contrast"
+    },
+    "selective": {
+      "query": "SELECT id FROM incidents WHERE status='resolved' AND minutes>60",
+      "call": "3.1",
+      "field": "arguments",
+      "goal": "List the IDs of resolved incidents that took over 60 minutes.",
+      "status": "likely",
+      "strategy": "contrast"
+    }
+  }
+}
