@@ -1,4 +1,5 @@
 # mcp-capture
+[Conversation explorer and host integration](CONVERSATIONS.md)
 
 [Self-host the dashboard and intent worker](SELF_HOST.md) · [Live checks and load results](checks/RESULTS.md)
 

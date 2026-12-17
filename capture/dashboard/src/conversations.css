@@ -1,0 +1,362 @@
+.viewtabs {
+  display: flex;
+  gap: 5px;
+  margin-inline-start: 20px;
+  background: #f2f3f9;
+  border-radius: 10px;
+  padding: 4px;
+}
+.viewtabs button {
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 550;
+  border-radius: 7px;
+}
+.viewtabs button[aria-pressed="true"] {
+  color: #5044c9;
+  background: white;
+  box-shadow: 0 1px 4px #27305315;
+}
+.convos {
+  padding-bottom: 40px;
+}
+.inbox {
+  display: grid;
+  grid-template-columns: minmax(258px, 31%) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.inbox .panel {
+  overflow: hidden;
+  min-width: 0;
+}
+.rankings {
+  padding: 23px;
+  position: sticky;
+  top: 16px;
+}
+.rankings p,
+.readerhead p {
+  font-size: 13px;
+  margin: 5px 0 0;
+}
+.rankings button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  text-align: left;
+  font-weight: 510;
+  font-size: 14px;
+}
+.rankings button:hover,
+.threaditem:hover {
+  background: #f7f7fd;
+}
+.rankings button[aria-pressed="true"] {
+  background: #f1efff;
+  color: #4c3dbe;
+}
+.alltopics,
+.threadmeta,
+.listhead,
+.listhead label,
+.threadstats,
+.readerhead,
+.chatlabel,
+.oplog summary,
+.oplog > div {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.alltopics {
+  margin: 22px 0 9px;
+}
+.alltopics b,
+.threadmeta time,
+.threadstats svg:last-child,
+.oplog > div span,
+.readerhead [data-slot="badge"] {
+  margin-left: auto;
+}
+.topiclist {
+  max-height: 56vh;
+  overflow: auto;
+}
+.topicitem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 6px 9px;
+  margin: 2px 0;
+}
+.topicitem strong,
+.threadstats span,
+.snippet {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.topicitem strong {
+  font-size: 14px;
+  letter-spacing: -0.25px;
+  font-weight: 540;
+  line-height: 1.5;
+}
+.topicitem b,
+.topicitem small {
+  justify-self: end;
+}
+.topicitem small,
+.threadmeta time,
+.threadstats,
+.chatlabel,
+.nocalls,
+.oplog,
+.answer span,
+.origin {
+  font-size: 12px;
+  color: #637088;
+}
+.topicitem span,
+.topicitem i {
+  height: 6px;
+  border-radius: 6px;
+  display: block;
+  background: #ebedf5;
+}
+.listhead,
+.readerhead {
+  padding: 19px 23px;
+  min-height: 75px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.listhead h2,
+.readerhead h2 {
+  overflow-wrap: anywhere;
+}
+.listhead label {
+  position: relative;
+}
+.listhead label svg {
+  position: absolute;
+  left: 11px;
+  color: #78829b;
+}
+.listhead input {
+  width: 210px;
+  padding-left: 33px;
+  font-size: 13px;
+}
+.threaditem {
+  width: 100%;
+  display: block;
+  text-align: left;
+  padding: 17px 24px;
+  border-top: 1px solid #e7e9f1;
+}
+.threadmeta b {
+  font-size: 13px;
+  font-weight: 620;
+}
+.threadmeta span {
+  font-size: 11px;
+  background: #edf1f8;
+  color: #52617e;
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+.snippet {
+  font-size: 16px;
+  font-weight: 540;
+  text-align: start;
+  margin: 9px 0 12px;
+  color: #17203a;
+}
+.threadstats {
+  gap: 7px;
+}
+.threadstats span {
+  max-width: 55%;
+}
+.threadstats svg:first-of-type {
+  margin-left: 8px;
+}
+.readerhead {
+  justify-content: flex-start;
+  gap: 12px;
+}
+.origin {
+  border-block: 1px solid #ebedf4;
+  background: #fafbfe;
+  padding: 11px 24px;
+}
+.exchange {
+  padding: 18px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  align-items: flex-end;
+}
+.exchange + .exchange {
+  border-top: 1px solid #eff1f7;
+}
+.chatlabel {
+  font-weight: 540;
+  gap: 6px;
+}
+.chatlabel time {
+  margin-left: 4px;
+  color: #7f899f;
+  font-weight: 420;
+}
+.question,
+.answer div {
+  line-height: 1.55;
+  font-size: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 11px 16px;
+  text-align: start;
+}
+.question {
+  max-width: 86%;
+  background: #574bcb;
+  color: white;
+  border-radius: 15px 15px 3px 15px;
+}
+.answer {
+  max-width: 88%;
+  align-self: flex-start;
+}
+.answer span {
+  font-weight: 560;
+  display: block;
+  margin: 0 0 5px 3px;
+}
+.answer div {
+  background: #f2f4f9;
+  border-radius: 15px 15px 15px 3px;
+}
+.oplog,
+.nocalls,
+.unknownreason {
+  align-self: flex-start;
+  max-width: 100%;
+  margin-top: 4px;
+}
+.oplog summary {
+  cursor: pointer;
+  color: #495a77;
+  border: 1px solid #e1e5ee;
+  border-radius: 7px;
+  padding: 5px 9px;
+  overflow-wrap: anywhere;
+  list-style: none;
+}
+.oplog summary::-webkit-details-marker {
+  display: none;
+}
+.oplog[open] summary svg:last-child {
+  transform: rotate(90deg);
+}
+.oplog > div {
+  margin: 7px 0 0 9px;
+  overflow-wrap: anywhere;
+}
+.oplog em {
+  font-style: normal;
+  color: #b74343;
+}
+.smallnote {
+  border-top: 1px solid #e3e6f1;
+  padding-top: 12px;
+}
+@media (max-width: 930px) {
+  .viewtabs {
+    margin: 0;
+  }
+  nav > span:not(.mark, .live) {
+    display: none;
+  }
+  .rankings {
+    padding: 15px;
+  }
+  .inbox {
+    gap: 12px;
+  }
+}
+@media (max-width: 760px) {
+  nav:has(.viewtabs) {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+  .viewtabs {
+    order: 5;
+    width: 100%;
+    margin-top: 4px;
+  }
+  .viewtabs button {
+    flex: 1;
+  }
+  .inbox {
+    grid-template-columns: 100%;
+  }
+  .rankings {
+    position: static;
+  }
+  .alltopics {
+    margin: 9px 0;
+  }
+  .rankings button {
+    padding: 8px 10px;
+  }
+  .topiclist {
+    max-height: 208px;
+  }
+  .convos.reading .rankings,
+  .convos.reading .heading {
+    display: none;
+  }
+  .convos.reading {
+    margin-top: 15px;
+  }
+  .listhead,
+  .readerhead,
+  .exchange,
+  .threaditem,
+  .origin {
+    padding: 14px;
+  }
+  .readerhead > div {
+    flex: 1;
+    min-width: 135px;
+  }
+  .readerhead p {
+    font-size: 11px;
+  }
+  .listhead label,
+  .listhead input {
+    width: 100%;
+  }
+  .question,
+  .answer {
+    max-width: 94%;
+  }
+  .question,
+  .answer div {
+    padding: 9px 12px;
+  }
+  .snippet {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .threadstats {
+    gap: 5px;
+  }
+  .threadstats span {
+    max-width: 47%;
+  }
+}

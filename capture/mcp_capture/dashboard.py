@@ -10,6 +10,7 @@ from starlette.responses import JSONResponse, Response
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
+from .conversations import conversations
 from .insight import Store, _json, _ts
 
 LIMIT = 2000
@@ -63,7 +64,13 @@ def snapshot(cfg):
         queue = store.q(
             f"SELECT COUNT(*),COUNT(CASE WHEN attempts>0 THEN 1 END) FROM mcp_work WHERE {where}", args
         )[0]
-        return dict(items=items, limited=len(results) > LIMIT, pending=queue[0], retries=queue[1])
+        return dict(
+            inbox=conversations(store, cfg),
+            items=items,
+            limited=len(results) > LIMIT,
+            pending=queue[0],
+            retries=queue[1],
+        )
     finally:
         store.db.close()
 
@@ -80,11 +87,21 @@ def build_dashboard(cfg, token, port):
         provided = req.headers.get("x-mcp-remote-auth", "").encode()
         if not hmac.compare_digest(provided, ("Bearer " + token).encode()):
             return Response(status_code=401)
+        if "cid" in req.path_params:
+            store = Store(cfg.sink, read_only=True)
+            try:
+                turns = conversations(store, cfg, req.path_params["cid"])
+                if not turns:
+                    return Response(status_code=404)
+                return JSONResponse(turns)
+            finally:
+                store.db.close()
         return JSONResponse(snapshot(cfg))
 
     app = Starlette(
         routes=[
             Route("/api/intents", data),
+            Route("/api/conversations/{cid}", data),
             Mount("/", StaticFiles(directory=Path(__file__).parent / "static", html=True)),
         ]
     )

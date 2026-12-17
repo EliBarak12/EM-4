@@ -35,6 +35,7 @@ import {
 } from "@/components/ui/table";
 import "@fontsource-variable/inter/index.css";
 import "./style.css";
+import { Conversations, type Inbox } from "./Conversations";
 
 type Turn = {
   turn_key: string;
@@ -53,6 +54,7 @@ type Turn = {
   model: string;
 };
 type Data = {
+  inbox: Inbox;
   items: Turn[];
   limited: boolean;
   pending: number;
@@ -505,6 +507,7 @@ function Explorer({ data }: { data: Data }) {
   );
 }
 function App() {
+  const [chat, view] = useState(true);
   const [token, change] = useState(sessionStorage.getItem("em4") || ""),
     [data, set] = useState<Data | null>(null),
     [err, error] = useState(""),
@@ -592,6 +595,14 @@ function App() {
           <b>EM-4</b>
           <span className="divider" />
           <span>MCP Capture</span>
+          <div className="viewtabs">
+            <button aria-pressed={chat} onClick={() => view(true)}>
+              Conversations
+            </button>
+            <button aria-pressed={!chat} onClick={() => view(false)}>
+              Intent explorer
+            </button>
+          </div>
           <span className="live">
             <i />
             {busy ? "Refreshing" : err ? "Stale" : "Auto-refresh"}
@@ -615,7 +626,11 @@ function App() {
         </nav>
       </header>
       {err && <p role="alert">{err}</p>}
-      <Explorer data={data} />
+      {chat ? (
+        <Conversations inbox={data.inbox} token={token} />
+      ) : (
+        <Explorer data={data} />
+      )}
     </>
   );
 }

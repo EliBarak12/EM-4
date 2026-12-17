@@ -18,6 +18,7 @@ try {
   await p.getByRole("alert").waitFor();
   await p.getByLabel("Dashboard token").fill(MCP_CAPTURE_UI_TOKEN);
   await p.getByRole("button", { name: "Connect" }).click();
+  await p.getByRole("button", { name: "Intent explorer" }).click();
   await p.locator("tbody").waitFor();
   await p.evaluate(() => document.fonts.ready);
   if (EM4_SHOTS) await p.screenshot({ path: EM4_SHOTS + "/EM4-Dashboard.png" });

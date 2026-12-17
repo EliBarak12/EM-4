@@ -143,3 +143,20 @@ CREATE TABLE IF NOT EXISTS mcp_pending (
   PRIMARY KEY(stream,ts_start,event_id)
 );
 """
+
+
+MESSAGE_FIELDS = ["message_key", "tenant", "server_name", "conversation_key", "ordinal",
+                  "ts_start", "question", "answer", "operations", "source"]
+
+
+def dialogue_ddl(pg: bool) -> str:
+    return f"""
+CREATE TABLE IF NOT EXISTS mcp_messages (
+ message_key TEXT PRIMARY KEY, tenant TEXT NOT NULL, server_name TEXT NOT NULL,
+ conversation_key TEXT NOT NULL, ordinal INTEGER NOT NULL,
+ ts_start {'TIMESTAMPTZ' if pg else 'TEXT'} NOT NULL, question TEXT NOT NULL,
+ answer TEXT, operations {'JSONB' if pg else 'TEXT'} NOT NULL, source TEXT NOT NULL,
+ UNIQUE(tenant,server_name,conversation_key,ordinal)
+);
+CREATE INDEX IF NOT EXISTS mcp_messages_time ON mcp_messages(tenant,ts_start DESC);
+"""

@@ -15,15 +15,18 @@ from typing import Any
 from .schema import (
     CATALOG_COLUMNS,
     EVENT_COLUMNS,
+    MESSAGE_FIELDS,
     SESSION_COLUMNS,
+    dialogue_ddl,
     jobs_ddl,
     postgres_ddl,
     sqlite_ddl,
 )
 
 log = logging.getLogger("mcp_capture.sink")
-JSON_COLS = {"tool_arguments", "tool_result", "content_types", "client_capabilities", "tools"}
+JSON_COLS = {"operations", "tool_arguments", "tool_result", "content_types", "client_capabilities", "tools"}
 TABLES = {
+    "message": ("mcp_messages", MESSAGE_FIELDS),
     "event": ("mcp_events", [c[0] for c in EVENT_COLUMNS]),
     "session": ("mcp_sessions", [c[0] for c in SESSION_COLUMNS]),
     "catalog": ("mcp_tool_catalogs", [c[0] for c in CATALOG_COLUMNS]),
@@ -66,7 +69,7 @@ class SQLiteBackend(Backend):
         Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(self.path, check_same_thread=False, isolation_level=None)
         self.db.execute("PRAGMA journal_mode=WAL")
-        self.db.executescript(sqlite_ddl() + jobs_ddl(False))
+        self.db.executescript(sqlite_ddl() + jobs_ddl(False) + dialogue_ddl(False))
 
     def _write(self, kind, rows):
         table, cols = TABLES[kind]
@@ -110,7 +113,7 @@ class PostgresBackend(Backend):
         self.conn = await psycopg.AsyncConnection.connect(self.dsn, autocommit=True, connect_timeout=4)
         async with self.conn.transaction():
             await self.conn.execute("SELECT pg_advisory_xact_lock(445004)")
-            await self.conn.execute(postgres_ddl() + jobs_ddl(True))
+            await self.conn.execute(postgres_ddl() + jobs_ddl(True) + dialogue_ddl(True))
 
     async def write(self, kind, rows):
         from psycopg.types.json import Jsonb
@@ -200,7 +203,7 @@ class Sink:
             self.stats["dropped"] += 1
 
     async def _flush(self, batch: dict[str, list]):
-        for kind in ("session", "catalog", "event"):  # parents first
+        for kind in ("session", "catalog", "event", "message"):  # parents first
             rows = batch.get(kind)
             if not rows:
                 continue

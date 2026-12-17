@@ -1,0 +1,6 @@
+{
+  "Checkout incidents": ["בתשלום", "checkout incident", "checkout alert"],
+  "Release readiness": ["שחרור", "release readiness", "rollout"],
+  "Load & capacity": ["בדיקת העומס", "throughput", "load test"],
+  "Local setup": ["התקנה מקומית", "local install", "self-host"]
+}

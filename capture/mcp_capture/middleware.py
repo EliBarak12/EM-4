@@ -1,12 +1,16 @@
 """Observe a host's tool dispatcher without copying response contents or provider credentials."""
 
+import hashlib
+import hmac
+import json
 import time
 import uuid
 from contextlib import asynccontextmanager
 
 from .config import Config
+from .redact import redact
 from .sink import Sink
-from .tap import Conn, Tap
+from .tap import Conn, Tap, now_iso
 
 
 @asynccontextmanager
@@ -23,7 +27,25 @@ class Dispatcher:
     def __init__(self, config, sink):
         self.tap = Tap(config, sink)
 
-    def record(self, server, name, arguments, started, ended, *, failed=False, session=None, actor=None):
+    def turn(
+        self, server, conversation, ordinal, question, *, actor, consent=False, simulated=False, started=None
+    ):
+        """Opt in for each user turn, including turns without a tool invocation."""
+        return Turn(self, server, conversation, ordinal, question, actor, consent, simulated, started)
+
+    def record(
+        self,
+        server,
+        name,
+        arguments,
+        started,
+        ended,
+        *,
+        failed=False,
+        session=None,
+        actor=None,
+        _message=None,
+    ):
         """Host hook for runtimes that already own the invocation. Times are Unix seconds."""
         key = uuid.uuid4().hex
         conn = Conn(
@@ -31,7 +53,7 @@ class Dispatcher:
             "internal",
             server_name=server,
             actor_id=self.tap.actor_from_credential(actor),
-            session_id=self.tap.actor_from_credential(session),
+            session_id=_message or self.tap.actor_from_credential(session),
         )
         self.tap.on_message(
             {
@@ -60,4 +82,95 @@ class Dispatcher:
         finally:
             self.record(
                 server, name, arguments, started, time.time(), failed=failed, session=session, actor=actor
+            )
+
+
+class Turn:
+    """A trusted application supplies ordered turns. No transcript text enters the intent worker."""
+
+    def __init__(self, host, server, conversation, ordinal, question, actor, consent, simulated, started):
+        if not server or not conversation or not actor or type(ordinal) is not int or ordinal < 1:
+            raise ValueError("Expected server, conversation, actor and a positive turn number")
+        self.host = host
+        self.cfg = host.tap.cfg
+        self.server = self.cfg.server_name or server
+        self.actor = actor
+        self.enabled = consent is True
+        self.source = "simulation" if simulated else "transcript"
+
+        def digest(values):
+            return hmac.new(
+                self.cfg.hash_salt.encode(), json.dumps(values).encode(), hashlib.sha256
+            ).hexdigest()
+
+        self.thread = digest([self.cfg.tenant, self.server, actor, conversation, self.source])
+        self.ordinal = ordinal
+        self.key = "msg_" + digest([self.thread, ordinal])
+        self.started = now_iso(started if started is not None else time.time())
+        self.question = self.clean(question) if self.enabled else None
+        self.operations = []
+        self.closed = False
+
+    def clean(self, text):
+        return redact(str(text)[:4000], self.cfg.redact_keys, self.cfg.hash_salt)[0]
+
+    def record(self, name, arguments, started, ended, failed=False):
+        if self.closed:
+            raise RuntimeError("This turn has already ended")
+        self.host.record(
+            self.server,
+            name,
+            arguments,
+            started,
+            ended,
+            failed=failed,
+            actor=self.actor,
+            session=self.thread,
+            _message=self.key if self.enabled else None,
+        )
+        if self.enabled:
+            self.operations.append(
+                dict(
+                    name=self.clean(name)[:256],
+                    failed=bool(failed),
+                    ms=max(0, round((ended - started) * 1000)),
+                    at=now_iso(started),
+                )
+            )
+
+    async def call(self, invoke, name, arguments):
+        if self.closed:
+            raise RuntimeError("This turn has already ended")
+        started = time.time()
+        failed = True
+        try:
+            result = await invoke(name, arguments)
+            failed = bool(
+                result.get("isError")
+                if isinstance(result, dict)
+                else getattr(result, "isError", getattr(result, "is_error", False))
+            )
+            return result
+        finally:
+            self.record(name, arguments, started, time.time(), failed)
+
+    def finish(self, answer=None):
+        if self.closed:
+            return
+        self.closed = True
+        if self.enabled:
+            self.host.tap.sink.put(
+                "message",
+                dict(
+                    message_key=self.key,
+                    tenant=self.cfg.tenant,
+                    server_name=self.server,
+                    conversation_key=self.thread,
+                    ordinal=self.ordinal,
+                    ts_start=self.started,
+                    question=self.question,
+                    answer=self.clean(answer) if answer is not None else None,
+                    operations=sorted(self.operations, key=lambda op: op["at"]),
+                    source=self.source,
+                ),
             )

@@ -1,4 +1,5 @@
 # EM-4 · MCP Capture
+[Conversation explorer and host integration](capture/CONVERSATIONS.md)
 
 [Self-host the dashboard and intent worker](capture/SELF_HOST.md) · [Live checks and load results](capture/checks/RESULTS.md)
 
