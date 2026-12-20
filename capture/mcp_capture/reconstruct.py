@@ -400,7 +400,7 @@ async def inspect_turn(store, cfg, ask, identity, actor, start, stream, strategy
         if lvl == 3:
             fields.append("result")
         prior = 0
-        if actor and digest:
+        if actor and digest and stream!="anon":
             prior = store.q(
                 """SELECT count(*) FROM mcp_events WHERE tenant=? AND server_name=? AND
                 actor_id=? AND args_hash=? AND ts_start<?""",

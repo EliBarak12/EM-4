@@ -86,13 +86,15 @@ async def process(store, job, tenant, gap, profiles, propose, model):
             first = turns[0][0]
             found = store.q(
                 """SELECT turn_index,ts_end,event_ids FROM mcp_intents
-                WHERE tenant=? AND server_name=? AND stream_key=? AND coalesce(actor_id,'')=? AND ts_start<=?
+                WHERE tenant=? AND server_name=? AND stream_key=? AND coalesce(actor_id,'')=?
+                AND coalesce(client_turn_id,'')=? AND ts_start<=?
                 ORDER BY ts_start DESC LIMIT 1""",
                 (
                     tenant,
                     first.server,
                     first.stream,
                     first.actor or "",
+                    first.client_turn_id or "",
                     first.ts if store.pg else first.ts.isoformat(),
                 ),
             )
@@ -103,7 +105,8 @@ async def process(store, job, tenant, gap, profiles, propose, model):
             prior
             and prior[1]
             and (
-                first.stream.startswith("msg_")
+                first.client_turn_id
+                or first.stream.startswith("msg_")
                 or (first.ts - insight._ts(prior[1])).total_seconds() < threshold
             )
         ):
@@ -143,6 +146,19 @@ async def process(store, job, tenant, gap, profiles, propose, model):
             if not store.q("SELECT stream FROM mcp_work WHERE stream=? AND owner=?" + lock, (stream, owner)):
                 return 0
             for row in decisions:
+                if row.get("client_turn_id"):
+                    # Different explicit turns have independent jobs. Serialize numbering
+                    # within the conversation, retaining an index when a turn grows.
+                    scope = (row["tenant"], row["server_name"], row["stream_key"])
+                    if store.pg:
+                        store.q("SELECT pg_advisory_xact_lock(hashtextextended(?,0))", (row["stream_key"],))
+                    index = store.q(
+                        """SELECT coalesce(max(CASE WHEN client_turn_id=? THEN turn_index END),
+                                           max(turn_index)+1,1) FROM mcp_intents
+                           WHERE tenant=? AND server_name=? AND stream_key=?""",
+                        (row["client_turn_id"], *scope),
+                    )
+                    row["turn_index"] = index[0][0]
                 store.save(row)
             if calls:
                 store.q(

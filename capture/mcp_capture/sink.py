@@ -59,8 +59,10 @@ def pending_jobs(rows):
             server,
             actor,
             r.get("capture_stream") or session,
-            None if actor or session else r["event_id"],
+            None if (actor or session) and r.get("capture_stream")!="anon" else r["event_id"],
         ]
+        if r.get("client_turn_id"):
+            identity.append(r["client_turn_id"])
         stream = hashlib.sha256(json.dumps(identity).encode()).hexdigest()
         streams[stream] = (stream, tenant, server, stamp)
         pending.append((stream, r["event_id"], r["ts_start"]))

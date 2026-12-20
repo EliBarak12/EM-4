@@ -16,6 +16,7 @@ from .insight import Store, _json, _ts
 LIMIT = 2000
 FIELDS = (
     "turn_key",
+    "user_id",
     "server_name",
     "ts_start",
     "n_calls",

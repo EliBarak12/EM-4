@@ -15,6 +15,7 @@ from typing import Any
 
 from . import __version__
 from .config import Config
+from .identity import client_linkage
 from .features import compact, enrich, stream_key
 from .redact import redact, truncate
 from .sink import Sink
@@ -171,8 +172,16 @@ class Tap:
             "proxy_version": __version__, "tokenizer": TOKENIZER, "redactions": 0, "truncated": False,
         }
         ev["identity_source"]=conn.identity_source or ("hint" if conn.actor_id else "anonymous")
-        ev["identity_trust"]="host" if conn.identity_source=="host" else "weak" if conn.actor_id else "none"
-        ev["capture_stream"]=stream_key(ev)
+        ev["user_id"] = conn.actor_id if conn.identity_source in ("oauth:user", "host:user", "launcher:user") else None
+        ev["identity_trust"] = (
+            "verified" if ev["identity_source"].startswith("oauth:") else
+            "host" if conn.identity_source in ("host", "host:user", "launcher:user") else
+            "weak" if conn.actor_id else "none"
+        )
+        if method=="tools/call":
+            client_linkage(self.cfg,ev,meta)
+        if "capture_stream" not in ev:
+            ev["capture_stream"]=stream_key(ev)
         tp = meta.get("traceparent")
         if isinstance(tp, str) and tp.count("-") == 3:
             ev["trace_id"] = tp.split("-")[1]

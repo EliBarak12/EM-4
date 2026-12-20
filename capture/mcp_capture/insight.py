@@ -30,6 +30,8 @@ INTENT_COLUMNS = [
     ("server_name", "TEXT", "TEXT"),
     ("stream_key", "TEXT", "TEXT"),          # mcp_session_id or actor_id the turn came from
     ("actor_id", "TEXT", "TEXT"),
+    ("user_id", "TEXT", "TEXT"),
+    ("client_turn_id", "TEXT", "TEXT"),
     ("turn_index", "INTEGER", "INTEGER"),    # order of the turn inside its stream
     ("ts_start", "TIMESTAMPTZ", "TEXT"),
     ("ts_end", "TIMESTAMPTZ", "TEXT"),
@@ -90,6 +92,8 @@ class Call:
     client: str | None = None
     domain: str | None = None
     result_status: str | None = None
+    user_id: str | None = None
+    client_turn_id: str | None = None
 
 
 def _ts(v) -> datetime:
@@ -178,10 +182,10 @@ class Store:
             args.extend([page[0][0],page[-1][0],*[p[1] for p in page]])
         rows = self.q("SELECT event_id, tenant, server_name, coalesce(capture_stream,mcp_session_id, actor_id, 'anon'), actor_id, ts_start,"
                       " ts_end, gen_ai_tool_name, tool_arguments, tool_result, is_error, capture_level, truncated, "
-                      "redactions, mcp_session_id,client_name,domain,result_status FROM mcp_events WHERE "
+                      "redactions, mcp_session_id,client_name,domain,result_status,user_id,client_turn_id FROM mcp_events WHERE "
                       + " AND ".join(where) + " ORDER BY ts_start, event_id", args)
         return [Call(str(r[0]), r[1], r[2] or "?", r[3], r[4], _ts(r[5]), _ts(r[6]) if r[6] else None, r[7] or "?",
-                     _json(r[8]), _json(r[9]), bool(r[10]), r[11], bool(r[12]), r[13] or 0, bool(r[14] or r[3].startswith("client_")),r[15],r[16],r[17]) for r in rows]
+                     _json(r[8]), _json(r[9]), bool(r[10]), r[11], bool(r[12]), r[13] or 0, bool(r[14] or r[3].startswith("client_")),r[15],r[16],r[17],r[18],r[19]) for r in rows]
 
     def catalog(self, tenant: str, server: str, as_of: datetime | None = None) -> list[dict]:
         if as_of is not None:
@@ -301,7 +305,8 @@ def fit_turn_gap(all_streams: list[list[Call]], min_points: int = 30) -> float:
 def split_turns(stream: list[Call], turn_gap_s: float) -> list[list[Call]]:
     turns = [[stream[0]]] if stream else []
     for gap, c in zip(gaps(stream), stream[1:]):
-        if gap >= turn_gap_s:
+        prev = turns[-1][-1]
+        if (prev.client_turn_id != c.client_turn_id or (not c.client_turn_id and gap >= turn_gap_s)):
             turns.append([c])
         else:
             turns[-1].append(c)
@@ -419,8 +424,8 @@ def turn_key(turn: list[Call]) -> str:
 def intent_row(turn, r, readonly, idx, gap, model):
     return {**activity(turn), "unknowns": r.get("unknowns", []),
             "turn_key": turn_key(turn), "tenant": turn[0].tenant, "server_name": turn[0].server,
-            "stream_key": turn[0].stream, "actor_id": turn[0].actor,
-            "turn_index": idx, "ts_start": turn[0].ts, "ts_end": max(c.ts_end or c.ts for c in turn),
+            "stream_key": turn[0].stream, "actor_id": turn[0].actor, "user_id": turn[0].user_id,
+            "client_turn_id": turn[0].client_turn_id, "turn_index": idx, "ts_start": turn[0].ts, "ts_end": max(c.ts_end or c.ts for c in turn),
             "event_ids": [c.event_id for c in turn], "n_calls": len(turn),
             "n_writes": sum(is_write(c, readonly) for c in turn),
             "n_errors": sum(c.is_error for c in turn), "intent": r["likely_goal"],
@@ -429,7 +434,7 @@ def intent_row(turn, r, readonly, idx, gap, model):
             "requirements": [], "candidates": r["candidates"],
             "outcome": "unknown", "p_success": None,
             "evidence": r["reason"], "formula": "intent_v2", "model": model,
-            "grouping_status": ("host" if turn[0].stream.startswith("msg_") else "uncertain" if r.get("grouping_uncertain")
+            "grouping_status": ("client_reported" if turn[0].client_turn_id else "host" if turn[0].stream.startswith("msg_") else "uncertain" if r.get("grouping_uncertain")
                               else "unlinked" if turn[0].stream=="anon" else "estimated"),
             "turn_gap_s": gap, "created_at": datetime.now(timezone.utc)}
 
@@ -454,7 +459,7 @@ async def analyze(sink: str, tenant: str | None = None, server: str | None = Non
 
     async def run_stream(key, stream):
         ten, srv, sk, actor, linked = key
-        isolated = not linked and not actor
+        isolated = sk=="anon" or (not linked and not actor)
         sessions = [[c] for c in stream] if isolated else split_turns(stream, IDLE_S)
         idx = 0
         for sess in sessions:

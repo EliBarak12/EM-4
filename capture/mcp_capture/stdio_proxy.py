@@ -11,6 +11,7 @@ import sys
 import uuid
 
 from .config import Config
+from .identity import pseudonym
 from .sink import Sink
 from .tap import Conn, Tap
 
@@ -30,12 +31,18 @@ async def _pump(reader: asyncio.StreamReader, write, tap: Tap, conn: Conn, from_
 
 async def run(cmd: list[str], cfg: Config) -> int:
     sink = Sink(cfg.sink, cfg.queue_size, cfg.batch_size, cfg.flush_interval_s)
-    await sink.start()
     tap = Tap(cfg, sink)
     conn = Conn(key=str(uuid.uuid4()), transport="pipe")
     conn.identity_source = "hint" if cfg.actor_hint else "process"
     conn.actor_id = tap.actor_from_credential(cfg.actor_hint or os.getenv("USER", "") + ":" + conn.key)
 
+    if os.getenv("MCP_CAPTURE_USER_ID"):
+        if not os.getenv("MCP_CAPTURE_SALT") or not cfg.server_name or cfg.actor_hint:
+            raise ValueError("Launcher user ID needs a stable salt, named server and no actor hint")
+        conn.identity_source = "launcher:user"
+        conn.actor_id = pseudonym(cfg, cfg.server_name, "launcher", os.environ["MCP_CAPTURE_USER_ID"])
+
+    await sink.start()
     env = {k: v for k, v in os.environ.items() if not k.startswith("MCP_CAPTURE_")}
     child = await asyncio.create_subprocess_exec(*cmd, env=env, stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
                                                  stderr=None, limit=LIMIT)

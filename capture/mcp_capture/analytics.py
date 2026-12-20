@@ -14,6 +14,11 @@ def ddl(pg):
         "CROSS JOIN LATERAL jsonb_each_text(e.arg_buckets) b" if pg else "JOIN json_each(e.arg_buckets) b"
     )
     return f"""
+    CREATE INDEX IF NOT EXISTS mcp_events_user_ts ON mcp_events(tenant,server_name,user_id,ts_start);
+    CREATE VIEW IF NOT EXISTS mcp_identity_daily AS
+    SELECT tenant,server_name,{day} AS day,count(*) AS calls,count(DISTINCT user_id) AS known_users,
+        count(user_id) AS attributed_calls,count(*)-count(user_id) AS unattributed_calls
+    FROM mcp_events WHERE mcp_method_name='tools/call' GROUP BY tenant,server_name,{day};
     CREATE INDEX IF NOT EXISTS mcp_events_prior_args ON mcp_events(tenant,server_name,actor_id,args_hash,ts_start);
     CREATE INDEX IF NOT EXISTS mcp_events_client_ts ON mcp_events(tenant,server_name,client_name,ts_start);
     CREATE INDEX IF NOT EXISTS mcp_events_stream_ts ON mcp_events(tenant,server_name,capture_stream,ts_start);
@@ -88,7 +93,7 @@ def serve(cfg):
 
     @app.tool()
     def get_actor_calls(actor_id: str) -> list[dict]:
-        """Unique calls for one pseudonymous actor."""
+        """Unique calls per technical actor. Use a known user_id from list_turns for per-user analysis."""
         return read(
             "SELECT * FROM mcp_actor_calls WHERE tenant=? AND server_name=? AND actor_id=? ORDER BY last_seen DESC LIMIT 100",
             actor_id,
@@ -103,16 +108,16 @@ def serve(cfg):
 
     @app.tool()
     def list_turns() -> list[dict]:
-        """Turn IDs and actor IDs for the configured scope only."""
+        """User ID is null without trusted user evidence. Actor IDs may be shared."""
         return read(
-            "SELECT turn_key,actor_id,category,grouping_status,ts_start,n_calls FROM mcp_intents WHERE tenant=? AND server_name=? ORDER BY ts_start DESC LIMIT 100"
+            "SELECT turn_key,user_id,actor_id,category,grouping_status,ts_start,n_calls FROM mcp_intents WHERE tenant=? AND server_name=? ORDER BY ts_start DESC LIMIT 100"
         )
 
     @app.tool()
     def get_turn(turn_key: str) -> list[dict]:
         """Call signatures and observed outcomes for a single turn."""
         return read(
-            """SELECT e.call_signature,e.result_status,e.result_items,e.duration_ms,e.domain,e.read_only
+            """SELECT e.user_id,e.identity_source,e.identity_trust,e.call_signature,e.result_status,e.result_items,e.duration_ms,e.domain,e.read_only
         FROM mcp_turn_events t JOIN mcp_events e ON t.event_id=CAST(e.event_id AS TEXT) AND e.tenant=t.tenant AND e.server_name=t.server_name
         WHERE t.tenant=? AND t.server_name=? AND t.turn_key=? ORDER BY e.ts_start LIMIT 128""",
             turn_key,

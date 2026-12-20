@@ -13,6 +13,11 @@ def stream_key(row):
     # Preserve host message linkage. Explicit host sessions distinguish concurrent conversations.
     if session and (session.startswith("msg_") or row.get("network_transport") == "internal"):
         return session
+    # An application credential or opaque bearer may be shared across many users.
+    if row.get("identity_source") in ("oauth:principal", "header:authorization"):
+        return "anon"
+    if row.get("mcp_protocol_version") == "2026-07-28" and not actor:
+        return "anon"
     if actor and row.get("network_transport") != "internal":
         key = [actor, row.get("client_name")]
         return "client_" + hashlib.sha256(json.dumps(key).encode()).hexdigest()[:32]

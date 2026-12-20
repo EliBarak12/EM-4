@@ -26,6 +26,7 @@ from starlette.responses import (
 from starlette.routing import Route
 
 from .config import Config
+from .identity import verifier
 from .sink import Sink
 from .tap import Conn, Tap
 
@@ -76,7 +77,16 @@ def build_app(upstream: str, cfg: Config) -> Starlette:
         or urlsplit(upstream).query
     ):
         raise ValueError("Expected an HTTP(S) base URL without credentials or query")
+    verify = verifier(cfg)
+    identity_header = cfg.identity_header or "authorization"
+    if verify and identity_header != "authorization" and not identity_header.startswith("x-"):
+        raise ValueError("Use Authorization or a dedicated X- header for the signed identity")
+    if verify and token and identity_header == "authorization":
+        raise ValueError("Configure a separate JWT identity header when the gateway uses a shared token")
     extra = set(cfg.forward_headers)
+    if verify and ("authorization" in extra or identity_header in extra):
+        raise ValueError("Do not forward the identity token to a different resource")
+
     for name in extra | ({cfg.identity_header} if cfg.identity_header else set()):
         if (
             not re.fullmatch("[a-z0-9-]+", name)
@@ -112,13 +122,16 @@ def build_app(upstream: str, cfg: Config) -> Starlette:
             return Response(status_code=401, headers={"WWW-Authenticate": "Bearer"})
         return None
 
-    def conn_for(req: Request) -> Conn:
+    def conn_for(req: Request, verified) -> Conn:
         # Stateless clients routinely reuse JSON-RPC ids. Never share their pending map.
         sid = tap.actor_from_credential(req.headers.get("mcp-session-id"))
         header = cfg.identity_header or ("" if token else "authorization")
         raw = req.headers.get(header) if header else None
-        actor = tap.actor_from_credential(raw)
-        source = "header:" + header if raw else "anonymous"
+        if verified:
+            actor, source = verified
+        else:
+            actor = tap.actor_from_credential(raw)
+            source = "header:" + header if raw else "anonymous"
         key = f"s:{actor}:{sid}" if sid else uuid.uuid4().hex
         c = conns.get(key)
         if c is None:
@@ -149,8 +162,11 @@ def build_app(upstream: str, cfg: Config) -> Starlette:
             return Response(status_code=404)
         if any(len(req.headers.getlist(h)) > 1 for h in extra | {cfg.identity_header, "authorization"} if h):
             return Response(status_code=400)
+        verified = verify(req.headers.get(identity_header)) if verify else None
+        if verify and not verified:
+            return Response(status_code=401, headers={"WWW-Authenticate": 'Bearer error="invalid_token"'})
         body = await req.body()
-        conn = conn_for(req)
+        conn = conn_for(req, verified)
         t0 = time.time()
         trusted = {
             "accept",

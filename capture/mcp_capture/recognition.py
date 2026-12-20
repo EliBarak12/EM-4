@@ -197,7 +197,8 @@ async def reports(sink, tenant=None, server=None, since=None, profiles=None, pro
     try:
         grouped = {}
         for call in store.calls(tenant, server, since):
-            key = (call.tenant, call.server, call.session_linked, call.stream, call.actor)
+            key = (call.tenant, call.server, call.session_linked, call.stream, call.actor,
+                   call.event_id if call.stream=="anon" else None)
             grouped.setdefault(key, []).append(call)
         for stream in grouped.values():
             bs = infer_boundaries(stream)

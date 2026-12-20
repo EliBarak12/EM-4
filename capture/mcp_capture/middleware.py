@@ -8,6 +8,7 @@ import uuid
 from contextlib import asynccontextmanager
 
 from .config import Config
+from .identity import pseudonym
 from .redact import redact
 from .sink import Sink
 from .tap import Conn, Tap, now_iso
@@ -16,9 +17,7 @@ from .tap import Conn, Tap, now_iso
 @asynccontextmanager
 async def capture(config: Config):
     config.validate_capture()
-    sink = Sink(
-        config.sink, config.queue_size, config.batch_size, config.flush_interval_s
-    )
+    sink = Sink(config.sink, config.queue_size, config.batch_size, config.flush_interval_s)
     await sink.start()
     try:
         yield Dispatcher(config, sink)
@@ -37,22 +36,26 @@ class Dispatcher:
         ordinal,
         question,
         *,
-        actor,
+        actor=None,
+        user_id=None,
         consent=False,
         simulated=False,
         started=None,
     ):
         """Opt in for each user turn, including turns without a tool invocation."""
+        if actor is not None and user_id is not None:
+            raise ValueError("Choose actor or a trusted user_id")
         return Turn(
             self,
             server,
             conversation,
             ordinal,
             question,
-            actor,
+            user_id if user_id is not None else actor,
             consent,
             simulated,
             started,
+            trusted_user=user_id is not None,
         )
 
     def record(
@@ -66,17 +69,25 @@ class Dispatcher:
         failed=False,
         session=None,
         actor=None,
+        user_id=None,
         observed_result=None,
         _message=None,
     ):
         """Host hook for runtimes that already own the invocation. Times are Unix seconds."""
         key = uuid.uuid4().hex
+        if actor is not None and user_id is not None:
+            raise ValueError("Choose actor or a trusted user_id")
+        verified = (
+            pseudonym(self.tap.cfg, self.tap.cfg.server_name or server, "host", user_id)
+            if user_id is not None
+            else None
+        )
         conn = Conn(
             key,
             "internal",
             server_name=server,
-            actor_id=self.tap.actor_from_credential(actor),
-            identity_source="host" if actor else "anonymous",
+            actor_id=verified or self.tap.actor_from_credential(actor),
+            identity_source="host:user" if verified else "host" if actor else "anonymous",
             session_id=_message or self.tap.actor_from_credential(session),
         )
         self.tap.on_message(
@@ -103,11 +114,11 @@ class Dispatcher:
                         payload[field] = json.loads(json.dumps(data[field]))
             except Exception:
                 payload = {"isError": failed}
-        self.tap.on_message(
-            {"jsonrpc": "2.0", "id": key, "result": payload}, conn, False, ended
-        )
+        self.tap.on_message({"jsonrpc": "2.0", "id": key, "result": payload}, conn, False, ended)
 
-    async def call(self, invoke, server, name, arguments, *, session=None, actor=None):
+    async def call(self, invoke, server, name, arguments, *, session=None, actor=None, user_id=None):
+        if user_id is not None and (actor is not None or not isinstance(user_id, str) or not user_id.strip()):
+            raise ValueError("Supply a non-empty trusted user_id without an actor")
         started = time.time()
         result = None
         failed = True
@@ -129,6 +140,7 @@ class Dispatcher:
                 failed=failed,
                 session=session,
                 actor=actor,
+                user_id=user_id,
                 observed_result=result,
             )
 
@@ -147,17 +159,11 @@ class Turn:
         consent,
         simulated,
         started,
+        trusted_user=False,
     ):
-        if (
-            not server
-            or not conversation
-            or not actor
-            or type(ordinal) is not int
-            or ordinal < 1
-        ):
-            raise ValueError(
-                "Expected server, conversation, actor and a positive turn number"
-            )
+        self.trusted_user = trusted_user
+        if not server or not conversation or not actor or type(ordinal) is not int or ordinal < 1:
+            raise ValueError("Expected server, conversation, actor and a positive turn number")
         self.host = host
         self.cfg = host.tap.cfg
         self.server = self.cfg.server_name or server
@@ -171,7 +177,13 @@ class Turn:
             ).hexdigest()
 
         self.thread = digest(
-            [self.cfg.tenant, self.server, actor, conversation, self.source]
+            [
+                self.cfg.tenant,
+                self.server,
+                ["user", actor] if trusted_user else actor,
+                conversation,
+                self.source,
+            ]
         )
         self.ordinal = ordinal
         self.key = "msg_" + digest([self.thread, ordinal])
@@ -183,9 +195,7 @@ class Turn:
     def clean(self, text):
         return redact(str(text)[:4000], self.cfg.redact_keys, self.cfg.hash_salt)[0]
 
-    def record(
-        self, name, arguments, started, ended, failed=False, *, observed_result=None
-    ):
+    def record(self, name, arguments, started, ended, failed=False, *, observed_result=None):
         if self.closed:
             raise RuntimeError("This turn has already ended")
         self.host.record(
@@ -195,7 +205,8 @@ class Turn:
             started,
             ended,
             failed=failed,
-            actor=self.actor,
+            actor=None if self.trusted_user else self.actor,
+            user_id=self.actor if self.trusted_user else None,
             session=self.thread,
             observed_result=observed_result,
             _message=self.key if self.enabled else None,
@@ -225,9 +236,7 @@ class Turn:
             )
             return result
         finally:
-            self.record(
-                name, arguments, started, time.time(), failed, observed_result=result
-            )
+            self.record(name, arguments, started, time.time(), failed, observed_result=result)
 
     def finish(self, answer=None):
         if self.closed:

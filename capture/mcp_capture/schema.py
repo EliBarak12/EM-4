@@ -55,7 +55,7 @@ EVENT_COLUMNS = [
     ("proxy_version", "TEXT", "TEXT"),
 ]
 
-EXTRA_COLUMNS = [(k,"TEXT","TEXT") for k in ("identity_source","identity_trust","capture_stream","domain","call_signature","args_hash","result_status")] + [
+EXTRA_COLUMNS = [(k,"TEXT","TEXT") for k in ("user_id","client_turn_id","identity_source","identity_trust","capture_stream","domain","call_signature","args_hash","result_status")] + [
     ("arg_buckets","JSONB","TEXT"),("read_only","BOOLEAN","INTEGER"),("result_empty","BOOLEAN","INTEGER")]
 EVENT_COLUMNS.extend(EXTRA_COLUMNS)
 
