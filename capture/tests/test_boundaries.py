@@ -29,7 +29,7 @@ class TestBoundaries(unittest.TestCase):
         results = infer_boundaries(calls)
         self.assertEqual([x.gap_s for x in results], [0, 0, 1, 11])
         self.assertEqual(results[1].reason, "overlap")
-        self.assertTrue(results[1].uncertain)
+        self.assertFalse(results[1].uncertain)
         self.assertFalse(any(b.split for b in results[:3]))
         self.assertEqual(infer_boundaries(calls[:4]), results[:3])
 

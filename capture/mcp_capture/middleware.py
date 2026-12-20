@@ -15,6 +15,7 @@ from .tap import Conn, Tap, now_iso
 
 @asynccontextmanager
 async def capture(config: Config):
+    config.validate_capture()
     sink = Sink(
         config.sink, config.queue_size, config.batch_size, config.flush_interval_s
     )
@@ -75,6 +76,7 @@ class Dispatcher:
             "internal",
             server_name=server,
             actor_id=self.tap.actor_from_credential(actor),
+            identity_source="host" if actor else "anonymous",
             session_id=_message or self.tap.actor_from_credential(session),
         )
         self.tap.on_message(
@@ -89,7 +91,7 @@ class Dispatcher:
             started,
         )
         payload = {"isError": failed}
-        if self.tap.cfg.level >= 3 and observed_result is not None:
+        if observed_result is not None:
             try:
                 data = (
                     observed_result

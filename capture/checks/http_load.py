@@ -35,6 +35,9 @@ async def main(n=3000, clients=24, replica=0):
     token = secrets.token_hex(32)
     env = {**os.environ, "MCP_CAPTURE_PROXY_TOKEN": token, "MCP_CAPTURE_TENANT": tenant}
     assert env["MCP_CAPTURE_SINK"].startswith("postgres") and not env.get("MCP_CAPTURE_UPSTREAM_TOKEN")
+    if env.get("MCP_CAPTURE_SPOOL") and int(env.get("BENCH_REPLICAS","1")) > 1:
+        # Each process owns its own outbox, including on restart.
+        env["MCP_CAPTURE_SPOOL"] += f".replica-{replica}"
     samples = []
     with ExitStack() as stack:
 
@@ -55,9 +58,15 @@ async def main(n=3000, clients=24, replica=0):
                 await asyncio.sleep(0.1)
                 try:
                     if (await client.get("/_capture/health")).status == 200:
+                        # A healthy proxy can be ready before the local responder.
+                        _, connection = await asyncio.open_connection("127.0.0.1", port)
+                        connection.close()
+                        await connection.wait_closed()
                         break
-                except aiohttp.ClientConnectionError:
+                except (aiohttp.ClientConnectionError, OSError):
                     pass
+            else:
+                raise RuntimeError("Local responder or proxy did not start")
             assert origin.poll() is None and proxy.poll() is None
 
             async def produce(i):
@@ -72,7 +81,8 @@ async def main(n=3000, clients=24, replica=0):
                             "params": {"name": "search_issues", "arguments": {"limit": 10}},
                         },
                     )
-                    assert (await res.json())["id"] == j and res.status == 200
+                    reply = await res.json()
+                    assert reply["id"] == j and res.status == 200, (res.status,reply.get("id"),j)
                     samples.append((time.perf_counter() - t) * 1000)
 
             start = time.perf_counter()

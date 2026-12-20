@@ -7,7 +7,7 @@ import uuid
 from contextlib import contextmanager
 
 from . import insight, recognition
-from .boundaries import infer_boundaries
+from .boundaries import client_gap
 from .sink import backend_for
 
 log = logging.getLogger(__name__)
@@ -38,8 +38,12 @@ async def initialize(sink):
 
 def lease(store, tenant, server, gap, concurrency):
     now = time.time()
-    where = "tenant=? AND touched<=? AND lease_until<=?"
-    args = [tenant, now - gap, now]
+    from .tap import now_iso
+
+    cutoff = now_iso(now - gap)
+    where = """tenant=? AND lease_until<=? AND (touched<=? OR EXISTS (
+        SELECT 1 FROM mcp_pending p WHERE p.stream=mcp_work.stream AND p.ts_start<=?))"""
+    args = [tenant, now, now - gap, cutoff]
     if server:
         where += " AND server_name=?"
         args.append(server)
@@ -63,19 +67,56 @@ async def process(store, job, tenant, gap, profiles, propose, model):
     stream, owner, attempts = job
     try:
         calls = store.calls(tenant, None, None, pending=stream, limit=WINDOW + 1)
-        chunked = len(calls) > WINDOW
-        calls = calls[:WINDOW]
         decisions = []
-        edges = infer_boundaries(calls)
-        start = 0
-        for idx, turn in enumerate(insight.split_turns(calls, gap), 1):
-            end = start + len(turn)
-            uncertain = chunked or any(e.uncertain or e.split for e in edges[start : end - 1])
-            uncertain |= start > 0 and (edges[start - 1].uncertain or not edges[start - 1].split)
-            uncertain |= end < len(calls) and (edges[end - 1].uncertain or not edges[end - 1].split)
-            start = end
+        threshold = (
+            gap if gap is not None else client_gap(store, calls[0]) if calls else insight.DEFAULT_TURN_GAP_S
+        )
+        turns = (
+            [calls] if calls and calls[0].stream.startswith("msg_") else insight.split_turns(calls, threshold)
+        )
+        # Leave the unfinished turn in the durable pending set when possible.
+        # A single very long burst gets bounded processing and a common anchor.
+        if len(calls) > WINDOW and len(turns) > 1:
+            turns.pop()
+        elif len(calls) > WINDOW:
+            turns = [calls[:WINDOW]]
+        calls = [c for turn in turns for c in turn]
+        prior = None
+        if turns and turns[0][0].stream != "anon":
+            first = turns[0][0]
+            found = store.q(
+                """SELECT turn_index,ts_end,event_ids FROM mcp_intents
+                WHERE tenant=? AND server_name=? AND stream_key=? AND coalesce(actor_id,'')=? AND ts_start<=?
+                ORDER BY ts_start DESC LIMIT 1""",
+                (
+                    tenant,
+                    first.server,
+                    first.stream,
+                    first.actor or "",
+                    first.ts if store.pg else first.ts.isoformat(),
+                ),
+            )
+            if found:
+                prior = found[0]
+        index = prior[0] if prior else 0
+        if (
+            prior
+            and prior[1]
+            and (
+                first.stream.startswith("msg_")
+                or (first.ts - insight._ts(prior[1])).total_seconds() < threshold
+            )
+        ):
+            ids = insight._json(prior[2])
+            if ids and len(ids) <= 4096 and not set(ids).intersection(c.event_id for c in calls):
+                context = store.calls(tenant, first.server, None, event_ids=ids)
+                if len(context) == len(ids):
+                    turns[0] = context + turns[0]
+                    index -= 1
+        for idx, turn in enumerate(turns, index + 1):
             first = turn[0]
-            uncertain |= not first.session_linked and not first.actor
+            uncertain = not first.session_linked and not first.actor and len(turn) > 1
+            uncertain |= any(c.ts_end is None for c in turn)
             tools = store.catalog(tenant, first.server, first.ts)
             readonly = {
                 t["name"]: t["annotations"]["readOnlyHint"]
@@ -93,7 +134,9 @@ async def process(store, job, tenant, gap, profiles, propose, model):
             if result["source"] == "proposal_failed":
                 raise ValueError("Invalid model output")
             decisions.append(
-                insight.intent_row(turn, result, readonly, idx, gap, model if propose else result["source"])
+                insight.intent_row(
+                    turn, result, readonly, idx, threshold, model if propose else result["source"]
+                )
             )
         with transaction(store):
             lock = " FOR UPDATE" if store.pg else ""
@@ -126,15 +169,16 @@ async def process(store, job, tenant, gap, profiles, propose, model):
         return 0
 
 
-async def run(cfg, *, gap=30, concurrency=4, profiles=None, propose=None, model=None, once=False):
-    if gap <= 0 or concurrency < 1:
+async def run(cfg, *, gap=None, concurrency=4, profiles=None, propose=None, model=None, once=False):
+    watermark = gap if gap is not None else insight.DEFAULT_TURN_GAP_S
+    if watermark <= 0 or concurrency < 1:
         raise ValueError("gap and concurrency must be positive")
     await initialize(cfg.sink)
     store = insight.Store(cfg.sink)
     count = 0
     try:
         while True:
-            jobs = lease(store, cfg.tenant, cfg.server_name, gap, concurrency)
+            jobs = lease(store, cfg.tenant, cfg.server_name, watermark, concurrency)
             if not jobs:
                 if once:
                     return count

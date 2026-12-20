@@ -35,7 +35,7 @@ EVENT_COLUMNS = [
     ("client_name", "TEXT", "TEXT"),                        # clientInfo.name
     ("client_version", "TEXT", "TEXT"),
     # payload (opt-in per capture level)
-    ("tool_arguments", "JSONB", "TEXT"),                    # gen_ai.tool.call.arguments (L1 redacted, L2 full)
+    ("tool_arguments", "JSONB", "TEXT"),                    # gen_ai.tool.call.arguments (L1–3 redacted)
     ("tool_result", "JSONB", "TEXT"),                       # gen_ai.tool.call.result (L3 only, truncated)
     ("is_error", "BOOLEAN", "INTEGER"),                     # result.isError or JSON-RPC error
     ("error_message", "TEXT", "TEXT"),
@@ -54,6 +54,10 @@ EVENT_COLUMNS = [
     ("truncated", "BOOLEAN", "INTEGER"),
     ("proxy_version", "TEXT", "TEXT"),
 ]
+
+EXTRA_COLUMNS = [(k,"TEXT","TEXT") for k in ("identity_source","identity_trust","capture_stream","domain","call_signature","args_hash","result_status")] + [
+    ("arg_buckets","JSONB","TEXT"),("read_only","BOOLEAN","INTEGER"),("result_empty","BOOLEAN","INTEGER")]
+EVENT_COLUMNS.extend(EXTRA_COLUMNS)
 
 SESSION_COLUMNS = [
     ("session_key", "TEXT PRIMARY KEY", "TEXT PRIMARY KEY"),

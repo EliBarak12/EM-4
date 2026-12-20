@@ -4,6 +4,7 @@ The fallback needs no labels. Its probabilities express a timing prior, not
 calibration on humans. A split is a grouping decision, never authorization.
 Adjacent gaps alone cannot untangle interleaved threads on one credential.
 """
+
 from __future__ import annotations
 
 import math
@@ -19,6 +20,7 @@ if TYPE_CHECKING:
 @dataclass(frozen=True)
 class Boundary:
     """Decision immediately BEFORE the next event. Reasons contain no payloads."""
+
     probability: float
     split: bool
     uncertain: bool
@@ -48,8 +50,9 @@ def _estimate(previous: Call, current: Call, gap: float, center: float) -> Bound
     return Boundary(p, p >= 0.5, uncertain, gap, reason)
 
 
-def infer_boundaries(stream: Sequence[Call], *, center_s: float = math.sqrt(2 * 20),
-                     idle_s: float = 1800.0) -> list[Boundary]:
+def infer_boundaries(
+    stream: Sequence[Call], *, center_s: float = math.sqrt(2 * 20), idle_s: float = 1800.0
+) -> list[Boundary]:
     """Return n-1 decisions for n > 0. Only previous gaps affect the time scale.
 
     center_s sets even odds for a different tool with no preceding error.
@@ -70,8 +73,12 @@ def infer_boundaries(stream: Sequence[Call], *, center_s: float = math.sqrt(2 * 
             raise ValueError("events must be sorted by start time")
         busy_until = max(busy_until, previous.ts, previous.ts_end or previous.ts)
         gap = max(0.0, (current.ts - busy_until).total_seconds())
-        changed = ((previous.tenant, previous.server, previous.stream, previous.actor)
-                   != (current.tenant, current.server, current.stream, current.actor))
+        changed = (previous.tenant, previous.server, previous.stream, previous.actor) != (
+            current.tenant,
+            current.server,
+            current.stream,
+            current.actor,
+        )
         anonymous = current.stream in ("anon", "", None) and not current.actor
         if changed or anonymous:
             # Conservative isolation is policy, not proof of a new user message.
@@ -82,7 +89,7 @@ def infer_boundaries(stream: Sequence[Call], *, center_s: float = math.sqrt(2 * 
             b = Boundary(1.0, True, False, gap, "idle_timeout")
             recent.clear()
         elif current.ts < busy_until:
-            b = Boundary(0.0, False, True, 0.0, "overlap")
+            b = Boundary(0.0, False, False, 0.0, "overlap")
         else:
             # Geometric shrinkage with four prior observations, capped to
             # avoid a single session dominating. Ignore parallel bursts.
@@ -109,3 +116,39 @@ def split_by_boundaries(stream: Sequence[Call], boundaries: Sequence[Boundary]) 
         else:
             turns[-1].append(call)
     return turns
+
+
+def client_gap(store, first, fallback=12.0):
+    """Estimate the valley between short and long gaps using older calls only."""
+    if not first.client:
+        return fallback
+    rows = store.q(
+        """SELECT capture_stream,ts_start,ts_end FROM mcp_events
+         WHERE tenant=? AND server_name=? AND client_name=? AND ts_start<?
+         AND mcp_method_name='tools/call' AND capture_stream<>'anon'
+         ORDER BY ts_start DESC LIMIT 512""",
+        (
+            first.tenant,
+            first.server,
+            first.client,
+            first.ts if store.pg else first.ts.isoformat(timespec="milliseconds"),
+        ),
+    )
+    from .insight import _ts
+
+    busy = {}
+    samples = []
+    for key, ts, end in reversed(rows):
+        start = _ts(ts)
+        if key in busy:
+            delta = (start - busy[key]).total_seconds()
+            if 0.5 <= delta < 120:
+                samples.append(delta)
+        busy[key] = max(busy.get(key, start), _ts(end) if end else start)
+    if len(samples) < 30:
+        return fallback
+    short = [s for s in samples if s < fallback]
+    long = [s for s in samples if s >= fallback]
+    if min(len(short), len(long)) < 5 or median(long) < 3 * median(short):
+        return fallback
+    return min(25.0, max(8.0, math.sqrt(median(short) * median(long))))

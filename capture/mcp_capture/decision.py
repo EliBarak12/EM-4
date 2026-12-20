@@ -12,12 +12,14 @@ MESSAGES = {
     "missing_evidence": "A tool response is missing or a payload was truncated.",
     "single_call": "One call is insufficient under this policy.",
     "no_distinctive_call": "No completed call distinguishes this goal from the alternatives.",
+    "distinctive_arguments": "A completed call matches discriminating argument values.",
     "distinctive_call": "The observed calls favor this goal under both agent behavior assumptions.",
 }
 
 
 def decide(report, calls, alternative=None):
     """Refuse unsupported attribution. Never infer permission, satisfaction or completion."""
+
     def finish(code, goal=None, support=None):
         report.update(
             intent_status="likely" if goal else "unknown",
@@ -33,15 +35,41 @@ def decide(report, calls, alternative=None):
 
     if report["source"] == "proposal_failed":
         return finish("proposal_failed")
-    if report.get("grouping_uncertain") or any(c.stream in ("", "anon", None) and not c.actor for c in calls):
+    if report.get("grouping_uncertain") or (
+        len(calls) > 1 and any(c.stream in ("", "anon", None) and not c.actor for c in calls)
+    ):
         return finish("uncertain_grouping")
     if not report["history"]:
         return finish("no_hypotheses")
-    if any(c.ts_end is None or c.truncated for c in calls):
+    if any(c.ts_end is None or (c.truncated and not c.args) for c in calls):
         return finish("missing_evidence")
     plans = report["candidates"]
     if len(plans) < 2:
         return finish("single_hypothesis")
+    # A result may be cut even when its inputs remain complete. Never use
+    # truncated argument previews as evidence or absence as a discriminator.
+    last = calls[-1]
+    if (
+        not last.is_error
+        and isinstance(last.args, dict)
+        and not last.args.get("_truncated")
+        and all(p["steps"] == [c.tool for c in calls] and p.get("arguments") for p in plans)
+    ):
+        fields = set.intersection(*(set(p["arguments"]) for p in plans))
+        if fields:
+            matches = [
+                p
+                for p in plans
+                if all(
+                    k in last.args and type(last.args[k]) is type(v) and last.args[k] == v
+                    for k, v in p["arguments"].items()
+                )
+            ]
+            if len(matches) == 1 and all(
+                p is matches[0] or any(p["arguments"][k] != matches[0]["arguments"][k] for k in fields)
+                for p in plans
+            ):
+                return finish("distinctive_arguments", matches[0]["goal"], [len(calls)])
     final = report["history"][-1]
     weights = final["weights"]
     if final["other"] > max(weights):
@@ -56,6 +84,18 @@ def decide(report, calls, alternative=None):
     if top != alternative:
         return finish("sensitive_to_assumptions")
     winner = next(p for p in plans if p["goal"] == top)
+    expected = winner.get("arguments")
+    if expected and (
+        last.tool != winner["steps"][-1]
+        or last.is_error
+        or not isinstance(last.args, dict)
+        or last.args.get("_truncated")
+        or any(
+            k not in last.args or type(last.args[k]) is not type(v) or last.args[k] != v
+            for k, v in expected.items()
+        )
+    ):
+        return finish("weak_evidence")
     # For every rival, require an observed step on the winning path absent from that rival.
     # A missing later action, failed attempt or arbitrary model score cannot suffice.
     position = 0

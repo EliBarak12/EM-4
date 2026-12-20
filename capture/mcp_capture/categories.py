@@ -16,4 +16,6 @@ def activity(calls):
     names = [c.tool for c in calls]
     words = set(re.split("[^a-z]+", re.sub("([a-z])([A-Z])", r"\1_\2", " ".join(names)).lower()))
     category = next((label for label, tokens in GROUPS.items() if tokens & words), "Other")
+    if category=="Other":
+        category=next((c.domain for c in calls if getattr(c,"domain",None)),category)
     return dict(category=category, tool_names=names)

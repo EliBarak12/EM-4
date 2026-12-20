@@ -45,6 +45,7 @@ INTENT_COLUMNS = [
     ("evidence", "TEXT", "TEXT"),
     ("formula", "TEXT", "TEXT"),
     ("model", "TEXT", "TEXT"),
+    ("grouping_status","TEXT","TEXT"),
     ("turn_gap_s", "DOUBLE PRECISION", "REAL"),
     ("created_at", "TIMESTAMPTZ", "TEXT"),
 ]
@@ -86,6 +87,9 @@ class Call:
     truncated: bool = False
     redactions: int = 0
     session_linked: bool = False
+    client: str | None = None
+    domain: str | None = None
+    result_status: str | None = None
 
 
 def _ts(v) -> datetime:
@@ -130,6 +134,14 @@ class Store:
         self.db.execute("""CREATE TABLE IF NOT EXISTS mcp_reconstructions (
             tenant TEXT, server_name TEXT, conversation_key TEXT, fingerprint TEXT,
             model TEXT, estimates TEXT, PRIMARY KEY(tenant,server_name,conversation_key))""")
+        self.db.execute("""CREATE TABLE IF NOT EXISTS mcp_turn_events (
+           tenant TEXT,server_name TEXT,event_id TEXT,turn_key TEXT,PRIMARY KEY(tenant,server_name,event_id))""")
+        self.db.execute("CREATE INDEX IF NOT EXISTS mcp_event_turn ON mcp_turn_events(tenant,server_name,turn_key)")
+        self.db.execute("""CREATE TABLE IF NOT EXISTS mcp_turn_estimates (
+           tenant TEXT,server_name TEXT,turn_key TEXT,conversation_key TEXT,estimate TEXT,
+           PRIMARY KEY(tenant,server_name,turn_key))""")
+        self.db.execute("""CREATE TABLE IF NOT EXISTS mcp_dirty_turns (
+           tenant TEXT,server_name TEXT,turn_key TEXT,version TEXT,PRIMARY KEY(tenant,server_name,turn_key))""")
         for stmt in intents_ddl(self.pg).split(";"):
             if stmt.strip():
                 self.db.execute(stmt)
@@ -141,28 +153,35 @@ class Store:
                 clause = "IF NOT EXISTS " if self.pg else ""
                 self.db.execute(f"ALTER TABLE mcp_intents ADD COLUMN {clause}{name} {pg_type if self.pg else sqlite_type}")
 
+        self.db.execute("CREATE INDEX IF NOT EXISTS mcp_intents_by_stream_time ON mcp_intents(tenant,server_name,stream_key,ts_start)")
         self.db.execute("CREATE INDEX IF NOT EXISTS mcp_intents_time ON mcp_intents(tenant,ts_start DESC,turn_key)")
 
     def q(self, sql: str, args=()):
         return self.db.execute(sql.replace("?", self.ph), args).fetchall()
 
-    def calls(self, tenant: str | None, server: str | None, since: str | None, *, pending=None, limit=257) -> list[Call]:
+    def calls(self, tenant: str | None, server: str | None, since: str | None, *, pending=None, limit=257, event_ids=None) -> list[Call]:
         where, args = ["mcp_method_name = 'tools/call'"], []
         for col, v in (("tenant", tenant), ("server_name", server)):
             if v:
                 where.append(f"{col} = ?"); args.append(v)
         if since:
             where.append("ts_start >= ?"); args.append(since)
+        if event_ids:
+            where.append("event_id IN ("+",".join("?" for _ in event_ids)+")")
+            args.extend(event_ids)
         if pending is not None:
-            where.append("(ts_start,event_id) IN (SELECT ts_start,event_id FROM mcp_pending WHERE stream=? "
-                         "ORDER BY ts_start,event_id LIMIT ?)")
-            args.extend([pending, limit])
-        rows = self.q("SELECT event_id, tenant, server_name, coalesce(mcp_session_id, actor_id, 'anon'), actor_id, ts_start,"
+            # Bound index probes to the leased page and prune unrelated date partitions.
+            page=self.q("SELECT ts_start,event_id FROM mcp_pending WHERE stream=? ORDER BY ts_start,event_id LIMIT ?",(pending,limit))
+            if not page:
+                return []
+            where.append("ts_start BETWEEN ? AND ? AND event_id IN ("+",".join("?" for _ in page)+")")
+            args.extend([page[0][0],page[-1][0],*[p[1] for p in page]])
+        rows = self.q("SELECT event_id, tenant, server_name, coalesce(capture_stream,mcp_session_id, actor_id, 'anon'), actor_id, ts_start,"
                       " ts_end, gen_ai_tool_name, tool_arguments, tool_result, is_error, capture_level, truncated, "
-                      "redactions, mcp_session_id FROM mcp_events WHERE "
+                      "redactions, mcp_session_id,client_name,domain,result_status FROM mcp_events WHERE "
                       + " AND ".join(where) + " ORDER BY ts_start, event_id", args)
         return [Call(str(r[0]), r[1], r[2] or "?", r[3], r[4], _ts(r[5]), _ts(r[6]) if r[6] else None, r[7] or "?",
-                     _json(r[8]), _json(r[9]), bool(r[10]), r[11], bool(r[12]), r[13] or 0, bool(r[14])) for r in rows]
+                     _json(r[8]), _json(r[9]), bool(r[10]), r[11], bool(r[12]), r[13] or 0, bool(r[14] or r[3].startswith("client_")),r[15],r[16],r[17]) for r in rows]
 
     def catalog(self, tenant: str, server: str, as_of: datetime | None = None) -> list[dict]:
         if as_of is not None:
@@ -178,6 +197,39 @@ class Store:
         return {r[0] for r in self.q("SELECT turn_key FROM mcp_intents")}
 
     def save(self, row: dict):
+        from .worker import transaction
+        active = self.db.info.transaction_status if self.pg else self.db.in_transaction
+        if active:
+            return self._save(row)
+        with transaction(self):
+            self._save(row)
+
+    def _save(self, row: dict):
+        scope=(row["tenant"],row["server_name"])
+        ids=row["event_ids"]
+        key=row["turn_key"]
+        # Supersede a former partition on re-analysis. Preserve disjoint turns.
+        previous=set()
+        for offset in range(0,len(ids),400):
+            batch=ids[offset:offset+400]
+            previous.update(v[0] for v in self.q("SELECT DISTINCT turn_key FROM mcp_turn_events WHERE tenant=? AND server_name=? AND event_id IN ("+",".join("?" for _ in batch)+")",(*scope,*batch)))
+        # Old rows predate the reverse index. Find only matching event IDs in this scope.
+        if not previous:
+            for old,events in self.q("""SELECT turn_key,event_ids FROM mcp_intents i
+                WHERE tenant=? AND server_name=? AND stream_key=? AND ts_start<=? AND ts_end>=?
+                AND NOT EXISTS (SELECT 1 FROM mcp_turn_events t WHERE t.tenant=i.tenant AND
+                    t.server_name=i.server_name AND t.turn_key=i.turn_key)""",
+                    (*scope,row["stream_key"],row["ts_end"] if self.pg else row["ts_end"].isoformat(),
+                     row["ts_start"] if self.pg else row["ts_start"].isoformat())):
+                if set(ids).intersection(_json(events) or []):
+                    previous.add(old)
+        for old in previous | {key}:
+            for table in ("mcp_turn_events","mcp_turn_estimates","mcp_dirty_turns","mcp_intents"):
+                self.db.execute(f"DELETE FROM {table} WHERE tenant=? AND server_name=? AND turn_key=?".replace("?",self.ph),(*scope,old))
+        for offset in range(0,len(ids),400):
+            batch=ids[offset:offset+400]
+            self.db.execute("INSERT INTO mcp_turn_events(tenant,server_name,event_id,turn_key) VALUES "+",".join(["("+",".join([self.ph]*4)+")"]*len(batch)),[v for eid in batch for v in (*scope,eid,key)])
+        self.db.execute("INSERT INTO mcp_dirty_turns VALUES (?,?,?,?)".replace("?",self.ph),(*scope,key,str(row["created_at"])))
         cols = [c[0] for c in INTENT_COLUMNS]
         vals = []
         for c in cols:
@@ -232,8 +284,10 @@ def gaps(stream: list[Call]) -> list[float]:
     """Idle time before each call after the first: from the end of the previous call (the assistant was thinking or
     the user was typing), so a slow tool does not look like a new question."""
     out = []
+    busy=stream[0].ts if stream else None
     for a, b in zip(stream, stream[1:]):
-        out.append(max(0.0, (b.ts - (a.ts_end or a.ts)).total_seconds()))
+        busy=max(busy,a.ts_end or a.ts)
+        out.append(max(0.0, (b.ts - busy).total_seconds()))
     return out
 
 
@@ -358,14 +412,15 @@ async def llm(prompt: str, model: str = MODEL) -> dict | None:
 # ---------------------------------------------------------------- 4. run
 
 def turn_key(turn: list[Call]) -> str:
-    return hashlib.sha256("|".join(c.event_id for c in turn).encode()).hexdigest()[:32]
+    first=turn[0]
+    return hashlib.sha256(json.dumps([first.tenant,first.server,first.event_id]).encode()).hexdigest()[:32]
 
 
 def intent_row(turn, r, readonly, idx, gap, model):
     return {**activity(turn), "unknowns": r.get("unknowns", []),
             "turn_key": turn_key(turn), "tenant": turn[0].tenant, "server_name": turn[0].server,
             "stream_key": turn[0].stream, "actor_id": turn[0].actor,
-            "turn_index": idx, "ts_start": turn[0].ts, "ts_end": turn[-1].ts_end or turn[-1].ts,
+            "turn_index": idx, "ts_start": turn[0].ts, "ts_end": max(c.ts_end or c.ts for c in turn),
             "event_ids": [c.event_id for c in turn], "n_calls": len(turn),
             "n_writes": sum(is_write(c, readonly) for c in turn),
             "n_errors": sum(c.is_error for c in turn), "intent": r["likely_goal"],
@@ -374,6 +429,8 @@ def intent_row(turn, r, readonly, idx, gap, model):
             "requirements": [], "candidates": r["candidates"],
             "outcome": "unknown", "p_success": None,
             "evidence": r["reason"], "formula": "intent_v2", "model": model,
+            "grouping_status": ("host" if turn[0].stream.startswith("msg_") else "uncertain" if r.get("grouping_uncertain")
+                              else "unlinked" if turn[0].stream=="anon" else "estimated"),
             "turn_gap_s": gap, "created_at": datetime.now(timezone.utc)}
 
 
@@ -389,7 +446,7 @@ async def analyze(sink: str, tenant: str | None = None, server: str | None = Non
         key = (c.tenant, c.server, c.stream, c.actor, c.session_linked)
         by_stream.setdefault(key, []).append(c)
     gap = turn_gap_s or fit_turn_gap(list(by_stream.values()))
-    done = store.done()
+    done = {k:_json(ids) for k,ids in store.q("SELECT turn_key,event_ids FROM mcp_intents")}
     sem = asyncio.Semaphore(concurrency)
     llm_fn = llm_fn or (lambda p: llm(p, model))
     stats = {"calls": len(calls), "streams": len(by_stream), "turn_gap_s": round(gap, 2), "turns": 0, "analyzed": 0,
@@ -412,7 +469,7 @@ async def analyze(sink: str, tenant: str | None = None, server: str | None = Non
                 idx += 1
                 stats["turns"] += 1
                 k = turn_key(turn)
-                if k in done or dry_run:
+                if done.get(k)==[c.event_id for c in turn] or dry_run:
                     stats["skipped"] += 1
                     continue
                 tools = store.catalog(ten, srv, turn[0].ts)

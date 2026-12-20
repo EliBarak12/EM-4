@@ -8,8 +8,10 @@ from __future__ import annotations
 import contextlib
 import hmac
 import os
+import re
 import time
 import uuid
+from dataclasses import replace
 from urllib.parse import urlsplit
 
 import httpx
@@ -57,6 +59,7 @@ class SSEParser:
 
 
 def build_app(upstream: str, cfg: Config) -> Starlette:
+    cfg.validate_capture()
     upstream = upstream.rstrip("/")
     token = os.getenv("MCP_CAPTURE_PROXY_TOKEN")
     target_token = os.getenv("MCP_CAPTURE_UPSTREAM_TOKEN")
@@ -73,6 +76,27 @@ def build_app(upstream: str, cfg: Config) -> Starlette:
         or urlsplit(upstream).query
     ):
         raise ValueError("Expected an HTTP(S) base URL without credentials or query")
+    extra = set(cfg.forward_headers)
+    for name in extra | ({cfg.identity_header} if cfg.identity_header else set()):
+        if (
+            not re.fullmatch("[a-z0-9-]+", name)
+            or name in HOP | {"cookie", "x-mcp-remote-auth", "forwarded", "origin"}
+            or name.startswith("x-forwarded-")
+        ):
+            raise ValueError("Invalid capture header name")
+    if (
+        (token or target_token)
+        and "authorization" in extra
+        or token
+        and cfg.identity_header == "authorization"
+    ):
+        raise ValueError("A gateway credential cannot identify users or be forwarded")
+    if (
+        extra
+        and urlsplit(upstream).scheme != "https"
+        and urlsplit(upstream).hostname not in ("localhost", "127.0.0.1", "::1")
+    ):
+        raise ValueError("Custom forwarding requires HTTPS outside loopback")
     sink = Sink(cfg.sink, cfg.queue_size, cfg.batch_size, cfg.flush_interval_s)
     tap = Tap(cfg, sink)
     conns: dict[str, Conn] = {}
@@ -91,7 +115,10 @@ def build_app(upstream: str, cfg: Config) -> Starlette:
     def conn_for(req: Request) -> Conn:
         # Stateless clients routinely reuse JSON-RPC ids. Never share their pending map.
         sid = tap.actor_from_credential(req.headers.get("mcp-session-id"))
-        actor = tap.actor_from_credential(cfg.actor_hint if token else req.headers.get("authorization"))
+        header = cfg.identity_header or ("" if token else "authorization")
+        raw = req.headers.get(header) if header else None
+        actor = tap.actor_from_credential(raw)
+        source = "header:" + header if raw else "anonymous"
         key = f"s:{actor}:{sid}" if sid else uuid.uuid4().hex
         c = conns.get(key)
         if c is None:
@@ -101,12 +128,13 @@ def build_app(upstream: str, cfg: Config) -> Starlette:
                 protocol_name="http",
                 session_id=sid,
                 actor_id=actor,
+                identity_source=source,
                 server_name=cfg.server_name or urlsplit(upstream).hostname,
             )
             if sid:
                 remember(c)
         c.protocol_version = req.headers.get("mcp-protocol-version") or c.protocol_version
-        return c
+        return replace(c, pending={})
 
     def remember(c):
         if len(conns) >= 100_000:
@@ -119,6 +147,8 @@ def build_app(upstream: str, cfg: Config) -> Starlette:
             return denied
         if req.url.path != "/mcp" or req.url.query:
             return Response(status_code=404)
+        if any(len(req.headers.getlist(h)) > 1 for h in extra | {cfg.identity_header, "authorization"} if h):
+            return Response(status_code=400)
         body = await req.body()
         conn = conn_for(req)
         t0 = time.time()
@@ -131,7 +161,7 @@ def build_app(upstream: str, cfg: Config) -> Starlette:
             "mcp-method",
             "mcp-name",
         }
-        headers = {k: v for k, v in req.headers.items() if k in trusted}
+        headers = {k: v for k, v in req.headers.items() if k in trusted | extra}
         if target_token:
             headers["authorization"] = "Bearer " + target_token
         headers["accept-encoding"] = "identity"
@@ -141,6 +171,9 @@ def build_app(upstream: str, cfg: Config) -> Starlette:
         try:
             r = await client.send(up, stream=True)
         except httpx.HTTPError:
+            if body and req.method == "POST":
+                tap.on_message(body, conn, True, t0)
+                tap.fail_pending(conn, 502)
             return JSONResponse(
                 {"jsonrpc": "2.0", "id": None, "error": {"code": -32000, "message": "upstream unavailable"}},
                 status_code=502,
@@ -151,8 +184,13 @@ def build_app(upstream: str, cfg: Config) -> Starlette:
             remember(conn)
         if req.method == "DELETE" or r.status_code == 404:
             conns.pop(conn.key, None)
-        if body and req.method == "POST" and r.is_success:
+        if body and req.method == "POST":
             tap.on_message(body, conn, True, t0)
+            if conn.session_id and conn.key in conns:
+                # Share session metadata only. Concurrent HTTP requests can reuse RPC IDs.
+                conns[conn.key] = replace(conn, pending={})
+            if not r.is_success:
+                tap.fail_pending(conn, r.status_code)
         out_headers = {
             k: v for k, v in r.headers.items() if k.lower() not in HOP | {"content-encoding", "set-cookie"}
         }

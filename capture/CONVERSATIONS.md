@@ -6,7 +6,7 @@ After rebuilding the UI, open **Conversations**. Pick a topic in **Top requests*
 
 * **Recorded** requires an authorized host application to submit text per turn. The host provides a conversation ID and a 1-based turn number. Text is redacted on a best-effort basis and clipped to 4,000 characters per message. A follow-up with no invocation is still a turn.
 * **Test chat** uses the same host path with simulated user messages. The owner can switch datasets. Test conversations are excluded from recorded and inferred topic rankings.
-* **Inferred** uses only analyzed MCP events. A shared session, server, tenant and actor are required to group multiple inferred turns. A gap of at least 30 minutes starts a separate session. An actor alone never joins multiple inferred turns. These sessions may differ from real chat boundaries. There is no access to a verbatim question, reply or question without a tool call through a passive proxy. Unknown requests retain the observed tools.
+* **Inferred** uses only analyzed MCP events. Grouping uses a shared tenant, server and observed stream. HTTP actor and client metadata can link calls across changing session IDs. A gap of at least 30 minutes starts a separate session. Concurrent tabs or a shared credential can still produce false joins. These sessions may differ from real chat boundaries. There is no access to a verbatim question, reply or question without a tool call through a passive proxy. Unknown requests retain the observed tools.
 
 The dashboard counts each conversation once, according to its first question. It counts subsequent turns as follow-ups, even if the subject changes. This measures conversations, not distinct people. The index uses the most recent 2,000 recorded messages and 2,000 passive decisions for the selected deployment scope. Partial recorded threads missing turn 1 are omitted. The detail request retrieves all recorded turns by key, constrained again by the server's configured tenant and source. The server returns opening previews in the index and fetches replies on demand.
 
@@ -60,7 +60,7 @@ python -m mcp_capture reconstruct --tenant "$TENANT" --server-name "$SERVER" \
   --propose --model "$MCP_INSIGHT_MODEL"
 ```
 
-The first pass counts tools and links repeated arguments, changed fields, failed attempts followed by success and values that appeared in earlier results. A substring match can be coincidental. The agent sees short previews and may inspect up to eight fields in each of two rounds, drawn only from stored arguments, results and matching tool schemas. It cannot execute tools. It has no query for transcript text or previous estimates. A tool may itself echo a question or personal data. Redaction is best effort. At L3 arguments are stored in full before the reconstruction pass applies redaction. Use only approved data and model endpoints.
+The first pass counts tools and links repeated arguments, changed fields, failed attempts followed by success and values that appeared in earlier results. A substring match can be coincidental. The agent sees short previews and may inspect up to eight fields in each of two rounds, drawn only from stored arguments, results and matching tool schemas. It cannot execute tools. It has no query for transcript text or previous estimates. A tool may itself echo a question or personal data. Redaction is best effort. Capture applies redaction at L1–3. Earlier records retain the policy in force at ingestion. Use only approved data and model endpoints.
 
 The agent must cite evidence from an opened field on the current turn. The validator checks text matches, not semantic entailment. Repeated identical arguments, result-only citations and truncated calls support at most a partial estimate. No calls or metadata alone yield unknown. The dashboard shows these estimates separately in the conversation detail. The original topic index and intent decisions are unchanged.
 
@@ -88,3 +88,7 @@ In a December 17 paired exercise, five scripted chats used eleven live GitHub co
 ### Comparing possible goals
 
 Append `--strategy contrast` to the reconstruct command to compare two candidate goals and narrow the estimate to shared evidence when they cannot be distinguished. The default remains `standard`. The strategy participates in cache invalidation. A successful rerun replaces the latest estimates for that conversation. The [paired evaluation](checks/semantic/README.md) describes the differences between the offline reader test and the validated SQL probe.
+
+### Incremental reconstruction
+
+See [field fixes](FIELD_FIXES.md) for aggregate-first inference, per-turn evidence, version checks and the scoped observations MCP server.

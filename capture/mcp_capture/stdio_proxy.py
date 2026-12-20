@@ -33,6 +33,7 @@ async def run(cmd: list[str], cfg: Config) -> int:
     await sink.start()
     tap = Tap(cfg, sink)
     conn = Conn(key=str(uuid.uuid4()), transport="pipe")
+    conn.identity_source = "hint" if cfg.actor_hint else "process"
     conn.actor_id = tap.actor_from_credential(cfg.actor_hint or os.getenv("USER", "") + ":" + conn.key)
 
     env = {k: v for k, v in os.environ.items() if not k.startswith("MCP_CAPTURE_")}

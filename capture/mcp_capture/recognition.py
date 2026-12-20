@@ -63,7 +63,12 @@ def validate_plans(raw, allowed=None):
                            and (allowed is None or s in allowed) for s in steps)):
             raise ValueError("invalid or unknown tool sequence")
         found.add(label.strip().casefold())
-        plans.append({"goal": label.strip(), "steps": steps})
+        conditions=item.get("arguments",{})
+        if not isinstance(conditions,dict) or len(conditions)>16 or not all(
+            isinstance(k,str) and k and len(k)<=128 and type(v) in (str,float,int,bool)
+            and len(str(v))<=256 and not any(x in str(v) for x in ("[REDACTED]","[PHONE:","[EMAIL:","[CARD:","[SECRET:")) for k,v in conditions.items()):
+            raise ValueError("invalid argument selectors")
+        plans.append({"goal": label.strip(), "steps": steps, **({"arguments":conditions} if conditions else {})})
     return plans
 
 
@@ -88,6 +93,11 @@ def rank(calls: list[Call], plans: list[dict], noise: float = 0.20) -> list[dict
             for pos, tool in enumerate(plan["steps"]):
                 new[pos] += state[pos] * noise * background
                 if call.tool == tool:
+                    if pos == len(plan["steps"])-1 and plan.get("arguments") and isinstance(call.args,dict) and not call.args.get("_truncated"):
+                        # Only an observed conflict counts against a hypothesis.
+                        if any(k in call.args and (type(call.args[k]) is not type(v) or call.args[k]!=v)
+                               for k,v in plan["arguments"].items()):
+                            continue
                     advance = int(not call.is_error and call.ts_end is not None)
                     new[pos + advance] += state[pos] * (1 - noise)
             new[-1] += state[-1] * background
@@ -111,6 +121,8 @@ Keep each hypothesis conditional. Include an alternative involving a misundersta
 interruption or a pending confirmation if plausible. Give the canonical ordered tool names
 for each goal, including steps that may never have occurred. Use only listed or observed tools.
 Never assume that a parameter, returned fact, authorization or answer format came from a user.
+If two goals require different explicit scalar values of the same input field, include an optional
+"arguments" object in each corresponding plan, matching the final step. Omit defaults, credentials and masked fields.
 For each possible requirement, give 1-based supporting call indices. State unresolved questions.
 Recover the requested end state, object, scope and constraints as separate short claims.
 Prioritize the main user objective over searches, lookups, defaults, intermediate steps and

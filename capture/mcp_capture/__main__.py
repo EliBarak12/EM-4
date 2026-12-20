@@ -22,7 +22,7 @@ def main() -> None:
         i = argv.index("--")
         argv, cmd = argv[:i], argv[i + 1:]
     ap = argparse.ArgumentParser(prog="mcp-capture")
-    ap.add_argument("mode", choices=["http", "stdio", "init-db", "analyze", "explain", "worker", "dashboard", "reconstruct"])
+    ap.add_argument("mode", choices=["http", "stdio", "init-db", "analyze", "explain", "worker", "dashboard", "reconstruct", "observations"])
     ap.add_argument("--once", action="store_true", help="worker: drain eligible streams and exit")
     ap.add_argument("--upstream")
     ap.add_argument("--host", default="127.0.0.1")
@@ -42,7 +42,10 @@ def main() -> None:
     group.add_argument("--propose", action="store_true",
                        help="worker or explain: send stored payloads to the configured model for candidate generation")
     ap.add_argument("--strategy", choices=["standard", "contrast"], help="reconstruct: compare competing explanations with contrast")
+    ap.add_argument("--incremental",action="store_true",help="reconstruct up to 100 newly processed turns")
     a = ap.parse_args(argv)
+    if a.incremental and a.mode!="reconstruct":
+        ap.error("--incremental requires reconstruct")
     if a.strategy and a.mode != "reconstruct":
         ap.error("--strategy is only valid for reconstruct")
     if a.once and a.mode != "worker":
@@ -61,15 +64,32 @@ def main() -> None:
     for k, v in (("sink", a.sink), ("tenant", a.tenant), ("server_name", a.server_name), ("level", a.level), ("actor_hint", a.actor)):
         if v is not None:
             setattr(cfg, k, v)
+    if a.mode in ("http","stdio"):
+        if os.getenv("MCP_CAPTURE_ENV","dev")!="dev" and not (a.sink or os.getenv("MCP_CAPTURE_SINK")):
+            ap.error("Set --sink or MCP_CAPTURE_SINK outside development")
+        try:
+            cfg.validate_capture()
+        except ValueError as exc:
+            ap.error(str(exc))
+        if a.mode=="stdio" and not (a.sink or os.getenv("MCP_CAPTURE_SINK")) and os.getenv("MCP_CAPTURE_ENV")!="dev":
+            ap.error("stdio needs an explicit --sink or MCP_CAPTURE_ENV=dev")
+        if a.mode=="stdio" and not os.getenv("MCP_CAPTURE_SALT"):
+            print("Development mode: ephemeral identity salt. Configure MCP_CAPTURE_SALT for stable identity.",file=sys.stderr)
     logging.basicConfig(level=os.getenv("MCP_CAPTURE_LOG", "WARNING"), stream=sys.stderr)  # never log to stdout (stdio!)
-    if a.mode in ("dashboard", "worker", "init-db") and not cfg.sink.startswith(("postgresql://", "postgres://", "sqlite:///")):
+    if a.mode in ("dashboard", "worker", "init-db","observations","reconstruct") and not cfg.sink.startswith(("postgresql://", "postgres://", "sqlite:///")):
         ap.error("use a PostgreSQL or SQLite sink")
-    if a.mode == "reconstruct":
+    if a.mode == "observations":
+        if not (a.tenant and a.server_name):
+            ap.error("observations requires --tenant and --server-name")
+        from .analytics import serve
+        serve(cfg).run(transport="stdio")
+    elif a.mode == "reconstruct":
         from . import insight, reconstruct, worker
         asyncio.run(worker.initialize(cfg.sink))
         store = insight.Store(cfg.sink)
         try:
-            print(asyncio.run(reconstruct.run(store, cfg, a.model, lambda p: insight.llm(p, a.model), strategy=a.strategy or "standard")))
+            job = reconstruct.incremental if a.incremental else reconstruct.run
+            print(asyncio.run(job(store, cfg, a.model, lambda p: insight.llm(p, a.model), strategy=a.strategy or "standard")))
         finally:
             store.db.close()
     elif a.mode == "worker":
@@ -83,7 +103,7 @@ def main() -> None:
             ap.error("select a configured model with --model")
         model = a.model or insight.MODEL
         propose = (lambda p: insight.llm(p, model)) if a.propose else None
-        print(asyncio.run(worker.run(cfg, gap=a.turn_gap if a.turn_gap is not None else insight.DEFAULT_TURN_GAP_S,
+        print(asyncio.run(worker.run(cfg, gap=a.turn_gap,
                                      concurrency=a.concurrency, profiles=profiles, propose=propose,
                                      model=model, once=a.once)))
     elif a.mode == "dashboard":

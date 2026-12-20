@@ -1,5 +1,5 @@
 """Transport-agnostic JSON-RPC tap: sees every message in both directions, correlates requests with responses,
-and turns each exchange into one event. Called AFTER the bytes were forwarded, so it adds no latency to the call."""
+and turns each exchange into one event. Storage costs depend on the selected durability mode."""
 
 from __future__ import annotations
 
@@ -9,11 +9,13 @@ import json
 import logging
 import time
 import uuid
+from collections import OrderedDict
 from dataclasses import dataclass, field
 from typing import Any
 
 from . import __version__
 from .config import Config
+from .features import compact, enrich, stream_key
 from .redact import redact, truncate
 from .sink import Sink
 from .tokens import TOKENIZER, count_tokens
@@ -37,6 +39,7 @@ class Conn:
     protocol_version: str | None = None
     server_name: str | None = None
     server_version: str | None = None
+    identity_source: str | None = None
     pending: dict = field(default_factory=dict)
 
 
@@ -48,7 +51,9 @@ class Tap:
     def __init__(self, cfg: Config, sink: Sink):
         self.cfg, self.sink = cfg, sink
         self.seen_catalogs: set[str] = set()
-        self.seen_sessions: set[str] = set()
+        self.seen_sessions = OrderedDict()
+        self.annotations = {}
+        self.server_info = {}
         self.stats = {"messages": 0, "events": 0, "parse_errors": 0, "unmatched": 0}
 
     # ---------- identity ----------
@@ -99,25 +104,31 @@ class Tap:
             rq, t0, rq_size = req
             self._emit(conn, rq, m, t0, t, rq_size, size, not from_client)
 
+    def fail_pending(self,conn,status):
+        for direction,mid in list(conn.pending):
+            if direction:
+                self.on_message({"id":mid,"error":{"code":status,"message":f"Upstream HTTP {status}"}},conn,False)
+
     def _observe_meta(self, m: dict, conn: Conn) -> None:
         p = m.get("params") or {}
         meta = p.get("_meta") or {}
         ci = meta.get(CLIENT_INFO_META) or (p.get("clientInfo") if m.get("method") == "initialize" else None)
-        if ci:
+        if isinstance(ci,dict):
             conn.client_name, conn.client_version = ci.get("name"), ci.get("version")
-        if m.get("method") == "initialize" and p.get("protocolVersion"):
-            conn.protocol_version = p["protocolVersion"]
-            self._session_row(conn, p.get("capabilities"))
+        conn.protocol_version=meta.get("io.modelcontextprotocol/protocolVersion") or p.get("protocolVersion") or conn.protocol_version
 
     def _session_row(self, conn: Conn, caps: Any) -> None:
         key = f"{conn.key}:{conn.session_id or ''}"
-        if key in self.seen_sessions or len(self.seen_sessions) > 1_000_000:
+        if key in self.seen_sessions:
+            self.seen_sessions.move_to_end(key)
             return
-        self.seen_sessions.add(key)
+        self.seen_sessions[key]=True
+        if len(self.seen_sessions)>100000:
+            self.seen_sessions.popitem(last=False)
         self.sink.put("session", {
             "session_key": key, "tenant": self.cfg.tenant, "server_name": conn.server_name or self.cfg.server_name,
             "mcp_session_id": conn.session_id, "actor_id": conn.actor_id, "client_name": conn.client_name,
-            "client_version": conn.client_version, "client_capabilities": caps,
+            "client_version": conn.client_version, "client_capabilities": redact(caps,self.cfg.redact_keys,self.cfg.hash_salt)[0],
             "mcp_protocol_version": conn.protocol_version, "server_version": conn.server_version,
             "started_at": now_iso(time.time())})
 
@@ -131,11 +142,17 @@ class Tap:
         meta = p.get("_meta") or {}
         result = (resp or {}).get("result")
         error = (resp or {}).get("error")
-        if method == "initialize" and isinstance(result, dict):
-            si = result.get("serverInfo") or {}
+        scope=self.cfg.server_name or conn.server_name
+        if isinstance(result,dict) and method in ("server/discover","initialize"):
+            si = result.get("serverInfo") or (result.get("_meta") or {}).get("io.modelcontextprotocol/serverInfo") or {}
             conn.server_name = conn.server_name or si.get("name")
             conn.server_version = si.get("version")
             conn.protocol_version = result.get("protocolVersion") or conn.protocol_version
+            if conn.server_version:
+                self.server_info[scope]=conn.server_version
+        conn.server_version=conn.server_version or self.server_info.get(scope)
+        if method in ("initialize","server/discover") or meta.get(CLIENT_INFO_META):
+            self._session_row(conn,p.get("capabilities") or meta.get("io.modelcontextprotocol/clientCapabilities"))
         if method == "tools/list" and isinstance(result, dict) and result.get("tools") is not None:
             self._catalog(conn, result["tools"])
 
@@ -153,6 +170,9 @@ class Tap:
             "request_bytes": rq_size, "response_bytes": rs_size, "capture_level": self.cfg.level,
             "proxy_version": __version__, "tokenizer": TOKENIZER, "redactions": 0, "truncated": False,
         }
+        ev["identity_source"]=conn.identity_source or ("hint" if conn.actor_id else "anonymous")
+        ev["identity_trust"]="host" if conn.identity_source=="host" else "weak" if conn.actor_id else "none"
+        ev["capture_stream"]=stream_key(ev)
         tp = meta.get("traceparent")
         if isinstance(tp, str) and tp.count("-") == 3:
             ev["trace_id"] = tp.split("-")[1]
@@ -176,6 +196,10 @@ class Tap:
         else:
             ev["is_error"] = False if resp is not None else None
 
+        if ev["is_error"] and self.cfg.level>=3:
+            message=error.get("message") if error else _content_text(result)
+            if message:
+                ev["error_message"]=redact(str(message),self.cfg.redact_keys,self.cfg.hash_salt)[0][:512]
         if method == "tools/call":
             args = p.get("arguments") or {}
             ev["arguments_tokens"] = count_tokens(json.dumps(args, ensure_ascii=False))
@@ -186,14 +210,16 @@ class Tap:
                 ev["content_types"] = _content_types(result)
                 ev["structured"] = result.get("structuredContent") is not None
                 ev["result_items"] = _items(result)
-            self._payload(ev, args, result if not error else error)
+            clean=self._payload(ev,args,compact(result) if not error else error)
+            enrich(ev,clean,result,self.cfg,self.annotations.get((scope,ev.get("gen_ai_tool_name")),{}))
         self.sink.put("event", ev)
         self.stats["events"] += 1
 
-    def _payload(self, ev: dict, args: Any, result: Any) -> None:
+    def _payload(self, ev: dict, args: Any, result: Any):
         lvl = self.cfg.level
+        a=None
         if lvl >= 1:
-            a, n = (args, 0) if lvl >= 2 else redact(args, self.cfg.redact_keys, self.cfg.hash_salt)
+            a, n = redact(args, self.cfg.redact_keys, self.cfg.hash_salt)
             ev["tool_arguments"], t1 = truncate(a, self.cfg.max_payload_chars)
             ev["redactions"] += n
             ev["truncated"] |= t1
@@ -202,6 +228,7 @@ class Tap:
             ev["tool_result"], t2 = truncate(r, self.cfg.max_payload_chars)
             ev["redactions"] += n
             ev["truncated"] |= t2
+        return a
 
     def _catalog(self, conn: Conn, tools: list) -> None:
         slim = [{"name": t.get("name"), "description": t.get("description"), "inputSchema": t.get("inputSchema"),
@@ -211,6 +238,8 @@ class Tap:
         if key in self.seen_catalogs:
             return
         self.seen_catalogs.add(key)
+        for tool in slim:
+            self.annotations[self.cfg.server_name or conn.server_name,tool["name"]]=tool.get("annotations") or {}
         self.sink.put("catalog", {"catalog_hash": h, "tenant": self.cfg.tenant,
                                   "server_name": self.cfg.server_name or conn.server_name, "tools": slim,
                                   "n_tools": len(slim), "first_seen": now_iso(time.time())})

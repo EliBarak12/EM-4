@@ -76,13 +76,8 @@ def inferred(store, cfg, *, evidence=False, timing=None):
         linked = stream and stream not in (actor, "anon", "?")
         identity = (server, actor, stream) if linked else (server, actor, stream, key)
         start = _ts(ts)
-        if (
-            identity not in sessions
-            or (start - sessions[identity][1]).total_seconds() >= IDLE_S
-        ):
-            cid = hashlib.sha256(
-                json.dumps([cfg.tenant, server, actor, stream, key]).encode()
-            ).hexdigest()
+        if identity not in sessions or (start - sessions[identity][1]).total_seconds() >= IDLE_S:
+            cid = hashlib.sha256(json.dumps([cfg.tenant, server, actor, stream, key]).encode()).hexdigest()
             sessions[identity] = (cid, start)
             batches[cid] = []
         cid, last = sessions[identity]
@@ -96,6 +91,7 @@ def inferred(store, cfg, *, evidence=False, timing=None):
         batches[cid].append(
             dict(
                 server=server,
+                turn_key=key,
                 source="inferred",
                 ordinal=len(batches[cid]) + 1,
                 at=start.isoformat(),
@@ -120,11 +116,7 @@ def summary(cid, turns, rules):
             if question
             else "Observed · " + first["category"]
         )
-        preview = (
-            question
-            or " → ".join(o["name"] for o in first["operations"])
-            or "Unknown request"
-        )
+        preview = question or " → ".join(o["name"] for o in first["operations"]) or "Unknown request"
     else:
         # Unmatched opening questions are grouped by exact normalised text only.
         label = classify(
@@ -150,7 +142,7 @@ def conversations(store, cfg, detail=None):
     where, args = scope(cfg)
     fields = "conversation_key,server_name,source,ordinal,ts_start,question,operations"
     if detail:
-        fields += ",answer"
+        fields += ",answer,message_key"
         where += " AND conversation_key=?"
         args.append(detail)
     # Bound the index. A detail lookup reads the entire selected thread by its scoped key.
@@ -173,6 +165,7 @@ def conversations(store, cfg, detail=None):
                 at=_ts(ts).isoformat(),
                 question=question,
                 answer=row[7] if detail else None,
+                _message_key=row[8] if detail else None,
                 operations=ops,
                 errors=sum(bool(op.get("failed")) for op in ops),
             )
@@ -185,11 +178,29 @@ def conversations(store, cfg, detail=None):
                             WHERE tenant=? AND server_name=? AND conversation_key=?""",
                 (cfg.tenant, turns[0]["server"], detail),
             )
-            if rows:
+            if rows and turns[0]["source"] != "inferred":
                 estimates = _json(rows[0][0])
                 if set(estimates) == {str(t["ordinal"]) for t in turns}:
                     for t in turns:
                         t["estimate"] = estimates[str(t["ordinal"])]
+            for turn in turns:
+                message_key = turn.pop("_message_key", None)
+                if message_key:
+                    matches = store.q(
+                        "SELECT turn_key FROM mcp_intents WHERE tenant=? AND server_name=? AND stream_key=? LIMIT 2",
+                        (cfg.tenant, turn["server"], message_key),
+                    )
+                    if len(matches) == 1:
+                        turn["turn_key"] = matches[0][0]
+                if turn.get("turn_key"):
+                    decision = store.q(
+                        "SELECT estimate FROM mcp_turn_estimates WHERE tenant=? AND server_name=? AND turn_key=?",
+                        (cfg.tenant, turn["server"], turn["turn_key"]),
+                    )
+                    if decision:
+                        turn["estimate"] = _json(decision[0][0])
+                if turn.get("estimate"):
+                    turn["estimate"].pop("attempted_goal", None)
         return turns
     passive, limited = inferred(store, cfg)
     rules = topics()

@@ -20,7 +20,7 @@ python -m pip install '.[postgres]'
 mcp-capture init-db
 ```
 
-All processes must use the same sink. Default storage is SQLite relative to the working directory. For a local smoke test, run the next commands from the same directory. The live probe makes five public read calls about public documentation with synthetic inputs. The worker waits for an idle period before a stream becomes eligible.
+All processes must use the same sink. Default storage is SQLite relative to the working directory. For a local smoke test, run the next commands from the same directory. The live probe makes five public read calls about public documentation with synthetic inputs. The worker processes an idle stream or one with sufficiently old pending calls.
 
 ```sh
 export MCP_CAPTURE_SINK="sqlite:///$PWD/test.db"
@@ -43,7 +43,7 @@ The generator creates a private .env once. Use MCP_CAPTURE_UI_TOKEN for the dash
 
 ## Capture options
 
-For a trusted internal client, run each command in a separate terminal with the same database configuration. Use a protected environment file or secrets manager for MCP_CAPTURE_SINK, a random shared MCP_CAPTURE_SALT, and distinct API tokens. If salt is unset it rotates on process startup. Changing it breaks linkage across restarts.
+For a trusted internal client, run each command in a separate terminal with the same database configuration. Use a protected environment file or secrets manager for MCP_CAPTURE_SINK, a random shared MCP_CAPTURE_SALT, and distinct API tokens. Set MCP_CAPTURE_ENV=production to require a stable salt and explicit sink. An unset development salt rotates on process startup. Changing it breaks linkage across restarts.
 
 ```sh
 mcp-capture http --upstream https://learn.microsoft.com/api/mcp --server-name "Microsoft Learn" --port 9000
@@ -56,7 +56,7 @@ Point the client's Streamable HTTP URL at http://127.0.0.1:9000/mcp and its Auth
 For stdio, configure your MCP client to launch the wrapper. It starts one child and relays its protocol without logging to stdout.
 
 ```sh
-mcp-capture stdio --server-name Filesystem -- npx -y @modelcontextprotocol/server-filesystem@2.4.3 /path/to/test-folder
+mcp-capture stdio --sink "$MCP_CAPTURE_SINK" --server-name Filesystem -- npx -y @modelcontextprotocol/server-filesystem@2.4.3 /path/to/test-folder
 ```
 
 For a Python host, share a capture context across the application's lifetime. Pass the authenticated actor and session from trusted host state. Each call wraps an async dispatcher accepting a tool name and an argument object.
@@ -76,7 +76,7 @@ At levels 0–2 the dispatcher records status without copying provider responses
 
 ## Analysis
 
-Choose one worker policy for each stream. The default worker groups after 30 idle seconds. Local plans compare named tool sequences. For provider-generated plans install the insight extra, configure the provider key or CLI and run only for approved data.
+Choose one worker policy for each stream. By default a pending call is eligible after 30 seconds even during continuous traffic. The worker estimates a separate per-client turn gap. Local plans can also compare typed final-call arguments. For provider-generated plans install the insight extra, configure the provider key or CLI and run only for approved data.
 
 ```sh
 mcp-capture worker --tenant demo --server-name Docs --propose --model "$MCP_INSIGHT_MODEL" --concurrency 4
@@ -86,10 +86,10 @@ With this option the model can receive catalog descriptions, captured arguments 
 
 ## Operational limits
 
-- The hot path parses in process and enqueues to a bounded buffer. A crash before flush, sustained overload or retry exhaustion can lose telemetry. Monitor /_capture/metrics and /_capture/health for drops and write errors. Liveness does not prove persistence.
-- Database transactions insert events, pending IDs and a stream queue atomically. PostgreSQL workers lease distinct streams with SKIP LOCKED, process up to 256 calls at a time and atomically commit decisions and acknowledgements. Expired leases can cause repeated inference. Large chunks and uncertain boundaries suppress inference. Idle-only processing can lag continuously busy streams.
+- Default capture uses a bounded memory buffer. For replay after process crashes, configure MCP_CAPTURE_SPOOL on a persistent private volume for each gateway. A crash before flush, sustained overload or retry exhaustion can lose telemetry. Monitor /_capture/metrics and /_capture/health for drops and write errors. Liveness does not prove persistence.
+- Database transactions insert events, pending IDs and a stream queue atomically. PostgreSQL workers lease distinct streams with SKIP LOCKED, process up to 256 calls at a time and atomically commit decisions and acknowledgements. Expired leases can cause repeated inference. The worker carries context across pages. See [limits and deployment settings](FIELD_FIXES.md).
 - Independent HTTP replicas need sticky routing for stateful sessions. Set the same salt and server identity across replicas. The gateway hashes session IDs. Anonymous calls without stable identity remain isolated. The actor hint is only for dedicated single-user sources.
-- Rotate partitions before retention boundaries with postgres_partition_ddl. The default partition accepts unplanned dates. Do not drop a partition with outstanding jobs. Plan a separate retention policy for intents, sessions and catalogs.
+- Writers pre-create the current month and two future months on startup and refresh during writes. The default partition accepts unplanned dates. Do not drop a partition with outstanding jobs. Plan a separate retention policy for intents, sessions and catalogs.
 - Redaction is best effort. Free text, identifiers, model output and tool schemas can contain sensitive information. Use level 0 for metadata-only deployments and keep the database and dashboard private. This is a single-operator dashboard with shared secrets. Multi-user SSO, OAuth discovery, authorization code exchange and delegated refresh are outside this release.
 
 ## Implementation references
