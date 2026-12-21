@@ -1,7 +1,7 @@
 # mcp-capture
 [User identity and turn linkage](IDENTITY.md) · [Paired quality results](checks/IDENTITY_RESULTS.md)
 
-[Field fixes, storage upgrade and evaluation](FIELD_FIXES.md)
+[Field fixes, storage upgrade and evaluation](FIELD_FIXES.md) · [Parameter ranking and follow-up results](checks/PARAMETER_RESULTS.md)
 
 [Conversation explorer and host integration](CONVERSATIONS.md)
 

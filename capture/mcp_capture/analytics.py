@@ -114,6 +114,18 @@ def serve(cfg):
         )
 
     @app.tool()
+    def get_turn_context(turn_key: str) -> dict:
+        """Prior route support and current argument paths, without any values or digests."""
+        from .parameters import context, FOCUS
+
+        store = Store(cfg.sink, read_only=True)
+        with closing(store.db):
+            data = context(store, (cfg.tenant, cfg.server_name, turn_key))
+            if data:
+                data["hints"] = data["hints"][:FOCUS]
+            return data
+
+    @app.tool()
     def get_turn(turn_key: str) -> list[dict]:
         """Call signatures and observed outcomes for a single turn."""
         return read(

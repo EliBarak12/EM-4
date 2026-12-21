@@ -50,9 +50,9 @@ mcp-capture worker --tenant lab --server-name Docs --once
 mcp-capture observations --tenant lab --server-name Docs
 ```
 
-The stdio server exposes list_signatures, list_transitions, list_turns, get_actor_calls and get_turn. Each instance serves one tenant and server with fixed read-only queries. Use separate database credentials with minimal privileges. The interface returns aggregate and call metadata only.
+The stdio server exposes list_signatures, list_transitions, list_turns, get_actor_calls, get_turn and get_turn_context. Each instance serves one tenant and server with fixed read-only queries. Use separate database credentials with minimal privileges. The interface returns aggregate and call metadata only.
 
-For an approved model endpoint, the local incremental worker reuses supported plan decisions and otherwise sends signatures, outcomes, selected buckets, prior identical counts and recent tool sequences. It can open specific redacted fields for that turn in two rounds. It reads the database directly and does not require the stdio server.
+For an approved model endpoint, the local incremental worker reuses supported plan decisions and otherwise sends signatures, outcomes, selected buckets, prior identical counts and recent tool sequences. It can open specific redacted fields for that turn in two rounds. See [parameter selection and recurring routes](CONVERSATIONS.md#incremental-reconstruction) for history limits and the focus lookup. It reads the database directly and does not require the stdio server.
 
 ```sh
 mcp-capture reconstruct --incremental --tenant lab --server-name Docs --propose --model "$MCP_INSIGHT_MODEL" --strategy contrast

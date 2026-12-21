@@ -6,7 +6,7 @@ import time
 import uuid
 from contextlib import contextmanager
 
-from . import insight, recognition
+from . import insight, recognition, parameters
 from .boundaries import client_gap
 from .sink import backend_for
 
@@ -63,7 +63,7 @@ def lease(store, tenant, server, gap, concurrency):
     return jobs
 
 
-async def process(store, job, tenant, gap, profiles, propose, model):
+async def process(store, job, tenant, gap, profiles, propose, model, cfg=None):
     stream, owner, attempts = job
     try:
         calls = store.calls(tenant, None, None, pending=stream, limit=WINDOW + 1)
@@ -141,6 +141,10 @@ async def process(store, job, tenant, gap, profiles, propose, model):
                     turn, result, readonly, idx, threshold, model if propose else result["source"]
                 )
             )
+            if cfg:
+                decisions[-1].update(
+                    profile_client=first.client or "", parameter_profile=parameters.profile(turn, tools, cfg)
+                )
         with transaction(store):
             lock = " FOR UPDATE" if store.pg else ""
             if not store.q("SELECT stream FROM mcp_work WHERE stream=? AND owner=?" + lock, (stream, owner)):
@@ -202,7 +206,10 @@ async def run(cfg, *, gap=None, concurrency=4, profiles=None, propose=None, mode
                 continue
             count += sum(
                 await asyncio.gather(
-                    *(process(store, job, cfg.tenant, gap, profiles or {}, propose, model) for job in jobs)
+                    *(
+                        process(store, job, cfg.tenant, gap, profiles or {}, propose, model, cfg)
+                        for job in jobs
+                    )
                 )
             )
     finally:

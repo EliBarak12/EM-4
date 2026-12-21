@@ -32,6 +32,8 @@ INTENT_COLUMNS = [
     ("actor_id", "TEXT", "TEXT"),
     ("user_id", "TEXT", "TEXT"),
     ("client_turn_id", "TEXT", "TEXT"),
+    ("profile_client", "TEXT", "TEXT"),
+    ("parameter_profile", "JSONB", "TEXT"),
     ("turn_index", "INTEGER", "INTEGER"),    # order of the turn inside its stream
     ("ts_start", "TIMESTAMPTZ", "TEXT"),
     ("ts_end", "TIMESTAMPTZ", "TEXT"),
@@ -61,7 +63,7 @@ DECISION_COLUMNS = [
     ("possible_requirements", "JSONB", "TEXT"),
 ]
 INTENT_COLUMNS.extend(DECISION_COLUMNS)
-JSON_COLS = {"tool_names", "unknowns", "event_ids", "requirements", "candidates", "supporting_calls", "possible_requirements"}
+JSON_COLS = {"parameter_profile", "tool_names", "unknowns", "event_ids", "requirements", "candidates", "supporting_calls", "possible_requirements"}
 
 
 def intents_ddl(pg: bool) -> str:
@@ -158,6 +160,8 @@ class Store:
                 self.db.execute(f"ALTER TABLE mcp_intents ADD COLUMN {clause}{name} {pg_type if self.pg else sqlite_type}")
 
         self.db.execute("CREATE INDEX IF NOT EXISTS mcp_intents_by_stream_time ON mcp_intents(tenant,server_name,stream_key,ts_start)")
+        self.db.execute("CREATE INDEX IF NOT EXISTS mcp_profile_client ON mcp_intents(tenant,server_name,profile_client,ts_end DESC,turn_key DESC)")
+        self.db.execute("CREATE INDEX IF NOT EXISTS mcp_profile_user ON mcp_intents(tenant,server_name,profile_client,user_id,ts_end DESC,turn_key DESC)")
         self.db.execute("CREATE INDEX IF NOT EXISTS mcp_intents_time ON mcp_intents(tenant,ts_start DESC,turn_key)")
 
     def q(self, sql: str, args=()):

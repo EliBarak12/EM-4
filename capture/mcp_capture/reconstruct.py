@@ -4,6 +4,7 @@ import hashlib
 import json
 from collections import Counter
 
+from . import parameters
 from .conversations import LIMIT, inferred
 from .history import walk
 from .insight import _json, _ts
@@ -178,7 +179,7 @@ def contains_value(value, quote):
     return value == quote or len(quote.strip()) >= 3 and quote in value
 
 
-def validate(brief, opened, answers, cfg):
+def validate(brief, opened, answers, cfg, *, parameter_hints=None):
     out = {}
     for n, calls in brief["turns"].items():
         a = answers.get(n)
@@ -206,7 +207,16 @@ def validate(brief, opened, answers, cfg):
             rejection["reason"] = "missing_quote"
             continue
         field = None
+        selected = [
+            h
+            for h in opened.get("focus", [])
+            if h["call"] == ref and type(h["value"]) is type(quote) and h["value"] == quote
+        ]
+        if selected:
+            field = "arguments"
         for k in ("arguments", "result"):
+            if field:
+                break
             raw = opened.get(ref + "." + k)
             if raw is None:
                 continue
@@ -216,6 +226,11 @@ def validate(brief, opened, answers, cfg):
                 continue
             if contains_value(parsed, quote):
                 field = k
+                if k == "arguments" and parameter_hints:
+                    matches = {path for path, v in parameters.leaves(parsed) if contains_value(v, quote)}
+                    selected = [
+                        h for h in parameter_hints if h["call"] == ref and tuple(h["path"]) in matches
+                    ]
                 break
         if field is None and quote == call["tool"]:
             field = "tool"
@@ -225,7 +240,15 @@ def validate(brief, opened, answers, cfg):
         status = a["status"]
         if field != "arguments" or call["truncated"] or call.get("changed") == [] or call["failed"]:
             status = "partial"
-        out[n] = {"status": status, "goal": safe, "call": ref, "field": field, "reason": "supported_" + field}
+        reason = "supported_" + field
+        if selected and all(
+            set(h["signals"]).intersection(("paging", "schema_default", "result_match", "opaque_id"))
+            for h in selected
+        ):
+            status, reason = "partial", "weak_parameter"
+        out[n] = {"status": status, "goal": safe, "call": ref, "field": field, "reason": reason}
+        if len(selected) == 1:
+            out[n].update(argument_path=selected[0]["path"], signals=selected[0]["signals"])
     return out
 
 
@@ -270,7 +293,7 @@ async def investigate(trace, cfg, ask, patterns=None, *, strategy="standard"):
             raw = details[ref][field]
             if len(raw) > 2000:
                 # A clipped JSON string must not make keys into evidence.
-                raw = encode({"_truncated":True,"preview": raw[:900], "tail": raw[-900:]})
+                raw = encode({"_truncated": True, "preview": raw[:900], "tail": raw[-900:]})
             opened[key] = raw
 
 
@@ -346,13 +369,13 @@ async def incremental(store, cfg, model, ask, *, strategy="contrast", limit=100)
     scope = (cfg.tenant, cfg.server_name)
     rows = store.q(
         """SELECT d.turn_key,d.version,i.intent_status,i.intent,i.supporting_calls,
-        i.actor_id,i.ts_start,i.stream_key,i.reason_code FROM mcp_dirty_turns d
+        i.user_id,i.ts_start,i.stream_key,i.reason_code,i.profile_client FROM mcp_dirty_turns d
         JOIN mcp_intents i ON i.turn_key=d.turn_key AND i.tenant=d.tenant AND i.server_name=d.server_name
         WHERE d.tenant=? AND d.server_name=? ORDER BY i.ts_start,d.turn_key LIMIT ?""",
         (*scope, limit),
     )
     totals = Counter()
-    for key, version, status, goal, support, actor, start, stream, reason in rows:
+    for key, version, status, goal, support, user, start, stream, reason, client in rows:
         identity = (*scope, key)
         if status == "likely" and goal:
             decision = {
@@ -363,7 +386,7 @@ async def incremental(store, cfg, model, ask, *, strategy="contrast", limit=100)
                 "supporting_calls": _json(support),
             }
         else:
-            decision = await inspect_turn(store, cfg, ask, identity, actor, start, stream, strategy)
+            decision = await inspect_turn(store, cfg, ask, identity, user, start, stream, strategy, client)
             if decision is None:
                 totals["failed"] += 1
                 continue
@@ -380,7 +403,20 @@ async def incremental(store, cfg, model, ask, *, strategy="contrast", limit=100)
     return dict(totals)
 
 
-async def inspect_turn(store, cfg, ask, identity, actor, start, stream, strategy):
+PARAMETER_RULES = """
+The route counts describe prior completed turns only. Treat typical routes as possible automation.
+When parameter_hints is nonempty and no fields are open yet, start with {"result":{"lookup":["focus"]}}
+to open ranked current argument values. Use a second lookup only if needed. Cite an opened value and its call.
+now_absent lists keys omitted since a prior visible turn. A stream can contain unrelated tasks.
+Omission alone cannot establish that a user removed a filter. Include only supported changes.
+Different values and changed filters may distinguish the task. A repeated field can still be the main target.
+A result_match means possible reuse, never proof of origin. Paging, defaults, internal IDs and retry steps
+alone cannot establish the request. Explain the goal shared by the calls, without inventing a reason.
+Never infer a user preference from route frequency or promote a result-only detail to a requirement.
+"""
+
+
+async def inspect_turn(store, cfg, ask, identity, user, start, stream, strategy, client):
     rows = store.q(
         """SELECT e.event_id,e.gen_ai_tool_name,e.call_signature,e.arg_buckets,e.result_status,
        e.truncated,e.capture_level,e.ts_start,e.args_hash,e.result_items FROM mcp_turn_events t JOIN mcp_events e
@@ -392,6 +428,21 @@ async def inspect_turn(store, cfg, ask, identity, actor, start, stream, strategy
         return {"status": "unknown", "goal": None, "reason": "oversized_turn" if rows else "no_calls"}
     facts = []
     slots = {}
+    context = parameters.context(store, identity)
+    all_hints = context.pop("hints", [])
+    hints = all_hints[: parameters.FOCUS]
+    prior_counts = {}
+    if user:
+        prior_counts = Counter(
+            r[0]
+            for r in store.q(
+                """SELECT args_hash FROM mcp_events
+              WHERE tenant=? AND server_name=? AND user_id=? AND ts_start<? AND ts_end<?
+              AND coalesce(client_name,'')=? AND args_hash IS NOT NULL
+              ORDER BY ts_start DESC,event_id DESC LIMIT 256""",
+                (*identity[:2], user, start, start, client or ""),
+            )
+        )
     for i, (eid, tool, sig, buckets, outcome, cut, lvl, ts, digest, items) in enumerate(rows, 1):
         ref = f"1.{i}"
         fields = ["catalog"]
@@ -399,13 +450,7 @@ async def inspect_turn(store, cfg, ask, identity, actor, start, stream, strategy
             fields.append("arguments")
         if lvl == 3:
             fields.append("result")
-        prior = 0
-        if actor and digest and stream!="anon":
-            prior = store.q(
-                """SELECT count(*) FROM mcp_events WHERE tenant=? AND server_name=? AND
-                actor_id=? AND args_hash=? AND ts_start<?""",
-                (*identity[:2], actor, digest, start),
-            )[0][0]
+        prior = prior_counts.get(digest, 0)
         facts.append(
             dict(
                 id=ref,
@@ -423,21 +468,28 @@ async def inspect_turn(store, cfg, ask, identity, actor, start, stream, strategy
         for field in fields:
             slots[ref + "." + field] = (eid, tool, ts, field)
     brief = {"turns": {"1": facts}}
-    if stream and stream != "anon":
+    if context:
+        brief["route_history"] = context
+        brief["parameter_hints"] = hints
+    if user and stream and stream != "anon":
         previous = store.q(
             """SELECT tool_names FROM mcp_intents WHERE tenant=? AND server_name=?
-          AND stream_key=? AND coalesce(actor_id,'')=? AND ts_end<? ORDER BY ts_end DESC LIMIT 3""",
-            (*identity[:2], stream, actor or "", start),
+          AND stream_key=? AND user_id=? AND profile_client=? AND ts_end<? ORDER BY ts_end DESC LIMIT 3""",
+            (*identity[:2], stream, user, client, start),
         )
         brief["previous_tools"] = [_json(r[0]) for r in reversed(previous)]
     opened = {}
     for remaining in (2, 1, 0):
+        view = dict(opened)
+        if "focus" in view:
+            view["focus"] = [{k: h[k] for k in ("call", "path", "value")} for h in view["focus"]]
         prompt = (
             RULES
             + "\n"
             + STRATEGIES[strategy]
+            + (PARAMETER_RULES if context else "")
             + "\n"
-            + encode({"summary": brief, "opened": opened, "lookups_left": remaining})
+            + encode({"summary": brief, "opened": view, "lookups_left": remaining})
         )
         if len(prompt) > 60000:
             return {"status": "unknown", "goal": None, "reason": "prompt_budget"}
@@ -446,10 +498,13 @@ async def inspect_turn(store, cfg, ask, identity, actor, start, stream, strategy
             return
         turns = reply.get("turns")
         if isinstance(turns, dict) and set(turns) == {"1"}:
-            return validate(brief, opened, turns, cfg)["1"]
+            return validate(brief, opened, turns, cfg, parameter_hints=all_hints)["1"]
         keys = reply.get("lookup")
         if not remaining or not isinstance(keys, list) or not 1 <= len(keys) <= 8:
             return
+        if keys == ["focus"] and hints:
+            opened["focus"] = parameters.focus(store, cfg, identity, slots, hints)
+            continue
         for k in keys:
             if not isinstance(k, str) or k not in slots:
                 return

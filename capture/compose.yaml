@@ -62,7 +62,9 @@ services:
     ports: ["127.0.0.1:9400:9400"]
   worker:
     <<: *app
-    environment: *env
+    environment:
+      <<: *env
+      MCP_CAPTURE_SALT: ${MCP_CAPTURE_SALT:?run setup-env.py}
     command: ["worker","--plans","/app/workflows.json"]
     volumes: ["./checks/workflows.json:/app/workflows.json:ro"]
 volumes:

@@ -278,12 +278,17 @@ async def test_read_only_observer_over_stdio(cfg):
     async with stdio_client(params) as streams, ClientSession(*streams) as session:
         await session.initialize()
         tools = {t.name for t in (await session.list_tools()).tools}
-        assert tools == {"get_actor_calls", "list_signatures", "get_turn", "list_turns", "list_transitions"}
+        assert tools == {
+            "get_actor_calls", "list_signatures", "get_turn", "list_turns", "list_transitions", "get_turn_context"
+        }
         res = await session.call_tool("list_turns", {})
         text = " ".join(c.text for c in res.content)
         assert "private" not in text and text.count("turn_key") == 1
         s = Store(cfg.sink)
         for tenant, server, key in s.q("select tenant,server_name,turn_key from mcp_intents"):
+            info = await session.call_tool("get_turn_context", {"turn_key": key})
+            assert not info.is_error
+            assert any("user_turns" in c.text for c in info.content) == (tenant == "lab" and server == "test")
             r = await session.call_tool("get_turn", {"turn_key": key})
             assert any("call_signature" in c.text for c in r.content) == (
                 tenant == "lab" and server == "test"
